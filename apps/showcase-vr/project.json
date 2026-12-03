@@ -1,0 +1,22 @@
+{
+  "name": "showcase-vr",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "application",
+  "sourceRoot": "apps/showcase-vr",
+  "tags": [],
+  "implicitDependencies": ["showcase"],
+  "targets": {
+    "vr": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "playwright test --config=apps/showcase-vr/playwright.config.ts --project=classic-*"
+      }
+    },
+    "vr-update": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "playwright test --config=apps/showcase-vr/playwright.config.ts --project=classic-* --update-snapshots"
+      }
+    }
+  }
+}
