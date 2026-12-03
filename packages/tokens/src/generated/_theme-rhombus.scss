@@ -180,62 +180,6 @@
   --scrim: rgb(0 0 0 / 32%);
 }
 
-:root[data-profile='m3'], :root[data-profile='m3'] [data-theme] {
-  --rhombus-sys-primary-container: var(--primary-container);
-  --rhombus-sys-on-primary-container: var(--on-primary-container);
-  --rhombus-sys-secondary: var(--secondary);
-  --rhombus-sys-on-secondary: var(--on-secondary);
-  --rhombus-sys-secondary-container: var(--secondary-container);
-  --rhombus-sys-on-secondary-container: var(--on-secondary-container);
-  --rhombus-sys-surface: var(--bg);
-  --rhombus-sys-surface-variant: var(--surface-container-highest);
-  --rhombus-sys-on-surface-variant: var(--on-surface-variant);
-  --rhombus-sys-surface-container: var(--surface-container);
-  --rhombus-sys-surface-container-high: var(--surface-container-high);
-  --rhombus-sys-outline: var(--border-strong);
-  --rhombus-sys-outline-variant: var(--outline-variant);
-  --rhombus-sys-error-container: var(--error-container);
-  --rhombus-sys-on-error-container: var(--on-error-container);
-  --rhombus-button-shape: var(--radius-full);
-  --rhombus-icon-button-shape: var(--radius-full);
-  --rhombus-field-shape: var(--radius-xs);
-  --rhombus-chip-shape: var(--radius-sm);
-  --rhombus-chip-selected-shape: var(--radius-full);
-  --rhombus-chip-height: var(--control-height-sm);
-  --rhombus-dialog-headline-size: var(--type-headline-small-size);
-  --rhombus-dialog-headline-line-height: var(--type-headline-small-line-height);
-  --rhombus-dialog-headline-weight: var(--type-headline-small-weight);
-  --rhombus-dialog-headline-tracking: var(--type-headline-small-tracking);
-  --rhombus-dialog-container-color: var(--surface-container-high);
-  --rhombus-card-title-size: var(--type-title-medium-size);
-  --rhombus-card-title-line-height: var(--type-title-medium-line-height);
-  --rhombus-card-title-weight: var(--type-title-medium-weight);
-  --rhombus-card-title-tracking: var(--type-title-medium-tracking);
-  --rhombus-card-elevated-container-color: var(--surface-container-low);
-  --rhombus-card-filled-container-color: var(--surface-container-highest);
-  --rhombus-card-outline-color: var(--outline-variant);
-  --rhombus-tab-label-weight: var(--type-title-small-weight);
-  --rhombus-segmented-height: var(--control-height-md);
-  --rhombus-segmented-selected-container-color: var(--secondary-container);
-  --rhombus-segmented-selected-label-color: var(--on-secondary-container);
-  --rhombus-tooltip-container-color: var(--inverse-surface);
-  --rhombus-tooltip-label-color: var(--inverse-on-surface);
-  --rhombus-menu-container-color: var(--surface-container);
-  --rhombus-progress-track-color: var(--secondary-container);
-  --rhombus-divider-color: var(--outline-variant);
-  --motion-ease-standard: cubic-bezier(0.2, 0, 0, 1);
-  --motion-ease-standard-decelerate: cubic-bezier(0, 0, 0, 1);
-  --motion-ease-standard-accelerate: cubic-bezier(0.3, 0, 1, 1);
-  --motion-ease-decelerate: cubic-bezier(0, 0, 0, 1);
-  --motion-ease-accelerate: cubic-bezier(0.3, 0, 1, 1);
-  --motion-ease-emphasized: cubic-bezier(0.05, 0.7, 0.1, 1);
-  --motion-ease-emphasized-decelerate: cubic-bezier(0.05, 0.7, 0.1, 1);
-  --motion-ease-emphasized-accelerate: cubic-bezier(0.3, 0, 0.8, 0.15);
-  --motion-duration-fast: 100ms;
-  --motion-duration-base: 150ms;
-  --motion-duration-slow: 250ms;
-}
-
 :root[data-profile='m3'][data-theme='rhombus-light'], :root[data-profile='m3'] [data-theme='rhombus-light'] {
   --bg: #fef7ff;
   --surface-0: #f8f1fa;
@@ -247,7 +191,7 @@
   --text-primary: #1d1b20;
   --text-secondary: #49454e;
   --rhombus-sys-primary: var(--btn-primary-bg);
-  --rhombus-sys-on-primary: #ffffff;
+  --rhombus-sys-on-primary: var(--btn-primary-text);
 }
 
 :root[data-profile='m3'][data-theme='rhombus-dark'], :root[data-profile='m3'] [data-theme='rhombus-dark'] {

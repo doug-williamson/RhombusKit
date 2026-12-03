@@ -54,7 +54,8 @@ function retint(scheme: Scheme): ProfileBlock {
  *   `:root[data-profile='m3'], :root[data-profile='m3'] [data-theme]`, so it
  *   also beats the base block's classic defaults on nested theme scopes.
  * - `themes`: per RhombusKit pack, the neutral retint plus the primary pair.
- *   Primary stays brand violet: light keeps the button violet with white text;
+ *   Primary stays brand violet: light keeps the button and its label token (a
+ *   consumer who retints both keeps a legible filled button);
  *   dark uses `--text-accent` (violet-400) with violet-950, because violet-600
  *   fails as text and as a track on dark containers.
  */
@@ -64,7 +65,7 @@ export const m3Profile: { root: ProfileBlock; themes: Record<'rhombus-light' | '
     'rhombus-light': {
       ...retint(m3Scheme.light),
       '--rhombus-sys-primary': 'var(--btn-primary-bg)',
-      '--rhombus-sys-on-primary': '#ffffff',
+      '--rhombus-sys-on-primary': 'var(--btn-primary-text)',
     },
     'rhombus-dark': {
       ...retint(m3Scheme.dark),

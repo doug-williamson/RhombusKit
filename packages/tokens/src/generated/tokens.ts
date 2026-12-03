@@ -512,7 +512,7 @@ export const tokens = {
           "--text-primary": "#1d1b20",
           "--text-secondary": "#49454e",
           "--rhombus-sys-primary": "var(--btn-primary-bg)",
-          "--rhombus-sys-on-primary": "#ffffff"
+          "--rhombus-sys-on-primary": "var(--btn-primary-text)"
         } as Record<string, string>,
         'rhombus-dark': {
           "--bg": "#151218",

@@ -99,6 +99,32 @@ const baseCSS = [
   '}\n',
 ].join('');
 
+// Profile blocks. `provideRhombusProfile('m3')` sets data-profile="m3" on <html>.
+// The root block also matches every [data-theme] under it, because the base
+// block re-declares each slot's classic default on every [data-theme] element.
+// It names no pack, so it rides with the base tier in the primitives artefacts:
+// a bring-your-own-pack consumer gets the profile too. The profile × theme
+// blocks retint the neutrals of the RhombusKit packs, at the root or on a
+// scoped subtree, so they ship in the theme artefacts only. (0,2,0)/(0,3,0)
+// outrank the packs' (0,1,0), so stylesheet order doesn't matter.
+function declBlock(selector, values) {
+  const lines = Object.entries(values)
+    .map(([k, v]) => `  ${k}: ${v};`)
+    .join('\n');
+  return `${selector} {\n${lines}\n}`;
+}
+
+const profileRootBlock = declBlock(
+  ":root[data-profile='m3'], :root[data-profile='m3'] [data-theme]",
+  m3Profile.root
+);
+const profileThemeBlocks = Object.entries(m3Profile.themes).map(([packName, values]) =>
+  declBlock(
+    `:root[data-profile='m3'][data-theme='${packName}'], :root[data-profile='m3'] [data-theme='${packName}']`,
+    values
+  )
+);
+
 const primitivesCSS = [
   BANNER,
   ':root {\n',
@@ -106,6 +132,9 @@ const primitivesCSS = [
   '}\n',
   baseCSS,
   densityCSS,
+  '\n',
+  profileRootBlock,
+  '\n',
 ].join('');
 
 writeFileSync(resolve(generatedDir, 'primitives.css'), primitivesCSS);
@@ -137,37 +166,14 @@ const themeBlocks = Object.entries(themes)
   .map(([packName, values]) => packBlock(packName, values))
   .join('\n\n');
 
-// Profile blocks, after the packs. `provideRhombusProfile('m3')` sets
-// data-profile="m3" on <html>. The root block also matches every [data-theme]
-// under it, because the base block re-declares each slot's classic default on
-// every [data-theme] element. The profile × theme blocks retint the neutrals of
-// the RhombusKit packs, at the root or on a scoped subtree. (0,2,0)/(0,3,0)
-// outrank the packs' (0,1,0), so stylesheet order doesn't matter. Kept out of
-// primitives.css: the theme blocks name the RhombusKit packs.
-function declBlock(selector, values) {
-  const lines = Object.entries(values)
-    .map(([k, v]) => `  ${k}: ${v};`)
-    .join('\n');
-  return `${selector} {\n${lines}\n}`;
-}
-
-const profileBlocks = [
-  declBlock(":root[data-profile='m3'], :root[data-profile='m3'] [data-theme]", m3Profile.root),
-  ...Object.entries(m3Profile.themes).map(([packName, values]) =>
-    declBlock(
-      `:root[data-profile='m3'][data-theme='${packName}'], :root[data-profile='m3'] [data-theme='${packName}']`,
-      values
-    )
-  ),
-];
-
+// The profile × theme blocks follow the packs (see profileRootBlock above).
 const themeCSS = [
   BANNER,
   primitivesCSS,
   '\n',
   themeBlocks,
   '\n\n',
-  profileBlocks.join('\n\n'),
+  profileThemeBlocks.join('\n\n'),
   '\n',
 ].join('');
 
@@ -188,6 +194,9 @@ const primitivesSCSS = [
   '}\n',
   baseCSS,
   densityCSS,
+  '\n',
+  profileRootBlock,
+  '\n',
 ].join('');
 
 writeFileSync(resolve(generatedDir, '_primitives.scss'), primitivesSCSS);
@@ -215,7 +224,7 @@ const themeSCSS = [
   BANNER,
   '@use \'sass:map\';\n\n',
   ...Object.entries(themes).map(([packName, values]) => `${packBlock(packName, values)}\n`),
-  ...profileBlocks.map((block) => `${block}\n`),
+  ...profileThemeBlocks.map((block) => `${block}\n`),
 ].join('\n');
 
 writeFileSync(resolve(generatedDir, '_theme-rhombus.scss'), themeSCSS);
@@ -268,7 +277,7 @@ const tokensTS = [
   ),
   `    },\n`,
   `  },\n`,
-  // Profiles: the blocks data-profile switches on (see profileBlocks above).
+  // Profiles: the blocks data-profile switches on (see profileRootBlock above).
   `  profiles: {\n`,
   `    m3: {\n`,
   `      root: ${JSON.stringify(m3Profile.root, null, 8).replace(/\n}$/, '\n      }')} as Record<string, string>,\n`,

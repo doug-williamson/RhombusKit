@@ -86,8 +86,14 @@ const densitySelectors = selectors.filter((s) => s.startsWith(':root[data-densit
 
 assert.deepEqual(
   [...selectors].sort(),
-  [":root", ":root[data-density='comfortable']", ":root[data-density='compact']", BASE_SEL],
-  'exactly four blocks: :root, the base-tier defaults, and one per non-default level'
+  [
+    ":root",
+    ":root[data-density='comfortable']",
+    ":root[data-density='compact']",
+    ":root[data-profile='m3'], :root[data-profile='m3'] [data-theme]",
+    BASE_SEL,
+  ].sort(),
+  'exactly five blocks: :root, the base-tier defaults, one per non-default level, and the m3 root (A6)'
 );
 
 // `:root[data-density='x']` (0,2,0) rather than `[data-density='x']` (0,1,0),
@@ -583,16 +589,22 @@ const RETINT = {
   '--text-secondary': 'onSurfaceVariant',
 };
 const SYS_PRIMARY = {
-  'rhombus-light': { '--rhombus-sys-primary': 'var(--btn-primary-bg)', '--rhombus-sys-on-primary': '#ffffff' },
+  // on-primary follows the pack's own label token, so a consumer who retints
+  // --btn-primary-bg and its --btn-primary-text keeps a legible filled button.
+  'rhombus-light': { '--rhombus-sys-primary': 'var(--btn-primary-bg)', '--rhombus-sys-on-primary': 'var(--btn-primary-text)' },
   'rhombus-dark': { '--rhombus-sys-primary': 'var(--text-accent)', '--rhombus-sys-on-primary': '#2e1065' },
 };
 
+// The root block names no pack, so it rides with the base tier in the
+// primitives artefacts: a bring-your-own-pack consumer (primitives + own pack)
+// gets the profile too. theme-rhombus.css embeds primitives.css; the SCSS entry
+// forwards _primitives.scss, so _theme-rhombus.scss must not repeat it.
 for (const [label, source] of [
+  ['primitives.css', css],
+  ['_primitives.scss', scss],
   ['theme-rhombus.css', themeCss],
-  ['_theme-rhombus.scss', scssTheme],
 ]) {
-  const b = blocks(source);
-  const root = b[PROFILE_SEL];
+  const root = blocks(source)[PROFILE_SEL];
   assert.ok(root, `${label} is missing the ${PROFILE_SEL} block`);
   for (const [name, value] of Object.entries(slotM3)) {
     assert.equal(root[name], value, `${label} m3 { ${name} } (slot m3 value)`);
@@ -603,6 +615,25 @@ for (const [label, source] of [
   for (const name of ['--rhombus-sys-primary', '--rhombus-sys-on-primary']) {
     assert.ok(!(name in root), `${label}: ${name} differs per theme, so only the profile × theme blocks set it`);
   }
+  for (const name of Object.keys(root)) {
+    assert.ok(KNOWN.has(name), `${label} ${PROFILE_SEL} defines ${name}, which is in neither tier`);
+  }
+  assert.equal(source.split(`\n${PROFILE_SEL} {`).length - 1, 1, `${label}: exactly one m3 root block`);
+}
+assert.ok(!scssTheme.includes(`\n${PROFILE_SEL} {`), '_theme-rhombus.scss must not repeat the root block');
+// The profile × theme blocks name the RhombusKit packs: theme artefacts only.
+for (const [label, source] of [
+  ['primitives.css', css],
+  ['_primitives.scss', scss],
+]) {
+  assert.ok(!source.includes("[data-theme='rhombus-"), `${label} must not carry profile × theme blocks`);
+}
+
+for (const [label, source] of [
+  ['theme-rhombus.css', themeCss],
+  ['_theme-rhombus.scss', scssTheme],
+]) {
+  const b = blocks(source);
   for (const pack of PACKS) {
     const sel = profileThemeSel(pack);
     const scheme = m3Scheme[pack === 'rhombus-light' ? 'light' : 'dark'];
@@ -615,7 +646,7 @@ for (const [label, source] of [
   }
   // Every profile name is a known token: a misspelt slot would otherwise ship
   // as an inert custom property.
-  for (const sel of [PROFILE_SEL, ...PACKS.map(profileThemeSel)]) {
+  for (const sel of PACKS.map(profileThemeSel)) {
     for (const name of Object.keys(b[sel])) {
       assert.ok(KNOWN.has(name), `${label} ${sel} defines ${name}, which is in neither tier`);
     }
@@ -625,9 +656,9 @@ for (const [label, source] of [
       ':root',
       BASE_SEL,
       ":root[data-density='compact']",
+      PROFILE_SEL,
       '[data-theme="rhombus-light"]',
       '[data-theme="rhombus-dark"]',
-      PROFILE_SEL,
       profileThemeSel('rhombus-light'),
       profileThemeSel('rhombus-dark'),
     ];
@@ -636,17 +667,9 @@ for (const [label, source] of [
     assert.deepEqual([...positions].sort((x, y) => x - y), positions, `${label}: order ${order.join(' → ')}`);
   }
 }
-// Profiles ride in the theme artefacts only: primitives.css is for bring-your-
-// own-pack consumers, and the profile × theme blocks name the RhombusKit packs.
-for (const [label, source] of [
-  ['primitives.css', css],
-  ['_primitives.scss', scss],
-]) {
-  assert.ok(!source.includes('data-profile'), `${label} must not carry profile blocks`);
-}
 assert.deepEqual(tokens.profiles?.m3, m3Profile, 'tokens.profiles.m3 must equal spec/profiles/m3.ts');
 
 console.log(
-  `generate-tokens: OK — 4 blocks × 3 artefacts, ${BASE.length} base names, ${DENSITY_NAMES.length} density names, ` +
+  `generate-tokens: OK — 5 blocks × 3 artefacts, ${BASE.length} base names, ${DENSITY_NAMES.length} density names, ` +
     `${new Set(published).size} published primitives, tokens.density × 2 levels`
 );
