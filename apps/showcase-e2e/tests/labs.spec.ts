@@ -128,6 +128,20 @@ test.describe('fab', () => {
     expect(Math.round(outer.y + outer.height - (fab.y + fab.height))).toBe(17);
   });
 
+  test('in a phone-frame app shell, stays in the column and clears the bottom nav', async ({ page }) => {
+    const f = frame(page, 'shell');
+    const column = await box(f.locator('rhombus-app-shell'));
+    const nav = await box(f.locator('.rhombus-app-shell__bottom-nav'));
+    const fab = await box(f.getByRole('button', { name: 'New workout (shell)' }));
+    // The demo frame is wider than the phone column, as a desktop window is.
+    expect((await box(f)).width - column.width).toBeGreaterThan(40);
+    // 16px (space 4) inside the column's end edge (+1px when its border is outside).
+    const fromEnd = Math.round(column.x + column.width - (fab.x + fab.width));
+    expect(fromEnd).toBeGreaterThanOrEqual(16);
+    expect(fromEnd).toBeLessThanOrEqual(17);
+    expect(Math.round(nav.y - (fab.y + fab.height))).toBe(16);
+  });
+
   test('sizes are 40, 56 and 96px', async ({ page }) => {
     for (const [size, px] of [['small', 40], ['default', 56], ['large', 96]] as const) {
       const button = page.getByRole('button', { name: `Add (${size} FAB)` });

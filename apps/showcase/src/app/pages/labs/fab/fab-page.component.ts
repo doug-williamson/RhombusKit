@@ -1,6 +1,12 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { RhombusCodeBlockComponent } from '@rhombuskit/core';
+import {
+  RhombusAppShellComponent,
+  RhombusBottomNavComponent,
+  RhombusBottomNavItem,
+  RhombusCodeBlockComponent,
+  RhombusShellBottomNavDirective,
+} from '@rhombuskit/core';
 import { FabColor, FabSize, RhombusFabComponent } from '@rhombuskit/core/labs';
 import { ComponentPageComponent } from '../../../shared/component-page.component';
 import { ExampleComponent } from '../../../shared/example.component';
@@ -11,6 +17,9 @@ import { LABS_DEMO_ROWS, LABS_DEMO_STYLES } from '../labs-demo';
   standalone: true,
   imports: [
     RouterLink,
+    RhombusAppShellComponent,
+    RhombusBottomNavComponent,
+    RhombusShellBottomNavDirective,
     RhombusCodeBlockComponent,
     RhombusFabComponent,
     ComponentPageComponent,
@@ -92,6 +101,7 @@ import { LABS_DEMO_ROWS, LABS_DEMO_STYLES } from '../labs-demo';
             <li><code>--primary-container</code> / <code>--secondary-container</code> / <code>--tertiary-container</code> and their <code>--on-*</code> pairs; <code>surface</code> is <code>--surface-container-low</code> with <code>--text-accent</code> (an AA pair in every pack).</li>
             <li><code>--radius-md</code> / <code>--radius-lg</code> / <code>--radius-xl</code>: small, default and large corners.</li>
             <li><code>--rhombus-fab-offset-bottom</code>: the distance kept clear below the FAB (set by the app shell).</li>
+            <li><code>--rhombus-fab-offset-inline-end</code>: the distance kept clear beside it (set by a phone-frame app shell, so the FAB stays in the column).</li>
           </ul>
         </section>
 
@@ -146,6 +156,27 @@ import { LABS_DEMO_ROWS, LABS_DEMO_STYLES } from '../labs-demo';
             </div>
           </div>
         </section>
+
+        <section class="showcase-section">
+          <h2>In a phone-frame app shell</h2>
+          <p class="showcase-section__lead">
+            In <code>&lt;rhombus-app-shell navMode="bottom" frame="phone"&gt;</code> the FAB
+            clears the bottom nav and stays inside the centred column, however wide the
+            window.
+          </p>
+          <div class="labs-frame labs-frame--wide" data-demo="shell">
+            <rhombus-app-shell navMode="bottom" frame="phone" [phoneMaxWidth]="280">
+              <span shellBrand>Training log</span>
+              <rhombus-bottom-nav shellBottomNav [items]="navItems" activeId="workout" />
+              <div class="labs-frame__content">
+                @for (row of rows; track row) {
+                  <p class="labs-frame__row">{{ row }}</p>
+                }
+              </div>
+              <rhombus-fab icon="add" ariaLabel="New workout (shell)" />
+            </rhombus-app-shell>
+          </div>
+        </section>
       </div>
     </app-component-page>
   `,
@@ -156,6 +187,11 @@ import { LABS_DEMO_ROWS, LABS_DEMO_STYLES } from '../labs-demo';
       .labs-inline rhombus-fab {
         position: static;
       }
+
+      /* Wider than the shell's phone column, as a desktop window is. */
+      .labs-frame--wide {
+        max-width: none;
+      }
     `,
   ],
 })
@@ -163,6 +199,11 @@ export default class FabPageComponent {
   protected readonly rows = LABS_DEMO_ROWS;
   protected readonly sizes: readonly FabSize[] = ['small', 'default', 'large'];
   protected readonly colors: readonly FabColor[] = ['primary', 'secondary', 'tertiary', 'surface'];
+  protected readonly navItems: RhombusBottomNavItem[] = [
+    { id: 'workout', label: 'Workout', icon: 'fitness_center' },
+    { id: 'history', label: 'History', icon: 'history' },
+    { id: 'more', label: 'More', icon: 'more_horiz' },
+  ];
 
   protected readonly usage = `import { RhombusFabComponent } from '@rhombuskit/core/labs';
 

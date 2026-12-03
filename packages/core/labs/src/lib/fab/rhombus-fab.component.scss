@@ -9,14 +9,16 @@ $large-size: 6rem;
 
 // Fixed to the bottom-end corner. In an app shell with a bottom nav the shell
 // sets --rhombus-fab-offset-bottom to the nav's height (which already includes
-// the bottom safe-area inset); without one the FAB clears the inset itself.
+// the bottom safe-area inset); without one the FAB clears the inset itself. A
+// phone-frame shell sets --rhombus-fab-offset-inline-end so the FAB stays in its
+// centred column.
 .rhombus-fab {
   --rhombus-fab-container: var(--primary-container);
   --rhombus-fab-content: var(--on-primary-container);
 
   position: fixed;
   z-index: 2;
-  inset-inline-end: space.space(4);
+  inset-inline-end: calc(#{space.space(4)} + var(--rhombus-fab-offset-inline-end, 0px));
   inset-block-end: calc(
     #{space.space(4)} + var(--rhombus-fab-offset-bottom, env(safe-area-inset-bottom, 0px))
   );
