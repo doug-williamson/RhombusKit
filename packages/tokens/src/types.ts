@@ -377,6 +377,19 @@ export const BASE = [
   '--rhombus-breadcrumbs-text-line-height',
   '--rhombus-breadcrumbs-text-weight',
   '--rhombus-breadcrumbs-text-tracking',
+  // W2A accordion: the title, description and content text.
+  '--rhombus-accordion-title-size',
+  '--rhombus-accordion-title-line-height',
+  '--rhombus-accordion-title-weight',
+  '--rhombus-accordion-title-tracking',
+  '--rhombus-accordion-description-size',
+  '--rhombus-accordion-description-line-height',
+  '--rhombus-accordion-description-weight',
+  '--rhombus-accordion-description-tracking',
+  '--rhombus-accordion-content-size',
+  '--rhombus-accordion-content-line-height',
+  '--rhombus-accordion-content-weight',
+  '--rhombus-accordion-content-tracking',
 ] as const;
 
 export type BaseTokenName = (typeof BASE)[number];

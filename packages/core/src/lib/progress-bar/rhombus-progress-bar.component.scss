@@ -1,5 +1,6 @@
 // Indicator + track colours come from the global mat.progress-bar-overrides
-// bridge (--text-accent / --surface-2). Only host layout here.
+// bridge (--text-accent / the progress-track-color slot, classic --surface-2).
+// Only host layout here.
 .rhombus-progress-bar {
   display: block;
 }

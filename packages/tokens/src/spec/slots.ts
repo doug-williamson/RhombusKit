@@ -314,6 +314,12 @@ const componentSlots = {
   ...textSlot('empty-state-heading', { size: '0.875rem', lineHeight: 'initial', weight: '500', tracking: 'normal' }, 'title-small'),
   ...textSlot('empty-state-body', { size: '0.8125rem', lineHeight: '1.5', weight: '400', tracking: 'normal' }, 'body-medium'),
   ...textSlot('breadcrumbs-text', { size: '0.875rem', lineHeight: 'initial', weight: '400', tracking: 'normal' }, 'body-medium'),
+  // Accordion. m3 sets Material's expansion-panel roles: a title-medium title, a
+  // body-medium description and body-large content. The trigger inherits its font,
+  // so a size or line-height the component never set is `initial` (inherits).
+  ...textSlot('accordion-title', { size: 'initial', lineHeight: 'initial', weight: '600', tracking: 'normal' }, 'title-medium'),
+  ...textSlot('accordion-description', { size: '0.8125rem', lineHeight: 'initial', weight: '400', tracking: 'normal' }, 'body-medium'),
+  ...textSlot('accordion-content', { size: 'initial', lineHeight: '1.6', weight: '400', tracking: 'normal' }, 'body-large'),
 };
 
 /** Every slot, keyed by its full custom-property name. */

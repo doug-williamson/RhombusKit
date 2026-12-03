@@ -335,13 +335,25 @@ describe('slot tokens (base tier)', () => {
     '--rhombus-breadcrumbs-text-line-height': ['initial', 'var(--type-body-medium-line-height)'],
     '--rhombus-breadcrumbs-text-weight': ['400', 'var(--type-body-medium-weight)'],
     '--rhombus-breadcrumbs-text-tracking': ['normal', 'var(--type-body-medium-tracking)'],
+    '--rhombus-accordion-title-size': ['initial', 'var(--type-title-medium-size)'],
+    '--rhombus-accordion-title-line-height': ['initial', 'var(--type-title-medium-line-height)'],
+    '--rhombus-accordion-title-weight': ['600', 'var(--type-title-medium-weight)'],
+    '--rhombus-accordion-title-tracking': ['normal', 'var(--type-title-medium-tracking)'],
+    '--rhombus-accordion-description-size': ['0.8125rem', 'var(--type-body-medium-size)'],
+    '--rhombus-accordion-description-line-height': ['initial', 'var(--type-body-medium-line-height)'],
+    '--rhombus-accordion-description-weight': ['400', 'var(--type-body-medium-weight)'],
+    '--rhombus-accordion-description-tracking': ['normal', 'var(--type-body-medium-tracking)'],
+    '--rhombus-accordion-content-size': ['initial', 'var(--type-body-large-size)'],
+    '--rhombus-accordion-content-line-height': ['1.6', 'var(--type-body-large-line-height)'],
+    '--rhombus-accordion-content-weight': ['400', 'var(--type-body-large-weight)'],
+    '--rhombus-accordion-content-tracking': ['normal', 'var(--type-body-large-tracking)'],
   };
 
   const SLOTS = BASE.filter((n) => n.startsWith('--rhombus-'));
 
-  it('BASE carries exactly the 38 system and 155 component slots', () => {
+  it('BASE carries exactly the 38 system and 167 component slots', () => {
     expect(Object.keys(SYS_CLASSIC)).toHaveLength(38);
-    expect(Object.keys(COMPONENT)).toHaveLength(155);
+    expect(Object.keys(COMPONENT)).toHaveLength(167);
     expect([...SLOTS].sort()).toEqual([...Object.keys(SYS_CLASSIC), ...Object.keys(COMPONENT)].sort());
   });
 

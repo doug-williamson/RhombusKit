@@ -370,6 +370,18 @@
   --rhombus-breadcrumbs-text-line-height: initial;
   --rhombus-breadcrumbs-text-weight: 400;
   --rhombus-breadcrumbs-text-tracking: normal;
+  --rhombus-accordion-title-size: initial;
+  --rhombus-accordion-title-line-height: initial;
+  --rhombus-accordion-title-weight: 600;
+  --rhombus-accordion-title-tracking: normal;
+  --rhombus-accordion-description-size: 0.8125rem;
+  --rhombus-accordion-description-line-height: initial;
+  --rhombus-accordion-description-weight: 400;
+  --rhombus-accordion-description-tracking: normal;
+  --rhombus-accordion-content-size: initial;
+  --rhombus-accordion-content-line-height: 1.6;
+  --rhombus-accordion-content-weight: 400;
+  --rhombus-accordion-content-tracking: normal;
 }
 
 :root[data-density='compact'] {
@@ -559,6 +571,18 @@
   --rhombus-breadcrumbs-text-line-height: var(--type-body-medium-line-height);
   --rhombus-breadcrumbs-text-weight: var(--type-body-medium-weight);
   --rhombus-breadcrumbs-text-tracking: var(--type-body-medium-tracking);
+  --rhombus-accordion-title-size: var(--type-title-medium-size);
+  --rhombus-accordion-title-line-height: var(--type-title-medium-line-height);
+  --rhombus-accordion-title-weight: var(--type-title-medium-weight);
+  --rhombus-accordion-title-tracking: var(--type-title-medium-tracking);
+  --rhombus-accordion-description-size: var(--type-body-medium-size);
+  --rhombus-accordion-description-line-height: var(--type-body-medium-line-height);
+  --rhombus-accordion-description-weight: var(--type-body-medium-weight);
+  --rhombus-accordion-description-tracking: var(--type-body-medium-tracking);
+  --rhombus-accordion-content-size: var(--type-body-large-size);
+  --rhombus-accordion-content-line-height: var(--type-body-large-line-height);
+  --rhombus-accordion-content-weight: var(--type-body-large-weight);
+  --rhombus-accordion-content-tracking: var(--type-body-large-tracking);
   --motion-ease-standard: cubic-bezier(0.2, 0, 0, 1);
   --motion-ease-standard-decelerate: cubic-bezier(0, 0, 0, 1);
   --motion-ease-standard-accelerate: cubic-bezier(0.3, 0, 1, 1);

@@ -681,3 +681,24 @@ test.describe('layout and status under m3', () => {
     await expectRole(page, page.locator('.rhombus-breadcrumbs__list').first(), 'body-medium');
   });
 });
+test.describe('accordion under m3', () => {
+  test('sets the expansion-panel roles: title-medium, body-medium, body-large', async ({ page }) => {
+    await seedM3(page);
+    await page.goto('/components/accordion?tab=examples', { waitUntil: 'networkidle' });
+    const panel = page.locator('.rhombus-accordion__panel:has(.rhombus-accordion__description)').first();
+    await expectRole(page, panel.locator('.rhombus-accordion__title'), 'title-medium');
+    await expectRole(page, panel.locator('.rhombus-accordion__description').first(), 'body-medium');
+    const open = page.locator('.rhombus-accordion__panel:has([aria-expanded="true"])').first();
+    await expectRole(page, open.locator('.rhombus-accordion__content'), 'body-large');
+  });
+
+  test('classic title and content inherit the trigger and page type', async ({ page }) => {
+    await page.goto('/components/accordion?tab=examples', { waitUntil: 'networkidle' });
+    const trigger = page.locator('.rhombus-accordion__trigger').first();
+    const title = trigger.locator('.rhombus-accordion__title');
+    for (const prop of ['font-size', 'line-height', 'letter-spacing']) {
+      expect([prop, await css(title, prop)]).toEqual([prop, await css(trigger, prop)]);
+    }
+    expect(await css(title, 'font-weight')).toBe('600');
+  });
+});

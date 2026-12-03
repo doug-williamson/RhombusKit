@@ -2,13 +2,15 @@
 // Encapsulation: None, so this one stylesheet themes the whole thing off the
 // @rhombuskit/tokens CONTRACT; no Material system vars, no piercing combinators.
 
+@use '../../../scss/space';
+
 .rhombus-reorder-list {
   list-style: none;
   margin: 0;
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: space.space(2);
   font-family: var(--font-sans);
   color: var(--text-primary);
 }
@@ -16,8 +18,9 @@
 .rhombus-reorder-list__item {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.5rem 0.625rem;
+  gap: space.space(2);
+  // verify-styles-disable-next-line off-grid 10px inline padding
+  padding: space.space(2) 0.625rem;
   border: var(--border-width) solid var(--border);
   border-radius: var(--radius-md);
   background: var(--surface-1);
@@ -41,7 +44,9 @@
   align-items: center;
   justify-content: center;
   flex: none;
+  // verify-styles-disable-next-line 32px icon button (no icon-button size token)
   width: 2rem;
+  // verify-styles-disable-next-line 32px icon button (no icon-button size token)
   height: 2rem;
   padding: 0;
   border: 0;
@@ -59,7 +64,7 @@
 
   &:focus-visible {
     outline: var(--border-width-strong) solid var(--focus-border);
-    outline-offset: 2px;
+    outline-offset: var(--border-width-strong);
   }
 
   &:disabled {
@@ -80,6 +85,7 @@
 .rhombus-reorder-list__buttons {
   display: flex;
   flex: none;
+  // verify-styles-disable-next-line off-grid 2px between the move buttons
   gap: 0.125rem;
 }
 
@@ -89,7 +95,7 @@
 
 .rhombus-reorder-list__empty-default {
   display: block;
-  padding: 1rem;
+  padding: space.space(4);
   text-align: center;
   color: var(--text-secondary);
 }
@@ -99,8 +105,9 @@
 .cdk-drag-preview {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.5rem 0.625rem;
+  gap: space.space(2);
+  // verify-styles-disable-next-line off-grid 10px inline padding (matches the item)
+  padding: space.space(2) 0.625rem;
   border-radius: var(--radius-md);
   background: var(--surface-0);
   box-shadow: var(--shadow-lg);
@@ -124,9 +131,12 @@
 // Visually-hidden keyboard instructions target of aria-describedby.
 .rhombus-reorder-list__sr {
   position: absolute;
+  // verify-styles-disable-next-line visually-hidden pattern (1px clip box)
   width: 1px;
+  // verify-styles-disable-next-line visually-hidden pattern (1px clip box)
   height: 1px;
   padding: 0;
+  // verify-styles-disable-next-line visually-hidden pattern (1px clip box)
   margin: -1px;
   overflow: hidden;
   clip: rect(0, 0, 0, 0);

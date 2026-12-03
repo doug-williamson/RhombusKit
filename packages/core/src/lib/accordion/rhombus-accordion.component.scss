@@ -3,6 +3,9 @@
 // panels. Every colour flows through the @rhombuskit/tokens CONTRACT; no Material
 // system vars, no piercing combinators.
 
+@use '../../../scss/type';
+@use '../../../scss/space';
+
 .rhombus-accordion {
   display: block;
   border: var(--border-width) solid var(--border);
@@ -25,8 +28,9 @@
 .rhombus-accordion__trigger {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: space.space(3);
   width: 100%;
+  // verify-styles-disable-next-line off-grid 14px block padding: the density ramp is anchored on it
   padding: 0.875rem 1rem;
   border: 0;
   background: none;
@@ -42,25 +46,26 @@
 
   &:focus-visible {
     outline: var(--border-width-strong) solid var(--focus-border);
-    outline-offset: -2px;
+    outline-offset: calc(var(--border-width-strong) * -1);
   }
 }
 
 .rhombus-accordion__heading-text {
   display: flex;
   flex-direction: column;
+  // verify-styles-disable-next-line off-grid 2px between the title and its description
   gap: 0.125rem;
   flex: 1;
   min-width: 0;
 }
 
 .rhombus-accordion__title {
-  font-weight: 600;
+  @include type.type-slot(accordion-title);
   color: var(--text-primary);
 }
 
 .rhombus-accordion__description {
-  font-size: 0.8125rem;
+  @include type.type-slot(accordion-description);
   color: var(--text-secondary);
 }
 
@@ -104,9 +109,9 @@
 }
 
 .rhombus-accordion__content {
-  padding: 0 1rem 1rem;
+  padding: 0 space.space(4) space.space(4);
   color: var(--text-secondary);
-  line-height: 1.6;
+  @include type.type-slot(accordion-content);
 }
 
 // --- Density (INTERNAL) ------------------------------------------------------
@@ -119,7 +124,7 @@
 // NO min-height at any level. With `font: inherit` the trigger is already
 // content-derived (~47-52px at a 16px base), so a floor would be inert or a
 // growth — and it would trade away the SC 1.4.12 property the padding ramp keeps.
-// The focus ring here is INSET (outline-offset: -2px, :45), so this gap carries
+// The focus ring here is INSET (a negative outline-offset), so this gap carries
 // no outward-ring clearance floor and compact may tighten it freely.
 //
 // The gap has no shipped ramp to transcribe (accordion is hand-rolled and reads
@@ -130,14 +135,18 @@
 // wins order-independently.
 [data-density='compact'] {
   .rhombus-accordion__trigger {
+    // verify-styles-disable-next-line density plumbing (unfrozen by design)
     gap: 0.5rem; // 8px (default 12px)
+    // verify-styles-disable-next-line density plumbing (unfrozen by design)
     padding: 0.625rem 0.75rem; // 10/12 (default 14/16)
   }
 }
 
 [data-density='comfortable'] {
   .rhombus-accordion__trigger {
+    // verify-styles-disable-next-line density plumbing (unfrozen by design)
     gap: 1rem; // 16px (default 12px)
+    // verify-styles-disable-next-line density plumbing (unfrozen by design)
     padding: 1.125rem 1.25rem; // 18/20 (default 14/16)
   }
 }

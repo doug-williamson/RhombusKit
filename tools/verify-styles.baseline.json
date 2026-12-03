@@ -1,12 +1,4 @@
 {
-  "packages/core/src/lib/accordion/rhombus-accordion.component.scss": {
-    "length": 14,
-    "color": 0
-  },
-  "packages/core/src/lib/app-shell/rhombus-app-shell.component.scss": {
-    "length": 17,
-    "color": 0
-  },
   "packages/core/src/lib/carousel/rhombus-carousel.component.scss": {
     "length": 18,
     "color": 0
@@ -17,14 +9,6 @@
   },
   "packages/core/src/lib/data-table/rhombus-data-table.component.scss": {
     "length": 42,
-    "color": 0
-  },
-  "packages/core/src/lib/icon/rhombus-icon.component.ts": {
-    "length": 5,
-    "color": 0
-  },
-  "packages/core/src/lib/reorder-list/rhombus-reorder-list.component.scss": {
-    "length": 15,
     "color": 0
   },
   "packages/core/src/lib/stepper/rhombus-stepper.component.scss": {
