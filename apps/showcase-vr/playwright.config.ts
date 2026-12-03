@@ -1,3 +1,4 @@
+import { join } from 'node:path';
 import { defineConfig, devices, type Project } from '@playwright/test';
 
 /**
@@ -7,11 +8,16 @@ import { defineConfig, devices, type Project } from '@playwright/test';
  *
  * Projects: `<profile>-<theme>-<viewport>`. The `vr` target runs the
  * `classic-*` projects (the gating set: classic must stay pixel-identical);
- * `vr-update` re-baselines them.
+ * `vr-update` re-baselines them. `vr-m3` runs the `m3-*` projects (the M3
+ * profile, seeded through the showcase's stored profile preference, which the
+ * pre-paint script in index.html restores). It is not a gate: its baselines are
+ * refreshed once per wave, not per commit.
  */
 const PORT = 4301;
 const baseURL = `http://localhost:${PORT}`;
 const THEME_KEY = 'rhombuskit:theme-preference';
+/** Mirrors PROFILE_STORAGE_KEY in apps/showcase/src/app/shared/profile-preference.ts. */
+const PROFILE_KEY = 'rhombuskit:profile';
 
 const VIEWPORTS = {
   mobile: { width: 412, height: 915 },
@@ -19,7 +25,7 @@ const VIEWPORTS = {
 } as const;
 const THEMES = { light: 'rhombus-light', dark: 'rhombus-dark' } as const;
 
-function projects(profile: 'classic'): Project[] {
+function projects(profile: 'classic' | 'm3'): Project[] {
   const out: Project[] = [];
   for (const [theme, preference] of Object.entries(THEMES)) {
     for (const [vp, viewport] of Object.entries(VIEWPORTS)) {
@@ -33,7 +39,10 @@ function projects(profile: 'classic'): Project[] {
             origins: [
               {
                 origin: baseURL,
-                localStorage: [{ name: THEME_KEY, value: preference }],
+                localStorage: [
+                  { name: THEME_KEY, value: preference },
+                  ...(profile === 'm3' ? [{ name: PROFILE_KEY, value: 'm3' }] : []),
+                ],
               },
             ],
           },
@@ -58,6 +67,9 @@ export default defineConfig({
       maxDiffPixels: 0,
       animations: 'disabled',
       caret: 'hide',
+      // Hides showcase chrome that is not under test (the header's Classic / M3
+      // switch), so docs-only header controls never shift a baseline.
+      stylePath: join(__dirname, 'vr-hide.css'),
     },
   },
   use: {
@@ -65,7 +77,7 @@ export default defineConfig({
     reducedMotion: 'reduce',
     trace: 'off',
   },
-  projects: projects('classic'),
+  projects: [...projects('classic'), ...projects('m3')],
   webServer: {
     // --watch=false: the file-server rebuilds on every source change by default,
     // and the token generator rewrites its outputs on each build, so watch mode

@@ -50,6 +50,13 @@ for (const slug of componentSlugs()) {
       waitUntil: 'networkidle',
     });
     await expect(page.locator('html')).toHaveAttribute('data-theme', /.+/);
+    // m3-* projects seed the stored profile; prove the pre-paint script applied
+    // it, so an m3 baseline can never silently be a classic capture.
+    if (test.info().project.name.startsWith('m3-')) {
+      await expect(page.locator('html')).toHaveAttribute('data-profile', 'm3');
+    } else {
+      await expect(page.locator('html')).not.toHaveAttribute('data-profile', /.*/);
+    }
     await page.locator('.showcase-page').first().waitFor({ state: 'visible' });
     await page.evaluate(() => document.fonts.ready);
     // `fullPage` only extends the capture past the DOCUMENT's scroll height.

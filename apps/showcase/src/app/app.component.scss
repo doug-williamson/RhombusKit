@@ -84,6 +84,16 @@
     }
   }
 
+  // Classic / M3 profile switch. Hidden on phones, where the header is already
+  // full; /foundations carries the same control at every width.
+  &__profile {
+    display: inline-flex;
+
+    @media (max-width: 599px) {
+      display: none;
+    }
+  }
+
   // Site-wide footer, projected into the shell's [shellFooter] slot (v1.9). A
   // quiet line: the licence note plus a single tasteful Sponsor link. Pinned to
   // the content width by the shell; we only style the row contents here.
