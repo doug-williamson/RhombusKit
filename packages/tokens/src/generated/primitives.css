@@ -311,6 +311,27 @@
   --rhombus-tag-label-sm-tracking: normal;
   --rhombus-tag-padding-inline-md: 0.625rem;
   --rhombus-tag-padding-block-sm: 0.125rem;
+  --rhombus-nav-list-item-shape: var(--radius-md);
+  --rhombus-nav-list-item-gap: 0.625rem;
+  --rhombus-nav-list-active-container-color: var(--nav-active-bg);
+  --rhombus-nav-list-active-label-color: var(--nav-active-text);
+  --rhombus-nav-list-active-weight: 600;
+  --rhombus-nav-list-item-size: 0.875rem;
+  --rhombus-nav-list-item-line-height: 1.25;
+  --rhombus-nav-list-item-weight: 400;
+  --rhombus-nav-list-item-tracking: normal;
+  --rhombus-nav-list-heading-size: 0.6875rem;
+  --rhombus-nav-list-heading-line-height: initial;
+  --rhombus-nav-list-heading-weight: 600;
+  --rhombus-nav-list-heading-tracking: 0.08em;
+  --rhombus-nav-list-heading-transform: uppercase;
+  --rhombus-nav-list-badge-size: 0.6875rem;
+  --rhombus-nav-list-badge-line-height: 1;
+  --rhombus-nav-list-badge-weight: 600;
+  --rhombus-nav-list-badge-tracking: normal;
+  --rhombus-segmented-group-label-line-height: initial;
+  --rhombus-segmented-group-label-weight: 500;
+  --rhombus-segmented-group-label-tracking: normal;
 }
 
 :root[data-density='compact'] {
@@ -431,6 +452,9 @@
   --rhombus-segmented-outline-color: var(--border-strong);
   --rhombus-segmented-label-size-sm: var(--type-label-large-size);
   --rhombus-segmented-group-label-size: var(--type-label-large-size);
+  --rhombus-segmented-group-label-line-height: var(--type-label-large-line-height);
+  --rhombus-segmented-group-label-weight: var(--type-label-large-weight);
+  --rhombus-segmented-group-label-tracking: var(--type-label-large-tracking);
   --rhombus-segmented-group-label-spacing: var(--space-2);
   --rhombus-segmented-icon-gap: var(--space-2);
   --rhombus-tag-label-md-size: var(--type-label-medium-size);
@@ -443,6 +467,24 @@
   --rhombus-tag-label-sm-tracking: var(--type-label-small-tracking);
   --rhombus-tag-padding-inline-md: var(--space-3);
   --rhombus-tag-padding-block-sm: 0;
+  --rhombus-nav-list-item-shape: var(--radius-full);
+  --rhombus-nav-list-item-gap: var(--space-3);
+  --rhombus-nav-list-active-container-color: var(--secondary-container);
+  --rhombus-nav-list-active-label-color: var(--on-secondary-container);
+  --rhombus-nav-list-active-weight: var(--type-label-large-weight);
+  --rhombus-nav-list-item-size: var(--type-label-large-size);
+  --rhombus-nav-list-item-line-height: var(--type-label-large-line-height);
+  --rhombus-nav-list-item-weight: var(--type-label-large-weight);
+  --rhombus-nav-list-item-tracking: var(--type-label-large-tracking);
+  --rhombus-nav-list-heading-size: var(--type-title-small-size);
+  --rhombus-nav-list-heading-line-height: var(--type-title-small-line-height);
+  --rhombus-nav-list-heading-weight: var(--type-title-small-weight);
+  --rhombus-nav-list-heading-tracking: var(--type-title-small-tracking);
+  --rhombus-nav-list-heading-transform: none;
+  --rhombus-nav-list-badge-size: var(--type-label-small-size);
+  --rhombus-nav-list-badge-line-height: var(--type-label-small-line-height);
+  --rhombus-nav-list-badge-weight: var(--type-label-small-weight);
+  --rhombus-nav-list-badge-tracking: var(--type-label-small-tracking);
   --motion-ease-standard: cubic-bezier(0.2, 0, 0, 1);
   --motion-ease-standard-decelerate: cubic-bezier(0, 0, 0, 1);
   --motion-ease-standard-accelerate: cubic-bezier(0.3, 0, 1, 1);

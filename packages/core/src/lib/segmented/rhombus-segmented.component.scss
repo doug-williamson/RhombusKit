@@ -10,6 +10,8 @@
 // full pill, outline-role border, on-surface labels). The checkmark is the one
 // structural difference, bound in the template from RhombusProfileService.
 
+@use '../../../scss/type';
+
 .rhombus-segmented {
   --mat-button-toggle-background-color: transparent;
   --mat-button-toggle-selected-state-background-color: var(--rhombus-segmented-selected-container-color, var(--nav-active-bg));
@@ -75,14 +77,13 @@
   }
 }
 
-// The group label keeps the line-height and tracking it inherits from the page
-// in both profiles: a text slot would have to pin a classic value it never set.
+// The group label's classic line-height is the slot's `initial`: it still
+// inherits from the page, as it always has; m3 sets label-large.
 .rhombus-segmented__label {
   display: block;
   font-family: var(--font-sans);
   color: var(--text-secondary);
-  font-size: var(--rhombus-segmented-group-label-size);
-  font-weight: var(--type-label-large-weight);
+  @include type.type-slot(segmented-group-label);
   margin-block-end: var(--rhombus-segmented-group-label-spacing);
 }
 

@@ -252,12 +252,13 @@ const componentSlots = {
   // Segmented. m3 is M3's segmented button: a full pill outlined in the outline
   // role, on-surface labels, label-large text (13px, sm's label and the group
   // label's, is off the ramp). The 6px label gap and icon gap are off the grid.
+  // The group label never set a line-height, so its classic one is `initial`.
   // The classic shape is what Material's corner-extra-large resolves to today.
   ...slot('segmented-shape', 'var(--radius-xl)', 'var(--radius-full)'),
   ...slot('segmented-label-color', 'var(--text-secondary)', 'var(--text-primary)'),
   ...slot('segmented-outline-color', 'var(--border)', 'var(--border-strong)'),
   ...slot('segmented-label-size-sm', '0.8125rem', 'var(--type-label-large-size)'),
-  ...slot('segmented-group-label-size', '0.8125rem', 'var(--type-label-large-size)'),
+  ...textSlot('segmented-group-label', { size: '0.8125rem', lineHeight: 'initial', weight: '500', tracking: 'normal' }, 'label-large'),
   ...slot('segmented-group-label-spacing', '0.375rem', 'var(--space-2)'),
   ...slot('segmented-icon-gap', '0.375rem', 'var(--space-2)'),
   // Tag. m3 sets the labels on label-medium / label-small (weight 500, not 600,
@@ -267,6 +268,20 @@ const componentSlots = {
   ...textSlot('tag-label-sm', { size: '0.6875rem', lineHeight: '1', weight: '600', tracking: 'normal' }, 'label-small'),
   ...slot('tag-padding-inline-md', '0.625rem', 'var(--space-3)'),
   ...slot('tag-padding-block-sm', '0.125rem', '0'),
+  // Nav list. m3 is M3's navigation drawer: full-pill items on label-large with
+  // the secondary-container active pair (no bold), a 12px icon gap, sentence-case
+  // title-small section headings, label-small count badges. A line-height the
+  // component never set is `initial` in classic: the slot is then invalid, so
+  // the property inherits from the page exactly as before.
+  ...slot('nav-list-item-shape', 'var(--radius-md)', 'var(--radius-full)'),
+  ...slot('nav-list-item-gap', '0.625rem', 'var(--space-3)'),
+  ...slot('nav-list-active-container-color', 'var(--nav-active-bg)', 'var(--secondary-container)'),
+  ...slot('nav-list-active-label-color', 'var(--nav-active-text)', 'var(--on-secondary-container)'),
+  ...slot('nav-list-active-weight', '600', 'var(--type-label-large-weight)'),
+  ...textSlot('nav-list-item', { size: '0.875rem', lineHeight: '1.25', weight: '400', tracking: 'normal' }, 'label-large'),
+  ...textSlot('nav-list-heading', { size: '0.6875rem', lineHeight: 'initial', weight: '600', tracking: '0.08em' }, 'title-small'),
+  ...slot('nav-list-heading-transform', 'uppercase', 'none'),
+  ...textSlot('nav-list-badge', { size: '0.6875rem', lineHeight: '1', weight: '600', tracking: 'normal' }, 'label-small'),
 };
 
 /** Every slot, keyed by its full custom-property name. */

@@ -278,13 +278,34 @@ describe('slot tokens (base tier)', () => {
     '--rhombus-tag-label-sm-tracking': ['normal', 'var(--type-label-small-tracking)'],
     '--rhombus-tag-padding-inline-md': ['0.625rem', 'var(--space-3)'],
     '--rhombus-tag-padding-block-sm': ['0.125rem', '0'],
+    '--rhombus-nav-list-item-shape': ['var(--radius-md)', 'var(--radius-full)'],
+    '--rhombus-nav-list-item-gap': ['0.625rem', 'var(--space-3)'],
+    '--rhombus-nav-list-active-container-color': ['var(--nav-active-bg)', 'var(--secondary-container)'],
+    '--rhombus-nav-list-active-label-color': ['var(--nav-active-text)', 'var(--on-secondary-container)'],
+    '--rhombus-nav-list-active-weight': ['600', 'var(--type-label-large-weight)'],
+    '--rhombus-nav-list-item-size': ['0.875rem', 'var(--type-label-large-size)'],
+    '--rhombus-nav-list-item-line-height': ['1.25', 'var(--type-label-large-line-height)'],
+    '--rhombus-nav-list-item-weight': ['400', 'var(--type-label-large-weight)'],
+    '--rhombus-nav-list-item-tracking': ['normal', 'var(--type-label-large-tracking)'],
+    '--rhombus-nav-list-heading-size': ['0.6875rem', 'var(--type-title-small-size)'],
+    '--rhombus-nav-list-heading-line-height': ['initial', 'var(--type-title-small-line-height)'],
+    '--rhombus-nav-list-heading-weight': ['600', 'var(--type-title-small-weight)'],
+    '--rhombus-nav-list-heading-tracking': ['0.08em', 'var(--type-title-small-tracking)'],
+    '--rhombus-nav-list-heading-transform': ['uppercase', 'none'],
+    '--rhombus-nav-list-badge-size': ['0.6875rem', 'var(--type-label-small-size)'],
+    '--rhombus-nav-list-badge-line-height': ['1', 'var(--type-label-small-line-height)'],
+    '--rhombus-nav-list-badge-weight': ['600', 'var(--type-label-small-weight)'],
+    '--rhombus-nav-list-badge-tracking': ['normal', 'var(--type-label-small-tracking)'],
+    '--rhombus-segmented-group-label-line-height': ['initial', 'var(--type-label-large-line-height)'],
+    '--rhombus-segmented-group-label-weight': ['500', 'var(--type-label-large-weight)'],
+    '--rhombus-segmented-group-label-tracking': ['normal', 'var(--type-label-large-tracking)'],
   };
 
   const SLOTS = BASE.filter((n) => n.startsWith('--rhombus-'));
 
-  it('BASE carries exactly the 38 system and 98 component slots', () => {
+  it('BASE carries exactly the 38 system and 119 component slots', () => {
     expect(Object.keys(SYS_CLASSIC)).toHaveLength(38);
-    expect(Object.keys(COMPONENT)).toHaveLength(98);
+    expect(Object.keys(COMPONENT)).toHaveLength(119);
     expect([...SLOTS].sort()).toEqual([...Object.keys(SYS_CLASSIC), ...Object.keys(COMPONENT)].sort());
   });
 

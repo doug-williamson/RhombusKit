@@ -346,6 +346,19 @@ test.describe('segmented under m3', () => {
       await resolve(page, 'font-size', 'var(--type-label-large-size)'),
     );
   });
+
+  test('the group label is label-large', async ({ page }) => {
+    // No showcase example sets [label]; the styles are global (encapsulation
+    // None), so a probe beside a rendered segmented takes the same rule.
+    await group(page).evaluate((el) => {
+      const probe = document.createElement('label');
+      probe.className = 'rhombus-segmented__label';
+      probe.id = 'segmented-label-probe';
+      probe.textContent = 'Layout';
+      el.parentElement!.insertBefore(probe, el);
+    });
+    await expectRole(page, page.locator('#segmented-label-probe'), 'label-large');
+  });
 });
 
 test.describe('tag under m3', () => {
@@ -387,5 +400,59 @@ test.describe('chip shape', () => {
     expect(await css(selected, 'border-top-left-radius')).toBe(
       await resolve(page, 'border-top-left-radius', 'var(--radius-full)'),
     );
+  });
+});
+
+test.describe('nav list', () => {
+  test('classic headings keep the line-height they had: inherited, or normal on a button', async ({ page }) => {
+    await page.goto('/components/nav-list?tab=examples', { waitUntil: 'networkidle' });
+    const heading = page.locator('p.rhombus-nav-list__heading').first();
+    // What plain inheritance gives at the heading's own font size (the page's
+    // line-height may be a unitless factor): a probe beside it.
+    const [own, inherited] = await heading.evaluate((el) => {
+      const probe = document.createElement('span');
+      probe.style.display = 'block';
+      probe.style.fontSize = getComputedStyle(el).fontSize;
+      el.parentElement!.appendChild(probe);
+      const out = [getComputedStyle(el).lineHeight, getComputedStyle(probe).lineHeight];
+      probe.remove();
+      return out;
+    });
+    expect(own).toBe(inherited);
+    expect(await css(page.locator('button.rhombus-nav-list__heading').first(), 'line-height')).toBe('normal');
+    expect(await css(heading, 'text-transform')).toBe('uppercase');
+  });
+
+  test.describe('under m3', () => {
+    test.beforeEach(async ({ page }) => {
+      await seedM3(page);
+      await page.goto('/components/nav-list?tab=examples', { waitUntil: 'networkidle' });
+      await expect(page.locator('html')).toHaveAttribute('data-profile', 'm3');
+    });
+
+    test('items are label-large full pills; the active one is the secondary-container pair', async ({ page }) => {
+      const item = page.locator('.rhombus-nav-list__item:not(.rhombus-nav-list__item--active)').first();
+      expect(await css(item, 'border-top-left-radius')).toBe(
+        await resolve(page, 'border-top-left-radius', 'var(--radius-full)'),
+      );
+      await expectRole(page, item, 'label-large');
+      const active = page.locator('.rhombus-nav-list__item--active').first();
+      await expectRole(page, active, 'label-large');
+      expect(await css(active, 'background-color')).toBe(
+        await resolve(page, 'background-color', 'var(--secondary-container)'),
+      );
+      expect(await css(active, 'color')).toBe(await resolve(page, 'color', 'var(--on-secondary-container)'));
+    });
+
+    test('section headings are sentence-case title-small; count badges label-small', async ({ page }) => {
+      for (const heading of [
+        page.locator('p.rhombus-nav-list__heading').first(),
+        page.locator('button.rhombus-nav-list__heading').first(),
+      ]) {
+        await expectRole(page, heading, 'title-small');
+        expect(await css(heading, 'text-transform')).toBe('none');
+      }
+      await expectRole(page, page.locator('.rhombus-nav-list__badge:not(.rhombus-nav-list__badge--dot)').first(), 'label-small');
+    });
   });
 });

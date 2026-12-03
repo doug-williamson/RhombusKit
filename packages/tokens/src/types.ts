@@ -312,6 +312,30 @@ export const BASE = [
   '--rhombus-tag-label-sm-tracking',
   '--rhombus-tag-padding-inline-md',
   '--rhombus-tag-padding-block-sm',
+  // W2A nav list: item shape, icon gap and active state, the item / heading /
+  // badge text styles, and the heading's case.
+  '--rhombus-nav-list-item-shape',
+  '--rhombus-nav-list-item-gap',
+  '--rhombus-nav-list-active-container-color',
+  '--rhombus-nav-list-active-label-color',
+  '--rhombus-nav-list-active-weight',
+  '--rhombus-nav-list-item-size',
+  '--rhombus-nav-list-item-line-height',
+  '--rhombus-nav-list-item-weight',
+  '--rhombus-nav-list-item-tracking',
+  '--rhombus-nav-list-heading-size',
+  '--rhombus-nav-list-heading-line-height',
+  '--rhombus-nav-list-heading-weight',
+  '--rhombus-nav-list-heading-tracking',
+  '--rhombus-nav-list-heading-transform',
+  '--rhombus-nav-list-badge-size',
+  '--rhombus-nav-list-badge-line-height',
+  '--rhombus-nav-list-badge-weight',
+  '--rhombus-nav-list-badge-tracking',
+  // W2A segmented group label: completes its text style (the size is above).
+  '--rhombus-segmented-group-label-line-height',
+  '--rhombus-segmented-group-label-weight',
+  '--rhombus-segmented-group-label-tracking',
 ] as const;
 
 export type BaseTokenName = (typeof BASE)[number];

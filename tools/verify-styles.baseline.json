@@ -59,10 +59,6 @@
     "length": 9,
     "color": 0
   },
-  "packages/core/src/lib/nav-list/rhombus-nav-list.component.scss": {
-    "length": 54,
-    "color": 0
-  },
   "packages/core/src/lib/number-input/rhombus-number-input.component.scss": {
     "length": 8,
     "color": 0

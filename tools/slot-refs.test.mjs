@@ -169,7 +169,9 @@ test('every slot read carries its classic value as the fallback, unless that nee
   const problems = [];
   for (const r of reads) {
     const classic = defaults.get(r.name);
-    if (classic === undefined || r.local) continue;
+    // An `initial` default leaves the slot invalid in classic, so each read's own
+    // fallback (or, with none, inheritance) IS the classic value: nothing to mirror.
+    if (classic === undefined || r.local || classic === 'initial') continue;
     if (r.fallback === null) {
       if (!needsLiteral(classic)) problems.push(`${r.file}:${r.line} var(${r.name}) needs fallback ${classic}`);
     } else if (stripSlotFallbacks(r.fallback) !== classic) {
