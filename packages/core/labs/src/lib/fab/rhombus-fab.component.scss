@@ -32,9 +32,11 @@ $large-size: 6rem;
     --rhombus-fab-content: var(--on-tertiary-container);
   }
 
+  // M3's primary-on-surface, as the contract's accent text: the sys primary is a
+  // fill (classic dark: the primary button's violet, 2.5:1 on this surface).
   &[data-color='surface'] {
     --rhombus-fab-container: var(--surface-container-high);
-    --rhombus-fab-content: var(--rhombus-sys-primary);
+    --rhombus-fab-content: var(--text-accent);
   }
 
   @include mat.fab-overrides(
