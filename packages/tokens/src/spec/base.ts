@@ -27,8 +27,10 @@ export const baseDefaults: Record<BaseTokenName, string> = {
   '--on-tertiary': 'var(--text-on-accent)',
   '--tertiary-container': 'color-mix(in oklab, var(--text-accent) 12%, var(--surface-1))',
   '--on-tertiary-container': 'var(--text-primary)',
-  '--error-container': 'var(--error-bg)',
-  '--on-error-container': 'var(--error)',
+  // The toast error pair, not --error on --error-bg: it is the error pair every
+  // pack (community ones included) is AA-gated on; --error on --error-bg is not.
+  '--error-container': 'var(--toast-error-bg)',
+  '--on-error-container': 'var(--toast-error-text)',
 
   // The five-step container ladder maps onto the pack's five background steps.
   '--surface-container-lowest': 'var(--bg)',

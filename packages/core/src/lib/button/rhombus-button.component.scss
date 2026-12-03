@@ -150,8 +150,9 @@
   // container, so it joins text / outlined here and every variant binds its
   // label. Tonal is new in both profiles, so it reads the base tier's M3
   // container pairs directly (primary: secondary-container, M3's tonal button;
-  // danger: error-container), which the RhombusKit packs tune for contrast. The
-  // bridge's classic sys slots would give danger error on error-bg, 4.41:1.
+  // danger: error-container). Those are AA in every pack: the RhombusKit packs
+  // carry generated M3 roles, and a pack without them falls back to the toast
+  // error pair. The bridge's classic sys slots would give error on error-bg, 4.41:1.
   &--primary.rhombus-button--text,
   &--primary.rhombus-button--outlined,
   &--primary.rhombus-button--elevated {

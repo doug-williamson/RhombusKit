@@ -1,4 +1,5 @@
 import { test, expect, type Locator, type Page } from '@playwright/test';
+import { contrastRatio } from '../../../packages/theme-builder/src/color-math';
 
 /**
  * Core components under the m3 profile (`data-profile="m3"`), one describe per
@@ -26,7 +27,7 @@ const css = (loc: Locator, prop: string) =>
   loc.evaluate((el, p) => getComputedStyle(el).getPropertyValue(p), prop);
 
 /** Seed the stored theme and the showcase's stored m3 profile before any script runs. */
-async function seedM3(page: Page, theme: 'rhombus-light' | 'rhombus-dark' = 'rhombus-light') {
+async function seedM3(page: Page, theme = 'rhombus-light') {
   await page.addInitScript((t) => {
     localStorage.setItem('rhombuskit:theme-preference', t);
     localStorage.setItem('rhombuskit:profile', 'm3');
@@ -321,6 +322,18 @@ test.describe('alert under m3', () => {
     );
     expect(await css(error, 'color')).toBe(await resolve(page, 'color', 'var(--on-error-container)'));
   });
+});
+
+// A pack with no M3 roles (every community theme) gets the base-tier error
+// containers, which must still be an AA pair: the toast error pair is the one
+// every community pack is gated on.
+test('an m3 error alert clears AA on a community pack with no M3 roles', async ({ page }) => {
+  await seedM3(page, 'community-teal-light');
+  await page.goto('/components/alert?tab=examples', { waitUntil: 'networkidle' });
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'community-teal-light');
+  const error = page.locator('.rhombus-alert--error').first();
+  const ratio = contrastRatio(await css(error, 'color'), await css(error, 'background-color'));
+  expect(ratio).toBeGreaterThanOrEqual(4.5);
 });
 
 test.describe('segmented under m3', () => {

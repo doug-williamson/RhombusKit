@@ -117,6 +117,15 @@ describe('M3 colour roles (base tier)', () => {
     });
   }
 
+  // A pack with no M3 roles (every community theme) derives the error containers.
+  // Tonal danger buttons and m3 error alerts set text on them, so they must fall
+  // back to an error pair packs are AA-gated on: the toast pair, not --error on
+  // --error-bg (4.41:1 in the community presets).
+  it('derives the error containers from the AA-gated toast error pair', () => {
+    expect(baseDefaults['--error-container']).toBe('var(--toast-error-bg)');
+    expect(baseDefaults['--on-error-container']).toBe('var(--toast-error-text)');
+  });
+
   // Ruling R13: the m3 bottom-nav indicator is a --secondary pill on a
   // --surface-container bar, so the pill must read as a non-text UI component
   // (WCAG 1.4.11, 3:1) in both packs.
