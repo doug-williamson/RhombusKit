@@ -161,6 +161,30 @@ test('inline styles arrays are scanned; spec files and non-style code are not', 
   assert.equal(spec.code, 0, spec.out);
 });
 
+// Inline styles the scanner cannot read as plain literals fail closed, instead of
+// being skipped: a skipped literal is an unguarded one.
+for (const [name, styles] of [
+  ['a non-literal array item', "styles: [SHARED, `.mdc-x { padding: 7px }`]"],
+  ['a comment inside the array', 'styles: [ // note\n  `.mdc-x {}`,\n]'],
+  ['an interpolated template literal', "styles: `.a {} ${c ? `.mdc-nested{}` : ''} .mdc-tail{padding:9px}`"],
+  ['a bare identifier', 'styles: SHARED_STYLES'],
+]) {
+  test(`unscannable inline styles fail closed: ${name}`, () => {
+    const ts = `@Component({\n  ${styles},\n})\nexport class X {}\n`;
+    const r = run(fixture({ 'packages/core/src/lib/x/x.component.ts': ts }));
+    assert.equal(r.code, 1, r.out);
+    assert.match(r.out, /\[unscannable-styles\] packages\/core\/src\/lib\/x\/x\.component\.ts:2/);
+  });
+}
+
+test('plain literal inline styles (single or array) are not flagged unscannable', () => {
+  const ts =
+    "@Component({ styles: ['.a { display: block; }', \".b { display: none; }\", `.c {}`] })\n" +
+    '@Component({ styles: `.d { display: block; }` })\n';
+  const r = run(fixture({ 'packages/core/src/lib/x/x.component.ts': ts }));
+  assert.equal(r.code, 0, r.out);
+});
+
 test('every violation is reported, not just the first', () => {
   const r = run(
     fixture({

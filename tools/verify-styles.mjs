@@ -65,29 +65,48 @@ function walk(dir, out = []) {
 /**
  * Replace everything outside inline `styles:` literals with spaces (newlines
  * kept), so the CSS scanner sees only style text at its real line numbers.
+ *
+ * Fails closed: a `styles:` value that is not a plain string literal or an
+ * array of them (an identifier, a comment between items, a `${}` in a
+ * template) can't be read without evaluating code, so its line is returned in
+ * `unscannable` and reported as an error instead of being skipped.
  */
 function maskToInlineStyles(src) {
   const keep = new Uint8Array(src.length);
+  const unscannable = [];
   const re = /\bstyles\s*:\s*/g;
   let m;
   while ((m = re.exec(src))) {
     let i = re.lastIndex;
     const inArray = src[i] === '[';
     if (inArray) i++;
+    let readable = true;
     for (;;) {
       while (i < src.length && /[\s,]/.test(src[i])) i++;
+      if (inArray && src[i] === ']') break;
       const q = src[i];
-      if (q !== '`' && q !== "'" && q !== '"') break;
+      if (q !== '`' && q !== "'" && q !== '"') {
+        readable = false;
+        break;
+      }
       let j = i + 1;
-      while (j < src.length && src[j] !== q) j += src[j] === '\\' ? 2 : 1;
+      while (j < src.length && src[j] !== q) {
+        if (q === '`' && src[j] === '$' && src[j + 1] === '{') {
+          readable = false;
+          break;
+        }
+        j += src[j] === '\\' ? 2 : 1;
+      }
+      if (!readable) break;
       for (let k = i + 1; k < j; k++) keep[k] = 1;
       i = j + 1;
       if (!inArray) break;
     }
+    if (!readable) unscannable.push(src.slice(0, m.index).split('\n').length);
   }
-  let out = '';
-  for (let k = 0; k < src.length; k++) out += keep[k] || src[k] === '\n' ? src[k] : ' ';
-  return out;
+  let text = '';
+  for (let k = 0; k < src.length; k++) text += keep[k] || src[k] === '\n' ? src[k] : ' ';
+  return { text, unscannable };
 }
 
 /**
@@ -146,11 +165,14 @@ function stripComments(text) {
 function scanFile(abs) {
   const rel = relative(ROOT, abs).split(sep).join('/');
   const raw = readFileSync(abs, 'utf8').replace(/\r\n/g, '\n');
-  const text = abs.endsWith('.ts') ? maskToInlineStyles(raw) : raw;
+  const { text, unscannable } = abs.endsWith('.ts')
+    ? maskToInlineStyles(raw)
+    : { text: raw, unscannable: [] };
   const srcLines = raw.split('\n');
   const { code, comments } = stripComments(text);
 
   const result = { rel, strict: [], badDisable: [], disabled: [], length: [], color: [] };
+  result.unscannable = unscannable.map((line) => ({ line, text: srcLines[line - 1].trim() }));
   const exempt = new Set();
   for (const c of comments) {
     const body = c.body.trim();
@@ -193,6 +215,11 @@ for (const r of results) {
   for (const v of r.strict) errors.push(`✗ [strict] ${r.rel}:${v.line}  ${v.text}`);
   for (const v of r.badDisable)
     errors.push(`✗ [disable-without-reason] ${r.rel}:${v.line}  ${v.text}`);
+  for (const v of r.unscannable)
+    errors.push(
+      `✗ [unscannable-styles] ${r.rel}:${v.line}  ${v.text}  ` +
+        '(inline styles must be plain string literals, or an array of them, to be checked)',
+    );
 }
 
 const counts = {};
