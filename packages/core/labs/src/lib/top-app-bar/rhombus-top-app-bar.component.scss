@@ -19,10 +19,14 @@ $large-expanded-height: 5.5rem;
   display: contents;
 }
 
+// z-index 4 (MDC's top app bar value): Material lifts parts of its controls to
+// z-index 1 in the page's stacking context (button labels, checkbox and radio
+// inputs, chips), so a row at 1 would let scrolled content paint over it and
+// take its taps.
 .rhombus-top-app-bar .rhombus-top-app-bar__row {
   position: sticky;
   top: 0;
-  z-index: 1;
+  z-index: 4;
   gap: 0;
   padding-block: env(safe-area-inset-top, 0) 0;
   padding-inline: space.space(1);

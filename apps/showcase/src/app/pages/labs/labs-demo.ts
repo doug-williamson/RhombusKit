@@ -38,6 +38,10 @@ export const LABS_DEMO_STYLES = `
     padding: 1rem 1rem 6rem;
   }
 
+  .labs-frame__action {
+    justify-self: start;
+  }
+
   .labs-frame__row {
     margin: 0;
     padding: 0.75rem 1rem;

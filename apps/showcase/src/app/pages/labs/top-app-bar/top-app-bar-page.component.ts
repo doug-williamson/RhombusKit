@@ -144,6 +144,7 @@ interface VariantDemo {
                   }
                 </rhombus-top-app-bar>
                 <div class="labs-frame__content">
+                  <rhombus-button class="labs-frame__action" variant="secondary">Start workout</rhombus-button>
                   @for (row of rows; track row) {
                     <p class="labs-frame__row">{{ row }}</p>
                   }

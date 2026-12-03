@@ -54,6 +54,22 @@ test.describe('top app bar', () => {
     await expect(bar).not.toHaveAttribute('data-scrolled');
   });
 
+  test('content scrolled under the pinned row stays under it (paint and taps)', async ({ page }) => {
+    const f = frame(page, 'small');
+    const row = f.locator('.rhombus-top-app-bar__row');
+    const action = f.getByRole('button', { name: 'Start workout' });
+    const r = await box(row);
+    const a = await box(action);
+    // Put the button's centre on the row's centre line, then hit-test there.
+    await scrollTo(f, Math.round(a.y + a.height / 2 - (r.y + r.height / 2)));
+    const atRow = await box(row);
+    const hit = await page.evaluate(
+      ([x, y]) => !!document.elementFromPoint(x, y)?.closest('.rhombus-top-app-bar__row'),
+      [a.x + a.width / 2, atRow.y + atRow.height / 2],
+    );
+    expect(hit).toBe(true);
+  });
+
   test('medium and large are 112px and 152px at rest', async ({ page }) => {
     for (const [variant, height] of [['medium', 112], ['large', 152]] as const) {
       const bar = frame(page, variant).locator('rhombus-top-app-bar');
