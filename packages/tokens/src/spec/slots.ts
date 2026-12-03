@@ -300,6 +300,12 @@ const componentSlots = {
   // heading; its line-height was never set, so classic's is `initial`.
   ...textSlot('selection-list-label', { size: '0.8125rem', lineHeight: 'initial', weight: '600', tracking: '0.02em' }, 'title-small'),
   ...slot('selection-list-label-transform', 'uppercase', 'none'),
+  // Dialog. m3 follows the M3 dialog: 16px from headline to supporting text, a
+  // body-medium supporting text, and 8px between action buttons. The supporting
+  // text's weight and tracking were inherited (400 / normal).
+  ...slot('dialog-title-spacing', 'var(--space-3)', 'var(--space-4)'),
+  ...textSlot('dialog-supporting-text', { size: '0.875rem', lineHeight: '1.6', weight: '400', tracking: 'normal' }, 'body-medium'),
+  ...slot('dialog-actions-gap', 'var(--space-3)', 'var(--space-2)'),
 };
 
 /** Every slot, keyed by its full custom-property name. */

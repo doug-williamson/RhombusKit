@@ -346,6 +346,12 @@
   --rhombus-selection-list-label-weight: 600;
   --rhombus-selection-list-label-tracking: 0.02em;
   --rhombus-selection-list-label-transform: uppercase;
+  --rhombus-dialog-title-spacing: var(--space-3);
+  --rhombus-dialog-supporting-text-size: 0.875rem;
+  --rhombus-dialog-supporting-text-line-height: 1.6;
+  --rhombus-dialog-supporting-text-weight: 400;
+  --rhombus-dialog-supporting-text-tracking: normal;
+  --rhombus-dialog-actions-gap: var(--space-3);
 }
 
 :root[data-density='compact'] {
@@ -513,6 +519,12 @@
   --rhombus-selection-list-label-weight: var(--type-title-small-weight);
   --rhombus-selection-list-label-tracking: var(--type-title-small-tracking);
   --rhombus-selection-list-label-transform: none;
+  --rhombus-dialog-title-spacing: var(--space-4);
+  --rhombus-dialog-supporting-text-size: var(--type-body-medium-size);
+  --rhombus-dialog-supporting-text-line-height: var(--type-body-medium-line-height);
+  --rhombus-dialog-supporting-text-weight: var(--type-body-medium-weight);
+  --rhombus-dialog-supporting-text-tracking: var(--type-body-medium-tracking);
+  --rhombus-dialog-actions-gap: var(--space-2);
   --motion-ease-standard: cubic-bezier(0.2, 0, 0, 1);
   --motion-ease-standard-decelerate: cubic-bezier(0, 0, 0, 1);
   --motion-ease-standard-accelerate: cubic-bezier(0.3, 0, 1, 1);

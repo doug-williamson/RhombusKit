@@ -313,13 +313,19 @@ describe('slot tokens (base tier)', () => {
     '--rhombus-selection-list-label-weight': ['600', 'var(--type-title-small-weight)'],
     '--rhombus-selection-list-label-tracking': ['0.02em', 'var(--type-title-small-tracking)'],
     '--rhombus-selection-list-label-transform': ['uppercase', 'none'],
+    '--rhombus-dialog-title-spacing': ['var(--space-3)', 'var(--space-4)'],
+    '--rhombus-dialog-supporting-text-size': ['0.875rem', 'var(--type-body-medium-size)'],
+    '--rhombus-dialog-supporting-text-line-height': ['1.6', 'var(--type-body-medium-line-height)'],
+    '--rhombus-dialog-supporting-text-weight': ['400', 'var(--type-body-medium-weight)'],
+    '--rhombus-dialog-supporting-text-tracking': ['normal', 'var(--type-body-medium-tracking)'],
+    '--rhombus-dialog-actions-gap': ['var(--space-3)', 'var(--space-2)'],
   };
 
   const SLOTS = BASE.filter((n) => n.startsWith('--rhombus-'));
 
-  it('BASE carries exactly the 38 system and 133 component slots', () => {
+  it('BASE carries exactly the 38 system and 139 component slots', () => {
     expect(Object.keys(SYS_CLASSIC)).toHaveLength(38);
-    expect(Object.keys(COMPONENT)).toHaveLength(133);
+    expect(Object.keys(COMPONENT)).toHaveLength(139);
     expect([...SLOTS].sort()).toEqual([...Object.keys(SYS_CLASSIC), ...Object.keys(COMPONENT)].sort());
   });
 

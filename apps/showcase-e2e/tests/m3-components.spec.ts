@@ -572,4 +572,60 @@ test.describe('popover at the viewport edge', () => {
     expect(box.x + box.width).toBeLessThanOrEqual(412 - 8);
   });
 });
+test.describe('dialog chrome', () => {
+  const host = (page: Page) => page.locator('.cdk-overlay-container rhombus-dialog');
+  const open = async (page: Page) => {
+    await page.goto('/components/dialog?tab=examples', { waitUntil: 'networkidle' });
+    await page.getByRole('button', { name: /Move items/ }).click();
+    await expect(host(page)).toBeVisible();
+  };
+  const metrics = (page: Page) =>
+    host(page).evaluate((el) => {
+      const cs = (sel: string) => getComputedStyle(el.querySelector(sel)!);
+      const [title, content, actions] = [
+        cs('.rhombus-dialog__title'),
+        cs('.rhombus-dialog__content'),
+        cs('.rhombus-dialog__actions'),
+      ];
+      return {
+        padding: getComputedStyle(el).padding,
+        titleGap: title.marginBottom,
+        size: content.fontSize,
+        lineHeight: content.lineHeight,
+        weight: content.fontWeight,
+        tracking: content.letterSpacing,
+        gap: actions.columnGap,
+        actionsTop: actions.marginTop,
+      };
+    });
+
+  test('classic keeps its spacing and supporting text', async ({ page }) => {
+    await open(page);
+    expect(await metrics(page)).toEqual({
+      padding: '24px',
+      titleGap: '12px',
+      size: '14px',
+      lineHeight: '22.4px',
+      weight: '400',
+      tracking: 'normal',
+      gap: '12px',
+      actionsTop: '24px',
+    });
+  });
+
+  test('m3 spaces the title by 16px, sets body-medium text and an 8px action gap', async ({ page }) => {
+    await seedM3(page);
+    await open(page);
+    expect(await metrics(page)).toEqual({
+      padding: '24px',
+      titleGap: '16px',
+      size: await resolve(page, 'font-size', 'var(--type-body-medium-size)'),
+      lineHeight: await resolve(page, 'line-height', 'var(--type-body-medium-line-height)'),
+      weight: await resolve(page, 'font-weight', 'var(--type-body-medium-weight)'),
+      tracking: await resolve(page, 'letter-spacing', 'var(--type-body-medium-tracking)'),
+      gap: '8px',
+      actionsTop: '24px',
+    });
+  });
+});
 

@@ -352,6 +352,13 @@ export const BASE = [
   '--rhombus-selection-list-label-weight',
   '--rhombus-selection-list-label-tracking',
   '--rhombus-selection-list-label-transform',
+  // W2A overlays: the dialog's title spacing, supporting text and action gap.
+  '--rhombus-dialog-title-spacing',
+  '--rhombus-dialog-supporting-text-size',
+  '--rhombus-dialog-supporting-text-line-height',
+  '--rhombus-dialog-supporting-text-weight',
+  '--rhombus-dialog-supporting-text-tracking',
+  '--rhombus-dialog-actions-gap',
 ] as const;
 
 export type BaseTokenName = (typeof BASE)[number];

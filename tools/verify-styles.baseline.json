@@ -31,10 +31,6 @@
     "length": 42,
     "color": 0
   },
-  "packages/core/src/lib/dialog/rhombus-dialog.component.scss": {
-    "length": 5,
-    "color": 0
-  },
   "packages/core/src/lib/divider/rhombus-divider.component.scss": {
     "length": 4,
     "color": 0
@@ -45,10 +41,6 @@
   },
   "packages/core/src/lib/icon/rhombus-icon.component.ts": {
     "length": 5,
-    "color": 0
-  },
-  "packages/core/src/lib/popover/rhombus-popover.component.scss": {
-    "length": 3,
     "color": 0
   },
   "packages/core/src/lib/reorder-list/rhombus-reorder-list.component.scss": {

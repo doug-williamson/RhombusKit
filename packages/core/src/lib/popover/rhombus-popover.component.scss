@@ -2,13 +2,17 @@
 // The panel renders in the CDK overlay container, so its styles are global and
 // scoped under .cdk-overlay-container (mirrors how RhombusMenu styles its panel).
 // Colours/shadows via contract tokens; radius via the radius primitive (--radius-lg).
+
+@use '../../../scss/space';
+
 .cdk-overlay-container .rhombus-popover__panel {
   background: var(--surface-0);
   color: var(--text-primary);
   border: var(--border-width) solid var(--border);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-md);
-  padding: 8px;
+  padding: space.space(2);
+  // verify-styles-disable-next-line panel floor width, no sizing token for it
   min-width: 180px;
   font-family: var(--font-sans);
 
@@ -28,7 +32,7 @@
 @keyframes rhombus-popover-enter {
   from {
     opacity: 0;
-    transform: translateY(-4px) scale(0.98);
+    transform: translateY(calc(#{space.space(1)} * -1)) scale(0.98);
   }
   to {
     opacity: 1;
