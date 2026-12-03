@@ -2,6 +2,8 @@
 // this one stylesheet themes the container + slides off the @rhombuskit/tokens
 // CONTRACT. CSS-only transitions; no @angular/animations, no Material.
 
+@use '../../../scss/space';
+
 .rhombus-carousel {
   display: block;
   position: relative;
@@ -57,7 +59,9 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  // verify-styles-disable-next-line 36px icon button (no icon-button size token)
   width: 2.25rem;
+  // verify-styles-disable-next-line 36px icon button (no icon-button size token)
   height: 2.25rem;
   padding: 0;
   border: var(--border-width) solid var(--border);
@@ -68,7 +72,9 @@
   transition: background var(--motion-duration-fast) var(--motion-ease-standard);
 
   svg {
+    // verify-styles-disable-next-line 20px glyph (its optical size; no icon-size token)
     width: 1.25rem;
+    // verify-styles-disable-next-line 20px glyph (its optical size; no icon-size token)
     height: 1.25rem;
   }
 
@@ -78,15 +84,15 @@
 
   &:focus-visible {
     outline: var(--border-width-strong) solid var(--focus-border);
-    outline-offset: 2px;
+    outline-offset: var(--border-width-strong);
   }
 
   &--prev {
-    inset-inline-start: 0.5rem;
+    inset-inline-start: space.space(2);
   }
 
   &--next {
-    inset-inline-end: 0.5rem;
+    inset-inline-end: space.space(2);
   }
 }
 
@@ -96,15 +102,17 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 0.75rem;
-  margin-top: 0.75rem;
+  gap: space.space(3);
+  margin-top: space.space(3);
 }
 
 .rhombus-carousel__play {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  // verify-styles-disable-next-line 32px icon button (no icon-button size token)
   width: 2rem;
+  // verify-styles-disable-next-line 32px icon button (no icon-button size token)
   height: 2rem;
   padding: 0;
   border: var(--border-width) solid var(--border);
@@ -114,24 +122,29 @@
   cursor: pointer;
 
   svg {
+    // verify-styles-disable-next-line 18px glyph (its optical size; no icon-size token)
     width: 1.125rem;
+    // verify-styles-disable-next-line 18px glyph (its optical size; no icon-size token)
     height: 1.125rem;
   }
 
   &:focus-visible {
     outline: var(--border-width-strong) solid var(--focus-border);
-    outline-offset: 2px;
+    outline-offset: var(--border-width-strong);
   }
 }
 
 .rhombus-carousel__dots {
   display: inline-flex;
   align-items: center;
+  // verify-styles-disable-next-line off-grid 6px gap between pagination dots
   gap: 0.375rem;
 }
 
 .rhombus-carousel__dot {
+  // verify-styles-disable-next-line 10px pagination dot (no size token)
   width: 0.625rem;
+  // verify-styles-disable-next-line 10px pagination dot (no size token)
   height: 0.625rem;
   padding: 0;
   border: var(--border-width) solid var(--border-strong);
@@ -148,7 +161,7 @@
 
   &:focus-visible {
     outline: var(--border-width-strong) solid var(--focus-border);
-    outline-offset: 2px;
+    outline-offset: var(--border-width-strong);
   }
 }
 

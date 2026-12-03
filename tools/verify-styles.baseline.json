@@ -1,8 +1,4 @@
 {
-  "packages/core/src/lib/carousel/rhombus-carousel.component.scss": {
-    "length": 18,
-    "color": 0
-  },
   "packages/core/src/lib/code-block/rhombus-code-block.component.scss": {
     "length": 10,
     "color": 0
