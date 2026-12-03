@@ -2376,7 +2376,7 @@ export const API_METADATA: Record<string, ApiEntry> = {
     "name": "RhombusProfileService",
     "kind": "class",
     "selector": null,
-    "description": "Publishes the app-wide profile on `<html>`: `data-profile=\"m3\"` for `'m3'`,\nno attribute for `'classic'`.\n\nConstructed **eagerly** by `provideRhombusProfile()`'s environment\ninitializer, for the same reason as `RhombusDensityService`: a root service\nnobody injects is never built. Components that vary by profile inject it and\nread `profile()`, which also carries runtime switches.\n\nWrites through the injected document on the server too, so prerendered HTML\ncarries the bootstrap profile and hydration's identical write is a no-op.",
+    "description": "Publishes the app-wide profile on `<html>`: `data-profile=\"m3\"` for `'m3'`,\nno attribute for `'classic'`.\n\nConstructed **eagerly** by `provideRhombusProfile()`'s environment\ninitializer, for the same reason as `RhombusDensityService`: a root service\nnobody injects is never built. Components that vary by profile inject it and\nread `profile()`, which also carries runtime switches.\n\nWithout the provider those components build it instead. It then adopts the\npage's own `data-profile` (set by hand or by a pre-paint script) and writes\nnothing until `profile` is set to a different value.\n\nWrites through the injected document on the server too, so prerendered HTML\ncarries the bootstrap profile and hydration's identical write is a no-op.",
     "inputs": [],
     "outputs": [],
     "methods": []
@@ -2678,7 +2678,7 @@ export const API_METADATA: Record<string, ApiEntry> = {
     "name": "RhombusSegmentedComponent",
     "kind": "class",
     "selector": null,
-    "description": "`<rhombus-segmented>` — a connected group of mutually-exclusive toggle buttons\nfor switching a view, unit, or mode inline (List / Grid / Board, °C / °F).\nWraps `<mat-button-toggle-group>`, driven by an `options` array like Select and\nRadio Group, with the same `[control]` / `[(value)]` control model. Opt into\n`multiple` for a small toggle-button toolbar. No ControlValueAccessor.\n\nThe active segment uses the `--nav-active-*` contract pair, so it re-skins with\nthe theme. Unlike a Radio Group it is a compact inline switcher; unlike a Chip\ngroup it is not a set of removable filters.\n\n```html\n<rhombus-segmented [options]=\"views\" [(value)]=\"view\" ariaLabel=\"Layout\" />\n```",
+    "description": "`<rhombus-segmented>` — a connected group of mutually-exclusive toggle buttons\nfor switching a view, unit, or mode inline (List / Grid / Board, °C / °F).\nWraps `<mat-button-toggle-group>`, driven by an `options` array like Select and\nRadio Group, with the same `[control]` / `[(value)]` control model. Opt into\n`multiple` for a small toggle-button toolbar. No ControlValueAccessor.\n\nThe active segment uses the `--nav-active-*` contract pair, so it re-skins with\nthe theme. Under the m3 profile (`provideRhombusProfile('m3')`) it takes the\nsecondary-container pair, a full pill shape and Material's selection checkmark.\nUnlike a Radio Group it is a compact inline switcher; unlike a Chip group it\nis not a set of removable filters.\n\n```html\n<rhombus-segmented [options]=\"views\" [(value)]=\"view\" ariaLabel=\"Layout\" />\n```",
     "inputs": [
       {
         "name": "options",

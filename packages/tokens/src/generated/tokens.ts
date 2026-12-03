@@ -438,7 +438,14 @@ export const tokens = {
     "--rhombus-alert-title-line-height": "1.5",
     "--rhombus-alert-title-weight": "600",
     "--rhombus-alert-title-tracking": "normal",
-    "--rhombus-alert-title-spacing": "0.15rem"
+    "--rhombus-alert-title-spacing": "0.15rem",
+    "--rhombus-segmented-shape": "var(--radius-xl)",
+    "--rhombus-segmented-label-color": "var(--text-secondary)",
+    "--rhombus-segmented-outline-color": "var(--border)",
+    "--rhombus-segmented-label-size-sm": "0.8125rem",
+    "--rhombus-segmented-group-label-size": "0.8125rem",
+    "--rhombus-segmented-group-label-spacing": "0.375rem",
+    "--rhombus-segmented-icon-gap": "0.375rem"
 } as Record<BaseTokenName, string>,
     themes: {
       'rhombus-light': {
@@ -596,6 +603,13 @@ export const tokens = {
         "--rhombus-alert-title-weight": "var(--type-title-small-weight)",
         "--rhombus-alert-title-tracking": "var(--type-title-small-tracking)",
         "--rhombus-alert-title-spacing": "var(--space-1)",
+        "--rhombus-segmented-shape": "var(--radius-full)",
+        "--rhombus-segmented-label-color": "var(--text-primary)",
+        "--rhombus-segmented-outline-color": "var(--border-strong)",
+        "--rhombus-segmented-label-size-sm": "var(--type-label-large-size)",
+        "--rhombus-segmented-group-label-size": "var(--type-label-large-size)",
+        "--rhombus-segmented-group-label-spacing": "var(--space-2)",
+        "--rhombus-segmented-icon-gap": "var(--space-2)",
         "--motion-ease-standard": "cubic-bezier(0.2, 0, 0, 1)",
         "--motion-ease-standard-decelerate": "cubic-bezier(0, 0, 0, 1)",
         "--motion-ease-standard-accelerate": "cubic-bezier(0.3, 0, 1, 1)",

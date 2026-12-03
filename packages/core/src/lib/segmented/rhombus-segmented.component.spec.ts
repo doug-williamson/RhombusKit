@@ -6,6 +6,7 @@ import { MatButtonToggleGroup } from '@angular/material/button-toggle';
 import { provideNoopAnimations } from '@angular/platform-browser/animations';
 import { provideRhombusIcons } from '../icon/rhombus-icon.providers';
 import { axe } from '../../testing/axe';
+import { RhombusProfileService } from '../profile/rhombus-profile.service';
 import { RhombusSegmentedComponent, SegmentOption } from './rhombus-segmented.component';
 
 @Component({
@@ -164,5 +165,49 @@ describe('rhombus-segmented', () => {
     host.label = 'Format';
     fixture.detectChanges();
     expect(await axe(fixture.nativeElement)).toHaveNoViolations();
+  });
+
+  // R14: classic hides Material's selection checkmark (today's look); under the
+  // m3 profile the selected segment shows it, following runtime switches.
+  describe('selection checkmark follows the profile', () => {
+    const checkmark = (el: HTMLElement) =>
+      el.querySelector('mat-button-toggle.mat-button-toggle-checked .mat-pseudo-checkbox');
+
+    afterEach(() => document.documentElement.removeAttribute('data-profile'));
+
+    it('is hidden in classic', () => {
+      const { fixture, host, el } = setup();
+      host.value = 'grid';
+      fixture.detectChanges();
+      expect(el.querySelector('mat-button-toggle.mat-button-toggle-checked')).not.toBeNull();
+      expect(checkmark(el)).toBeNull();
+    });
+
+    it('shows under m3 and hides again when switched back at runtime', () => {
+      const { fixture, host, el } = setup();
+      host.value = 'grid';
+      const profile = TestBed.inject(RhombusProfileService).profile;
+      profile.set('m3');
+      fixture.detectChanges();
+      expect(checkmark(el)).not.toBeNull();
+
+      profile.set('classic');
+      fixture.detectChanges();
+      expect(checkmark(el)).toBeNull();
+    });
+
+    it('shows under m3 with a reactive control and in multiple mode', () => {
+      const { fixture, host, el } = setup();
+      TestBed.inject(RhombusProfileService).profile.set('m3');
+      host.control = new FormControl('list');
+      fixture.detectChanges();
+      expect(checkmark(el)).not.toBeNull();
+
+      host.control = null;
+      host.multiple = true;
+      host.value = ['list', 'board'];
+      fixture.detectChanges();
+      expect(el.querySelectorAll('mat-button-toggle.mat-button-toggle-checked .mat-pseudo-checkbox').length).toBe(2);
+    });
   });
 });

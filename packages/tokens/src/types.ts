@@ -292,6 +292,15 @@ export const BASE = [
   '--rhombus-alert-title-weight',
   '--rhombus-alert-title-tracking',
   '--rhombus-alert-title-spacing',
+  // W2A segmented: shape, unselected label and outline colours, the sm and
+  // group label sizes, and the two off-grid gaps.
+  '--rhombus-segmented-shape',
+  '--rhombus-segmented-label-color',
+  '--rhombus-segmented-outline-color',
+  '--rhombus-segmented-label-size-sm',
+  '--rhombus-segmented-group-label-size',
+  '--rhombus-segmented-group-label-spacing',
+  '--rhombus-segmented-icon-gap',
 ] as const;
 
 export type BaseTokenName = (typeof BASE)[number];

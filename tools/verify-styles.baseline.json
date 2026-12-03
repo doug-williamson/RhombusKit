@@ -87,10 +87,6 @@
     "length": 15,
     "color": 0
   },
-  "packages/core/src/lib/segmented/rhombus-segmented.component.scss": {
-    "length": 7,
-    "color": 0
-  },
   "packages/core/src/lib/selection-list/rhombus-selection-list.component.scss": {
     "length": 3,
     "color": 0

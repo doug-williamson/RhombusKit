@@ -313,3 +313,37 @@ test.describe('alert under m3', () => {
     expect(await css(error, 'color')).toBe(await resolve(page, 'color', 'var(--on-error-container)'));
   });
 });
+
+test.describe('segmented under m3', () => {
+  test.beforeEach(async ({ page }) => {
+    await seedM3(page);
+    await page.goto('/components/segmented?tab=examples', { waitUntil: 'networkidle' });
+    await expect(page.locator('html')).toHaveAttribute('data-profile', 'm3');
+  });
+
+  const group = (page: Page) =>
+    page.locator('.rhombus-segmented.rhombus-segmented--md:has(.mat-button-toggle-checked)').first();
+
+  test('the selected segment shows a checkmark on the secondary-container pair', async ({ page }) => {
+    const selected = group(page).locator('mat-button-toggle.mat-button-toggle-checked');
+    await expect(selected.locator('.mat-pseudo-checkbox')).toBeVisible();
+    expect(await css(selected, 'background-color')).toBe(
+      await resolve(page, 'background-color', 'var(--secondary-container)'),
+    );
+    expect(await css(selected, 'color')).toBe(await resolve(page, 'color', 'var(--on-secondary-container)'));
+  });
+
+  test('is a 40px full pill outlined in the outline role, with on-surface labels', async ({ page }) => {
+    const g = group(page);
+    expect(await css(g, 'border-top-left-radius')).toBe(
+      await resolve(page, 'border-top-left-radius', 'var(--radius-full)'),
+    );
+    expect(await css(g, 'border-top-color')).toBe(await resolve(page, 'color', 'var(--border-strong)'));
+    expect(await css(g.locator('.mat-button-toggle-label-content').first(), 'line-height')).toBe('40px');
+    const unselected = g.locator('mat-button-toggle:not(.mat-button-toggle-checked)').first();
+    expect(await css(unselected, 'color')).toBe(await resolve(page, 'color', 'var(--text-primary)'));
+    expect(await css(unselected.locator('.mat-button-toggle-label-content'), 'font-size')).toBe(
+      await resolve(page, 'font-size', 'var(--type-label-large-size)'),
+    );
+  });
+});

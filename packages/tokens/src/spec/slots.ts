@@ -249,6 +249,17 @@ const componentSlots = {
     'title-small',
   ),
   ...slot('alert-title-spacing', '0.15rem', 'var(--space-1)'),
+  // Segmented. m3 is M3's segmented button: a full pill outlined in the outline
+  // role, on-surface labels, label-large text (13px, sm's label and the group
+  // label's, is off the ramp). The 6px label gap and icon gap are off the grid.
+  // The classic shape is what Material's corner-extra-large resolves to today.
+  ...slot('segmented-shape', 'var(--radius-xl)', 'var(--radius-full)'),
+  ...slot('segmented-label-color', 'var(--text-secondary)', 'var(--text-primary)'),
+  ...slot('segmented-outline-color', 'var(--border)', 'var(--border-strong)'),
+  ...slot('segmented-label-size-sm', '0.8125rem', 'var(--type-label-large-size)'),
+  ...slot('segmented-group-label-size', '0.8125rem', 'var(--type-label-large-size)'),
+  ...slot('segmented-group-label-spacing', '0.375rem', 'var(--space-2)'),
+  ...slot('segmented-icon-gap', '0.375rem', 'var(--space-2)'),
 };
 
 /** Every slot, keyed by its full custom-property name. */
