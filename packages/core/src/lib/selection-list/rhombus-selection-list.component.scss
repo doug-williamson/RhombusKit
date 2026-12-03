@@ -16,6 +16,7 @@
   margin: 0 0 0.25rem 0.75rem;
 }
 
+// verify-styles-disable-next-line TODO(W0-3) migrate to mat.*-overrides
 .rhombus-selection-list.mat-mdc-list {
   --mat-list-list-item-label-text-color: var(--text-primary);
   // Description line stays at --text-secondary (not --text-muted): the AA
@@ -32,7 +33,9 @@
 
 // Selected-row text pairs with the nav-active background — set BOTH so text is
 // never left on the tint at --text-primary (the pair is AA-verified by nav-list).
+// verify-styles-disable-next-line TODO(W0-3) migrate to mat.*-overrides
 .rhombus-selection-list .mat-mdc-list-option.mdc-list-item--selected {
+  // verify-styles-disable-next-line TODO(W0-3) migrate to mat.*-overrides
   .mdc-list-item__primary-text,
   .rhombus-selection-list__description {
     color: var(--nav-active-text);
@@ -40,13 +43,16 @@
 }
 
 // Keyboard focus ring.
+// verify-styles-disable-next-line TODO(W0-3) migrate to mat.*-overrides
 .rhombus-selection-list .mat-mdc-list-item.cdk-keyboard-focused::before,
+// verify-styles-disable-next-line TODO(W0-3) migrate to mat.*-overrides
 .rhombus-selection-list .mat-mdc-list-option.cdk-keyboard-focused::before {
   outline: 2px solid var(--focus-border);
   outline-offset: -2px;
 }
 
 // Danger action row (action mode).
+// verify-styles-disable-next-line TODO(W0-3) migrate to mat.*-overrides
 .rhombus-selection-list__danger.mat-mdc-list-item {
   --mat-list-list-item-label-text-color: var(--error);
   --mat-list-list-item-leading-icon-color: var(--error);

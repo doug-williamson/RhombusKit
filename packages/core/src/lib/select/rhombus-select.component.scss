@@ -23,6 +23,7 @@
   --mat-option-selected-state-layer-color:      var(--surface-1);
 }
 
+// verify-styles-disable-next-line TODO(W0-3) migrate to mat.*-overrides
 .rhombus-select-panel.mat-mdc-select-panel {
   --mat-select-panel-background-color: var(--surface-0);
   background-color: var(--surface-0);

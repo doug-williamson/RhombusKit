@@ -14,6 +14,7 @@
   // scales with the sm/md/lg variants. Verified by Playwright box measurement
   // (icon centre == button centre, 18px glyph, ~7px gap) — jsdom has no layout
   // engine to catch any of this.
+  // verify-styles-disable-next-line TODO(W0-3) migrate to mat.*-overrides
   .mdc-button__label {
     display: inline-flex;
     align-items: center;
@@ -59,8 +60,11 @@
   // glyph is 1.25em and the label gap 0.5em OF THIS SIZE (:24, :20), so ramping
   // type would silently rescale every button icon and invalidate the box
   // assertion documented at :10-16. Density owns the box; size owns the type.
+  // verify-styles-disable-next-line TODO(W0-3) migrate to mat.*-overrides
   &--sm.mdc-button { height: auto; min-height: var(--control-height-sm, 2rem);   font-size: 0.8125rem; padding: 0.25rem  0.75rem; }
+  // verify-styles-disable-next-line TODO(W0-3) migrate to mat.*-overrides
   &--md.mdc-button { height: auto; min-height: var(--control-height-md, 2.5rem); font-size: 0.875rem;  padding: 0.5rem   1rem;    }
+  // verify-styles-disable-next-line TODO(W0-3) migrate to mat.*-overrides
   &--lg.mdc-button { height: auto; min-height: var(--control-height-lg, 3rem);   font-size: 1rem;      padding: 0.625rem 1.5rem;  }
 
   // --- Icon-only mode (compact square) ---
@@ -76,10 +80,15 @@
   // every density level, and it is why the icon-button preset needs no density
   // rule of its own: the level blocks move its box for free. Defaults are
   // 2 / 2.5 / 3rem, identical to the literals replaced.
+  // verify-styles-disable-next-line TODO(W0-3) migrate to mat.*-overrides
   &--icon-button.mdc-button { min-width: 0; padding: 0; }
+  // verify-styles-disable-next-line TODO(W0-3) migrate to mat.*-overrides
   &--icon-button.rhombus-button--sm.mdc-button { width: var(--control-height-sm, 2rem);   height: var(--control-height-sm, 2rem);   }
+  // verify-styles-disable-next-line TODO(W0-3) migrate to mat.*-overrides
   &--icon-button.rhombus-button--md.mdc-button { width: var(--control-height-md, 2.5rem); height: var(--control-height-md, 2.5rem); }
+  // verify-styles-disable-next-line TODO(W0-3) migrate to mat.*-overrides
   &--icon-button.rhombus-button--lg.mdc-button { width: var(--control-height-lg, 3rem);   height: var(--control-height-lg, 3rem);   }
+  // verify-styles-disable-next-line TODO(W0-3) migrate to mat.*-overrides
   &--icon-button .mdc-button__label { gap: 0; justify-content: center; }
 
   // --- Colour variants ---
@@ -207,6 +216,7 @@ $-rhombus-button-density-padding: (
 @each $level, $sizes in $-rhombus-button-density-padding {
   @each $size, $pad in $sizes {
     [data-density='#{$level}']
+      // verify-styles-disable-next-line TODO(W0-3) migrate to mat.*-overrides
       .rhombus-button--#{$size}.mdc-button:not(.rhombus-button--icon-button) {
       padding: $pad;
     }

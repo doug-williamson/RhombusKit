@@ -21,6 +21,7 @@
 
 // The panel background token is registered non-inheriting, so it must sit on the
 // panel element itself (reached via the panelClass).
+// verify-styles-disable-next-line TODO(W0-3) migrate to mat.*-overrides
 .rhombus-autocomplete-panel.mat-mdc-autocomplete-panel {
   --mat-autocomplete-background-color: var(--surface-0);
   --mat-autocomplete-container-shape: var(--radius-md);
@@ -30,14 +31,17 @@
 // Loading / no-results are disabled options; keep their text at the AA-safe
 // secondary colour (not muted — the small-text trap) and override the disabled
 // dimming so the message stays readable.
+// verify-styles-disable-next-line TODO(W0-3) migrate to mat.*-overrides
 .rhombus-autocomplete__status.mat-mdc-option {
   color: var(--text-secondary);
   font-style: italic;
 
+  // verify-styles-disable-next-line TODO(W0-3) migrate to mat.*-overrides
   &.mdc-list-item--disabled {
     opacity: 1;
   }
 
+  // verify-styles-disable-next-line TODO(W0-3) migrate to mat.*-overrides
   .mdc-list-item__primary-text {
     color: var(--text-secondary);
     opacity: 1;
