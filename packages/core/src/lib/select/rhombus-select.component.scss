@@ -17,10 +17,14 @@
 //     the panel element itself — reached here via the panelClass that
 //     rhombus-select sets on <mat-select> ("rhombus-select-panel").
 
+//
+// NOTE: CDK 21 opens this panel as a popover beside the trigger, outside
+// .cdk-overlay-container, so the container block below does not reach the
+// options today; they take Material's defaults through the bridge. Hover and
+// focus state layers are deliberately left to Material in any case: the
+// content colour (--mat-sys-on-surface) at the state-layer opacity.
 .cdk-overlay-container {
   --mat-option-label-text-color:                var(--text-primary);
-  --mat-option-hover-state-layer-color:         var(--surface-1);
-  --mat-option-focus-state-layer-color:         var(--surface-2);
   --mat-option-selected-state-label-text-color: var(--text-accent);
   --mat-option-selected-state-layer-color:      var(--surface-1);
 }

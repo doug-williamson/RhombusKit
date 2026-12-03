@@ -36,12 +36,14 @@
   }
 }
 
-// Danger action row (action mode).
+// Danger action row (action mode). A list item paints its state layer in the
+// token colour at the state-layer opacity, so the token takes the row's content
+// colour (an --error-bg layer at that opacity was invisible).
 .rhombus-selection-list__danger {
   @include mat.list-overrides((
     list-item-label-text-color: var(--error),
     list-item-leading-icon-color: var(--error),
-    list-item-hover-state-layer-color: var(--error-bg),
-    list-item-focus-state-layer-color: var(--error-bg),
+    list-item-hover-state-layer-color: var(--error),
+    list-item-focus-state-layer-color: var(--error),
   ));
 }

@@ -52,12 +52,12 @@
 }
 
 // Panel + items render in the CDK overlay — scope to the overlay container.
+// Hover and focus state layers are Material's own: the content colour
+// (--mat-sys-on-surface, bridged to --text-primary) at the state-layer opacity.
 .cdk-overlay-container .rhombus-menu__panel {
   --mat-menu-container-color: var(--surface-0);
   --mat-menu-item-label-text-color: var(--text-primary);
   --mat-menu-item-icon-color: var(--text-secondary);
-  --mat-menu-item-hover-state-layer-color: var(--surface-1);
-  --mat-menu-item-focus-state-layer-color: var(--surface-2);
 
   .rhombus-menu__item--danger {
     --mat-menu-item-label-text-color: var(--error);

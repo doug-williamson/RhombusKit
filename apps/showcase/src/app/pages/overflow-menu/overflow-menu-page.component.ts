@@ -168,11 +168,11 @@ import { ExampleComponent } from '../../shared/example.component';
               icon-button trigger colour
             </li>
             <li>
-              <code>--surface-1</code> &mdash; item hover layer and trigger hover
-              background
+              <code>--surface-1</code> &mdash; trigger hover background
             </li>
             <li>
-              <code>--surface-2</code> &mdash; item focus layer
+              <code>--text-primary</code> at the state-layer opacity &mdash; item
+              hover and focus layers (Material's own state layer)
             </li>
             <li>
               <code>--error</code> &mdash; label and icon colour for

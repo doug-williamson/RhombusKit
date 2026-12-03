@@ -129,8 +129,8 @@ import { ExampleComponent } from '../../shared/example.component';
             <li><code>--text-primary</code> — option label colour.</li>
             <li><code>--text-accent</code> — selected-option label colour.</li>
             <li><code>--surface-0</code> — dropdown panel background.</li>
-            <li><code>--surface-1</code> — hover / selected state layer.</li>
-            <li><code>--surface-2</code> — focus state layer.</li>
+            <li><code>--surface-1</code> — selected state layer.</li>
+            <li><code>--text-primary</code> at the state-layer opacity — hover / focus state layers (Material's own).</li>
           </ul>
         </section>
 
