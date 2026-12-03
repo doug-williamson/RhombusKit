@@ -336,6 +336,22 @@ export const BASE = [
   '--rhombus-segmented-group-label-line-height',
   '--rhombus-segmented-group-label-weight',
   '--rhombus-segmented-group-label-tracking',
+  // W2A menu family: the text trigger's border, shape, gap, padding and label,
+  // the icon trigger's size, and the selection list's group label.
+  '--rhombus-menu-trigger-border-width',
+  '--rhombus-menu-trigger-shape',
+  '--rhombus-menu-trigger-icon-gap',
+  '--rhombus-menu-trigger-padding-block',
+  '--rhombus-menu-trigger-label-size',
+  '--rhombus-menu-trigger-label-line-height',
+  '--rhombus-menu-trigger-label-weight',
+  '--rhombus-menu-trigger-label-tracking',
+  '--rhombus-menu-icon-trigger-size',
+  '--rhombus-selection-list-label-size',
+  '--rhombus-selection-list-label-line-height',
+  '--rhombus-selection-list-label-weight',
+  '--rhombus-selection-list-label-tracking',
+  '--rhombus-selection-list-label-transform',
 ] as const;
 
 export type BaseTokenName = (typeof BASE)[number];

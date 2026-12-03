@@ -1,18 +1,24 @@
 // RhombusKit menu. The trigger is a plain themed button (so [matMenuTriggerFor]
 // keeps full a11y); the panel renders in the CDK overlay, so its colours are
 // scoped under .cdk-overlay-container. All values flow through CONTRACT vars.
+//
+// Profile-dependent values read @rhombuskit/tokens slots (--rhombus-menu-*): under
+// m3 the text trigger is an M3 text button and the icon trigger a 40px icon button.
+
+@use '../../../scss/type';
+@use '../../../scss/space';
 
 .rhombus-menu__trigger {
   display: inline-flex;
   align-items: center;
-  gap: 0.375rem;
+  gap: var(--rhombus-menu-trigger-icon-gap);
   font-family: var(--font-sans);
-  font-size: 0.875rem;
+  @include type.type-slot(menu-trigger-label);
   color: var(--text-primary);
   background: transparent;
-  border: var(--border-width) solid var(--border);
-  border-radius: var(--radius-lg);
-  padding: 0.4rem 0.75rem;
+  border: var(--rhombus-menu-trigger-border-width, var(--border-width)) solid var(--border);
+  border-radius: var(--rhombus-menu-trigger-shape, var(--radius-lg));
+  padding: var(--rhombus-menu-trigger-padding-block) space.space(3);
   cursor: pointer;
   transition: background-color var(--motion-duration-base) var(--motion-ease-standard),
     border-color var(--motion-duration-base) var(--motion-ease-standard),
@@ -24,17 +30,17 @@
   }
 
   &:focus-visible {
-    outline: 2px solid var(--focus-border);
-    outline-offset: 2px;
+    outline: var(--border-width-strong) solid var(--focus-border);
+    outline-offset: var(--border-width-strong);
   }
 
   // Icon-button preset (overflow-menu): round, borderless, icon-sized.
   &--icon {
     justify-content: center;
     gap: 0;
-    width: 2.25rem;
-    height: 2.25rem;
-    padding: 0.25rem;
+    width: var(--rhombus-menu-icon-trigger-size);
+    height: var(--rhombus-menu-icon-trigger-size);
+    padding: space.space(1);
     border: none;
     border-radius: var(--radius-full);
     color: var(--text-secondary);
@@ -55,7 +61,7 @@
 // Hover and focus state layers are Material's own: the content colour
 // (--mat-sys-on-surface, bridged to --text-primary) at the state-layer opacity.
 .cdk-overlay-container .rhombus-menu__panel {
-  --mat-menu-container-color: var(--surface-0);
+  --mat-menu-container-color: var(--rhombus-menu-container-color, var(--surface-0));
   --mat-menu-item-label-text-color: var(--text-primary);
   --mat-menu-item-icon-color: var(--text-secondary);
 
@@ -76,4 +82,10 @@
       transparent
     );
   }
+}
+
+// Divider (m3 only). Classic's divider is Material's own surface-variant role,
+// which no CONTRACT name mirrors; m3 takes the divider slot (outline-variant).
+:root[data-profile='m3'] .rhombus-menu__panel {
+  --mat-menu-divider-color: var(--rhombus-divider-color, var(--border));
 }

@@ -55,10 +55,6 @@
     "length": 5,
     "color": 0
   },
-  "packages/core/src/lib/menu/rhombus-menu.component.scss": {
-    "length": 9,
-    "color": 0
-  },
   "packages/core/src/lib/number-input/rhombus-number-input.component.scss": {
     "length": 8,
     "color": 0
@@ -79,10 +75,6 @@
     "length": 15,
     "color": 0
   },
-  "packages/core/src/lib/selection-list/rhombus-selection-list.component.scss": {
-    "length": 3,
-    "color": 0
-  },
   "packages/core/src/lib/skeleton/rhombus-skeleton.component.scss": {
     "length": 9,
     "color": 0
@@ -96,18 +88,6 @@
     "color": 0
   },
   "packages/core/src/lib/tag-input/rhombus-tag-input.component.scss": {
-    "length": 3,
-    "color": 0
-  },
-  "packages/core/src/lib/theme-toggle/rhombus-mode-menu.component.scss": {
-    "length": 1,
-    "color": 0
-  },
-  "packages/core/src/lib/theme-toggle/rhombus-palette-picker.component.scss": {
-    "length": 1,
-    "color": 0
-  },
-  "packages/core/src/lib/theme-toggle/rhombus-theme-menu.component.scss": {
     "length": 3,
     "color": 0
   }

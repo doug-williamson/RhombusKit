@@ -456,3 +456,63 @@ test.describe('nav list', () => {
     });
   });
 });
+
+test.describe('menu family', () => {
+  const openDocumentMenu = async (page: Page) => {
+    // The page's own example (the header's Guides menu is a rhombus-menu too).
+    await page.getByRole('button', { name: 'Document actions' }).first().click();
+    const panel = page.locator('.rhombus-menu__panel').first();
+    await panel.waitFor({ state: 'visible' });
+    return panel;
+  };
+
+  test('classic keeps Material\'s own menu divider colour', async ({ page }) => {
+    await page.goto('/components/menu?tab=examples', { waitUntil: 'networkidle' });
+    const panel = await openDocumentMenu(page);
+    expect(await css(panel.locator('mat-divider').first(), 'border-top-color')).toBe(
+      await resolve(page, 'color', 'var(--mat-sys-surface-variant)'),
+    );
+  });
+
+  test.describe('under m3', () => {
+    test.beforeEach(async ({ page }) => {
+      await seedM3(page);
+    });
+
+    test('the text trigger is a borderless 40px label-large pill', async ({ page }) => {
+      await page.goto('/components/menu?tab=examples', { waitUntil: 'networkidle' });
+      await expect(page.locator('html')).toHaveAttribute('data-profile', 'm3');
+      const trigger = page.getByRole('button', { name: 'Document actions' }).first();
+      expect(await css(trigger, 'border-top-width')).toBe('0px');
+      expect(await css(trigger, 'border-top-left-radius')).toBe(
+        await resolve(page, 'border-top-left-radius', 'var(--radius-full)'),
+      );
+      await expectRole(page, trigger, 'label-large');
+      expect((await trigger.boundingBox())!.height).toBe(40);
+    });
+
+    test('the panel is surface-container with an outline-variant divider', async ({ page }) => {
+      await page.goto('/components/menu?tab=examples', { waitUntil: 'networkidle' });
+      const panel = await openDocumentMenu(page);
+      expect(await css(panel, 'background-color')).toBe(
+        await resolve(page, 'background-color', 'var(--surface-container)'),
+      );
+      expect(await css(panel.locator('mat-divider').first(), 'border-top-color')).toBe(
+        await resolve(page, 'color', 'var(--outline-variant)'),
+      );
+    });
+
+    test('the overflow icon trigger is 40px square', async ({ page }) => {
+      await page.goto('/components/overflow-menu?tab=examples', { waitUntil: 'networkidle' });
+      const box = (await page.locator('rhombus-overflow-menu .rhombus-menu__trigger--icon').first().boundingBox())!;
+      expect([box.width, box.height]).toEqual([40, 40]);
+    });
+
+    test('the selection list label is a sentence-case title-small heading', async ({ page }) => {
+      await page.goto('/components/selection-list?tab=examples', { waitUntil: 'networkidle' });
+      const label = page.locator('.rhombus-selection-list__label').first();
+      await expectRole(page, label, 'title-small');
+      expect(await css(label, 'text-transform')).toBe('none');
+    });
+  });
+});

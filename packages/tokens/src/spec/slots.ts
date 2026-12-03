@@ -282,6 +282,24 @@ const componentSlots = {
   ...textSlot('nav-list-heading', { size: '0.6875rem', lineHeight: 'initial', weight: '600', tracking: '0.08em' }, 'title-small'),
   ...slot('nav-list-heading-transform', 'uppercase', 'none'),
   ...textSlot('nav-list-badge', { size: '0.6875rem', lineHeight: '1', weight: '600', tracking: 'normal' }, 'label-small'),
+  // Menu. m3 makes the text trigger an M3 text button: borderless, a full pill,
+  // label-large, and block padding that centres the label in a control-height-md
+  // box (density-driven). The trigger is always a <button>, so its classic
+  // line-height is the UA's normal. The icon trigger takes M3's 40px icon button.
+  ...slot('menu-trigger-border-width', 'var(--border-width)', '0'),
+  ...slot('menu-trigger-shape', 'var(--radius-lg)', 'var(--radius-full)'),
+  ...slot('menu-trigger-icon-gap', '0.375rem', 'var(--space-2)'),
+  ...slot(
+    'menu-trigger-padding-block',
+    '0.4rem',
+    'calc((var(--control-height-md) - var(--type-label-large-line-height)) / 2)',
+  ),
+  ...textSlot('menu-trigger-label', { size: '0.875rem', lineHeight: 'normal', weight: '400', tracking: 'normal' }, 'label-large'),
+  ...slot('menu-icon-trigger-size', '2.25rem', 'var(--control-height-md)'),
+  // Selection list. m3 sets the group label as a sentence-case title-small
+  // heading; its line-height was never set, so classic's is `initial`.
+  ...textSlot('selection-list-label', { size: '0.8125rem', lineHeight: 'initial', weight: '600', tracking: '0.02em' }, 'title-small'),
+  ...slot('selection-list-label-transform', 'uppercase', 'none'),
 };
 
 /** Every slot, keyed by its full custom-property name. */
