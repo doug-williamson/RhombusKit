@@ -8,6 +8,7 @@
  * Labs code imports the kit only through the public `@rhombuskit/core` barrel,
  * never a relative path into `../src` (that would bundle a second copy).
  */
+export { RhombusFabComponent, type FabColor, type FabSize } from './lib/fab/rhombus-fab.component';
 export {
   RhombusTopAppBarComponent,
   type TopAppBarScrollTarget,

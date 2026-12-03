@@ -5,6 +5,21 @@
 > This report keeps their drift visible in review; it freezes nothing.
 > Regenerate with `node tools/api-snapshot.mjs --update`.
 
+### FabColor (type)
+  type FabColor = 'primary' | 'secondary' | 'tertiary' | 'surface'
+
+### FabSize (type)
+  type FabSize = 'small' | 'default' | 'large'
+
+### RhombusFabComponent (class)
+  readonly ariaLabel: _angular_core.InputSignal<string>
+  readonly collapseOnScroll: _angular_core.InputSignalWithTransform<boolean, unknown>
+  readonly collapsed: _angular_core.Signal<boolean>
+  readonly color: _angular_core.InputSignal<FabColor>
+  readonly icon: _angular_core.InputSignal<string>
+  readonly label: _angular_core.InputSignal<string>
+  readonly size: _angular_core.InputSignal<FabSize>
+
 ### RhombusTopAppBarComponent (class)
   readonly scrollTarget: _angular_core.InputSignal<TopAppBarScrollTarget>
   readonly scrolled: _angular_core.Signal<boolean>
