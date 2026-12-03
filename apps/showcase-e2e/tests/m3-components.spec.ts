@@ -552,3 +552,24 @@ test.describe('select options follow the material-preset bridge', () => {
     expect(await css(label, 'color')).toBe(await resolve(page, 'color', 'var(--on-secondary-container)'));
   });
 });
+
+test.describe('popover at the viewport edge', () => {
+  test.use({ viewport: { width: 412, height: 915 } });
+
+  test('a trigger at the right edge keeps its panel 8px inside the viewport', async ({ page }) => {
+    await page.goto('/components/popover?tab=examples', { waitUntil: 'networkidle' });
+    const trigger = page.locator('rhombus-button[aria-haspopup="dialog"]').first();
+    await trigger.evaluate((el) => {
+      Object.assign((el as HTMLElement).style, { position: 'fixed', right: '0', top: '200px', zIndex: '1' });
+    });
+    await trigger.locator('button').first().click();
+    const panel = page.locator('.cdk-overlay-container .rhombus-popover__panel');
+    await expect(panel).toBeVisible();
+    // Measure the settled panel: mid-entrance, its transform skews the box.
+    await panel.evaluate((el) => Promise.all(el.getAnimations().map((a) => a.finished)));
+    const box = (await panel.boundingBox())!;
+    expect(box.x).toBeGreaterThanOrEqual(8);
+    expect(box.x + box.width).toBeLessThanOrEqual(412 - 8);
+  });
+});
+

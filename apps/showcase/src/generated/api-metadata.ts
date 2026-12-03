@@ -2287,7 +2287,7 @@ export const API_METADATA: Record<string, ApiEntry> = {
       {
         "name": "position",
         "type": "RhombusPopoverPosition",
-        "description": "Preferred placement; flips to the opposite side when there is no room.",
+        "description": "Preferred placement. When it doesn't fit, the panel flips to the opposite\nside, then tries the other alignment, then is pushed back inside the viewport.",
         "enumValues": [
           "below-start",
           "below-end",

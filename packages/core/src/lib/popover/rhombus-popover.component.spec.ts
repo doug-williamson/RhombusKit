@@ -119,6 +119,15 @@ describe('rhombus-popover', () => {
     });
   });
 
+  it('falls back to the other alignment after the flip, so an edge trigger still fits', () => {
+    const f = TestBed.createComponent(RhombusPopoverComponent);
+    f.componentRef.setInput('position', 'below-end');
+    const placements = f.componentInstance
+      .connectedPositions()
+      .map((p) => `${p.overlayY === 'top' ? 'below' : 'above'}-${p.originX}`);
+    expect(placements).toEqual(['below-end', 'above-end', 'below-start', 'above-start']);
+  });
+
   it("returns all four placements for position='auto'", () => {
     const f = TestBed.createComponent(RhombusPopoverComponent);
     f.componentRef.setInput('position', 'auto');
