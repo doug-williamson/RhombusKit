@@ -1,6 +1,7 @@
 import { BASE, CONTRACT } from './types';
 import type { BaseTokenName, SemanticTokenName } from './types';
 import { baseDefaults } from './spec/base';
+import { slotM3 } from './spec/slots';
 import { rhombusLight, rhombusLightBase } from './spec/themes/rhombus-light';
 import { rhombusDark, rhombusDarkBase } from './spec/themes/rhombus-dark';
 
@@ -126,4 +127,105 @@ describe('M3 colour roles (base tier)', () => {
       expect(contrast(secondary, container)).toBeGreaterThanOrEqual(3);
     });
   }
+});
+
+describe('slot tokens (base tier)', () => {
+  // System slots: one per --mat-sys-* colour role the material-preset bridge
+  // set before W1, defaulting to the bridge's right-hand side at that time, so
+  // routing the bridge through them changes nothing in classic.
+  const SYS_CLASSIC: Record<string, string> = {
+    '--rhombus-sys-primary': 'var(--btn-primary-bg)',
+    '--rhombus-sys-on-primary': 'var(--btn-primary-text)',
+    '--rhombus-sys-primary-container': 'var(--surface-2)',
+    '--rhombus-sys-on-primary-container': 'var(--text-primary)',
+    '--rhombus-sys-secondary': 'var(--text-secondary)',
+    '--rhombus-sys-on-secondary': 'var(--bg)',
+    '--rhombus-sys-secondary-container': 'var(--surface-1)',
+    '--rhombus-sys-on-secondary-container': 'var(--text-primary)',
+    '--rhombus-sys-surface': 'var(--surface-0)',
+    '--rhombus-sys-on-surface': 'var(--text-primary)',
+    '--rhombus-sys-surface-variant': 'var(--surface-1)',
+    '--rhombus-sys-on-surface-variant': 'var(--text-secondary)',
+    '--rhombus-sys-background': 'var(--bg)',
+    '--rhombus-sys-surface-container': 'var(--surface-1)',
+    '--rhombus-sys-surface-container-high': 'var(--surface-2)',
+    '--rhombus-sys-outline': 'var(--border)',
+    '--rhombus-sys-outline-variant': 'var(--border)',
+    '--rhombus-sys-error': 'var(--error)',
+    '--rhombus-sys-error-container': 'var(--error-bg)',
+    '--rhombus-sys-on-error': 'var(--bg)',
+    '--rhombus-sys-on-error-container': 'var(--error)',
+    '--rhombus-sys-shadow': 'var(--shadow-md)',
+    '--rhombus-sys-secondary-fixed-dim': 'var(--focus-ring)',
+    // M3-only roles (ruling R10): the bridge reads these under the m3 profile
+    // only, so their default is the role itself.
+    '--rhombus-sys-tertiary': 'var(--tertiary)',
+    '--rhombus-sys-on-tertiary': 'var(--on-tertiary)',
+    '--rhombus-sys-tertiary-container': 'var(--tertiary-container)',
+    '--rhombus-sys-on-tertiary-container': 'var(--on-tertiary-container)',
+    '--rhombus-sys-surface-container-lowest': 'var(--surface-container-lowest)',
+    '--rhombus-sys-surface-container-low': 'var(--surface-container-low)',
+    '--rhombus-sys-surface-container-highest': 'var(--surface-container-highest)',
+    '--rhombus-sys-surface-dim': 'var(--surface-dim)',
+    '--rhombus-sys-surface-bright': 'var(--surface-bright)',
+    '--rhombus-sys-inverse-surface': 'var(--inverse-surface)',
+    '--rhombus-sys-inverse-on-surface': 'var(--inverse-on-surface)',
+    '--rhombus-sys-inverse-primary': 'var(--inverse-primary)',
+    '--rhombus-sys-scrim': 'var(--scrim)',
+    '--rhombus-sys-brand-family': 'var(--font-sans)',
+    '--rhombus-sys-plain-family': 'var(--font-sans)',
+  };
+
+  // Component slots: classic = what rendered before W1 (bridge + component
+  // SCSS); m3 = the profile value from the wave pack's table.
+  const COMPONENT: Record<string, [classic: string, m3: string]> = {
+    '--rhombus-button-shape': ['var(--radius-sm)', 'var(--radius-full)'],
+    '--rhombus-icon-button-shape': ['var(--radius-sm)', 'var(--radius-full)'],
+    '--rhombus-field-shape': ['var(--radius-sm)', 'var(--radius-xs)'],
+    '--rhombus-chip-shape': ['var(--radius-full)', 'var(--radius-sm)'],
+    '--rhombus-chip-selected-shape': ['var(--rhombus-chip-shape)', 'var(--radius-full)'],
+    '--rhombus-chip-height': ['var(--control-height-sm)', 'var(--control-height-sm)'],
+    '--rhombus-dialog-headline-size': ['1.125rem', 'var(--type-headline-small-size)'],
+    '--rhombus-dialog-headline-line-height': ['var(--type-headline-small-line-height)', 'var(--type-headline-small-line-height)'],
+    '--rhombus-dialog-headline-weight': ['600', 'var(--type-headline-small-weight)'],
+    '--rhombus-dialog-headline-tracking': ['var(--type-headline-small-tracking)', 'var(--type-headline-small-tracking)'],
+    '--rhombus-dialog-container-color': ['var(--surface-0)', 'var(--surface-container-high)'],
+    '--rhombus-card-title-size': ['var(--type-title-medium-size)', 'var(--type-title-medium-size)'],
+    '--rhombus-card-title-line-height': ['var(--type-title-medium-line-height)', 'var(--type-title-medium-line-height)'],
+    '--rhombus-card-title-weight': ['600', 'var(--type-title-medium-weight)'],
+    '--rhombus-card-title-tracking': ['var(--type-title-medium-tracking)', 'var(--type-title-medium-tracking)'],
+    '--rhombus-card-elevated-container-color': ['var(--surface-0)', 'var(--surface-container-low)'],
+    '--rhombus-card-filled-container-color': ['var(--surface-1)', 'var(--surface-container-highest)'],
+    '--rhombus-card-outline-color': ['var(--border)', 'var(--outline-variant)'],
+    '--rhombus-tab-label-weight': ['var(--type-body-medium-weight)', 'var(--type-title-small-weight)'],
+    '--rhombus-segmented-height': ['var(--control-height-md)', 'var(--control-height-md)'],
+    '--rhombus-segmented-selected-container-color': ['var(--nav-active-bg)', 'var(--secondary-container)'],
+    '--rhombus-segmented-selected-label-color': ['var(--nav-active-text)', 'var(--on-secondary-container)'],
+    '--rhombus-tooltip-container-color': ['var(--tooltip-bg)', 'var(--inverse-surface)'],
+    '--rhombus-tooltip-label-color': ['var(--tooltip-text)', 'var(--inverse-on-surface)'],
+    '--rhombus-menu-container-color': ['var(--surface-0)', 'var(--surface-container)'],
+    '--rhombus-progress-track-color': ['var(--surface-2)', 'var(--secondary-container)'],
+    '--rhombus-divider-color': ['var(--border)', 'var(--outline-variant)'],
+  };
+
+  const SLOTS = BASE.filter((n) => n.startsWith('--rhombus-'));
+
+  it('BASE carries exactly the 38 system and 27 component slots', () => {
+    expect(Object.keys(SYS_CLASSIC)).toHaveLength(38);
+    expect(Object.keys(COMPONENT)).toHaveLength(27);
+    expect([...SLOTS].sort()).toEqual([...Object.keys(SYS_CLASSIC), ...Object.keys(COMPONENT)].sort());
+  });
+
+  it('every system slot defaults to the bridge value it replaces', () => {
+    for (const [name, value] of Object.entries(SYS_CLASSIC)) {
+      expect([name, baseDefaults[name as BaseTokenName]]).toEqual([name, value]);
+    }
+  });
+
+  it('every component slot defaults to today and carries its m3 value', () => {
+    for (const [name, [classic, m3]] of Object.entries(COMPONENT)) {
+      expect([name, baseDefaults[name as BaseTokenName]]).toEqual([name, classic]);
+      expect([name, slotM3[name as BaseTokenName]]).toEqual([name, m3]);
+    }
+  });
 });

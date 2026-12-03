@@ -1,4 +1,5 @@
 import type { BaseTokenName } from '../types';
+import { slotDefaults } from './slots';
 
 /**
  * Base-tier defaults: one value for every `BASE` name.
@@ -47,4 +48,7 @@ export const baseDefaults: Record<BaseTokenName, string> = {
 
   // Modal backdrop: M3's scrim is plain black; the alpha is baked in.
   '--scrim': 'rgb(0 0 0 / 32%)',
+
+  // Slot tokens: their classic values (spec/slots.ts).
+  ...slotDefaults,
 };
