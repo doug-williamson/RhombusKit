@@ -6,6 +6,8 @@
 // custom props the component sets from its width/height/radius inputs (the
 // avatar size-var pattern); each has a per-variant CSS default.
 
+@use '../../../scss/space';
+
 .rhombus-skeleton {
   display: block;
   font-family: var(--font-sans);
@@ -14,9 +16,12 @@
 // Visually-hidden live text announced by the labelled role=status region.
 .rhombus-skeleton__sr {
   position: absolute;
+  // verify-styles-disable-next-line visually-hidden pattern (1px clip box)
   width: 1px;
+  // verify-styles-disable-next-line visually-hidden pattern (1px clip box)
   height: 1px;
   padding: 0;
+  // verify-styles-disable-next-line visually-hidden pattern (1px clip box)
   margin: -1px;
   overflow: hidden;
   clip: rect(0, 0, 0, 0);
@@ -27,12 +32,13 @@
 .rhombus-skeleton__block {
   display: flex;
   flex-direction: column;
+  // verify-styles-disable-next-line off-grid 10px: a text line's leading between bars
   gap: 0.625rem;
 }
 
 // Vertical rhythm between repeated blocks (count > 1).
 .rhombus-skeleton__block + .rhombus-skeleton__block {
-  margin-top: 1rem;
+  margin-top: space.space(4);
 }
 
 .rhombus-skeleton__bar,
@@ -46,21 +52,22 @@
 // --- Text bars ---
 .rhombus-skeleton__bar {
   width: var(--rhombus-skeleton-w, 100%);
-  height: var(--rhombus-skeleton-h, 0.75rem);
+  height: var(--rhombus-skeleton-h, #{space.space(3)});
   border-radius: var(--rhombus-skeleton-radius, var(--radius-xs));
 }
 
 // --- Circle (round media placeholder) ---
 // Height defaults to the width so a lone `width` yields a true circle.
 .rhombus-skeleton[data-variant='circle'] .rhombus-skeleton__shape {
-  width: var(--rhombus-skeleton-w, 2.5rem);
-  height: var(--rhombus-skeleton-h, var(--rhombus-skeleton-w, 2.5rem));
+  width: var(--rhombus-skeleton-w, #{space.space(10)});
+  height: var(--rhombus-skeleton-h, var(--rhombus-skeleton-w, #{space.space(10)}));
   border-radius: var(--rhombus-skeleton-radius, var(--radius-full));
 }
 
 // --- Rect (image / card block) ---
 .rhombus-skeleton[data-variant='rect'] .rhombus-skeleton__shape {
   width: var(--rhombus-skeleton-w, 100%);
+  // verify-styles-disable-next-line default placeholder height (a media size, not spacing)
   height: var(--rhombus-skeleton-h, 8rem);
   border-radius: var(--rhombus-skeleton-radius, var(--radius-md));
 }

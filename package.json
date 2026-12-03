@@ -21,6 +21,7 @@
     "verify:styles": "node tools/verify-styles.mjs",
     "test:verify-styles": "node --test tools/verify-styles.test.mjs",
     "test:slot-refs": "node --test tools/slot-refs.test.mjs",
+    "test:scss-helpers": "node --test tools/scss-helpers.test.mjs",
     "vr": "nx run showcase-vr:vr",
     "prepare": "husky"
   },

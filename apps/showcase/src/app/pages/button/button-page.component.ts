@@ -105,7 +105,7 @@ import { ExampleComponent } from '../../shared/example.component';
         <section class="showcase-section">
           <h2>Anatomy &amp; slots</h2>
           <ul>
-            <li><code>&lt;rhombus-button&gt;</code> renders a native <code>&lt;button&gt;</code> wrapping Material's <code>matButton</code>; the <code>appearance</code> input picks <code>filled</code> / <code>outlined</code> / <code>text</code>.</li>
+            <li><code>&lt;rhombus-button&gt;</code> renders a native <code>&lt;button&gt;</code> wrapping Material's <code>matButton</code>; the <code>appearance</code> input picks <code>filled</code> / <code>outlined</code> / <code>text</code> / <code>tonal</code> / <code>elevated</code>.</li>
             <li><strong>Default content slot</strong> — whatever you project becomes the visible label (the component exposes no named slots).</li>
             <li><code>leadingIcon</code> renders a Material icon before the label; <code>trailingIcon</code> renders one after it. Pass a Material icon name string; <code>null</code> (default) hides it.</li>
             <li>Set <code>routerLink</code> or <code>href</code> to render the button as a real <code>&lt;a&gt;</code> instead of a <code>&lt;button&gt;</code> (<code>target</code> / <code>rel</code> pass through; <code>routerLink</code> wins if both are set). Omit both for a plain button.</li>
@@ -170,6 +170,8 @@ import { ExampleComponent } from '../../shared/example.component';
             <rhombus-button appearance="filled">Filled</rhombus-button>
             <rhombus-button appearance="outlined">Outlined</rhombus-button>
             <rhombus-button appearance="text">Text</rhombus-button>
+            <rhombus-button appearance="tonal">Tonal</rhombus-button>
+            <rhombus-button appearance="elevated">Elevated</rhombus-button>
           </div>
         </section>
 
@@ -332,7 +334,7 @@ import { ExampleComponent } from '../../shared/example.component';
 export default class ButtonPageComponent {
   /** The full public variant × appearance matrix rendered in the Examples tab. */
   protected readonly variants: ButtonVariant[] = ['primary', 'secondary', 'ghost', 'danger'];
-  protected readonly appearances: ButtonAppearance[] = ['filled', 'outlined', 'text'];
+  protected readonly appearances: ButtonAppearance[] = ['filled', 'outlined', 'text', 'tonal', 'elevated'];
 
   /** Icon-button snippet shown in the Examples tab. */
   protected readonly iconUsage = `<!-- iconButton + a single leadingIcon + ariaLabel → compact square icon button -->

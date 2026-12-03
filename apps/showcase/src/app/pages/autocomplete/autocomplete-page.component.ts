@@ -137,14 +137,14 @@ interface User {
         <section class="showcase-section">
           <h2>Theming</h2>
           <p>
-            The suggestion panel renders in a CDK overlay appended to
-            <code>&lt;body&gt;</code>, so panel overrides target the
-            <code>.cdk-overlay-container</code> scope, not the host. Everything
-            routes through these contract tokens:
+            The suggestion panel renders outside the component host (a popover
+            beside the input). Options take Material's option tokens through the
+            material-preset bridge; in the classic profile they resolve to these
+            contract tokens:
           </p>
           <ul>
             <li><code>--text-primary</code> — option label colour.</li>
-            <li><code>--text-accent</code> — active/selected option label.</li>
+            <li><code>--text-primary</code> on <code>--surface-1</code> — selected option (Material's secondary-container pair).</li>
             <li><code>--surface-0</code> — panel background.</li>
             <li><code>--text-primary</code> at the state-layer opacity — hover / focus state layers (Material's own).</li>
             <li><code>--text-secondary</code> — loading / no-results message.</li>

@@ -64,8 +64,8 @@ const SIZE_PX: Record<'sm' | 'md' | 'lg', number> = { sm: 20, md: 24, lg: 32 };
     }
     .rhombus-icon {
       display: inline-flex;
-      width: var(--rhombus-icon-size, 24px);
-      height: var(--rhombus-icon-size, 24px);
+      width: var(--rhombus-icon-size);
+      height: var(--rhombus-icon-size);
     }
     .rhombus-icon svg {
       display: block;
@@ -73,9 +73,9 @@ const SIZE_PX: Record<'sm' | 'md' | 'lg', number> = { sm: 20, md: 24, lg: 32 };
       height: 100%;
     }
     rhombus-icon mat-icon {
-      font-size: var(--rhombus-icon-size, 24px);
-      width: var(--rhombus-icon-size, 24px);
-      height: var(--rhombus-icon-size, 24px);
+      font-size: var(--rhombus-icon-size);
+      width: var(--rhombus-icon-size);
+      height: var(--rhombus-icon-size);
     }
   `,
 })

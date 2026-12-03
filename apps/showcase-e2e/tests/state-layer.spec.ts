@@ -57,6 +57,23 @@ test.describe('hover state layers', () => {
     expect(await css(item, 'background-color')).toBe(await resolve(page, 'background-color', HOVER_LAYER));
   });
 
+  test('a danger menu item hovers in the error colour, like a danger list row', async ({ page }) => {
+    await page.goto('/components/menu?tab=examples', { waitUntil: 'networkidle' });
+    // The page's own example (the header's Guides menu is a rhombus-menu too).
+    await page.getByRole('button', { name: 'Document actions' }).first().click();
+    const danger = page.locator('.rhombus-menu__item--danger').first();
+    await danger.waitFor({ state: 'visible' });
+    await danger.hover();
+
+    expect(await css(danger, 'background-color')).toBe(
+      await resolve(
+        page,
+        'background-color',
+        'color-mix(in srgb, var(--error) calc(var(--mat-sys-hover-state-layer-opacity) * 100%), transparent)',
+      ),
+    );
+  });
+
   test('select option hover is the content colour at the hover opacity', async ({ page }) => {
     await page.goto('/components/select?tab=examples', { waitUntil: 'networkidle' });
     await page.locator('rhombus-select .mat-mdc-select-trigger').first().click();

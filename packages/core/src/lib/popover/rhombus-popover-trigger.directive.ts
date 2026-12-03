@@ -8,6 +8,12 @@ import {
 } from './rhombus-popover.component';
 
 /**
+ * Minimum gap (px) the panel keeps from every viewport edge, so a trigger near
+ * the edge of a phone screen never opens a panel that touches or overflows it.
+ */
+const POPOVER_VIEWPORT_MARGIN = 8;
+
+/**
  * Attaches a `<rhombus-popover>` to any element. Mirrors `matMenuTriggerFor`:
  * `<button [rhombusPopoverTriggerFor]="panel">`. Manages the CDK overlay,
  * reflects `aria-haspopup`/`aria-expanded`, and restores focus on close.
@@ -56,6 +62,7 @@ export class RhombusPopoverTriggerDirective implements RhombusPopoverTriggerHand
       .position()
       .flexibleConnectedTo(this.host)
       .withPositions(panel.connectedPositions())
+      .withViewportMargin(POPOVER_VIEWPORT_MARGIN)
       .withPush(true);
     const width = panel.panelWidth();
     this.overlayRef = this.overlay.create({

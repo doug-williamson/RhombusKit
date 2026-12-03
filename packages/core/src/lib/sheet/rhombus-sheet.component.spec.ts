@@ -77,12 +77,25 @@ describe('rhombus-sheet (chrome)', () => {
   it('shows a dismiss button that closes the sheet', () => {
     const { el, ref } = setup();
     const dismiss = el.querySelector(
-      '.rhombus-sheet__dismiss'
+      '.rhombus-sheet__dismiss button'
     ) as HTMLButtonElement;
     expect(dismiss).not.toBeNull();
     expect(dismiss.getAttribute('aria-label')).toBe('Close');
     dismiss.click();
     expect(ref.close).toHaveBeenCalled();
+  });
+
+  it('renders the dismiss as a ghost icon button with the registered close glyph', () => {
+    const { el } = setup();
+    const host = el.querySelector('rhombus-button.rhombus-sheet__dismiss') as HTMLElement;
+    expect(host).not.toBeNull();
+    const button = host.querySelector('button') as HTMLButtonElement;
+    expect(button.classList).toContain('rhombus-button--icon-button');
+    expect(button.classList).toContain('rhombus-button--ghost');
+    // An inline SVG from the registry: no "×" text glyph and no ligature word,
+    // so it renders on a host without the Material Icons font.
+    expect(host.querySelector('rhombus-icon svg')).not.toBeNull();
+    expect(host.textContent?.trim()).toBe('');
   });
 
   it('hides the dismiss button when dismissible is false', () => {

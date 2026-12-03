@@ -2,8 +2,10 @@
 import { Component } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideNoopAnimations } from '@angular/platform-browser/animations';
+import { By } from '@angular/platform-browser';
 import { provideRouter, Router } from '@angular/router';
 import { axe } from '../../testing/axe';
+import { RhombusIconComponent } from '../icon/rhombus-icon.component';
 import {
   BottomNavIndicator,
   RhombusBottomNavComponent,
@@ -28,7 +30,7 @@ import {
 })
 class HostComponent {
   items: RhombusBottomNavItem[] = [
-    { id: 'workout', label: 'Workout', icon: 'home' },
+    { id: 'workout', label: 'Workout', icon: 'home', activeIcon: 'home_filled' },
     { id: 'mesos', label: 'Mesos', icon: 'folder', badge: 3 },
     { id: 'more', label: 'More', icon: 'more_horiz', disabled: true },
   ];
@@ -47,6 +49,13 @@ function setup(): { fixture: ComponentFixture<HostComponent>; host: HostComponen
   return { fixture, host: fixture.componentInstance, el: fixture.nativeElement as HTMLElement };
 }
 
+/** The glyph name each item's rhombus-icon renders, in order. */
+function iconNames(fixture: ComponentFixture<unknown>): string[] {
+  return fixture.debugElement
+    .queryAll(By.directive(RhombusIconComponent))
+    .map((d) => (d.componentInstance as RhombusIconComponent).name());
+}
+
 // ---------------------------------------------------------------------------
 // Router host
 // ---------------------------------------------------------------------------
@@ -58,7 +67,7 @@ function setup(): { fixture: ComponentFixture<HostComponent>; host: HostComponen
 })
 class RouterHostComponent {
   items: RhombusBottomNavItem[] = [
-    { id: 'workout', label: 'Workout', icon: 'home', routerLink: '/workout' },
+    { id: 'workout', label: 'Workout', icon: 'home', activeIcon: 'home_filled', routerLink: '/workout' },
     { id: 'mesos', label: 'Mesos', icon: 'folder', routerLink: '/mesos' },
   ];
 }
@@ -112,6 +121,15 @@ describe('rhombus-bottom-nav', () => {
     expect(el.querySelector('.rhombus-bottom-nav')?.getAttribute('data-indicator')).toBe('pill');
   });
 
+  it("renders an item's activeIcon only while it is active", () => {
+    const { fixture, host } = setup();
+    expect(iconNames(fixture)).toEqual(['home_filled', 'folder', 'more_horiz']);
+    host.activeId = 'mesos';
+    fixture.detectChanges();
+    // mesos has no activeIcon, so it keeps its icon; workout falls back to its own.
+    expect(iconNames(fixture)).toEqual(['home', 'folder', 'more_horiz']);
+  });
+
   // provideNoopAnimations() is in setup() — badge content is available synchronously
   it('renders a badge for items that declare one', () => {
     const { el } = setup();
@@ -151,5 +169,6 @@ describe('rhombus-bottom-nav (router)', () => {
     const workout = links.find((a) => a.textContent?.includes('Workout'))!;
     expect(workout.classList.contains('rhombus-bottom-nav__item--active')).toBe(true);
     expect(workout.getAttribute('aria-current')).toBe('page');
+    expect(iconNames(fixture)).toEqual(['home_filled', 'folder']);
   });
 });

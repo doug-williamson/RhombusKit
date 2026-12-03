@@ -4,12 +4,14 @@ import {
   ViewEncapsulation,
   booleanAttribute,
   computed,
+  inject,
   input,
   output,
 } from '@angular/core';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { MatButtonToggleModule } from '@angular/material/button-toggle';
 import { RhombusIconComponent } from '../icon/rhombus-icon.component';
+import { RhombusProfileService } from '../profile/rhombus-profile.service';
 
 /** A single segment: `value` plus a `label` (and optional `icon` / `disabled` / `ariaLabel`). */
 export interface SegmentOption<T = string> {
@@ -35,8 +37,10 @@ let nextId = 0;
  * `multiple` for a small toggle-button toolbar. No ControlValueAccessor.
  *
  * The active segment uses the `--nav-active-*` contract pair, so it re-skins with
- * the theme. Unlike a Radio Group it is a compact inline switcher; unlike a Chip
- * group it is not a set of removable filters.
+ * the theme. Under the m3 profile (`provideRhombusProfile('m3')`) it takes the
+ * secondary-container pair, a full pill shape and Material's selection checkmark.
+ * Unlike a Radio Group it is a compact inline switcher; unlike a Chip group it
+ * is not a set of removable filters.
  *
  * ```html
  * <rhombus-segmented [options]="views" [(value)]="view" ariaLabel="Layout" />
@@ -59,8 +63,8 @@ let nextId = 0;
         [formControl]="ctrl"
         [multiple]="multiple()"
         [vertical]="vertical()"
-        [hideSingleSelectionIndicator]="true"
-        [hideMultipleSelectionIndicator]="true"
+        [hideSingleSelectionIndicator]="hideCheckmark()"
+        [hideMultipleSelectionIndicator]="hideCheckmark()"
         [attr.aria-labelledby]="label() ? labelId : null"
         [attr.aria-label]="label() ? null : ariaLabel() || null"
       >
@@ -88,8 +92,8 @@ let nextId = 0;
         [disabled]="disabled()"
         [multiple]="multiple()"
         [vertical]="vertical()"
-        [hideSingleSelectionIndicator]="true"
-        [hideMultipleSelectionIndicator]="true"
+        [hideSingleSelectionIndicator]="hideCheckmark()"
+        [hideMultipleSelectionIndicator]="hideCheckmark()"
         [attr.aria-labelledby]="label() ? labelId : null"
         [attr.aria-label]="label() ? null : ariaLabel() || null"
         (change)="valueChange.emit($event.value)"
@@ -116,6 +120,10 @@ let nextId = 0;
 })
 export class RhombusSegmentedComponent<T = string> {
   protected readonly labelId = `rhombus-segmented-${nextId++}`;
+  private readonly profile = inject(RhombusProfileService).profile;
+
+  /** Classic hides Material's selection checkmark; m3 shows it (follows runtime switches). */
+  protected readonly hideCheckmark = computed(() => this.profile() !== 'm3');
 
   /** Segments to render: `{ value, label, disabled?, icon?, ariaLabel? }`. Defaults to `[]`. */
   readonly options = input<SegmentOption<T>[]>([]);

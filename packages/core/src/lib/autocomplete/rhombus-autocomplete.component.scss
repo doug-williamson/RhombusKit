@@ -11,13 +11,17 @@
   display: block;
 }
 
-// Option-level tokens inherit, so setting them on the overlay container would
-// reach every <mat-option> in the autocomplete (and select) panels. NOTE: CDK 21
-// opens the panel as a popover beside the input, outside .cdk-overlay-container,
-// so this block does not reach the options today; they take Material's defaults
-// through the bridge. Hover and focus state layers are deliberately left to
-// Material in any case: the content colour at the state-layer opacity.
-.cdk-overlay-container {
+// Options are left to Material's option tokens through the material-preset
+// bridge, as in rhombus-select: label --mat-sys-on-surface, selected pair
+// secondary-container (classic: --surface-1 / --text-primary; m3: the M3 pair),
+// and the content colour at the state-layer opacity for hover and focus.
+
+// Classic parity: a panel that renders INSIDE .cdk-overlay-container keeps the
+// option colours it has always had there (a --text-accent selected label). CDK
+// 21 opens the panel as a popover after its trigger, so that is a select or
+// autocomplete in a dialog or sheet, or any panel in an app that sets
+// usePopover: false. m3 leaves every panel to the bridge's M3 pair.
+:root:not([data-profile='m3']) .cdk-overlay-container {
   --mat-option-label-text-color:                var(--text-primary);
   --mat-option-selected-state-label-text-color: var(--text-accent);
   --mat-option-selected-state-layer-color:      var(--surface-1);
@@ -68,8 +72,11 @@
 // screen readers, since disabled panel options aren't reliably read.
 .rhombus-autocomplete__live {
   position: absolute;
+  // verify-styles-disable-next-line visually-hidden pattern (1px clip box)
   width: 1px;
+  // verify-styles-disable-next-line visually-hidden pattern (1px clip box)
   height: 1px;
+  // verify-styles-disable-next-line visually-hidden pattern (1px clip box)
   margin: -1px;
   padding: 0;
   border: 0;

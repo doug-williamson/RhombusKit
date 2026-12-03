@@ -23,9 +23,9 @@
 
   // Size variants nudge the wrapper font scale; the label, hint, and error
   // subscript inherit proportionally.
-  &--sm { font-size: 0.75rem;  }
-  &--md { font-size: 0.875rem; }
-  &--lg { font-size: 1rem;     }
+  &--sm { font-size: var(--type-body-small-size);  }
+  &--md { font-size: var(--type-body-medium-size); }
+  &--lg { font-size: var(--type-body-large-size);  }
 
   &--outline {
     --mat-form-field-outlined-label-text-color:             var(--text-secondary);

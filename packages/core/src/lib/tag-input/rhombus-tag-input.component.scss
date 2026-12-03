@@ -5,6 +5,8 @@
 // nudges specific to the editor; every value flows through the
 // @rhombuskit/tokens CONTRACT — no hard-coded colour literals.
 
+@use '../../../scss/space';
+
 .rhombus-tag-input {
   // The per-tag remove control: a centred, comfortable hit target. Its colour is
   // inherited from the chip label (set by the rhombusChip bridge), so themed
@@ -17,9 +19,9 @@
   }
 
   .rhombus-tag-input__remove mat-icon {
-    width: 1rem;
-    height: 1rem;
-    font-size: 1rem;
+    width: space.space(4);
+    height: space.space(4);
+    font-size: space.space(4);
     line-height: 1;
   }
 }

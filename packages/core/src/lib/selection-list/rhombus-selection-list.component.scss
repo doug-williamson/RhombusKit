@@ -1,4 +1,6 @@
 @use '@angular/material' as mat;
+@use '../../../scss/type';
+@use '../../../scss/space';
 
 // Selection list — renders in the component host (not an overlay). Material list
 // tokens are rebound with mat.list-overrides() under the component's own classes;
@@ -11,11 +13,9 @@
 .rhombus-selection-list__label {
   color: var(--text-secondary);
   font-family: var(--font-sans);
-  font-size: 0.8125rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-  margin: 0 0 0.25rem 0.75rem;
+  @include type.type-slot(selection-list-label);
+  text-transform: var(--rhombus-selection-list-label-transform, uppercase);
+  margin: 0 0 space.space(1) space.space(3);
 }
 
 // Rows take Material's list defaults through the material-preset bridge

@@ -14,9 +14,9 @@ import { Params, RouterLink } from '@angular/router';
 /**
  * Visual variant — picks the colour role applied to the button. Every variant
  * binds its fill through `--mat-sys-primary` and its outlined/text label
- * through Material's `--mat-button-outlined-label-text-color` /
- * `--mat-button-text-label-text-color`, so all twelve variant × appearance
- * pairings render an AA label (≥ 4.5:1 on `--surface-0`) in both themes.
+ * through Material's per-appearance label tokens, so all twenty variant ×
+ * appearance pairings render an AA label (≥ 4.5:1 on `--surface-0`) in both
+ * themes.
  */
 export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'danger';
 
@@ -24,11 +24,12 @@ export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'danger';
 export type ButtonSize = 'sm' | 'md' | 'lg';
 
 /**
- * Material 21 button appearance. `tonal` and `elevated` are accepted by
- * MatButton but intentionally not part of RhombusKit's public API in
- * Phase 2 — we ship a curated subset.
+ * Material 21 button appearance, passed straight to `matButton`. `tonal` is a
+ * quiet container fill (Material's secondary-container role; the variant picks
+ * the pair) and `elevated` is a raised surface with Material's elevation
+ * shadow. Every variant × appearance pairing renders an AA label.
  */
-export type ButtonAppearance = 'filled' | 'outlined' | 'text';
+export type ButtonAppearance = 'filled' | 'outlined' | 'text' | 'tonal' | 'elevated';
 
 @Component({
   selector: 'rhombus-button',
@@ -100,7 +101,7 @@ export class RhombusButtonComponent {
   readonly variant = input<ButtonVariant>('primary');
   /** Padding scale: `sm` | `md` (default) | `lg`. */
   readonly size = input<ButtonSize>('md');
-  /** MatButton appearance: `filled` (default) | `outlined` | `text`. */
+  /** MatButton appearance: `filled` (default) | `outlined` | `text` | `tonal` | `elevated`. */
   readonly appearance = input<ButtonAppearance>('filled');
   /** Disables the button when `true`. Defaults to `false`. */
   readonly disabled = input<boolean>(false);

@@ -45,6 +45,8 @@ jobs:
       # classic value as the fallback (so a skewed tokens install renders classic).
       - name: Verify slot references
         run: node --test tools/slot-refs.test.mjs
+      - name: Unit-test the SCSS type / space helpers (bad roles and steps fail the build)
+        run: node --test tools/scss-helpers.test.mjs
 
   typecheck:
     # nx test/build do NOT type-check spec files (isolatedModules + the lib

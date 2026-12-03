@@ -114,6 +114,18 @@ describe('rhombus-button', () => {
     expect(cls).not.toContain('rhombus-button--filled');
   });
 
+  it.each<[ButtonAppearance, string]>([
+    ['tonal', 'mat-tonal-button'],
+    ['elevated', 'mat-mdc-raised-button'],
+  ])('passes the %s appearance through to matButton', (appearance, materialClass) => {
+    const { fixture, host, el } = setup();
+    host.appearance = appearance;
+    fixture.detectChanges();
+    const cls = button(el).classList;
+    expect(cls).toContain(`rhombus-button--${appearance}`);
+    expect(cls).toContain(materialClass);
+  });
+
   it('disables the native button when disabled is set', () => {
     const { fixture, host, el } = setup();
     fixture.detectChanges();
@@ -388,6 +400,25 @@ describe('rhombus-button', () => {
         const block = variantBlock(variant);
         const missing = LABEL_TOKENS.filter((t) => !block.includes(`${t}:`));
         expect(missing).toEqual([]);
+      }
+    );
+
+    // Elevated paints its label from --mat-sys-primary too, and tonal's container
+    // pair would otherwise follow the bridge's classic sys slots (danger's
+    // error / error-bg pair is 4.41:1), so every variant binds both.
+    it.each<ButtonVariant>(['primary', 'secondary', 'ghost', 'danger'])(
+      'binds the elevated label token for the %s variant',
+      (variant) => {
+        expect(variantBlock(variant)).toContain('protected-label-text-color:');
+      }
+    );
+
+    it.each<ButtonVariant>(['primary', 'secondary', 'ghost', 'danger'])(
+      'binds the tonal container and label tokens for the %s variant',
+      (variant) => {
+        const block = variantBlock(variant);
+        expect(block).toContain('tonal-container-color:');
+        expect(block).toContain('tonal-label-text-color:');
       }
     );
 

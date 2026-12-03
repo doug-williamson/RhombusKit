@@ -6,6 +6,8 @@
 // the owned host via --mat-icon-button-* component tokens (no !important, no
 // --mat-sys-* consumed as a value). No .hljs-* syntax-token rules ship in 1.0.
 
+@use '../../../scss/space';
+
 .rhombus-code-block {
   border: var(--border-width) solid var(--border);
   border-radius: var(--radius-lg);
@@ -15,14 +17,14 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0.25rem 0.5rem 0.25rem 1rem;
+    padding: space.space(1) space.space(2) space.space(1) space.space(4);
     background: var(--surface-1);
     border-bottom: var(--border-width) solid var(--border);
   }
 
   &__lang {
     font-family: var(--font-sans);
-    font-size: 0.75rem;
+    font-size: var(--type-label-medium-size);
     font-weight: 500;
     text-transform: uppercase;
     letter-spacing: 0.05em;
@@ -31,7 +33,9 @@
 
   &__copy-btn {
     --mat-icon-button-icon-color: var(--text-secondary);
+    // verify-styles-disable-next-line 28px compact copy button (no icon-button size token)
     --mat-icon-button-state-layer-size: 28px;
+    // verify-styles-disable-next-line 18px glyph (its optical size; no icon-size token)
     --mat-icon-button-icon-size: 18px;
 
     &:hover {
@@ -41,12 +45,12 @@
 
   &__pre {
     margin: 0;
-    padding: 1rem 1.25rem;
+    padding: space.space(4) space.space(5);
     background: var(--surface-0);
     overflow-x: auto;
     tab-size: 2;
     font-family: var(--font-mono);
-    font-size: 0.875rem;
+    font-size: var(--type-body-medium-size);
     line-height: 1.7;
 
     code {

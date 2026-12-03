@@ -29,6 +29,8 @@ const STORAGE_KEY = 'rhombuskit:theme-preference';
 const THEMES = [
   { name: 'light', preference: 'rhombus-light' },
   { name: 'dark', preference: 'rhombus-dark' },
+  // A pack with no M3 roles: tonal reads the base-tier container fallbacks.
+  { name: 'community light', preference: 'community-teal-light' },
 ] as const;
 
 /** WCAG 2.1 AA for normal text. */
@@ -49,6 +51,16 @@ function sample(page: Page, selector: string): Promise<Sample[]> {
   return page.evaluate((sel) => {
     const isTransparent = (bg: string): boolean =>
       bg === 'transparent' || /^rgba\(\s*\d+,\s*\d+,\s*\d+,\s*0\s*\)$/.test(bg);
+    // A pack with no M3 roles mixes its containers (`color-mix(in oklab, …)`), which
+    // compute to `oklab(…)`: paint one pixel to read any colour back as sRGB bytes.
+    const ctx = document.createElement('canvas').getContext('2d')!;
+    const toRgb = (c: string): string => {
+      ctx.clearRect(0, 0, 1, 1);
+      ctx.fillStyle = c;
+      ctx.fillRect(0, 0, 1, 1);
+      const [r, g, b, a] = ctx.getImageData(0, 0, 1, 1).data;
+      return a === 255 ? `rgb(${r}, ${g}, ${b})` : `rgba(${r}, ${g}, ${b}, ${a / 255})`;
+    };
     return Array.from(document.querySelectorAll<HTMLElement>(sel)).map((el) => {
       const button = el.matches('.mdc-button')
         ? el
@@ -62,8 +74,8 @@ function sample(page: Page, selector: string): Promise<Sample[]> {
       }
       return {
         cell: el.getAttribute('data-cell') ?? sel,
-        color: getComputedStyle(button).color,
-        background,
+        color: toRgb(getComputedStyle(button).color),
+        background: toRgb(background),
       };
     });
   }, selector);
@@ -105,8 +117,8 @@ for (const theme of THEMES) {
       await page.locator('[data-cell]').first().waitFor({ state: 'visible' });
 
       const samples = await sample(page, '[data-cell]');
-      // 4 variants × 3 appearances; the disabled row carries no data-cell.
-      expect(samples.map((s) => s.cell).sort()).toHaveLength(12);
+      // 4 variants × 5 appearances; the disabled row carries no data-cell.
+      expect(samples.map((s) => s.cell).sort()).toHaveLength(20);
 
       const failed = failures(samples);
       expect(

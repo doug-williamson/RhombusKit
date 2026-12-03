@@ -1,3 +1,5 @@
+@use '../../../scss/space';
+
 .rhombus-palette-picker {
   &__trigger {
     --mat-icon-button-icon-color: var(--text-secondary);
@@ -36,7 +38,7 @@ button.rhombus-palette-picker__trigger {
 // The menu panel renders in the CDK overlay, outside this component's DOM, so
 // its tokens are scoped through the overlay container rather than the host.
 .cdk-overlay-container .rhombus-palette-picker__panel {
-  --mat-menu-container-color: var(--surface-0);
+  --mat-menu-container-color: var(--rhombus-menu-container-color, var(--surface-0));
   --mat-menu-item-label-text-color: var(--text-primary);
   --mat-menu-item-icon-color: var(--text-secondary);
 
@@ -45,7 +47,7 @@ button.rhombus-palette-picker__trigger {
   // .mat-icon spacing — verified against Material 21.2.12.
   rhombus-icon {
     flex-shrink: 0;
-    margin-inline-end: var(--mat-menu-item-spacing, 12px);
+    margin-inline-end: var(--mat-menu-item-spacing, #{space.space(3)});
   }
 
   // Default items render inline SVG (fill: currentColor) — colour it like a

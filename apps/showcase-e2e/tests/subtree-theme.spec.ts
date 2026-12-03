@@ -49,5 +49,61 @@ test.describe('scoped [data-theme] subtree', () => {
     // Guard against a vacuous pass: the two themes' borders must differ.
     expect(subtreeBorder).not.toBe(pageBorder);
     expect(await color()).toBe(subtreeBorder);
+    // The slot itself, resolved in the subtree: a base default declared only at
+    // <html> would hand the subtree the page theme's border.
+    expect(await resolveIn(example, 'color', 'var(--rhombus-divider-color)')).toBe(subtreeBorder);
+  });
+
+  test('bottom nav takes the subtree theme, not the page theme', async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem('rhombuskit:theme-preference', 'rhombus-light'));
+    await page.goto('/components/bottom-nav?tab=examples', { waitUntil: 'networkidle' });
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'rhombus-light');
+
+    const example = page
+      .locator('section.showcase-section', { has: page.locator('.rhombus-bottom-nav[data-indicator="pill"]') })
+      .first();
+    const nav = example.locator('.rhombus-bottom-nav');
+    const pill = nav.locator('.rhombus-bottom-nav__item--active .rhombus-bottom-nav__icon');
+    const colours = async () => [
+      await nav.evaluate((el) => getComputedStyle(el).backgroundColor),
+      await pill.evaluate((el) => getComputedStyle(el).backgroundColor),
+    ];
+    const expected = async () => [
+      await resolveIn(example, 'background-color', 'var(--surface-1)'),
+      await resolveIn(example, 'background-color', 'var(--nav-active-bg)'),
+    ];
+
+    const pageColours = await expected();
+    expect(await colours()).toEqual(pageColours);
+
+    await example.evaluate((el) => el.setAttribute('data-theme', 'rhombus-dark'));
+    const subtreeColours = await expected();
+    expect(subtreeColours).not.toEqual(pageColours);
+    expect(await colours()).toEqual(subtreeColours);
+  });
+
+  test('an error alert takes the subtree theme, not the page theme', async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem('rhombuskit:theme-preference', 'rhombus-light'));
+    await page.goto('/components/alert?tab=examples', { waitUntil: 'networkidle' });
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'rhombus-light');
+
+    const example = page.locator('section.showcase-section', { has: page.locator('.rhombus-alert--error') }).first();
+    const alert = example.locator('.rhombus-alert--error').first();
+    const colours = async () => [
+      await alert.evaluate((el) => getComputedStyle(el).backgroundColor),
+      await alert.evaluate((el) => getComputedStyle(el).color),
+    ];
+    const expected = async () => [
+      await resolveIn(example, 'background-color', 'var(--toast-error-bg)'),
+      await resolveIn(example, 'color', 'var(--toast-error-text)'),
+    ];
+
+    const pageColours = await expected();
+    expect(await colours()).toEqual(pageColours);
+
+    await example.evaluate((el) => el.setAttribute('data-theme', 'rhombus-dark'));
+    const subtreeColours = await expected();
+    expect(subtreeColours).not.toEqual(pageColours);
+    expect(await colours()).toEqual(subtreeColours);
   });
 });

@@ -3,23 +3,30 @@
 // no hard-coded colour literals, no .mat-* selectors. Orientation / inset /
 // accent / labelled are keyed off the host data-* attributes (the tag pattern).
 // Logical properties (block/inline) keep inset + vertical correct under RTL.
+//
+// The rule reads the base-tier --rhombus-divider-color slot (classic --border,
+// m3 outline-variant), so a consumer's override and the profile both reach it;
+// [data-accent] swaps in --border-accent through a private property.
+
+@use '../../../scss/type';
+@use '../../../scss/space';
 
 .rhombus-divider {
-  --rhombus-divider-color: var(--border);
+  --_divider-line: var(--rhombus-divider-color, var(--border));
   display: block;
 
   &[data-accent] {
-    --rhombus-divider-color: var(--border-accent);
+    --_divider-line: var(--border-accent);
   }
 
   // --- Plain horizontal rule (default) ---
   &[data-orientation='horizontal']:not([data-labelled]) {
     block-size: 0;
-    border-block-start: var(--border-width) solid var(--rhombus-divider-color);
+    border-block-start: var(--border-width) solid var(--_divider-line);
   }
 
   &[data-orientation='horizontal'][data-inset] {
-    margin-inline: 1rem;
+    margin-inline: space.space(4);
   }
 
   // --- Vertical rule (takes its length from a flex/grid parent) ---
@@ -28,18 +35,18 @@
     align-self: stretch;
     inline-size: 0;
     min-block-size: 1em;
-    border-inline-start: var(--border-width) solid var(--rhombus-divider-color);
+    border-inline-start: var(--border-width) solid var(--_divider-line);
   }
 
   &[data-orientation='vertical'][data-inset] {
-    margin-block: 0.5rem;
+    margin-block: space.space(2);
   }
 
   // --- Labelled text divider (rule — label — rule; horizontal only) ---
   &[data-labelled] {
     display: flex;
     align-items: center;
-    gap: 0.75rem;
+    gap: space.space(3);
     border: 0;
   }
 }
@@ -47,15 +54,13 @@
 .rhombus-divider__line {
   flex: 1 1 0;
   block-size: 0;
-  border-block-start: var(--border-width) solid var(--rhombus-divider-color);
+  border-block-start: var(--border-width) solid var(--_divider-line);
 }
 
 .rhombus-divider__label {
   flex: 0 0 auto;
   color: var(--text-secondary);
   font-family: var(--font-sans);
-  font-size: 0.8125rem;
-  font-weight: 500;
-  line-height: 1;
+  @include type.type-slot(divider-label);
   white-space: nowrap;
 }

@@ -120,16 +120,16 @@ import { ExampleComponent } from '../../shared/example.component';
         <section class="showcase-section">
           <h2>Theming</h2>
           <p>
-            The dropdown panel renders in a CDK overlay appended to
-            <code>&lt;body&gt;</code>, so option-panel overrides must target the
-            <code>.cdk-overlay-container</code> scope, not the host. The component's
-            stylesheet routes everything through these contract tokens:
+            The dropdown panel renders outside the component host (a popover
+            beside the trigger), so the component styles it through its panel
+            class, <code>.rhombus-select-panel</code>. Options take Material's
+            option tokens through the material-preset bridge. In the classic
+            profile they resolve to these contract tokens:
           </p>
           <ul>
             <li><code>--text-primary</code> — option label colour.</li>
-            <li><code>--text-accent</code> — selected-option label colour.</li>
+            <li><code>--text-primary</code> on <code>--surface-1</code> — selected option (Material's secondary-container pair).</li>
             <li><code>--surface-0</code> — dropdown panel background.</li>
-            <li><code>--surface-1</code> — selected state layer.</li>
             <li><code>--text-primary</code> at the state-layer opacity — hover / focus state layers (Material's own).</li>
           </ul>
         </section>

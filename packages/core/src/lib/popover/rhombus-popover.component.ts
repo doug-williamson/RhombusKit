@@ -62,7 +62,10 @@ export interface RhombusPopoverTriggerHandle {
   `,
 })
 export class RhombusPopoverComponent {
-  /** Preferred placement; flips to the opposite side when there is no room. */
+  /**
+   * Preferred placement. When it doesn't fit, the panel flips to the opposite
+   * side, then tries the other alignment, then is pushed back inside the viewport.
+   */
   readonly position = input<RhombusPopoverPosition>('below-start');
   /** Gap (px) between the trigger and the panel. */
   readonly offset = input<number>(8);
@@ -101,17 +104,22 @@ export class RhombusPopoverComponent {
       'above-start': { originX: 'start', originY: 'top', overlayX: 'start', overlayY: 'bottom', offsetY: -o },
       'above-end': { originX: 'end', originY: 'top', overlayX: 'end', overlayY: 'bottom', offsetY: -o },
     };
-    const fallback: Record<Exclude<RhombusPopoverPosition, 'auto'>, ConnectedPosition> = {
-      'below-start': map['above-start'],
-      'below-end': map['above-end'],
-      'above-start': map['below-start'],
-      'above-end': map['below-end'],
-    };
     const pos = this.position();
     if (pos === 'auto') {
       return [map['below-start'], map['below-end'], map['above-start'], map['above-end']];
     }
-    return [map[pos], fallback[pos]];
+    // Preferred, then its vertical flip (same alignment), then the other
+    // alignment on each side, so a trigger near a side edge still finds a fit.
+    const [side, align] = pos.split('-');
+    const otherSide = side === 'below' ? 'above' : 'below';
+    const otherAlign = align === 'start' ? 'end' : 'start';
+    const order = [
+      pos,
+      `${otherSide}-${align}`,
+      `${side}-${otherAlign}`,
+      `${otherSide}-${otherAlign}`,
+    ] as Exclude<RhombusPopoverPosition, 'auto'>[];
+    return order.map((p) => map[p]);
   }
 
   /** Close the popover from projected content (e.g. after a selection). */

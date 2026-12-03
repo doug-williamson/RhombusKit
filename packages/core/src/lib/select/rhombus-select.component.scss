@@ -8,22 +8,22 @@
 //
 // Reference: angular/components#30779.
 //
-// Two scopes are needed because Material registers its component design
-// tokens with different inheritance:
-//   * Option-level tokens (--mat-option-*) inherit, so the container scope
-//     reaches every <mat-option>.
-//   * The panel background token is registered non-inheriting, so setting
-//     it on the container does NOT cascade to the panel. It must sit on
-//     the panel element itself — reached here via the panelClass that
-//     rhombus-select sets on <mat-select> ("rhombus-select-panel").
-
+// The panel background token is registered non-inheriting, so it must sit on
+// the panel element itself — reached here via the panelClass that
+// rhombus-select sets on <mat-select> ("rhombus-select-panel").
 //
-// NOTE: CDK 21 opens this panel as a popover beside the trigger, outside
-// .cdk-overlay-container, so the container block below does not reach the
-// options today; they take Material's defaults through the bridge. Hover and
-// focus state layers are deliberately left to Material in any case: the
-// content colour (--mat-sys-on-surface) at the state-layer opacity.
-.cdk-overlay-container {
+// Options are left to Material's option tokens through the material-preset
+// bridge: label --mat-sys-on-surface, selected pair --mat-sys-secondary-container
+// / on-secondary-container (classic: --surface-1 / --text-primary; m3: the M3
+// secondary-container pair), and the content colour at the state-layer opacity
+// for hover and focus.
+
+// Classic parity: a panel that renders INSIDE .cdk-overlay-container keeps the
+// option colours it has always had there (a --text-accent selected label). CDK
+// 21 opens the panel as a popover after its trigger, so that is a select or
+// autocomplete in a dialog or sheet, or any panel in an app that sets
+// usePopover: false. m3 leaves every panel to the bridge's M3 pair.
+:root:not([data-profile='m3']) .cdk-overlay-container {
   --mat-option-label-text-color:                var(--text-primary);
   --mat-option-selected-state-label-text-color: var(--text-accent);
   --mat-option-selected-state-layer-color:      var(--surface-1);

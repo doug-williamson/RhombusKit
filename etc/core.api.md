@@ -32,7 +32,7 @@
   link?: string | unknown[]
 
 ### ButtonAppearance (type)
-  type ButtonAppearance = 'filled' | 'outlined' | 'text'
+  type ButtonAppearance = 'filled' | 'outlined' | 'text' | 'tonal' | 'elevated'
 
 ### ButtonSize (type)
   type ButtonSize = 'sm' | 'md' | 'lg'
@@ -225,6 +225,7 @@
   readonly items: _angular_core.InputSignal<RhombusBottomNavItem[]>
 
 ### RhombusBottomNavItem (interface)
+  activeIcon?: string
   badge?: number | "dot"
   disabled?: boolean
   icon: string

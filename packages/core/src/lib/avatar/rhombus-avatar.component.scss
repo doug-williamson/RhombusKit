@@ -3,19 +3,20 @@
 // --rhombus-avatar-font custom properties the component sets from its `size`
 // input (preset or px). The .rhombus-avatar--sm/md/lg/xl classes remain as
 // markers (so consumers overriding them keep working) — the vars do the sizing.
+// The component always binds both vars, so they need no fallback.
 .rhombus-avatar {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
   overflow: hidden;
-  width: var(--rhombus-avatar-size, 2.5rem);
-  height: var(--rhombus-avatar-size, 2.5rem);
+  width: var(--rhombus-avatar-size);
+  height: var(--rhombus-avatar-size);
   border-radius: var(--radius-full);
   background-color: var(--surface-2);
   color: var(--text-secondary);
   font-family: var(--font-sans);
-  font-size: var(--rhombus-avatar-font, 0.875rem);
+  font-size: var(--rhombus-avatar-font);
   font-weight: 600;
   line-height: 1;
   user-select: none;

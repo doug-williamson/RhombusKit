@@ -3,9 +3,11 @@
 // CONTRACT; no Material system vars, no piercing combinators. A single DOM
 // structure serves both orientations — CSS switches the axis.
 
+@use '../../../scss/space';
+
 .rhombus-stepper {
   display: flex;
-  gap: 1.5rem;
+  gap: space.space(6);
   font-family: var(--font-sans);
   color: var(--text-primary);
 }
@@ -23,7 +25,7 @@
 
 .rhombus-stepper__header {
   display: flex;
-  gap: 0.5rem;
+  gap: space.space(2);
 }
 
 .rhombus-stepper--horizontal .rhombus-stepper__header {
@@ -35,6 +37,7 @@
   flex-direction: column;
   align-items: stretch;
   flex: none;
+  // verify-styles-disable-next-line layout measure (min tablist width), not spacing
   min-width: 12rem;
 }
 
@@ -42,9 +45,10 @@
 .rhombus-stepper__tab {
   display: flex;
   align-items: center;
+  // verify-styles-disable-next-line off-grid 10px icon<->label gap
   gap: 0.625rem;
   flex: 1;
-  padding: 0.5rem 0.75rem;
+  padding: space.space(2) space.space(3);
   border: 0;
   border-radius: var(--radius-md);
   background: none;
@@ -61,7 +65,7 @@
 
   &:focus-visible {
     outline: var(--border-width-strong) solid var(--focus-border);
-    outline-offset: 2px;
+    outline-offset: var(--border-width-strong);
   }
 
   &--selected {
@@ -90,11 +94,14 @@
   align-items: center;
   justify-content: center;
   flex: none;
+  // verify-styles-disable-next-line 28px step bubble (a size, not spacing)
   width: 1.75rem;
+  // verify-styles-disable-next-line 28px step bubble (a size, not spacing)
   height: 1.75rem;
   border-radius: var(--radius-full);
   background: var(--surface-2);
   color: var(--text-secondary);
+  // verify-styles-disable-next-line off-type-ramp 13px step number (between label-medium 12px and label-large 14px)
   font-size: 0.8125rem;
   font-weight: 600;
   line-height: 1;
@@ -102,8 +109,11 @@
     color var(--motion-duration-fast) var(--motion-ease-standard);
 
   rhombus-icon {
+    // verify-styles-disable-next-line 18px glyph (its optical size; no icon-size token)
     font-size: 1.125rem;
+    // verify-styles-disable-next-line 18px glyph (its optical size; no icon-size token)
     width: 1.125rem;
+    // verify-styles-disable-next-line 18px glyph (its optical size; no icon-size token)
     height: 1.125rem;
   }
 }
@@ -130,6 +140,7 @@
 .rhombus-stepper__label {
   display: flex;
   flex-direction: column;
+  // verify-styles-disable-next-line off-grid 1px label-line gap (not a hairline)
   gap: 0.0625rem;
   min-width: 0;
 }
@@ -139,12 +150,12 @@
 }
 
 .rhombus-stepper__optional {
-  font-size: 0.75rem;
+  font-size: var(--type-body-small-size);
   color: var(--text-secondary);
 }
 
 .rhombus-stepper__error {
-  font-size: 0.75rem;
+  font-size: var(--type-body-small-size);
   color: var(--error);
 }
 
@@ -187,17 +198,20 @@
   content: '';
   flex: 1;
   height: var(--border-width);
-  min-width: 1rem;
-  margin-inline-start: 0.25rem;
+  min-width: space.space(4);
+  margin-inline-start: space.space(1);
   background: var(--border);
 }
 
 // Visually-hidden phrase that names the step state for assistive tech.
 .rhombus-stepper__sr {
   position: absolute;
+  // verify-styles-disable-next-line visually-hidden pattern (1px clip box)
   width: 1px;
+  // verify-styles-disable-next-line visually-hidden pattern (1px clip box)
   height: 1px;
   padding: 0;
+  // verify-styles-disable-next-line visually-hidden pattern (1px clip box)
   margin: -1px;
   overflow: hidden;
   clip: rect(0, 0, 0, 0);
@@ -220,14 +234,18 @@
 // Specificity: base rules are (0,1,0); `[data-density] .class` is (0,2,0).
 [data-density='compact'] {
   .rhombus-stepper {
+    // verify-styles-disable-next-line density plumbing (unfrozen by design)
     gap: 1.25rem; // default 1.5rem — the tablist/panel gutter
   }
   // header/tablist gap deliberately NOT set — 0.5rem is the outward-ring floor.
   .rhombus-stepper__tab {
+    // verify-styles-disable-next-line density plumbing (unfrozen by design)
     padding: 0.375rem 0.625rem; // default 0.5rem 0.75rem
   }
   .rhombus-stepper__indicator {
+    // verify-styles-disable-next-line density plumbing (unfrozen by design)
     width: 1.5rem; // default 1.75rem
+    // verify-styles-disable-next-line density plumbing (unfrozen by design)
     height: 1.5rem;
   }
   // The state glyph (edit/done/error) must shrink with the bubble or it looks
@@ -239,29 +257,40 @@
   // design doc's proposed rem->em is corrected to this per-level box.) Default is
   // left untouched, so default rendering is unchanged.
   .rhombus-stepper__indicator rhombus-icon {
+    // verify-styles-disable-next-line density plumbing (unfrozen by design)
     font-size: 1rem; // default 1.125rem (18px), tracks the 28 -> 24 bubble
+    // verify-styles-disable-next-line density plumbing (unfrozen by design)
     width: 1rem;
+    // verify-styles-disable-next-line density plumbing (unfrozen by design)
     height: 1rem;
   }
 }
 
 [data-density='comfortable'] {
   .rhombus-stepper {
+    // verify-styles-disable-next-line density plumbing (unfrozen by design)
     gap: 2rem;
   }
   .rhombus-stepper__header {
+    // verify-styles-disable-next-line density plumbing (unfrozen by design)
     gap: 0.75rem; // default 0.5rem — grows, safely above the 8px ring floor
   }
   .rhombus-stepper__tab {
+    // verify-styles-disable-next-line density plumbing (unfrozen by design)
     padding: 0.75rem 1rem;
   }
   .rhombus-stepper__indicator {
+    // verify-styles-disable-next-line density plumbing (unfrozen by design)
     width: 2rem;
+    // verify-styles-disable-next-line density plumbing (unfrozen by design)
     height: 2rem;
   }
   .rhombus-stepper__indicator rhombus-icon {
+    // verify-styles-disable-next-line density plumbing (unfrozen by design)
     font-size: 1.25rem; // 20px, tracks the 28 -> 32 bubble
+    // verify-styles-disable-next-line density plumbing (unfrozen by design)
     width: 1.25rem;
+    // verify-styles-disable-next-line density plumbing (unfrozen by design)
     height: 1.25rem;
   }
 }

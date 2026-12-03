@@ -454,7 +454,7 @@ export const API_METADATA: Record<string, ApiEntry> = {
       {
         "name": "indicator",
         "type": "BottomNavIndicator",
-        "description": "Active-indicator treatment. Defaults to `'color'`.",
+        "description": "Active-indicator treatment. Defaults to `'color'`. Under the m3 profile the\nactive item always gets the pill: M3's navigation bar has no colour-only state.",
         "enumValues": [
           "color",
           "pill"
@@ -479,6 +479,11 @@ export const API_METADATA: Record<string, ApiEntry> = {
         "name": "RhombusBottomNavItem",
         "kind": "interface",
         "members": [
+          {
+            "name": "activeIcon",
+            "type": "string",
+            "description": "Glyph shown instead of `icon` while the item is active — typically the filled\nvariant of an outlined `icon`, as Material 3 navigation does. Omit to keep `icon`."
+          },
           {
             "name": "badge",
             "type": "number | \"dot\"",
@@ -591,11 +596,13 @@ export const API_METADATA: Record<string, ApiEntry> = {
       {
         "name": "appearance",
         "type": "ButtonAppearance",
-        "description": "MatButton appearance: `filled` (default) | `outlined` | `text`.",
+        "description": "MatButton appearance: `filled` (default) | `outlined` | `text` | `tonal` | `elevated`.",
         "enumValues": [
           "filled",
           "outlined",
-          "text"
+          "text",
+          "tonal",
+          "elevated"
         ]
       },
       {
@@ -2280,7 +2287,7 @@ export const API_METADATA: Record<string, ApiEntry> = {
       {
         "name": "position",
         "type": "RhombusPopoverPosition",
-        "description": "Preferred placement; flips to the opposite side when there is no room.",
+        "description": "Preferred placement. When it doesn't fit, the panel flips to the opposite\nside, then tries the other alignment, then is pushed back inside the viewport.",
         "enumValues": [
           "below-start",
           "below-end",
@@ -2369,7 +2376,7 @@ export const API_METADATA: Record<string, ApiEntry> = {
     "name": "RhombusProfileService",
     "kind": "class",
     "selector": null,
-    "description": "Publishes the app-wide profile on `<html>`: `data-profile=\"m3\"` for `'m3'`,\nno attribute for `'classic'`.\n\nConstructed **eagerly** by `provideRhombusProfile()`'s environment\ninitializer, for the same reason as `RhombusDensityService`: a root service\nnobody injects is never built. Components that vary by profile inject it and\nread `profile()`, which also carries runtime switches.\n\nWrites through the injected document on the server too, so prerendered HTML\ncarries the bootstrap profile and hydration's identical write is a no-op.",
+    "description": "Publishes the app-wide profile on `<html>`: `data-profile=\"m3\"` for `'m3'`,\nno attribute for `'classic'`.\n\nConstructed **eagerly** by `provideRhombusProfile()`'s environment\ninitializer, for the same reason as `RhombusDensityService`: a root service\nnobody injects is never built. Components that vary by profile inject it and\nread `profile()`, which also carries runtime switches.\n\nWithout the provider those components build it instead. It then adopts the\npage's own `data-profile` (set by hand or by a pre-paint script) and writes\nnothing until `profile` is set to a different value.\n\nWrites through the injected document on the server too, so prerendered HTML\ncarries the bootstrap profile and hydration's identical write is a no-op.",
     "inputs": [],
     "outputs": [],
     "methods": []
@@ -2671,7 +2678,7 @@ export const API_METADATA: Record<string, ApiEntry> = {
     "name": "RhombusSegmentedComponent",
     "kind": "class",
     "selector": null,
-    "description": "`<rhombus-segmented>` — a connected group of mutually-exclusive toggle buttons\nfor switching a view, unit, or mode inline (List / Grid / Board, °C / °F).\nWraps `<mat-button-toggle-group>`, driven by an `options` array like Select and\nRadio Group, with the same `[control]` / `[(value)]` control model. Opt into\n`multiple` for a small toggle-button toolbar. No ControlValueAccessor.\n\nThe active segment uses the `--nav-active-*` contract pair, so it re-skins with\nthe theme. Unlike a Radio Group it is a compact inline switcher; unlike a Chip\ngroup it is not a set of removable filters.\n\n```html\n<rhombus-segmented [options]=\"views\" [(value)]=\"view\" ariaLabel=\"Layout\" />\n```",
+    "description": "`<rhombus-segmented>` — a connected group of mutually-exclusive toggle buttons\nfor switching a view, unit, or mode inline (List / Grid / Board, °C / °F).\nWraps `<mat-button-toggle-group>`, driven by an `options` array like Select and\nRadio Group, with the same `[control]` / `[(value)]` control model. Opt into\n`multiple` for a small toggle-button toolbar. No ControlValueAccessor.\n\nThe active segment uses the `--nav-active-*` contract pair, so it re-skins with\nthe theme. Under the m3 profile (`provideRhombusProfile('m3')`) it takes the\nsecondary-container pair, a full pill shape and Material's selection checkmark.\nUnlike a Radio Group it is a compact inline switcher; unlike a Chip group it\nis not a set of removable filters.\n\n```html\n<rhombus-segmented [options]=\"views\" [(value)]=\"view\" ariaLabel=\"Layout\" />\n```",
     "inputs": [
       {
         "name": "options",
@@ -3058,7 +3065,7 @@ export const API_METADATA: Record<string, ApiEntry> = {
       {
         "name": "dismissible",
         "type": "boolean",
-        "description": "Show the header close (×) button. Accepts a bare attribute. Defaults to `true`."
+        "description": "Show the header close icon button. Accepts a bare attribute. Defaults to `true`."
       }
     ],
     "outputs": [],

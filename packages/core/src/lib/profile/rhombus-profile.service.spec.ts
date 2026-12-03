@@ -24,6 +24,29 @@ describe('RhombusProfileService', () => {
     expect(html().hasAttribute(PROFILE_ATTRIBUTE)).toBe(false);
   });
 
+  // A component that varies by profile (the segmented checkmark) injects the
+  // service, so it is built in apps that never called provideRhombusProfile().
+  // There it must adopt the page's own attribute and write nothing until set.
+  it('without a provider, adopts a hand-set m3 and leaves the attribute alone', () => {
+    html().setAttribute(PROFILE_ATTRIBUTE, 'm3');
+    const service = TestBed.inject(RhombusProfileService);
+    TestBed.flushEffects();
+    expect(service.profile()).toBe('m3');
+    expect(html().getAttribute(PROFILE_ATTRIBUTE)).toBe('m3');
+  });
+
+  it('without a provider, writes nothing until the signal is set', () => {
+    html().setAttribute(PROFILE_ATTRIBUTE, 'custom');
+    const service = TestBed.inject(RhombusProfileService);
+    TestBed.flushEffects();
+    expect(service.profile()).toBe('classic');
+    expect(html().getAttribute(PROFILE_ATTRIBUTE)).toBe('custom');
+
+    service.profile.set('m3');
+    TestBed.flushEffects();
+    expect(html().getAttribute(PROFILE_ATTRIBUTE)).toBe('m3');
+  });
+
   it('writes the attribute synchronously on construction, before any effect flush', () => {
     TestBed.configureTestingModule({
       providers: [{ provide: RHOMBUS_PROFILE, useValue: 'm3' }],
