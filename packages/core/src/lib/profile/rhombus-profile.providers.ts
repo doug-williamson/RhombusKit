@@ -25,8 +25,8 @@ import type { RhombusProfile } from './profile.types';
  *
  * Register it in `bootstrapApplication`'s providers. In a route's providers it
  * is ignored (the profile is one attribute on `<html>`) and a dev-mode warning
- * fires. To preview the profile on part of a page, set `data-profile="m3"` on
- * `<html>` yourself; the blocks are keyed to the root.
+ * fires. The profile is page-wide: its blocks are keyed to `data-profile` on
+ * `<html>`, so it cannot apply to part of a page.
  *
  * Material-backed components pick up the profile through the opt-in bridge
  * mixin (`@include rhombus.material-bridge()`), like density.

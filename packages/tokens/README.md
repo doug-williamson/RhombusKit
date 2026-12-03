@@ -140,14 +140,27 @@ of literal values:
 - `--rhombus-<component>-<slot>`: a component property that a profile restyles, such as
   `--rhombus-button-shape` or `--rhombus-dialog-headline-size`.
 
-Their defaults are the values RhombusKit has always rendered. Override one at `:root` to
-restyle that property everywhere.
+Their defaults are the values RhombusKit has always rendered. Like the roles, a slot
+resolves where the base block declares it: on `<html>` and on every `[data-theme]`
+element. Two consequences:
+
+- **Overriding a slot.** A `:root { --rhombus-button-shape: … }` override restyles the
+  page, but not inside a nested `[data-theme]` scope, and not under the m3 profile (its
+  block outranks `:root`). See [Overriding under a profile](#overriding-under-a-profile).
+- **Retinting a subtree.** A slot whose default reads a CONTRACT colour (most
+  `--rhombus-sys-*` roles, for example) takes that colour from the nearest `[data-theme]`
+  element or `<html>`. A CONTRACT override on any other element, such as
+  `.sidebar { --border: … }`, no longer reaches what reads the slot. To retint a subtree,
+  give it a `data-theme` and put the overrides on that element:
+  `<aside data-theme="rhombus-light" class="sidebar">`.
 
 ### Profiles: m3
 
 `data-profile="m3"` on `<html>` switches on the Material 3 profile. In Angular,
-`provideRhombusProfile('m3')` from `@rhombuskit/core` sets it for you. The blocks it turns
-on ship in `./css` and `./scss`, so there is nothing extra to import:
+`provideRhombusProfile('m3')` from `@rhombuskit/core` sets it for you. The slot and motion
+block ships with the base tier (also in `./css/primitives` and `./scss/primitives`, so a
+bring-your-own pack gets it); the neutral retint ships with the RhombusKit packs. There is
+nothing extra to import:
 
 - **Slots** take their M3 values: fully rounded buttons, a 4px field corner, a
   headline-small dialog title, inverse-surface tooltips, and so on.
@@ -157,8 +170,29 @@ on ship in `./css` and `./scss`, so there is nothing extra to import:
   outline roles. A third-party pack keeps its own neutrals but still gets the slots and
   motion.
 
-To restyle a slot under the profile, write the override at the same specificity:
-`:root[data-profile='m3'] { --rhombus-button-shape: var(--radius-md); }`.
+#### Overriding under a profile
+
+The profile's blocks outrank `:root` and the packs, so an override written for classic
+does not apply under m3:
+
+- **A slot or motion value.** Repeat the profile's selector, in a stylesheet loaded
+  after the tokens CSS (the selectors tie, so order decides). Include the nested-scope
+  half if you use scoped themes:
+
+  ```css
+  :root[data-profile='m3'],
+  :root[data-profile='m3'] [data-theme] {
+    --rhombus-button-shape: var(--radius-md);
+  }
+  ```
+
+- **A RhombusKit pack's neutrals.** Under m3 the retint replaces `--bg`, `--surface-*`,
+  `--border*` and `--text-primary` / `--text-secondary` on the RhombusKit packs, including
+  any you customised with `[data-theme='rhombus-light'] { … }` or `:root { … }`. Restate
+  them under the profile × theme selector, after the tokens CSS:
+  `:root[data-profile='m3'][data-theme='rhombus-light'] { --bg: …; }` (add
+  `:root[data-profile='m3'] [data-theme='rhombus-light']` for scoped themes).
+- **Third-party packs** are not retinted, so their neutrals need nothing.
 
 ## Stability
 
