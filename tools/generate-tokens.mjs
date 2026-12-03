@@ -24,6 +24,7 @@ const { CONTRACT, BASE } = await import('../packages/tokens/src/types.ts');
 const { baseDefaults } = await import('../packages/tokens/src/spec/base.ts');
 const { rhombusLight, rhombusLightBase } = await import('../packages/tokens/src/spec/themes/rhombus-light.ts');
 const { rhombusDark, rhombusDarkBase } = await import('../packages/tokens/src/spec/themes/rhombus-dark.ts');
+const { m3Profile } = await import('../packages/tokens/src/spec/profiles/m3.ts');
 
 const themes = {
   'rhombus-light': rhombusLight,
@@ -136,11 +137,37 @@ const themeBlocks = Object.entries(themes)
   .map(([packName, values]) => packBlock(packName, values))
   .join('\n\n');
 
+// Profile blocks, after the packs. `provideRhombusProfile('m3')` sets
+// data-profile="m3" on <html>. The root block also matches every [data-theme]
+// under it, because the base block re-declares each slot's classic default on
+// every [data-theme] element. The profile × theme blocks retint the neutrals of
+// the RhombusKit packs, at the root or on a scoped subtree. (0,2,0)/(0,3,0)
+// outrank the packs' (0,1,0), so stylesheet order doesn't matter. Kept out of
+// primitives.css: the theme blocks name the RhombusKit packs.
+function declBlock(selector, values) {
+  const lines = Object.entries(values)
+    .map(([k, v]) => `  ${k}: ${v};`)
+    .join('\n');
+  return `${selector} {\n${lines}\n}`;
+}
+
+const profileBlocks = [
+  declBlock(":root[data-profile='m3'], :root[data-profile='m3'] [data-theme]", m3Profile.root),
+  ...Object.entries(m3Profile.themes).map(([packName, values]) =>
+    declBlock(
+      `:root[data-profile='m3'][data-theme='${packName}'], :root[data-profile='m3'] [data-theme='${packName}']`,
+      values
+    )
+  ),
+];
+
 const themeCSS = [
   BANNER,
   primitivesCSS,
   '\n',
   themeBlocks,
+  '\n\n',
+  profileBlocks.join('\n\n'),
   '\n',
 ].join('');
 
@@ -188,6 +215,7 @@ const themeSCSS = [
   BANNER,
   '@use \'sass:map\';\n\n',
   ...Object.entries(themes).map(([packName, values]) => `${packBlock(packName, values)}\n`),
+  ...profileBlocks.map((block) => `${block}\n`),
 ].join('\n');
 
 writeFileSync(resolve(generatedDir, '_theme-rhombus.scss'), themeSCSS);
@@ -238,6 +266,17 @@ const tokensTS = [
   ...Object.entries(themeBase).map(([packName, values]) =>
     `      '${packName}': ${JSON.stringify(values, null, 6)} as Partial<Record<BaseTokenName, string>>,\n`
   ),
+  `    },\n`,
+  `  },\n`,
+  // Profiles: the blocks data-profile switches on (see profileBlocks above).
+  `  profiles: {\n`,
+  `    m3: {\n`,
+  `      root: ${JSON.stringify(m3Profile.root, null, 8).replace(/\n}$/, '\n      }')} as Record<string, string>,\n`,
+  `      themes: {\n`,
+  ...Object.entries(m3Profile.themes).map(([packName, values]) =>
+    `        '${packName}': ${JSON.stringify(values, null, 10).replace(/\n}$/, '\n        }')} as Record<string, string>,\n`
+  ),
+  `      },\n`,
   `    },\n`,
   `  },\n`,
   `} as const;\n\n`,

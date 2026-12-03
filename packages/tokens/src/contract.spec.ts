@@ -2,8 +2,22 @@ import { BASE, CONTRACT } from './types';
 import type { BaseTokenName, SemanticTokenName } from './types';
 import { baseDefaults } from './spec/base';
 import { slotM3 } from './spec/slots';
+import { m3Profile } from './spec/profiles/m3';
 import { rhombusLight, rhombusLightBase } from './spec/themes/rhombus-light';
 import { rhombusDark, rhombusDarkBase } from './spec/themes/rhombus-dark';
+
+/** WCAG relative-luminance contrast of two #rrggbb colours. */
+function contrast(a: string, b: string): number {
+  const lum = (hex: string) => {
+    const [r, g, bl] = [1, 3, 5].map((i) => {
+      const c = parseInt(hex.slice(i, i + 2), 16) / 255;
+      return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+    });
+    return 0.2126 * r + 0.7152 * g + 0.0722 * bl;
+  };
+  const [hi, lo] = [lum(a), lum(b)].sort((x, y) => y - x);
+  return (hi + 0.05) / (lo + 0.05);
+}
 
 const NAMES: string[] = [...CONTRACT];
 
@@ -101,19 +115,6 @@ describe('M3 colour roles (base tier)', () => {
     it(`the ${name} pack defines every role explicitly (no derived fallback)`, () => {
       for (const role of ROLES) expect(Object.keys(pack)).toContain(role);
     });
-  }
-
-  /** WCAG relative-luminance contrast of two #rrggbb colours. */
-  function contrast(a: string, b: string): number {
-    const lum = (hex: string) => {
-      const [r, g, bl] = [1, 3, 5].map((i) => {
-        const c = parseInt(hex.slice(i, i + 2), 16) / 255;
-        return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
-      });
-      return 0.2126 * r + 0.7152 * g + 0.0722 * bl;
-    };
-    const [hi, lo] = [lum(a), lum(b)].sort((x, y) => y - x);
-    return (hi + 0.05) / (lo + 0.05);
   }
 
   // Ruling R13: the m3 bottom-nav indicator is a --secondary pill on a
@@ -228,4 +229,43 @@ describe('slot tokens (base tier)', () => {
       expect([name, slotM3[name as BaseTokenName]]).toEqual([name, m3]);
     }
   });
+});
+
+describe('m3 profile', () => {
+  const PACKS = { 'rhombus-light': rhombusLight, 'rhombus-dark': rhombusDark } as const;
+  const SURFACES = ['--bg', '--surface-0', '--surface-1', '--surface-2', '--surface-3'] as const;
+
+  it('the root block carries every slot m3 value, and the primary pair only per theme', () => {
+    for (const [name, value] of Object.entries(slotM3)) {
+      expect([name, m3Profile.root[name as BaseTokenName]]).toEqual([name, value]);
+    }
+    expect(m3Profile.root).not.toHaveProperty('--rhombus-sys-primary');
+    expect(m3Profile.root).not.toHaveProperty('--rhombus-sys-on-primary');
+  });
+
+  for (const [packName, pack] of Object.entries(PACKS)) {
+    const block = m3Profile.themes[packName as keyof typeof PACKS] as Record<string, string>;
+    // A profile value, or the pack's own value when the profile leaves it alone;
+    // one level of var() resolves against the pack.
+    const resolve = (name: string): string => {
+      const value = block[name] ?? (pack as Record<string, string>)[name];
+      const ref = /^var\((--[\w-]+)\)$/.exec(value);
+      return ref ? resolve(ref[1]) : value;
+    };
+
+    it(`${packName}: retinted text clears 4.5:1 on every retinted surface`, () => {
+      for (const surface of SURFACES) {
+        for (const text of ['--text-primary', '--text-secondary']) {
+          expect([text, surface, contrast(resolve(text), resolve(surface)) >= 4.5]).toEqual([text, surface, true]);
+        }
+      }
+    });
+
+    it(`${packName}: on-primary clears 4.5:1 on primary, and primary clears 4.5:1 as text`, () => {
+      const primary = resolve('--rhombus-sys-primary');
+      expect(primary).toMatch(/^#[0-9a-f]{6}$/);
+      expect(contrast(resolve('--rhombus-sys-on-primary'), primary)).toBeGreaterThanOrEqual(4.5);
+      expect(contrast(primary, resolve('--bg'))).toBeGreaterThanOrEqual(4.5);
+    });
+  }
 });

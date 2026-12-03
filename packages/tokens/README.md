@@ -130,6 +130,36 @@ The defaults sit in a zero-specificity `:where(:root, [data-theme])` block. That
   not reach into a nested `[data-theme]` subtree. To pin a role everywhere, define it in
   the pack itself.
 
+### Slot tokens
+
+Components and the Angular Material bridge read a third group of base-tier names instead
+of literal values:
+
+- `--rhombus-sys-<role>`: one per Material system colour role, plus the brand and plain
+  font families.
+- `--rhombus-<component>-<slot>`: a component property that a profile restyles, such as
+  `--rhombus-button-shape` or `--rhombus-dialog-headline-size`.
+
+Their defaults are the values RhombusKit has always rendered. Override one at `:root` to
+restyle that property everywhere.
+
+### Profiles: m3
+
+`data-profile="m3"` on `<html>` switches on the Material 3 profile. In Angular,
+`provideRhombusProfile('m3')` from `@rhombuskit/core` sets it for you. The blocks it turns
+on ship in `./css` and `./scss`, so there is nothing extra to import:
+
+- **Slots** take their M3 values: fully rounded buttons, a 4px field corner, a
+  headline-small dialog title, inverse-surface tooltips, and so on.
+- **Motion** takes M3's easing curves and duration steps.
+- **The RhombusKit packs' neutrals** (`--bg`, `--surface-0`…`--surface-3`, `--border`,
+  `--border-strong`, `--text-primary`, `--text-secondary`) take the tonal surface and
+  outline roles. A third-party pack keeps its own neutrals but still gets the slots and
+  motion.
+
+To restyle a slot under the profile, write the override at the same specificity:
+`:root[data-profile='m3'] { --rhombus-button-shape: var(--radius-md); }`.
+
 ## Stability
 
 Token CONTRACT **names** are covered by semver and CI-guarded (a snapshot diff is a
