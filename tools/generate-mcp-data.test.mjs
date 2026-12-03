@@ -44,6 +44,12 @@ assert.ok(
   !data.guides.some((g) => g.path.startsWith('/components/')),
   'guides exclude component pages',
 );
+// Labs pages are unstable (no semver): listed in the showcase nav, never as guides.
+assert.ok(
+  !data.guides.some((g) => g.path.startsWith('/labs/')),
+  'guides exclude labs pages',
+);
+assert.ok(!data.components.some((c) => c.url.includes('/labs/')), 'components exclude labs pages');
 
 // 3. API surface: full md retained for the resource, symbols parsed for the tool.
 assert.ok(data.api.core.md.startsWith('# API Report'), 'core full md retained');

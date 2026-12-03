@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { CONTRAST_VERIFIED } from '../../showcase/src/app/pages/accessibility/a11y-coverage';
+import { NAV_COMMANDS } from '../../showcase/src/app/shared/navigation';
 
 /**
  * Colour-contrast pass. For every showcase page, in BOTH themes, run axe's
@@ -31,6 +32,11 @@ const COMPONENTS = CONTRAST_VERIFIED.map((c) => `/components/${c.slug}`);
 // inactive tabs are hidden (so a single scan misses them). Scan all three via the
 // deep-linkable ?tab= param, plus the standalone homepage and theming guide.
 const TABS = ['overview', 'examples', 'api'] as const;
+
+// Labs pages (@rhombuskit/core/labs) sit outside /components, so outside
+// CONTRAST_VERIFIED; derived from the nav's /labs/ entries. They have no API tab.
+const LABS = NAV_COMMANDS.filter((c) => c.path.startsWith('/labs/')).map((c) => c.path);
+const LABS_TABS = ['overview', 'usage', 'examples'] as const;
 const ROUTES = [
   '/',
   '/theming',
@@ -40,6 +46,7 @@ const ROUTES = [
   // package owns the red-capable negative control via the nudge:false seam).
   '/theme-builder',
   ...COMPONENTS.flatMap((c) => TABS.map((t) => `${c}?tab=${t}`)),
+  ...LABS.flatMap((l) => LABS_TABS.map((t) => `${l}?tab=${t}`)),
 ];
 
 for (const theme of THEMES) {

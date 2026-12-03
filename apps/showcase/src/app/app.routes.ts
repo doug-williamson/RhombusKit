@@ -280,6 +280,34 @@ export const appRoutes: Route[] = [
     ],
   },
   {
+    // @rhombuskit/core/labs: unstable primitives, outside /components (and so
+    // outside CONTRAST_VERIFIED and the VR route set); contrast.spec scans them.
+    path: 'labs',
+    children: [
+      {
+        path: 'top-app-bar',
+        title: 'Top App Bar',
+        loadComponent: () => import('./pages/labs/top-app-bar/top-app-bar-page.component'),
+      },
+      {
+        path: 'fab',
+        title: 'FAB',
+        loadComponent: () => import('./pages/labs/fab/fab-page.component'),
+      },
+      {
+        path: 'search-bar',
+        title: 'Search Bar',
+        loadComponent: () => import('./pages/labs/search-bar/search-bar-page.component'),
+      },
+      {
+        path: 'icon-toggle',
+        title: 'Icon Toggle',
+        loadComponent: () => import('./pages/labs/icon-toggle/icon-toggle-page.component'),
+      },
+      { path: '', redirectTo: 'top-app-bar', pathMatch: 'full' },
+    ],
+  },
+  {
     path: 'migrate',
     title: 'Migrate from Angular Material',
     loadComponent: () => import('./pages/migrate/migrate-page.component'),

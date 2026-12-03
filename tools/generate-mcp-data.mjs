@@ -87,8 +87,9 @@ export function buildMcpData({ apis, snapshot, navigationSource, theming, design
   const components = nav
     .filter((i) => i.path.startsWith('/components/'))
     .map((i) => ({ slug: i.path.replace('/components/', ''), label: i.label, group: i.group, url: `${SITE}${i.path}` }));
+  // Labs pages (@rhombuskit/core/labs) are unstable: never advertised as guides.
   const guides = nav
-    .filter((i) => i.path !== '/' && !i.path.startsWith('/components/'))
+    .filter((i) => i.path !== '/' && !i.path.startsWith('/components/') && !i.path.startsWith('/labs/'))
     .map((i) => ({ path: i.path, label: i.label, url: `${SITE}${i.path}` }));
 
   const api = {};
