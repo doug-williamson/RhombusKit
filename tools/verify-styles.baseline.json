@@ -146,9 +146,5 @@
   "packages/core/src/lib/theme-toggle/rhombus-theme-menu.component.scss": {
     "length": 3,
     "color": 0
-  },
-  "packages/core/src/styles/_space.scss": {
-    "length": 2,
-    "color": 0
   }
 }

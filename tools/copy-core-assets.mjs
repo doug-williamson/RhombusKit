@@ -1,8 +1,9 @@
 #!/usr/bin/env node
-// Copies global SCSS partials from packages/core/src/styles/ -> dist/scss/.
-// These are styles for directive-based components that can't attach their
-// own stylesheets via Angular's per-component encapsulation. Consumers load
-// them globally via `@use '@rhombuskit/core/scss';`.
+// Copies the SCSS partials in packages/core/scss/ -> dist/packages/core/scss/.
+// Two kinds: global styles for directive-based components that can't attach
+// their own stylesheets via Angular's per-component encapsulation (consumers
+// load them via `@use '@rhombuskit/core/scss';`), and the emit-nothing type and
+// spacing helpers (`@use '@rhombuskit/core/scss/type' | '…/space';`).
 // Mirrors tools/copy-token-assets.mjs and tools/copy-material-preset-assets.mjs.
 
 import { cpSync, mkdirSync, readdirSync } from 'node:fs';

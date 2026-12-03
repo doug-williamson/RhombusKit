@@ -8,8 +8,8 @@
 // property comes from a role via `type.type()`, and every gap/padding from
 // `space.space()`. There are no raw px/rem dimensional values left in this file.
 
-@use '../../styles/type';
-@use '../../styles/space';
+@use '../../../scss/type';
+@use '../../../scss/space';
 
 .rhombus-stat {
   display: flex;

@@ -5,8 +5,13 @@
 // common reason a correct ramp still doesn't read as M3 (letter-spacing is the one
 // people drop). This mixin makes the set the unit you reach for.
 //
-// INTERNAL for now. If these partials become public API they must also be copied to
-// dist by tools/copy-core-assets.mjs and added to the package exports map.
+// Public: `@use '@rhombuskit/core/scss/type';` (copied to dist by
+// tools/copy-core-assets.mjs; resolved through the `./scss/*` export).
+//
+// Text whose classic value is off the M3 ramp reads a *text slot* instead of a
+// role: four `--rhombus-<name>-{size,line-height,weight,tracking}` tokens in the
+// @rhombuskit/tokens base tier whose classic default is today's literal and whose
+// m3 value is the right role. `type-slot(<name>)` is the set-as-a-unit for those.
 
 @use 'sass:list';
 
@@ -62,4 +67,27 @@ $prominent-roles: (label-large, label-medium);
   font-size: var(--type-#{$role}-size);
   line-height: var(--type-#{$role}-line-height);
   letter-spacing: var(--type-#{$role}-tracking);
+}
+
+// The text slots published by @rhombuskit/tokens (spec/slots.ts `textSlot()`).
+// A literal list for the same reason as $roles: an unknown name is a build error,
+// never a set of var()s that resolve to nothing. tools/scss-helpers.test.mjs fails
+// if this list and the base tier's text slots drift apart.
+$text-slots: (card-title, dialog-headline);
+
+/// Emit a text slot's size, line-height, weight and tracking.
+///
+/// @param {String} $name - one of $text-slots (e.g. `dialog-headline`)
+///
+/// @example scss
+///   .rhombus-sheet__title { @include type.type-slot(sheet-title); }
+@mixin type-slot($name) {
+  @if not list.index($text-slots, $name) {
+    @error 'Unknown text slot `#{$name}`. Valid text slots are: #{$text-slots}.';
+  }
+
+  font-size: var(--rhombus-#{$name}-size);
+  line-height: var(--rhombus-#{$name}-line-height);
+  letter-spacing: var(--rhombus-#{$name}-tracking);
+  font-weight: var(--rhombus-#{$name}-weight);
 }

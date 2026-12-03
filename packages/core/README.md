@@ -37,6 +37,19 @@ pnpm add @rhombuskit/core @rhombuskit/material-preset
 }
 ```
 
+Your own component styles can use the same type and spacing helpers the kit
+uses. Unknown roles, steps or text slots fail the build:
+
+```scss
+@use '@rhombuskit/core/scss/type';
+@use '@rhombuskit/core/scss/space';
+
+.my-card__title {
+  @include type.type(title-medium);       // size, line-height, weight, tracking
+  padding: space.space(2) space.space(4); // the 4px grid: space(4) is 16px
+}
+```
+
 **2. Providers** (`app.config.ts`):
 
 ```ts

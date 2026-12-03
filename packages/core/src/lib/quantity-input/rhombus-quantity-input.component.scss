@@ -3,7 +3,7 @@
 // (--control-height-md on both axes of the circles and the field); nothing here
 // is sized by type. All colour flows through CONTRACT tokens, every dimension
 // through published primitives, and each fallback equals the primitive's default.
-@use '../../styles/space';
+@use '../../../scss/space';
 
 .rhombus-quantity-input {
   display: inline-flex;

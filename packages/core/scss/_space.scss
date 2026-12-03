@@ -5,7 +5,8 @@
 // resolves to nothing and silently collapses a gap to 0. That check is what keeps
 // the grid a grid — if a component needs 14px, the component is wrong.
 //
-// INTERNAL for now. See the note in _type.scss about going public.
+// Public: `@use '@rhombuskit/core/scss/space';` (copied to dist by
+// tools/copy-core-assets.mjs; resolved through the `./scss/*` export).
 
 @use 'sass:list';
 
@@ -20,7 +21,7 @@ $steps: (0, 1, 2, 3, 4, 5, 6, 8, 10, 12, 16);
 @function space($step) {
   @if not list.index($steps, $step) {
     @error 'Unknown spacing step `#{$step}`. Valid steps are #{$steps} ' +
-           '(a 4px grid — the step is the multiplier, so space(4) is 16px).';
+           '(the step is the grid multiplier: space(4) is four grid steps).';
   }
   @return var(--space-#{$step});
 }
