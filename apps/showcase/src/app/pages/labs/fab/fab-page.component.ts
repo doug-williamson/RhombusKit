@@ -89,7 +89,7 @@ import { LABS_DEMO_ROWS, LABS_DEMO_STYLES } from '../labs-demo';
         <section class="showcase-section">
           <h2>Theming</h2>
           <ul>
-            <li><code>--primary-container</code> / <code>--secondary-container</code> / <code>--tertiary-container</code> and their <code>--on-*</code> pairs; <code>surface</code> is <code>--surface-container-high</code> with <code>--text-accent</code>.</li>
+            <li><code>--primary-container</code> / <code>--secondary-container</code> / <code>--tertiary-container</code> and their <code>--on-*</code> pairs; <code>surface</code> is <code>--surface-container-low</code> with <code>--text-accent</code> (an AA pair in every pack).</li>
             <li><code>--radius-md</code> / <code>--radius-lg</code> / <code>--radius-xl</code>: small, default and large corners.</li>
             <li><code>--rhombus-fab-offset-bottom</code>: the distance kept clear below the FAB (set by the app shell).</li>
           </ul>

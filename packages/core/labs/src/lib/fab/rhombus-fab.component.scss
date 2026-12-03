@@ -32,10 +32,13 @@ $large-size: 6rem;
     --rhombus-fab-content: var(--on-tertiary-container);
   }
 
-  // M3's primary-on-surface, as the contract's accent text: the sys primary is a
-  // fill (classic dark: the primary button's violet, 2.5:1 on this surface).
+  // M3's primary-on-surface, as the contract's accent text (the sys primary is a
+  // fill: classic dark's button violet is 2.5:1 here). The container is
+  // surface-container-low, not M3's -high: a pack without M3 roles resolves it to
+  // --surface-0, where --text-accent is AA by contract (on -high it falls to
+  // --surface-2, where it is not: 4.43:1 in Teal Light).
   &[data-color='surface'] {
-    --rhombus-fab-container: var(--surface-container-high);
+    --rhombus-fab-container: var(--surface-container-low);
     --rhombus-fab-content: var(--text-accent);
   }
 
