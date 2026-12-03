@@ -9,6 +9,11 @@
  * never a relative path into `../src` (that would bundle a second copy).
  */
 export { RhombusFabComponent, type FabColor, type FabSize } from './lib/fab/rhombus-fab.component';
+export {
+  RhombusIconToggleComponent,
+  type IconToggleSize,
+  type IconToggleVariant,
+} from './lib/icon-toggle/rhombus-icon-toggle.component';
 export { RhombusSearchBarComponent } from './lib/search-bar/rhombus-search-bar.component';
 export {
   RhombusTopAppBarComponent,

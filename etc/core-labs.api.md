@@ -11,6 +11,12 @@
 ### FabSize (type)
   type FabSize = 'small' | 'default' | 'large'
 
+### IconToggleSize (type)
+  type IconToggleSize = 'md' | 'lg'
+
+### IconToggleVariant (type)
+  type IconToggleVariant = 'tonal' | 'filled'
+
 ### RhombusFabComponent (class)
   readonly ariaLabel: _angular_core.InputSignal<string>
   readonly collapseOnScroll: _angular_core.InputSignalWithTransform<boolean, unknown>
@@ -19,6 +25,14 @@
   readonly icon: _angular_core.InputSignal<string>
   readonly label: _angular_core.InputSignal<string>
   readonly size: _angular_core.InputSignal<FabSize>
+
+### RhombusIconToggleComponent (class)
+  readonly ariaLabel: _angular_core.InputSignal<string>
+  readonly icon: _angular_core.InputSignal<string>
+  readonly pressed: _angular_core.ModelSignal<boolean>
+  readonly pressedIcon: _angular_core.InputSignal<string>
+  readonly size: _angular_core.InputSignal<IconToggleSize>
+  readonly variant: _angular_core.InputSignal<IconToggleVariant>
 
 ### RhombusSearchBarComponent (class)
   readonly ariaLabel: _angular_core.InputSignal<string>

@@ -1,0 +1,58 @@
+// <rhombus-icon-toggle> (labs). M3 toggle icon button on Material's
+// matIconButton: 40px (md) or 56px (lg), with Material's 48px touch target.
+// Unpressed: the variant's container at --radius-md; pressed: primary, full round.
+// The sizes are M3 spec sizes; they become slots if the primitive graduates.
+@use '@angular/material' as mat;
+
+// verify-styles-disable-next-line labs geometry: M3 icon button, 40px (slot on graduation)
+$md-size: 2.5rem;
+// verify-styles-disable-next-line labs geometry: M3 medium icon button, 56px (slot on graduation)
+$lg-size: 3.5rem;
+
+.rhombus-icon-toggle {
+  --rhombus-icon-toggle-container: var(--secondary-container);
+  --rhombus-icon-toggle-content: var(--on-secondary-container);
+  --rhombus-icon-toggle-shape: var(--radius-md);
+
+  display: inline-flex;
+
+  &[data-variant='filled'] {
+    --rhombus-icon-toggle-container: var(--surface-container-highest);
+    --rhombus-icon-toggle-content: var(--rhombus-sys-primary);
+  }
+
+  &[data-pressed] {
+    --rhombus-icon-toggle-container: var(--rhombus-sys-primary);
+    --rhombus-icon-toggle-content: var(--rhombus-sys-on-primary);
+    --rhombus-icon-toggle-shape: var(--radius-full);
+  }
+
+  @include mat.icon-button-overrides(
+    (
+      icon-color: var(--rhombus-icon-toggle-content),
+      state-layer-color: var(--rhombus-icon-toggle-content),
+      ripple-color: color-mix(in srgb, var(--rhombus-icon-toggle-content) 12%, transparent),
+      container-shape: var(--rhombus-icon-toggle-shape),
+      state-layer-size: $md-size,
+    )
+  );
+
+  &[data-size='lg'] {
+    @include mat.icon-button-overrides((state-layer-size: $lg-size));
+  }
+}
+
+// The container fill, on the button's own class (Material's icon button has no
+// container colour; it is a state layer over transparent).
+.rhombus-icon-toggle .rhombus-icon-toggle__button {
+  background-color: var(--rhombus-icon-toggle-container);
+  transition:
+    border-radius var(--motion-duration-base) var(--motion-ease-emphasized),
+    background-color var(--motion-duration-base) var(--motion-ease-standard);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rhombus-icon-toggle .rhombus-icon-toggle__button {
+    transition: none;
+  }
+}
