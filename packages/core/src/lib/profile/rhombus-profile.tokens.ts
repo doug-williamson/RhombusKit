@@ -2,13 +2,14 @@ import { InjectionToken } from '@angular/core';
 import type { RhombusProfile } from './profile.types';
 
 /**
- * The bootstrap profile.
+ * The bootstrap profile, or `null` when `provideRhombusProfile()` was never
+ * called.
  *
- * Caller-trusted, like `RHOMBUS_DENSITY`. The factory default means an app that
- * never calls `provideRhombusProfile()` resolves `'classic'`; nothing constructs
- * the service in that case, so `<html>` is left untouched.
+ * Caller-trusted, like `RHOMBUS_DENSITY`. Without the provider, components that
+ * vary by profile still build the service; `null` tells it to adopt whatever
+ * `data-profile` the page already carries and leave `<html>` untouched.
  */
-export const RHOMBUS_PROFILE = new InjectionToken<RhombusProfile>('RHOMBUS_PROFILE', {
+export const RHOMBUS_PROFILE = new InjectionToken<RhombusProfile | null>('RHOMBUS_PROFILE', {
   providedIn: 'root',
-  factory: () => 'classic',
+  factory: () => null,
 });
