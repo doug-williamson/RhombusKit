@@ -1,0 +1,95 @@
+// <rhombus-fab> (labs). M3 FAB on Material's matFab / matMiniFab: 40 / 56 / 96px,
+// shapes on the M3 corner ramp (md / lg / xl), filled with an M3 container role.
+// Geometry literals are M3 spec sizes; they become slots if the primitive graduates.
+@use '@angular/material' as mat;
+@use '../../../../scss/space';
+
+// verify-styles-disable-next-line labs geometry: M3 large FAB, 96px (slot on graduation)
+$large-size: 6rem;
+
+// Fixed to the bottom-end corner. In an app shell with a bottom nav the shell
+// sets --rhombus-fab-offset-bottom to the nav's height (which already includes
+// the bottom safe-area inset); without one the FAB clears the inset itself. A
+// phone-frame shell sets --rhombus-fab-offset-inline-end so the FAB stays in its
+// centred column.
+.rhombus-fab {
+  --rhombus-fab-container: var(--primary-container);
+  --rhombus-fab-content: var(--on-primary-container);
+
+  position: fixed;
+  z-index: 2;
+  inset-inline-end: calc(#{space.space(4)} + var(--rhombus-fab-offset-inline-end, 0px));
+  inset-block-end: calc(
+    #{space.space(4)} + var(--rhombus-fab-offset-bottom, env(safe-area-inset-bottom, 0px))
+  );
+  display: inline-flex;
+
+  &[data-color='secondary'] {
+    --rhombus-fab-container: var(--secondary-container);
+    --rhombus-fab-content: var(--on-secondary-container);
+  }
+
+  &[data-color='tertiary'] {
+    --rhombus-fab-container: var(--tertiary-container);
+    --rhombus-fab-content: var(--on-tertiary-container);
+  }
+
+  // M3's primary-on-surface, as the contract's accent text (the sys primary is a
+  // fill: classic dark's button violet is 2.5:1 here). The container is
+  // surface-container-low, not M3's -high: a pack without M3 roles resolves it to
+  // --surface-0, where --text-accent is AA by contract (on -high it falls to
+  // --surface-2, where it is not: 4.43:1 in Teal Light).
+  &[data-color='surface'] {
+    --rhombus-fab-container: var(--surface-container-low);
+    --rhombus-fab-content: var(--text-accent);
+  }
+
+  @include mat.fab-overrides(
+    (
+      container-color: var(--rhombus-fab-container),
+      foreground-color: var(--rhombus-fab-content),
+      state-layer-color: var(--rhombus-fab-content),
+      container-shape: var(--radius-lg),
+      extended-container-shape: var(--radius-lg),
+      small-container-color: var(--rhombus-fab-container),
+      small-foreground-color: var(--rhombus-fab-content),
+      small-state-layer-color: var(--rhombus-fab-content),
+      small-container-shape: var(--radius-md),
+    )
+  );
+
+  &[data-size='large'] {
+    @include mat.fab-overrides(
+      (
+        container-shape: var(--radius-xl),
+        extended-container-shape: var(--radius-xl),
+        extended-container-height: $large-size,
+      )
+    );
+  }
+}
+
+// Material sizes the FAB box on its own class; this is the same element at a
+// higher specificity, not a Material selector.
+.rhombus-fab[data-size='large'] .rhombus-fab__button:not(.rhombus-fab__button--extended) {
+  width: $large-size;
+  height: $large-size;
+}
+
+.rhombus-fab__label {
+  margin-inline-start: space.space(3);
+  white-space: nowrap;
+}
+
+// Collapsed by collapseOnScroll: the label leaves the layout but stays in the
+// accessibility tree, so the FAB keeps its name.
+.rhombus-fab[data-collapsed] .rhombus-fab__label {
+  position: absolute;
+  // verify-styles-disable-next-line visually-hidden pattern (1px box)
+  width: 1px;
+  // verify-styles-disable-next-line visually-hidden pattern (1px box)
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}

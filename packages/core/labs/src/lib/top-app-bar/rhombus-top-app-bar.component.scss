@@ -1,0 +1,169 @@
+// <rhombus-top-app-bar> (labs). M3 top app bar: a pinned 64px row, plus an
+// expanded headline under `medium` (112px in all) and `large` (152px) that
+// scrolls away beneath the row. Geometry literals are M3 spec sizes; they become
+// slots if the primitive graduates.
+@use '@angular/material' as mat;
+@use '../../../../scss/type';
+@use '../../../../scss/space';
+
+// verify-styles-disable-next-line labs geometry: M3 top app bar row height (slot on graduation)
+$row-height: 4rem;
+// verify-styles-disable-next-line labs geometry: M3 medium headline area, 112px - row (slot on graduation)
+$medium-expanded-height: 3rem;
+// verify-styles-disable-next-line labs geometry: M3 large headline area, 152px - row (slot on graduation)
+$large-expanded-height: 5.5rem;
+
+// The host takes no box: the row's containing block is the scroll content, so
+// `position: sticky` holds it for the whole scroll, not just the bar's height.
+.rhombus-top-app-bar {
+  display: contents;
+}
+
+// z-index 4 (MDC's top app bar value): Material lifts parts of its controls to
+// z-index 1 in the page's stacking context (button labels, checkbox and radio
+// inputs, chips), so a row at 1 would let scrolled content paint over it and
+// take its taps.
+.rhombus-top-app-bar .rhombus-top-app-bar__row {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  gap: 0;
+  padding-block: env(safe-area-inset-top, 0) 0;
+  padding-inline: space.space(1);
+  transition: background-color var(--motion-duration-base) var(--motion-ease-standard);
+  @include mat.toolbar-overrides(
+    (
+      container-background-color: var(--bg),
+      container-text-color: var(--text-primary),
+      standard-height: calc(#{$row-height} + env(safe-area-inset-top, 0px)),
+      mobile-height: calc(#{$row-height} + env(safe-area-inset-top, 0px)),
+    )
+  );
+}
+
+.rhombus-top-app-bar[data-scrolled] .rhombus-top-app-bar__row {
+  @include mat.toolbar-overrides((container-background-color: var(--surface-container)));
+}
+
+.rhombus-top-app-bar__leading,
+.rhombus-top-app-bar__actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+}
+
+.rhombus-top-app-bar__leading {
+  --rhombus-icon-button-color: var(--text-primary);
+  color: var(--text-primary);
+  @include mat.icon-button-overrides((icon-color: var(--text-primary)));
+}
+
+.rhombus-top-app-bar__actions {
+  --rhombus-icon-button-color: var(--on-surface-variant);
+  margin-inline-start: auto;
+  color: var(--on-surface-variant);
+  @include mat.icon-button-overrides((icon-color: var(--on-surface-variant)));
+}
+
+.rhombus-top-app-bar__headline {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.rhombus-top-app-bar__title,
+.rhombus-top-app-bar__compact-title {
+  overflow: hidden;
+  font-family: var(--font-sans);
+  color: var(--text-primary);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  @include type.type(title-large);
+}
+
+.rhombus-top-app-bar__headline [slot='supporting'] {
+  overflow: hidden;
+  font-family: var(--font-sans);
+  color: var(--on-surface-variant);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  @include type.type(body-medium);
+}
+
+// ─── small / center: the headline sits in the row ───────────────────────────
+
+.rhombus-top-app-bar__row .rhombus-top-app-bar__headline {
+  flex: 1 1 auto;
+  padding-inline: space.space(3);
+}
+
+// Equal-growth leading and actions keep the title on the bar's centre line
+// whatever sits either side of it.
+.rhombus-top-app-bar[data-variant='center'] {
+  .rhombus-top-app-bar__leading,
+  .rhombus-top-app-bar__actions {
+    flex: 1 1 0;
+  }
+
+  .rhombus-top-app-bar__actions {
+    justify-content: flex-end;
+  }
+
+  .rhombus-top-app-bar__row .rhombus-top-app-bar__headline {
+    flex: 0 1 auto;
+    align-items: center;
+    text-align: center;
+  }
+}
+
+// ─── medium / large: the headline scrolls away under the row ────────────────
+
+// The row's copy of the title (aria-hidden) fades in once the headline is gone.
+.rhombus-top-app-bar__compact-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding-inline: space.space(3);
+  opacity: 0;
+  transition: opacity var(--motion-duration-base) var(--motion-ease-standard);
+
+  .rhombus-top-app-bar[data-scrolled] & {
+    opacity: 1;
+  }
+}
+
+.rhombus-top-app-bar__expanded {
+  display: flex;
+  box-sizing: border-box;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: $medium-expanded-height;
+  padding-inline: space.space(4);
+  padding-bottom: space.space(4);
+  background-color: var(--bg);
+
+  .rhombus-top-app-bar__title {
+    white-space: normal;
+    @include type.type(headline-small);
+  }
+}
+
+.rhombus-top-app-bar[data-variant='large'] .rhombus-top-app-bar__expanded {
+  min-height: $large-expanded-height;
+  padding-bottom: space.space(6);
+
+  .rhombus-top-app-bar__title {
+    @include type.type(headline-medium);
+  }
+}
+
+// A zero-height marker right after the bar: the scroll observer's target.
+.rhombus-top-app-bar__sentinel {
+  height: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rhombus-top-app-bar .rhombus-top-app-bar__row,
+  .rhombus-top-app-bar__compact-title {
+    transition: none;
+  }
+}

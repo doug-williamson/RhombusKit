@@ -62,6 +62,10 @@ const DESKTOP_MIN_PX = 1024;
  * Consumer-overridable CSS custom properties (with their defaults):
  * `--rhombus-app-shell-sidenav-width` (220px), `--rhombus-app-shell-aside-width`
  * (240px).
+ *
+ * With a bottom nav, the shell sets `--rhombus-fab-offset-bottom` on its host to
+ * the nav's measured height, so a fixed FAB (`<rhombus-fab>` in
+ * `@rhombuskit/core/labs`) sits above the nav rather than under it.
  */
 @Component({
   selector: 'rhombus-app-shell',
@@ -75,6 +79,7 @@ const DESKTOP_MIN_PX = 1024;
     '[class.rhombus-app-shell--phone]': "frame() === 'phone'",
     '[class.rhombus-app-shell--bottom]': 'isBottomMode()',
     '[style.--rhombus-app-shell-phone-max.px]': 'phoneMaxWidth()',
+    '[style.--rhombus-fab-offset-bottom.px]': 'bottomNavHeight()',
   },
   template: `
     <mat-toolbar class="rhombus-app-shell__toolbar">
@@ -159,7 +164,7 @@ const DESKTOP_MIN_PX = 1024;
     </mat-sidenav-container>
 
     @if (isBottomMode() && hasBottomNav()) {
-      <div class="rhombus-app-shell__bottom-nav">
+      <div class="rhombus-app-shell__bottom-nav" #bottomNavFrame>
         <ng-content select="[shellBottomNav]" />
       </div>
     }
@@ -213,6 +218,11 @@ export class RhombusAppShellComponent {
   /** The internal scroll container (`mat-sidenav-content`); reset to top on nav. */
   private readonly scrollRegion = viewChild('scrollRegion', { read: ElementRef });
 
+  /** The bottom-nav frame, present in 'bottom' mode with a projected nav. */
+  private readonly bottomNavFrame = viewChild<ElementRef<HTMLElement>>('bottomNavFrame');
+  /** The bottom nav's measured height (px); null when there is none to measure. */
+  protected readonly bottomNavHeight = signal<number | null>(null);
+
   protected readonly hasNavFooter = computed(() => !!this.navFooterRef());
   protected readonly hasAuth = computed(() => !!this.authRef());
   protected readonly hasAside = computed(() => !!this.asideRef());
@@ -246,6 +256,21 @@ export class RhombusAppShellComponent {
         }
       });
       onCleanup(() => sub.unsubscribe());
+    });
+
+    // The bottom nav's height is its content plus the safe-area inset (no token
+    // to calc() from), so it is measured; published as --rhombus-fab-offset-bottom.
+    effect((onCleanup) => {
+      const frame = this.bottomNavFrame()?.nativeElement;
+      if (!frame || typeof ResizeObserver === 'undefined') {
+        this.bottomNavHeight.set(null);
+        return;
+      }
+      const observer = new ResizeObserver(() =>
+        this.bottomNavHeight.set(frame.getBoundingClientRect().height),
+      );
+      observer.observe(frame);
+      onCleanup(() => observer.disconnect());
     });
 
     this.router.events

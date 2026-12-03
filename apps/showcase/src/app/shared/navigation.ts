@@ -116,6 +116,17 @@ export const NAV_GROUPS: NavGroup[] = [
       { path: '/components/code-block', label: 'Code Block' },
     ],
   },
+  {
+    // @rhombuskit/core/labs: unstable, no semver. Kept out of llms.txt and the MCP
+    // guide list (tools/generate-llms.mjs, tools/generate-mcp-data.mjs).
+    label: 'Labs',
+    items: [
+      { path: '/labs/top-app-bar', label: 'Top App Bar' },
+      { path: '/labs/fab', label: 'FAB' },
+      { path: '/labs/search-bar', label: 'Search Bar' },
+      { path: '/labs/icon-toggle', label: 'Icon Toggle' },
+    ],
+  },
 ];
 
 /** Flattened page list with each item's group label, for search. */

@@ -184,6 +184,12 @@ rhombus-app-shell .rhombus-app-shell__sidenav {
 // ─── Phone frame (frame="phone") ─────────────────────────────────────────────
 // Centers the whole shell column at a phone width on wide screens.
 .rhombus-app-shell--phone {
+  // A fixed descendant (a FAB) measures from the viewport, so the frame publishes
+  // the gap between the viewport's end edge and its column. The 100% is resolved
+  // where the property is used: against the fixed element's containing block.
+  // verify-styles-disable-next-line phone frame width default (consumer hook)
+  --rhombus-fab-offset-inline-end: max(0px, (100% - var(--rhombus-app-shell-phone-max, 430px)) / 2);
+
   // verify-styles-disable-next-line phone frame width default (consumer hook)
   max-width: var(--rhombus-app-shell-phone-max, 430px);
   margin-inline: auto;

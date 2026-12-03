@@ -60,7 +60,10 @@ function packagesBlock() {
 function buildLlmsTxt() {
   const items = navItems();
   const components = items.filter((i) => i.path.startsWith('/components/'));
-  const guides = items.filter((i) => i.path !== '/' && !i.path.startsWith('/components/'));
+  // Labs pages (@rhombuskit/core/labs) are unstable: never advertised to agents.
+  const guides = items.filter(
+    (i) => i.path !== '/' && !i.path.startsWith('/components/') && !i.path.startsWith('/labs/'),
+  );
 
   const componentLinks = components
     .map((c) => `- [${c.label}](${SITE}${c.path})`)

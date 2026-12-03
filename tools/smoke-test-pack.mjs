@@ -97,6 +97,13 @@ const PACKAGES = [
       "if (typeof m.RhombusButtonComponent !== 'function') throw new Error('missing named export: RhombusButtonComponent');",
     ivyMarker: 'ngDeclareComponent',
     scss: true,
+    // The labs secondary entry point: resolves from the packed tarball, and the
+    // main entry re-exports none of it (labs is unstable, outside semver).
+    labs: {
+      name: '@rhombuskit/core/labs',
+      assert:
+        "if (typeof labs.RhombusTopAppBarComponent !== 'function') throw new Error('missing labs export: RhombusTopAppBarComponent');",
+    },
   },
   {
     dir: 'mcp',
@@ -243,6 +250,20 @@ try {
       `${needsAngular ? "import '@angular/compiler';\n" : ''}import * as m from '${pkg.name}';\n${pkg.assert}\nconsole.log('  ✓ import + named export(s): ${pkg.label}');\n`,
     );
     sh('node check.mjs', { cwd: proj, stdio: 'inherit' });
+
+    if (pkg.labs) {
+      writeFileSync(
+        join(proj, 'check-labs.mjs'),
+        "import '@angular/compiler';\n" +
+          `import * as main from '${pkg.name}';\n` +
+          `import * as labs from '${pkg.labs.name}';\n` +
+          `${pkg.labs.assert}\n` +
+          'const leaked = Object.keys(labs).filter((k) => k in main);\n' +
+          "if (leaked.length) throw new Error('main entry re-exports labs symbols: ' + leaked.join(', '));\n" +
+          `console.log('  ✓ ${pkg.labs.name} resolves; the main entry exports none of its ' + Object.keys(labs).length + ' symbol(s)');\n`,
+      );
+      sh('node check-labs.mjs', { cwd: proj, stdio: 'inherit' });
+    }
 
     const installed = join(proj, 'node_modules', ...pkg.name.split('/'));
 

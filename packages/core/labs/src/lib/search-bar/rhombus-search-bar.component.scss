@@ -1,0 +1,70 @@
+// <rhombus-search-bar> (labs). M3 search bar: a 56px full-round pill on
+// surface-container-high. The height is the M3 spec size; it becomes a slot if
+// the primitive graduates.
+@use '../../../../scss/type';
+@use '../../../../scss/space';
+
+// verify-styles-disable-next-line labs geometry: M3 search bar height, 56px (slot on graduation)
+$height: 3.5rem;
+
+.rhombus-search-bar {
+  display: flex;
+  box-sizing: border-box;
+  align-items: center;
+  gap: space.space(4);
+  min-height: $height;
+  padding-inline: space.space(4);
+  border-radius: var(--radius-full);
+  background-color: var(--surface-container-high);
+  color: var(--text-primary);
+
+  // The pill takes the focus ring: the input inside it has none of its own.
+  &:focus-within {
+    outline: var(--border-width-strong) solid var(--focus-border);
+    outline-offset: var(--border-width-strong);
+  }
+}
+
+.rhombus-search-bar__icon {
+  flex: none;
+  color: var(--text-primary);
+}
+
+// The input fills the pill's height, so a tap anywhere across it lands natively
+// (iOS opens the keyboard from a direct tap); the host forwards the rest.
+.rhombus-search-bar__input {
+  flex: 1 1 auto;
+  align-self: stretch;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  outline: none;
+  appearance: none;
+  @include type.type(body-large);
+
+  &::placeholder {
+    color: var(--on-surface-variant);
+    opacity: 1;
+  }
+
+  // The trailing slot is where a clear or voice action goes; no native one.
+  &::-webkit-search-cancel-button,
+  &::-webkit-search-decoration {
+    appearance: none;
+  }
+}
+
+.rhombus-search-bar__trailing {
+  --rhombus-icon-button-color: var(--on-surface-variant);
+  display: flex;
+  flex: none;
+  align-items: center;
+  color: var(--on-surface-variant);
+
+  &:empty {
+    display: none;
+  }
+}

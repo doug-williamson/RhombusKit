@@ -8,7 +8,7 @@ import {
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
 import { MatTabsModule } from '@angular/material/tabs';
-import { RhombusTabGroupDirective } from '@rhombuskit/core';
+import { RhombusAlertComponent, RhombusTabGroupDirective } from '@rhombuskit/core';
 import { ApiTableComponent } from './api-table.component';
 import { PageFeedbackComponent } from './page-feedback.component';
 
@@ -24,6 +24,9 @@ type TabId = 'overview' | 'usage' | 'examples' | 'api';
  * project `[usage]` content, so the tab list (and therefore the `?tab=` →
  * index mapping) stays correct while pages are migrated to the four-tab layout.
  *
+ * `[labs]` marks a `@rhombuskit/core/labs` page: an "unstable" banner under the
+ * title, and no API tab (the generated API metadata covers the main entry only).
+ *
  *   <app-component-page title="Button" apiKey="RhombusButtonComponent" [hasUsage]="true">
  *     <div overview>…orientation + hero…</div>
  *     <div usage>…import, slots, theming tokens, accessibility…</div>
@@ -35,6 +38,7 @@ type TabId = 'overview' | 'usage' | 'examples' | 'api';
   standalone: true,
   imports: [
     MatTabsModule,
+    RhombusAlertComponent,
     RhombusTabGroupDirective,
     ApiTableComponent,
     PageFeedbackComponent,
@@ -45,6 +49,14 @@ type TabId = 'overview' | 'usage' | 'examples' | 'api';
       <header class="showcase-page__header component-page__header">
         <h1>{{ title() }}</h1>
       </header>
+
+      @if (labs()) {
+        <rhombus-alert class="component-page__labs" variant="warning" title="Labs: unstable">
+          Import it from <code>@rhombuskit/core/labs</code>. Labs is not covered by semver:
+          it can change or go in any release. Try the examples under both the Classic
+          and M3 header profiles.
+        </rhombus-alert>
+      }
 
       <mat-tab-group
         rhombusTabGroup
@@ -68,11 +80,13 @@ type TabId = 'overview' | 'usage' | 'examples' | 'api';
             <ng-content select="[examples]" />
           </div>
         </mat-tab>
-        <mat-tab label="API">
-          <div class="component-page__tab">
-            <app-api-table [apiKey]="apiKey()" />
-          </div>
-        </mat-tab>
+        @if (!labs()) {
+          <mat-tab label="API">
+            <div class="component-page__tab">
+              <app-api-table [apiKey]="apiKey()" />
+            </div>
+          </mat-tab>
+        }
       </mat-tab-group>
 
       <app-page-feedback [component]="title()" />
@@ -90,6 +104,8 @@ export class ComponentPageComponent {
   readonly apiKey = input<string | readonly string[]>('');
   /** Show the Usage tab; set on pages that project `[usage]` content. */
   readonly hasUsage = input<boolean>(false);
+  /** A labs page: the unstable banner, and no API tab. */
+  readonly labs = input<boolean>(false);
 
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
@@ -99,11 +115,12 @@ export class ComponentPageComponent {
   });
 
   /** Tab order, narrowed to what's actually rendered (Usage is opt-in). */
-  protected readonly tabs = computed<TabId[]>(() =>
-    this.hasUsage()
+  protected readonly tabs = computed<TabId[]>(() => {
+    const tabs: TabId[] = this.hasUsage()
       ? ['overview', 'usage', 'examples', 'api']
-      : ['overview', 'examples', 'api']
-  );
+      : ['overview', 'examples', 'api'];
+    return this.labs() ? tabs.filter((t) => t !== 'api') : tabs;
+  });
 
   protected readonly selectedIndex = computed(() => {
     const tab = this.params().get('tab') as TabId | null;

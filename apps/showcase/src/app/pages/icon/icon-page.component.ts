@@ -232,7 +232,7 @@ import { ExampleComponent } from '../../shared/example.component';
           </p>
           <div class="demo-row">
             <rhombus-icon name="settings" ariaLabel="Settings" />
-            <rhombus-icon name="search" ariaLabel="Search" />
+            <rhombus-icon name="home" ariaLabel="Home" />
           </div>
         </section>
       </div>
