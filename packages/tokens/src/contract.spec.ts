@@ -213,13 +213,28 @@ describe('slot tokens (base tier)', () => {
     '--rhombus-button-label-size-sm': ['0.8125rem', 'var(--type-label-large-size)'],
     '--rhombus-button-padding-block-lg': ['0.625rem', 'var(--space-2)'],
     '--rhombus-icon-button-color': ['var(--text-accent)', 'var(--on-surface-variant)'],
+    '--rhombus-bottom-nav-height': ['2.75rem', '4rem'],
+    '--rhombus-bottom-nav-container-color': ['var(--surface-1)', 'var(--surface-container)'],
+    '--rhombus-bottom-nav-divider-width': ['var(--border-width)', '0'],
+    '--rhombus-bottom-nav-item-gap': ['0.125rem', 'var(--space-1)'],
+    '--rhombus-bottom-nav-item-padding-block': ['0.375rem', '0'],
+    '--rhombus-bottom-nav-item-color': ['var(--text-secondary)', 'var(--on-surface-variant)'],
+    '--rhombus-bottom-nav-active-color': ['var(--nav-active-text)', 'var(--secondary)'],
+    '--rhombus-bottom-nav-indicator-color': ['var(--nav-active-bg)', 'var(--secondary)'],
+    '--rhombus-bottom-nav-indicator-icon-color': ['var(--nav-active-text)', 'var(--on-secondary)'],
+    '--rhombus-bottom-nav-indicator-padding-block': ['0.125rem', 'var(--space-1)'],
+    '--rhombus-bottom-nav-indicator-padding-inline': ['0.875rem', 'var(--space-5)'],
+    '--rhombus-bottom-nav-label-size': ['0.6875rem', 'var(--type-label-medium-size)'],
+    '--rhombus-bottom-nav-label-line-height': ['1', 'var(--type-label-medium-line-height)'],
+    '--rhombus-bottom-nav-label-weight': ['400', 'var(--type-label-medium-weight)'],
+    '--rhombus-bottom-nav-label-tracking': ['normal', 'var(--type-label-medium-tracking)'],
   };
 
   const SLOTS = BASE.filter((n) => n.startsWith('--rhombus-'));
 
-  it('BASE carries exactly the 38 system and 33 component slots', () => {
+  it('BASE carries exactly the 38 system and 48 component slots', () => {
     expect(Object.keys(SYS_CLASSIC)).toHaveLength(38);
-    expect(Object.keys(COMPONENT)).toHaveLength(33);
+    expect(Object.keys(COMPONENT)).toHaveLength(48);
     expect([...SLOTS].sort()).toEqual([...Object.keys(SYS_CLASSIC), ...Object.keys(COMPONENT)].sort());
   });
 

@@ -175,6 +175,28 @@ const componentSlots = {
   ...slot('button-padding-block-lg', '0.625rem', 'var(--space-2)'),
   // A ghost icon button's glyph: the accent in classic, on-surface-variant in m3.
   ...slot('icon-button-color', 'var(--text-accent)', 'var(--on-surface-variant)'),
+  // Bottom nav. The height is the items' min-height (classic: a 44px touch
+  // target; m3: the 64px flexible bar, whose content centres, so the block
+  // padding goes). The indicator slots style indicator="pill": m3 makes it a
+  // 64x32 --secondary pill (R13: --secondary-container on surface-container is
+  // about 1.1:1). The label's classic weight and tracking are what it inherits
+  // today (400 / normal); m3 takes label-medium.
+  ...slot('bottom-nav-height', '2.75rem', '4rem'),
+  ...slot('bottom-nav-container-color', 'var(--surface-1)', 'var(--surface-container)'),
+  ...slot('bottom-nav-divider-width', 'var(--border-width)', '0'),
+  ...slot('bottom-nav-item-gap', '0.125rem', 'var(--space-1)'),
+  ...slot('bottom-nav-item-padding-block', '0.375rem', '0'),
+  ...slot('bottom-nav-item-color', 'var(--text-secondary)', 'var(--on-surface-variant)'),
+  ...slot('bottom-nav-active-color', 'var(--nav-active-text)', 'var(--secondary)'),
+  ...slot('bottom-nav-indicator-color', 'var(--nav-active-bg)', 'var(--secondary)'),
+  ...slot('bottom-nav-indicator-icon-color', 'var(--nav-active-text)', 'var(--on-secondary)'),
+  ...slot('bottom-nav-indicator-padding-block', '0.125rem', 'var(--space-1)'),
+  ...slot('bottom-nav-indicator-padding-inline', '0.875rem', 'var(--space-5)'),
+  ...textSlot(
+    'bottom-nav-label',
+    { size: '0.6875rem', lineHeight: '1', weight: '400', tracking: 'normal' },
+    'label-medium',
+  ),
 };
 
 /** Every slot, keyed by its full custom-property name. */

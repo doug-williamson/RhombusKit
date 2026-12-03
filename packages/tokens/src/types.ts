@@ -238,6 +238,23 @@ export const BASE = [
   '--rhombus-button-label-size-sm',
   '--rhombus-button-padding-block-lg',
   '--rhombus-icon-button-color',
+  // W2A bottom nav: bar height, container and hairline, item geometry and
+  // colours, the pill indicator, and the label text style.
+  '--rhombus-bottom-nav-height',
+  '--rhombus-bottom-nav-container-color',
+  '--rhombus-bottom-nav-divider-width',
+  '--rhombus-bottom-nav-item-gap',
+  '--rhombus-bottom-nav-item-padding-block',
+  '--rhombus-bottom-nav-item-color',
+  '--rhombus-bottom-nav-active-color',
+  '--rhombus-bottom-nav-indicator-color',
+  '--rhombus-bottom-nav-indicator-icon-color',
+  '--rhombus-bottom-nav-indicator-padding-block',
+  '--rhombus-bottom-nav-indicator-padding-inline',
+  '--rhombus-bottom-nav-label-size',
+  '--rhombus-bottom-nav-label-line-height',
+  '--rhombus-bottom-nav-label-weight',
+  '--rhombus-bottom-nav-label-tracking',
 ] as const;
 
 export type BaseTokenName = (typeof BASE)[number];

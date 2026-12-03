@@ -105,3 +105,62 @@ test.describe('button under m3', () => {
     );
   });
 });
+
+test.describe('bottom nav under m3', () => {
+  test.beforeEach(async ({ page }) => {
+    await seedM3(page);
+    await page.goto('/components/bottom-nav?tab=examples', { waitUntil: 'networkidle' });
+    await expect(page.locator('html')).toHaveAttribute('data-profile', 'm3');
+  });
+
+  const pillNav = (page: Page) => page.locator('.rhombus-bottom-nav[data-indicator="pill"]').first();
+  const colorNav = (page: Page) => page.locator('.rhombus-bottom-nav[data-indicator="color"]').first();
+
+  test('the bar is 64px on surface-container with no top hairline', async ({ page }) => {
+    const nav = pillNav(page);
+    expect(await css(nav, 'background-color')).toBe(
+      await resolve(page, 'background-color', 'var(--surface-container)'),
+    );
+    expect(await css(nav, 'border-top-width')).toBe('0px');
+    const item = nav.locator('.rhombus-bottom-nav__item').first();
+    expect((await item.boundingBox())!.height).toBe(64);
+  });
+
+  test('the active indicator is a 64x32 secondary pill with an on-secondary icon', async ({ page }) => {
+    const icon = pillNav(page).locator('.rhombus-bottom-nav__item--active .rhombus-bottom-nav__icon');
+    const box = (await icon.boundingBox())!;
+    expect([box.width, box.height]).toEqual([64, 32]);
+    expect(await css(icon, 'background-color')).toBe(
+      await resolve(page, 'background-color', 'var(--secondary)'),
+    );
+    expect(await css(icon, 'color')).toBe(await resolve(page, 'color', 'var(--on-secondary)'));
+  });
+
+  test('labels are label-medium: secondary when active, on-surface-variant otherwise', async ({ page }) => {
+    const nav = pillNav(page);
+    const active = nav.locator('.rhombus-bottom-nav__item--active .rhombus-bottom-nav__label');
+    const inactive = nav.locator('.rhombus-bottom-nav__item:not(.rhombus-bottom-nav__item--active) .rhombus-bottom-nav__label').first();
+    expect(await css(active, 'color')).toBe(await resolve(page, 'color', 'var(--secondary)'));
+    expect(await css(inactive, 'color')).toBe(await resolve(page, 'color', 'var(--on-surface-variant)'));
+    for (const [prop, role] of [
+      ['font-size', 'size'],
+      ['line-height', 'line-height'],
+      ['font-weight', 'weight'],
+      ['letter-spacing', 'tracking'],
+    ] as const) {
+      expect(await css(active, prop)).toBe(await resolve(page, prop, `var(--type-label-medium-${role})`));
+    }
+  });
+
+  test('the icon sits 4px above its label', async ({ page }) => {
+    const item = pillNav(page).locator('.rhombus-bottom-nav__item--active');
+    const icon = (await item.locator('.rhombus-bottom-nav__icon').boundingBox())!;
+    const label = (await item.locator('.rhombus-bottom-nav__label').boundingBox())!;
+    expect(label.y - (icon.y + icon.height)).toBe(4);
+  });
+
+  test('the colour indicator recolours the active item in secondary', async ({ page }) => {
+    const active = colorNav(page).locator('.rhombus-bottom-nav__item--active');
+    expect(await css(active, 'color')).toBe(await resolve(page, 'color', 'var(--secondary)'));
+  });
+});
