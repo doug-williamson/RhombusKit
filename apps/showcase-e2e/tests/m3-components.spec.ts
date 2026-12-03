@@ -545,11 +545,25 @@ test.describe('select options follow the material-preset bridge', () => {
    * return its label: Material paints the selected label colour only while the
    * option is not active, focused or hovered.
    */
-  async function selectedLabel(page: Page) {
+  async function selectedLabel(page: Page, inOverlay = false) {
     await page.goto('/components/select?tab=examples', { waitUntil: 'networkidle' });
+    if (inOverlay) {
+      // A select in a dialog or sheet: CDK inserts the popover panel after its
+      // trigger, so the panel renders inside .cdk-overlay-container.
+      await page.evaluate(() => {
+        const host = document.querySelector('rhombus-select')!;
+        const wrap = document.createElement('div');
+        wrap.id = 'rk-overlay-host';
+        wrap.className = 'cdk-overlay-container';
+        wrap.style.cssText = 'position: static; pointer-events: auto; z-index: auto;';
+        host.before(wrap);
+        wrap.append(host);
+      });
+    }
     const trigger = page.locator('rhombus-select .mat-mdc-select-trigger').first();
     await trigger.click();
     const panel = page.locator('.rhombus-select-panel').first();
+    if (inOverlay) await expect(page.locator('#rk-overlay-host .rhombus-select-panel')).toHaveCount(1);
     await panel.locator('[role="option"]:not([aria-disabled="true"])').first().click();
     // A single select closes on pick: wait for that, then reopen.
     const closed = await panel.waitFor({ state: 'hidden', timeout: 3000 }).then(() => true, () => false);
@@ -570,6 +584,20 @@ test.describe('select options follow the material-preset bridge', () => {
   test('m3: the selected label is on-secondary-container', async ({ page }) => {
     await seedM3(page);
     const label = await selectedLabel(page);
+    await expect(page.locator('html')).toHaveAttribute('data-profile', 'm3');
+    expect(await css(label, 'color')).toBe(await resolve(page, 'color', 'var(--on-secondary-container)'));
+  });
+
+  // Classic has always given a panel inside .cdk-overlay-container (a select in a
+  // dialog or sheet, or an app with usePopover: false) a --text-accent selected label.
+  test('classic: inside the overlay container the selected label stays --text-accent', async ({ page }) => {
+    const label = await selectedLabel(page, true);
+    expect(await css(label, 'color')).toBe(await resolve(page, 'color', 'var(--text-accent)'));
+  });
+
+  test('m3: inside the overlay container the selected label is still on-secondary-container', async ({ page }) => {
+    await seedM3(page);
+    const label = await selectedLabel(page, true);
     await expect(page.locator('html')).toHaveAttribute('data-profile', 'm3');
     expect(await css(label, 'color')).toBe(await resolve(page, 'color', 'var(--on-secondary-container)'));
   });

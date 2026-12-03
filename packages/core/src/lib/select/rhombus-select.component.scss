@@ -16,8 +16,18 @@
 // bridge: label --mat-sys-on-surface, selected pair --mat-sys-secondary-container
 // / on-secondary-container (classic: --surface-1 / --text-primary; m3: the M3
 // secondary-container pair), and the content colour at the state-layer opacity
-// for hover and focus. (CDK 21 opens the panel as a popover beside the trigger,
-// so an .cdk-overlay-container scope would not reach the options anyway.)
+// for hover and focus.
+
+// Classic parity: a panel that renders INSIDE .cdk-overlay-container keeps the
+// option colours it has always had there (a --text-accent selected label). CDK
+// 21 opens the panel as a popover after its trigger, so that is a select or
+// autocomplete in a dialog or sheet, or any panel in an app that sets
+// usePopover: false. m3 leaves every panel to the bridge's M3 pair.
+:root:not([data-profile='m3']) .cdk-overlay-container {
+  --mat-option-label-text-color:                var(--text-primary);
+  --mat-option-selected-state-label-text-color: var(--text-accent);
+  --mat-option-selected-state-layer-color:      var(--surface-1);
+}
 
 .rhombus-select-panel {
   @include mat.select-overrides((
