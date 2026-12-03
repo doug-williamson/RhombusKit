@@ -2,9 +2,5 @@
   "packages/core/src/lib/code-block/rhombus-code-block.component.scss": {
     "length": 10,
     "color": 0
-  },
-  "packages/core/src/lib/stepper/rhombus-stepper.component.scss": {
-    "length": 38,
-    "color": 0
   }
 }
