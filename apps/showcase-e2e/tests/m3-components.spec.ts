@@ -702,3 +702,37 @@ test.describe('accordion under m3', () => {
     expect(await css(title, 'font-weight')).toBe('600');
   });
 });
+test.describe('bottom nav indicator contrast under m3', () => {
+  for (const theme of ['rhombus-light', 'rhombus-dark'] as const) {
+    test(`the active pill is at least 3:1 against the bar (${theme})`, async ({ page }) => {
+      await seedM3(page, theme);
+      await page.goto('/components/bottom-nav?tab=examples', { waitUntil: 'networkidle' });
+      await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
+      const nav = page.locator('.rhombus-bottom-nav[data-indicator="pill"]').first();
+      const pill = nav.locator('.rhombus-bottom-nav__item--active .rhombus-bottom-nav__icon');
+      const [bar, indicator] = [await css(nav, 'background-color'), await css(pill, 'background-color')];
+      const ratio = await page.evaluate(
+        ([a, b]) => {
+          // Normalise any CSS colour to sRGB bytes by painting one pixel.
+          const rgb = (c: string) => {
+            const ctx = document.createElement('canvas').getContext('2d')!;
+            ctx.fillStyle = c;
+            ctx.fillRect(0, 0, 1, 1);
+            return Array.from(ctx.getImageData(0, 0, 1, 1).data.slice(0, 3));
+          };
+          const lum = (c: string) => {
+            const [r, g, b] = rgb(c).map((v) => {
+              const s = v / 255;
+              return s <= 0.04045 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
+            });
+            return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+          };
+          const [l1, l2] = [lum(a), lum(b)].sort((x, y) => y - x);
+          return (l1 + 0.05) / (l2 + 0.05);
+        },
+        [bar, indicator] as [string, string],
+      );
+      expect(ratio).toBeGreaterThanOrEqual(3);
+    });
+  }
+});
