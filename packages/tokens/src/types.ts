@@ -127,6 +127,34 @@ export type SemanticTokenName = (typeof CONTRACT)[number];
 // Same stability rule as CONTRACT: names are APPEND-ONLY within a major,
 // enforced by `tools/verify-tokens.mjs` against `base.snapshot.json`.
 export const BASE = [
+  // M3 colour roles. The RhombusKit packs carry tonal values generated from the
+  // brand seed (spec/m3/scheme.generated.ts); any other pack gets a fallback
+  // derived from its own CONTRACT colours (spec/base.ts).
+  '--primary-container',
+  '--on-primary-container',
+  '--secondary',
+  '--on-secondary',
+  '--secondary-container',
+  '--on-secondary-container',
+  '--tertiary',
+  '--on-tertiary',
+  '--tertiary-container',
+  '--on-tertiary-container',
+  '--error-container',
+  '--on-error-container',
+  '--surface-container-lowest',
+  '--surface-container-low',
+  '--surface-container',
+  '--surface-container-high',
+  '--surface-container-highest',
+  '--surface-dim',
+  '--surface-bright',
+  '--on-surface-variant',
+  '--outline-variant',
+  '--inverse-surface',
+  '--inverse-on-surface',
+  '--inverse-primary',
+
   // Modal backdrop. The same value in every pack (M3's scrim is plain black;
   // the 32% alpha is baked in so it is usable as a background directly).
   '--scrim',

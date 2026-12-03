@@ -143,6 +143,8 @@ jobs:
         run: pnpm test:design-tokens
       - name: Verify design-tokens.json (Figma export) is in sync
         run: pnpm exec tsx tools/generate-design-tokens.mjs --check
+      - name: Verify M3 colour roles match an MCU regeneration
+        run: pnpm exec tsx tools/generate-m3-scheme.mjs --check
       - name: Verify MCP data-bundle builder
         run: pnpm test:mcp-data
       - name: Verify mcp-data.ts (bundled docs) is in sync

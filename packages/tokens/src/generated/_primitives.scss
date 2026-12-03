@@ -148,6 +148,30 @@
 }
 
 :where(:root, [data-theme]) {
+  --primary-container: color-mix(in oklab, var(--btn-primary-bg) 24%, var(--surface-0));
+  --on-primary-container: var(--text-primary);
+  --secondary: var(--text-secondary);
+  --on-secondary: var(--bg);
+  --secondary-container: color-mix(in oklab, var(--text-accent) 18%, var(--surface-1));
+  --on-secondary-container: var(--text-primary);
+  --tertiary: var(--text-accent);
+  --on-tertiary: var(--text-on-accent);
+  --tertiary-container: color-mix(in oklab, var(--text-accent) 12%, var(--surface-1));
+  --on-tertiary-container: var(--text-primary);
+  --error-container: var(--error-bg);
+  --on-error-container: var(--error);
+  --surface-container-lowest: var(--bg);
+  --surface-container-low: var(--surface-0);
+  --surface-container: var(--surface-1);
+  --surface-container-high: var(--surface-2);
+  --surface-container-highest: var(--surface-3);
+  --surface-dim: var(--surface-2);
+  --surface-bright: var(--surface-0);
+  --on-surface-variant: var(--text-secondary);
+  --outline-variant: color-mix(in oklab, var(--border) 60%, var(--surface-0));
+  --inverse-surface: var(--text-primary);
+  --inverse-on-surface: var(--bg);
+  --inverse-primary: var(--border-accent);
   --scrim: rgb(0 0 0 / 32%);
 }
 

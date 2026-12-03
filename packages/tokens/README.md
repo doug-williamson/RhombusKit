@@ -104,6 +104,32 @@ primitives** — values that are the same in every theme:
 Live specimens for all of these are at
 [rhombuskit.online/foundations](https://rhombuskit.online/foundations).
 
+### Base tier: M3 colour roles
+
+A second tier of semantic names carries the Material 3 colour roles: `--primary-container`,
+`--secondary`, `--tertiary` and their `on-*` / `-container` pairs, `--error-container`, the
+five `--surface-container-*` steps, `--surface-dim` / `--surface-bright`,
+`--on-surface-variant`, `--outline-variant`, the three `--inverse-*` roles and `--scrim`
+(25 in all).
+
+Unlike the CONTRACT, a theme pack doesn't have to define them:
+
+- The two RhombusKit packs set every role explicitly. The values are tonal colours
+  generated from the brand violet with Material's colour utilities.
+- Any other pack gets a default derived from its own CONTRACT colours, for example
+  `--surface-container: var(--surface-1)`. A few mix two of them with
+  `color-mix(in oklab, …)`, which needs Safari 16.2+, Chrome 111+ or Firefox 113+.
+
+The defaults sit in a zero-specificity `:where(:root, [data-theme])` block. That means:
+
+- **Any pack value wins.** A pack's `[data-theme="…"]` block beats the defaults in either
+  stylesheet order.
+- **Scoped themes resolve locally.** A theme on a subtree (`<section data-theme="…">`)
+  gets roles derived from that subtree's colours, not the page's.
+- **Pin a role inside its scope.** A `:root { --surface-container: … }` override does
+  not reach into a nested `[data-theme]` subtree. To pin a role everywhere, define it in
+  the pack itself.
+
 ## Stability
 
 Token CONTRACT **names** are covered by semver and CI-guarded (a snapshot diff is a

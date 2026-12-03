@@ -78,3 +78,52 @@ describe('token BASE tier', () => {
     });
   }
 });
+
+describe('M3 colour roles (base tier)', () => {
+  const ROLES = [
+    '--primary-container', '--on-primary-container',
+    '--secondary', '--on-secondary', '--secondary-container', '--on-secondary-container',
+    '--tertiary', '--on-tertiary', '--tertiary-container', '--on-tertiary-container',
+    '--error-container', '--on-error-container',
+    '--surface-container-lowest', '--surface-container-low', '--surface-container',
+    '--surface-container-high', '--surface-container-highest',
+    '--surface-dim', '--surface-bright', '--on-surface-variant', '--outline-variant',
+    '--inverse-surface', '--inverse-on-surface', '--inverse-primary', '--scrim',
+  ];
+
+  it('BASE carries all 25 roles', () => {
+    expect(ROLES).toHaveLength(25);
+    for (const role of ROLES) expect([...BASE] as string[]).toContain(role);
+  });
+
+  for (const [name, pack] of Object.entries({ light: rhombusLightBase, dark: rhombusDarkBase })) {
+    it(`the ${name} pack defines every role explicitly (no derived fallback)`, () => {
+      for (const role of ROLES) expect(Object.keys(pack)).toContain(role);
+    });
+  }
+
+  /** WCAG relative-luminance contrast of two #rrggbb colours. */
+  function contrast(a: string, b: string): number {
+    const lum = (hex: string) => {
+      const [r, g, bl] = [1, 3, 5].map((i) => {
+        const c = parseInt(hex.slice(i, i + 2), 16) / 255;
+        return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+      });
+      return 0.2126 * r + 0.7152 * g + 0.0722 * bl;
+    };
+    const [hi, lo] = [lum(a), lum(b)].sort((x, y) => y - x);
+    return (hi + 0.05) / (lo + 0.05);
+  }
+
+  // Ruling R13: the m3 bottom-nav indicator is a --secondary pill on a
+  // --surface-container bar, so the pill must read as a non-text UI component
+  // (WCAG 1.4.11, 3:1) in both packs.
+  for (const [name, pack] of Object.entries({ light: rhombusLightBase, dark: rhombusDarkBase })) {
+    it(`${name}: --secondary clears 3:1 on --surface-container`, () => {
+      const secondary = pack['--secondary' as BaseTokenName] as string;
+      const container = pack['--surface-container' as BaseTokenName] as string;
+      expect(secondary).toMatch(/^#[0-9a-f]{6}$/);
+      expect(contrast(secondary, container)).toBeGreaterThanOrEqual(3);
+    });
+  }
+});

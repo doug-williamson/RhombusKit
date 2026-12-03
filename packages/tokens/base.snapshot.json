@@ -1,3 +1,27 @@
 [
-  "--scrim"
+  "--error-container",
+  "--inverse-on-surface",
+  "--inverse-primary",
+  "--inverse-surface",
+  "--on-error-container",
+  "--on-primary-container",
+  "--on-secondary",
+  "--on-secondary-container",
+  "--on-surface-variant",
+  "--on-tertiary",
+  "--on-tertiary-container",
+  "--outline-variant",
+  "--primary-container",
+  "--scrim",
+  "--secondary",
+  "--secondary-container",
+  "--surface-bright",
+  "--surface-container",
+  "--surface-container-high",
+  "--surface-container-highest",
+  "--surface-container-low",
+  "--surface-container-lowest",
+  "--surface-dim",
+  "--tertiary",
+  "--tertiary-container"
 ]
