@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.20.0](https://github.com/doug-williamson/RhombusKit/compare/v1.19.0...v1.20.0) (2026-12-03)
+
+
+### Features
+
+* add the opt-in M3 profile at the token layer (M3 wave 1) ([#155](https://github.com/doug-williamson/RhombusKit/issues/155)) ([ae50f30](https://github.com/doug-williamson/RhombusKit/commit/ae50f3029aff957477421f9ff442e5182061f4ea))
+* **core:** add the @rhombuskit/core/labs mobile primitives (M3 wave 2B) ([#157](https://github.com/doug-williamson/RhombusKit/issues/157)) ([8d36e12](https://github.com/doug-williamson/RhombusKit/commit/8d36e1269d296112775d5313f235353ac55e261d))
+* **core:** move core components onto type, space and slot tokens (M3 wave 2A) ([#156](https://github.com/doug-williamson/RhombusKit/issues/156)) ([12d605f](https://github.com/doug-williamson/RhombusKit/commit/12d605fba226563ba14efceaf1dd5a2d653ada30))
+
 ## [1.19.0](https://github.com/doug-williamson/RhombusKit/compare/v1.18.0...v1.19.0) (2026-09-17)
 
 
