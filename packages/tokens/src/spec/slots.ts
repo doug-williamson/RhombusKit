@@ -216,6 +216,21 @@ const componentSlots = {
     { size: '1.125rem', lineHeight: '1.3', weight: '600', tracking: 'normal' },
     'title-large',
   ),
+  // Page header. m3 drops the divider, tightens the bottom margin to space-4
+  // and sets the title / description on headline-medium / body-large.
+  // The description's classic weight and tracking are inherited today.
+  ...slot('page-header-divider-width', 'var(--border-width)', '0'),
+  ...slot('page-header-margin-bottom', 'var(--space-10)', 'var(--space-4)'),
+  ...textSlot(
+    'page-header-title',
+    { size: '1.75rem', lineHeight: '1.2', weight: '600', tracking: '-0.025em' },
+    'headline-medium',
+  ),
+  ...textSlot(
+    'page-header-description',
+    { size: '1rem', lineHeight: '1.6', weight: '400', tracking: 'normal' },
+    'body-large',
+  ),
 };
 
 /** Every slot, keyed by its full custom-property name. */

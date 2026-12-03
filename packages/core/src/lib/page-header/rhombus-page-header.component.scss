@@ -1,40 +1,40 @@
 // rhombus-page-header — structure + type only.
 //
-// Colours come from @rhombuskit/tokens CONTRACT names; spacing and type are
-// literal px/rem (CONTRACT has no spacing / type-ramp tokens). The badge is a
-// composed [rhombusChip], themed globally through the chips bridge — this file
-// authors no chip rules and consumes no --mat-sys-* values.
+// Every value is a token: CONTRACT colours, the spacing grid, and the header's
+// slot tokens (--rhombus-page-header-*), which the m3 profile remaps (no
+// divider, a tighter bottom margin, headline-medium / body-large text). The
+// badge is a composed [rhombusChip], themed globally through the chips bridge —
+// this file authors no chip rules and consumes no --mat-sys-* values.
+@use '../../../scss/space';
+@use '../../../scss/type';
 
 .rhombus-page-header {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 1rem;
-  border-bottom: var(--border-width) solid var(--border);
-  padding-bottom: 1.5rem;
-  margin-bottom: 2.5rem;
+  gap: space.space(4);
+  border-bottom: var(--rhombus-page-header-divider-width, var(--border-width)) solid var(--border);
+  padding-bottom: space.space(6);
+  margin-bottom: var(--rhombus-page-header-margin-bottom, var(--space-10));
 
   &__heading-row {
     display: flex;
     align-items: center;
-    gap: 0.75rem;
+    gap: space.space(3);
   }
 
   &__title {
     margin: 0;
     font-family: var(--font-sans);
-    font-size: 1.75rem;
-    font-weight: 600;
-    line-height: 1.2;
-    letter-spacing: -0.025em;
+    @include type.type-slot(page-header-title);
     color: var(--text-primary);
   }
 
   &__description {
-    margin: 0.5rem 0 0;
+    margin: space.space(2) 0 0;
     font-family: var(--font-sans);
-    font-size: 1rem;
-    line-height: 1.6;
+    @include type.type-slot(page-header-description);
+    // verify-styles-disable-next-line readable line length (a measure, not spacing)
     max-width: 42rem;
     color: var(--text-secondary);
   }
@@ -44,7 +44,7 @@
   &__actions {
     display: flex;
     align-items: center;
-    gap: 0.5rem;
+    gap: space.space(2);
 
     &:empty {
       display: none;

@@ -255,3 +255,35 @@ test.describe('bottom sheet', () => {
     });
   });
 });
+
+/** Assert an element's text matches an M3 type role on all four properties. */
+async function expectRole(page: Page, loc: Locator, role: string) {
+  for (const [prop, part] of [
+    ['font-size', 'size'],
+    ['line-height', 'line-height'],
+    ['font-weight', 'weight'],
+    ['letter-spacing', 'tracking'],
+  ] as const) {
+    expect([prop, await css(loc, prop)]).toEqual([prop, await resolve(page, prop, `var(--type-${role}-${part})`)]);
+  }
+}
+
+test.describe('page header under m3', () => {
+  test.beforeEach(async ({ page }) => {
+    await seedM3(page);
+    await page.goto('/components/page-header?tab=examples', { waitUntil: 'networkidle' });
+    await expect(page.locator('html')).toHaveAttribute('data-profile', 'm3');
+  });
+
+  test('the title is headline-medium and the description body-large', async ({ page }) => {
+    const header = page.locator('.rhombus-page-header:has(.rhombus-page-header__description)').first();
+    await expectRole(page, header.locator('.rhombus-page-header__title'), 'headline-medium');
+    await expectRole(page, header.locator('.rhombus-page-header__description'), 'body-large');
+  });
+
+  test('has no divider and a 16px bottom margin', async ({ page }) => {
+    const header = page.locator('.rhombus-page-header:has(.rhombus-page-header__description)').first();
+    expect(await css(header, 'border-bottom-width')).toBe('0px');
+    expect(await css(header, 'margin-bottom')).toBe('16px');
+  });
+});

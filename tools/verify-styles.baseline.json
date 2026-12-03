@@ -75,10 +75,6 @@
     "length": 8,
     "color": 0
   },
-  "packages/core/src/lib/page-header/rhombus-page-header.component.scss": {
-    "length": 9,
-    "color": 0
-  },
   "packages/core/src/lib/popover/rhombus-popover.component.scss": {
     "length": 3,
     "color": 0

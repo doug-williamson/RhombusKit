@@ -271,6 +271,16 @@
   --rhombus-sheet-title-line-height: 1.3;
   --rhombus-sheet-title-weight: 600;
   --rhombus-sheet-title-tracking: normal;
+  --rhombus-page-header-divider-width: var(--border-width);
+  --rhombus-page-header-margin-bottom: var(--space-10);
+  --rhombus-page-header-title-size: 1.75rem;
+  --rhombus-page-header-title-line-height: 1.2;
+  --rhombus-page-header-title-weight: 600;
+  --rhombus-page-header-title-tracking: -0.025em;
+  --rhombus-page-header-description-size: 1rem;
+  --rhombus-page-header-description-line-height: 1.6;
+  --rhombus-page-header-description-weight: 400;
+  --rhombus-page-header-description-tracking: normal;
 }
 
 :root[data-density='compact'] {
@@ -363,6 +373,16 @@
   --rhombus-sheet-title-line-height: var(--type-title-large-line-height);
   --rhombus-sheet-title-weight: var(--type-title-large-weight);
   --rhombus-sheet-title-tracking: var(--type-title-large-tracking);
+  --rhombus-page-header-divider-width: 0;
+  --rhombus-page-header-margin-bottom: var(--space-4);
+  --rhombus-page-header-title-size: var(--type-headline-medium-size);
+  --rhombus-page-header-title-line-height: var(--type-headline-medium-line-height);
+  --rhombus-page-header-title-weight: var(--type-headline-medium-weight);
+  --rhombus-page-header-title-tracking: var(--type-headline-medium-tracking);
+  --rhombus-page-header-description-size: var(--type-body-large-size);
+  --rhombus-page-header-description-line-height: var(--type-body-large-line-height);
+  --rhombus-page-header-description-weight: var(--type-body-large-weight);
+  --rhombus-page-header-description-tracking: var(--type-body-large-tracking);
   --motion-ease-standard: cubic-bezier(0.2, 0, 0, 1);
   --motion-ease-standard-decelerate: cubic-bezier(0, 0, 0, 1);
   --motion-ease-standard-accelerate: cubic-bezier(0.3, 0, 1, 1);

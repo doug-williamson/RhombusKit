@@ -267,6 +267,17 @@ export const BASE = [
   '--rhombus-sheet-title-line-height',
   '--rhombus-sheet-title-weight',
   '--rhombus-sheet-title-tracking',
+  // W2A page header: divider, bottom margin, title and description text styles.
+  '--rhombus-page-header-divider-width',
+  '--rhombus-page-header-margin-bottom',
+  '--rhombus-page-header-title-size',
+  '--rhombus-page-header-title-line-height',
+  '--rhombus-page-header-title-weight',
+  '--rhombus-page-header-title-tracking',
+  '--rhombus-page-header-description-size',
+  '--rhombus-page-header-description-line-height',
+  '--rhombus-page-header-description-weight',
+  '--rhombus-page-header-description-tracking',
 ] as const;
 
 export type BaseTokenName = (typeof BASE)[number];
