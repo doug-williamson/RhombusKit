@@ -628,4 +628,56 @@ test.describe('dialog chrome', () => {
     });
   });
 });
+test.describe('divider colour slot', () => {
+  test("a consumer's --rhombus-divider-color reaches the rule; accent still wins", async ({ page }) => {
+    await page.goto('/components/divider?tab=examples', { waitUntil: 'networkidle' });
+    await page.addStyleTag({ content: ':root { --rhombus-divider-color: rgb(255, 0, 0); }' });
+    const plain = page
+      .locator('.rhombus-divider[data-orientation="horizontal"]:not([data-labelled]):not([data-accent])')
+      .first();
+    expect(await css(plain, 'border-top-color')).toBe('rgb(255, 0, 0)');
+    const accent = page.locator('.rhombus-divider[data-accent]').first();
+    expect(await css(accent, 'border-top-color')).toBe(
+      await resolve(page, 'border-top-color', 'var(--border-accent)'),
+    );
+  });
+});
 
+test.describe('layout and status under m3', () => {
+  test.beforeEach(async ({ page }) => {
+    await seedM3(page);
+  });
+
+  test('cards take the M3 container roles and a title-medium title', async ({ page }) => {
+    await page.goto('/components/card?tab=examples', { waitUntil: 'networkidle' });
+    await expect(page.locator('html')).toHaveAttribute('data-profile', 'm3');
+    const card = (variant: string) => page.locator(`mat-card.rhombus-card--${variant}`).first();
+    expect(await css(card('elevated'), 'background-color')).toBe(
+      await resolve(page, 'background-color', 'var(--surface-container-low)'),
+    );
+    expect(await css(card('filled'), 'background-color')).toBe(
+      await resolve(page, 'background-color', 'var(--surface-container-highest)'),
+    );
+    expect(await css(card('outlined'), 'border-top-color')).toBe(
+      await resolve(page, 'border-top-color', 'var(--outline-variant)'),
+    );
+    await expectRole(page, card('elevated').locator('mat-card-title').first(), 'title-medium');
+  });
+
+  test('divider labels are label-medium', async ({ page }) => {
+    await page.goto('/components/divider?tab=examples', { waitUntil: 'networkidle' });
+    await expectRole(page, page.locator('.rhombus-divider__label').first(), 'label-medium');
+  });
+
+  test('empty states set a title-small heading and body-medium text', async ({ page }) => {
+    await page.goto('/components/empty-state?tab=examples', { waitUntil: 'networkidle' });
+    const state = page.locator('.rhombus-empty-state:has(.rhombus-empty-state__body)').first();
+    await expectRole(page, state.locator('.rhombus-empty-state__heading'), 'title-small');
+    await expectRole(page, state.locator('.rhombus-empty-state__body'), 'body-medium');
+  });
+
+  test('breadcrumbs set body-medium text', async ({ page }) => {
+    await page.goto('/components/breadcrumbs?tab=examples', { waitUntil: 'networkidle' });
+    await expectRole(page, page.locator('.rhombus-breadcrumbs__list').first(), 'body-medium');
+  });
+});

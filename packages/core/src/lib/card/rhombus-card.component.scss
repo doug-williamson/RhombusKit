@@ -1,5 +1,9 @@
 // RhombusKit card — every value through @rhombuskit/tokens CONTRACT vars.
 // No hard-coded colour / shadow / radius literals; no .mat-mdc-* selectors.
+// Container, outline and title-weight values read the --rhombus-card-* slots
+// (the bridge sets the title's size, line-height and tracking).
+
+@use '../../../scss/space';
 
 .rhombus-card {
   display: block;
@@ -11,21 +15,21 @@
   // provides --mat-sys-shadow so the card gets RhombusKit's shadow ramp
   // without further wiring.
   &--elevated {
-    --mat-card-elevated-container-color: var(--surface-0);
+    --mat-card-elevated-container-color: var(--rhombus-card-elevated-container-color, var(--surface-0));
     box-shadow: var(--shadow-md);
   }
 
   // --- Variant: outlined ---
   &--outlined {
     --mat-card-outlined-container-color: var(--surface-0);
-    --mat-card-outlined-outline-color:   var(--border);
+    --mat-card-outlined-outline-color:   var(--rhombus-card-outline-color, var(--border));
     box-shadow: none;
   }
 
   // --- Variant: filled ---
   // No system-token equivalent in M3, so paint the container directly.
   &--filled {
-    --mat-card-filled-container-color: var(--surface-1);
+    --mat-card-filled-container-color: var(--rhombus-card-filled-container-color, var(--surface-1));
     box-shadow: none;
   }
 
@@ -35,25 +39,25 @@
 
     mat-card-title {
       color: var(--text-primary);
-      font-weight: 600;
+      font-weight: var(--rhombus-card-title-weight, 600);
     }
 
     mat-card-subtitle {
       color: var(--text-secondary);
-      font-size: 0.875rem;
-      margin-top: 0.25rem;
+      font-size: var(--type-title-small-size);
+      margin-top: space.space(1);
     }
   }
 
   // --- Body padding scale ---
   &--padding-none .rhombus-card__content { padding: 0; }
-  &--padding-sm   .rhombus-card__content { padding: 0.5rem; }
-  &--padding-md   .rhombus-card__content { padding: 1rem; }
-  &--padding-lg   .rhombus-card__content { padding: 1.5rem; }
+  &--padding-sm   .rhombus-card__content { padding: space.space(2); }
+  &--padding-md   .rhombus-card__content { padding: space.space(4); }
+  &--padding-lg   .rhombus-card__content { padding: space.space(6); }
 
   // --- Actions ---
   .rhombus-card__actions {
-    padding: 0.5rem 1rem 1rem;
+    padding: space.space(2) space.space(4) space.space(4);
 
     // Collapse the actions slot when nothing is projected so the card
     // doesn't reserve empty space at the bottom.

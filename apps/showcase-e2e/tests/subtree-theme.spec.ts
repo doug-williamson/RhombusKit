@@ -49,6 +49,9 @@ test.describe('scoped [data-theme] subtree', () => {
     // Guard against a vacuous pass: the two themes' borders must differ.
     expect(subtreeBorder).not.toBe(pageBorder);
     expect(await color()).toBe(subtreeBorder);
+    // The slot itself, resolved in the subtree: a base default declared only at
+    // <html> would hand the subtree the page theme's border.
+    expect(await resolveIn(example, 'color', 'var(--rhombus-divider-color)')).toBe(subtreeBorder);
   });
 
   test('bottom nav takes the subtree theme, not the page theme', async ({ page }) => {

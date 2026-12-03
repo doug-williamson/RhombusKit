@@ -354,6 +354,22 @@
   --rhombus-dialog-supporting-text-weight: 400;
   --rhombus-dialog-supporting-text-tracking: normal;
   --rhombus-dialog-actions-gap: var(--space-3);
+  --rhombus-divider-label-size: 0.8125rem;
+  --rhombus-divider-label-line-height: 1;
+  --rhombus-divider-label-weight: 500;
+  --rhombus-divider-label-tracking: normal;
+  --rhombus-empty-state-heading-size: 0.875rem;
+  --rhombus-empty-state-heading-line-height: initial;
+  --rhombus-empty-state-heading-weight: 500;
+  --rhombus-empty-state-heading-tracking: normal;
+  --rhombus-empty-state-body-size: 0.8125rem;
+  --rhombus-empty-state-body-line-height: 1.5;
+  --rhombus-empty-state-body-weight: 400;
+  --rhombus-empty-state-body-tracking: normal;
+  --rhombus-breadcrumbs-text-size: 0.875rem;
+  --rhombus-breadcrumbs-text-line-height: initial;
+  --rhombus-breadcrumbs-text-weight: 400;
+  --rhombus-breadcrumbs-text-tracking: normal;
 }
 
 :root[data-density='compact'] {
@@ -527,6 +543,22 @@
   --rhombus-dialog-supporting-text-weight: var(--type-body-medium-weight);
   --rhombus-dialog-supporting-text-tracking: var(--type-body-medium-tracking);
   --rhombus-dialog-actions-gap: var(--space-2);
+  --rhombus-divider-label-size: var(--type-label-medium-size);
+  --rhombus-divider-label-line-height: var(--type-label-medium-line-height);
+  --rhombus-divider-label-weight: var(--type-label-medium-weight);
+  --rhombus-divider-label-tracking: var(--type-label-medium-tracking);
+  --rhombus-empty-state-heading-size: var(--type-title-small-size);
+  --rhombus-empty-state-heading-line-height: var(--type-title-small-line-height);
+  --rhombus-empty-state-heading-weight: var(--type-title-small-weight);
+  --rhombus-empty-state-heading-tracking: var(--type-title-small-tracking);
+  --rhombus-empty-state-body-size: var(--type-body-medium-size);
+  --rhombus-empty-state-body-line-height: var(--type-body-medium-line-height);
+  --rhombus-empty-state-body-weight: var(--type-body-medium-weight);
+  --rhombus-empty-state-body-tracking: var(--type-body-medium-tracking);
+  --rhombus-breadcrumbs-text-size: var(--type-body-medium-size);
+  --rhombus-breadcrumbs-text-line-height: var(--type-body-medium-line-height);
+  --rhombus-breadcrumbs-text-weight: var(--type-body-medium-weight);
+  --rhombus-breadcrumbs-text-tracking: var(--type-body-medium-tracking);
   --motion-ease-standard: cubic-bezier(0.2, 0, 0, 1);
   --motion-ease-standard-decelerate: cubic-bezier(0, 0, 0, 1);
   --motion-ease-standard-accelerate: cubic-bezier(0.3, 0, 1, 1);

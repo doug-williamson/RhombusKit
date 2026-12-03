@@ -306,6 +306,14 @@ const componentSlots = {
   ...slot('dialog-title-spacing', 'var(--space-3)', 'var(--space-4)'),
   ...textSlot('dialog-supporting-text', { size: '0.875rem', lineHeight: '1.6', weight: '400', tracking: 'normal' }, 'body-medium'),
   ...slot('dialog-actions-gap', 'var(--space-3)', 'var(--space-2)'),
+  // Layout and status. m3 sets the labelled divider's label as label-medium, the
+  // empty state's heading and body as title-small / body-medium, and breadcrumbs
+  // as body-medium. Line-heights a component never set are `initial`; inherited
+  // weights and tracking are 400 / normal.
+  ...textSlot('divider-label', { size: '0.8125rem', lineHeight: '1', weight: '500', tracking: 'normal' }, 'label-medium'),
+  ...textSlot('empty-state-heading', { size: '0.875rem', lineHeight: 'initial', weight: '500', tracking: 'normal' }, 'title-small'),
+  ...textSlot('empty-state-body', { size: '0.8125rem', lineHeight: '1.5', weight: '400', tracking: 'normal' }, 'body-medium'),
+  ...textSlot('breadcrumbs-text', { size: '0.875rem', lineHeight: 'initial', weight: '400', tracking: 'normal' }, 'body-medium'),
 };
 
 /** Every slot, keyed by its full custom-property name. */

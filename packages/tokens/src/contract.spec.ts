@@ -319,13 +319,29 @@ describe('slot tokens (base tier)', () => {
     '--rhombus-dialog-supporting-text-weight': ['400', 'var(--type-body-medium-weight)'],
     '--rhombus-dialog-supporting-text-tracking': ['normal', 'var(--type-body-medium-tracking)'],
     '--rhombus-dialog-actions-gap': ['var(--space-3)', 'var(--space-2)'],
+    '--rhombus-divider-label-size': ['0.8125rem', 'var(--type-label-medium-size)'],
+    '--rhombus-divider-label-line-height': ['1', 'var(--type-label-medium-line-height)'],
+    '--rhombus-divider-label-weight': ['500', 'var(--type-label-medium-weight)'],
+    '--rhombus-divider-label-tracking': ['normal', 'var(--type-label-medium-tracking)'],
+    '--rhombus-empty-state-heading-size': ['0.875rem', 'var(--type-title-small-size)'],
+    '--rhombus-empty-state-heading-line-height': ['initial', 'var(--type-title-small-line-height)'],
+    '--rhombus-empty-state-heading-weight': ['500', 'var(--type-title-small-weight)'],
+    '--rhombus-empty-state-heading-tracking': ['normal', 'var(--type-title-small-tracking)'],
+    '--rhombus-empty-state-body-size': ['0.8125rem', 'var(--type-body-medium-size)'],
+    '--rhombus-empty-state-body-line-height': ['1.5', 'var(--type-body-medium-line-height)'],
+    '--rhombus-empty-state-body-weight': ['400', 'var(--type-body-medium-weight)'],
+    '--rhombus-empty-state-body-tracking': ['normal', 'var(--type-body-medium-tracking)'],
+    '--rhombus-breadcrumbs-text-size': ['0.875rem', 'var(--type-body-medium-size)'],
+    '--rhombus-breadcrumbs-text-line-height': ['initial', 'var(--type-body-medium-line-height)'],
+    '--rhombus-breadcrumbs-text-weight': ['400', 'var(--type-body-medium-weight)'],
+    '--rhombus-breadcrumbs-text-tracking': ['normal', 'var(--type-body-medium-tracking)'],
   };
 
   const SLOTS = BASE.filter((n) => n.startsWith('--rhombus-'));
 
-  it('BASE carries exactly the 38 system and 139 component slots', () => {
+  it('BASE carries exactly the 38 system and 155 component slots', () => {
     expect(Object.keys(SYS_CLASSIC)).toHaveLength(38);
-    expect(Object.keys(COMPONENT)).toHaveLength(139);
+    expect(Object.keys(COMPONENT)).toHaveLength(155);
     expect([...SLOTS].sort()).toEqual([...Object.keys(SYS_CLASSIC), ...Object.keys(COMPONENT)].sort());
   });
 

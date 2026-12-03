@@ -1,39 +1,45 @@
 // rhombus-empty-state — structure + type only.
 //
 // Ports FolioKit's canonical _layout.scss empty-state values onto CONTRACT:
-// colours via @rhombuskit/tokens names, spacing/type literal px. The icon needs
+// colours via @rhombuskit/tokens names, spacing on the 4px grid, and text through
+// the empty-state-heading / -body slots (m3: title-small / body-medium). The icon needs
 // no theming and the CTA's colours are owned by rhombus-button, so this file
 // consumes no --mat-sys-* values and authors no button rules.
+
+@use '../../../scss/type';
+@use '../../../scss/space';
 
 .rhombus-empty-state {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  padding: 40px 24px;
+  gap: space.space(2);
+  padding: space.space(10) space.space(6);
   text-align: center;
 
   &__icon {
+    // verify-styles-disable-next-line 36px glyph (its optical size; no icon-size token)
     font-size: 36px;
+    // verify-styles-disable-next-line 36px glyph (its optical size; no icon-size token)
     width: 36px;
+    // verify-styles-disable-next-line 36px glyph (its optical size; no icon-size token)
     height: 36px;
     color: var(--text-disabled);
-    margin-bottom: 4px;
+    margin-bottom: space.space(1);
   }
 
   &__heading {
     margin: 0;
     font-family: var(--font-sans);
-    font-size: 14px;
-    font-weight: 500;
+    @include type.type-slot(empty-state-heading);
     color: var(--text-secondary);
   }
 
   &__body {
     margin: 0;
-    font-size: 13px;
-    line-height: 1.5;
+    @include type.type-slot(empty-state-body);
+    // verify-styles-disable-next-line readable line length (a measure, not spacing)
     max-width: 240px;
     color: var(--text-muted);
   }

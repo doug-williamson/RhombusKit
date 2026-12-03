@@ -359,6 +359,24 @@ export const BASE = [
   '--rhombus-dialog-supporting-text-weight',
   '--rhombus-dialog-supporting-text-tracking',
   '--rhombus-dialog-actions-gap',
+  // W2A layout and status: the divider label, the empty state's heading and body,
+  // and breadcrumb text.
+  '--rhombus-divider-label-size',
+  '--rhombus-divider-label-line-height',
+  '--rhombus-divider-label-weight',
+  '--rhombus-divider-label-tracking',
+  '--rhombus-empty-state-heading-size',
+  '--rhombus-empty-state-heading-line-height',
+  '--rhombus-empty-state-heading-weight',
+  '--rhombus-empty-state-heading-tracking',
+  '--rhombus-empty-state-body-size',
+  '--rhombus-empty-state-body-line-height',
+  '--rhombus-empty-state-body-weight',
+  '--rhombus-empty-state-body-tracking',
+  '--rhombus-breadcrumbs-text-size',
+  '--rhombus-breadcrumbs-text-line-height',
+  '--rhombus-breadcrumbs-text-weight',
+  '--rhombus-breadcrumbs-text-tracking',
 ] as const;
 
 export type BaseTokenName = (typeof BASE)[number];

@@ -1,14 +1,19 @@
-// RhombusKit breadcrumbs — bespoke. Colour/typography only, all via CONTRACT vars.
+// RhombusKit breadcrumbs — bespoke. Colour/typography only, all via CONTRACT vars;
+// the text reads the breadcrumbs-text slot (m3: body-medium).
+
+@use '../../../scss/type';
+@use '../../../scss/space';
+
 .rhombus-breadcrumbs {
   font-family: var(--font-sans);
-  font-size: 0.875rem;
+  @include type.type-slot(breadcrumbs-text);
 }
 
 .rhombus-breadcrumbs__list {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.5rem;
+  gap: space.space(2);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -17,13 +22,13 @@
 .rhombus-breadcrumbs__item {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: space.space(2);
 }
 
 .rhombus-breadcrumbs__link {
   color: var(--text-secondary);
   text-decoration: none;
-  border-radius: 4px;
+  border-radius: var(--radius-xs);
   transition: color var(--motion-duration-base) var(--motion-ease-standard);
 
   &:hover {
@@ -32,8 +37,8 @@
   }
 
   &:focus-visible {
-    outline: 2px solid var(--focus-border);
-    outline-offset: 2px;
+    outline: var(--border-width-strong) solid var(--focus-border);
+    outline-offset: var(--border-width-strong);
   }
 }
 

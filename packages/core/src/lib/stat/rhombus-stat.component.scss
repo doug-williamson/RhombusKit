@@ -6,7 +6,7 @@
 //
 // TYPE + SPACING: migrated onto the M3 type roles and the 4px grid. Every font
 // property comes from a role via `type.type()`, and every gap/padding from
-// `space.space()`. There are no raw px/rem dimensional values left in this file.
+// `space.space()`. The only raw px left are the visually-hidden clip box's.
 
 @use '../../../scss/type';
 @use '../../../scss/space';
@@ -153,9 +153,12 @@
 // Visually-hidden direction phrase (announced by screen readers).
 .rhombus-stat__sr {
   position: absolute;
+  // verify-styles-disable-next-line visually-hidden pattern (1px clip box)
   width: 1px;
+  // verify-styles-disable-next-line visually-hidden pattern (1px clip box)
   height: 1px;
   padding: 0;
+  // verify-styles-disable-next-line visually-hidden pattern (1px clip box)
   margin: -1px;
   overflow: hidden;
   clip: rect(0, 0, 0, 0);
