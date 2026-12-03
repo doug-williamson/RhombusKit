@@ -8,4 +8,8 @@
  * Labs code imports the kit only through the public `@rhombuskit/core` barrel,
  * never a relative path into `../src` (that would bundle a second copy).
  */
-export {};
+export {
+  RhombusTopAppBarComponent,
+  type TopAppBarScrollTarget,
+  type TopAppBarVariant,
+} from './lib/top-app-bar/rhombus-top-app-bar.component';

@@ -101,7 +101,8 @@ const PACKAGES = [
     // main entry re-exports none of it (labs is unstable, outside semver).
     labs: {
       name: '@rhombuskit/core/labs',
-      assert: '',
+      assert:
+        "if (typeof labs.RhombusTopAppBarComponent !== 'function') throw new Error('missing labs export: RhombusTopAppBarComponent');",
     },
   },
   {

@@ -5,4 +5,14 @@
 > This report keeps their drift visible in review; it freezes nothing.
 > Regenerate with `node tools/api-snapshot.mjs --update`.
 
+### RhombusTopAppBarComponent (class)
+  readonly scrollTarget: _angular_core.InputSignal<TopAppBarScrollTarget>
+  readonly scrolled: _angular_core.Signal<boolean>
+  readonly title: _angular_core.InputSignal<string>
+  readonly variant: _angular_core.InputSignal<TopAppBarVariant>
 
+### TopAppBarScrollTarget (type)
+  type TopAppBarScrollTarget = HTMLElement | 'window' | undefined
+
+### TopAppBarVariant (type)
+  type TopAppBarVariant = 'small' | 'center' | 'medium' | 'large'
