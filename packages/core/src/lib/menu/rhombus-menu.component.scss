@@ -59,8 +59,21 @@
   --mat-menu-item-label-text-color: var(--text-primary);
   --mat-menu-item-icon-color: var(--text-secondary);
 
+  // A destructive item's hover / focus layer is its own content colour, like a
+  // danger selection-list row. Material's menu tokens take a finished colour
+  // (the opacity mixed in), unlike the list's colour + separate opacity.
   .rhombus-menu__item--danger {
     --mat-menu-item-label-text-color: var(--error);
     --mat-menu-item-icon-color: var(--error);
+    --mat-menu-item-hover-state-layer-color: color-mix(
+      in srgb,
+      var(--error) calc(var(--state-hover-opacity) * 100%),
+      transparent
+    );
+    --mat-menu-item-focus-state-layer-color: color-mix(
+      in srgb,
+      var(--error) calc(var(--state-focus-opacity) * 100%),
+      transparent
+    );
   }
 }
