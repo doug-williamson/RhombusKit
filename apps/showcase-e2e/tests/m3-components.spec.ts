@@ -164,3 +164,20 @@ test.describe('bottom nav under m3', () => {
     expect(await css(active, 'color')).toBe(await resolve(page, 'color', 'var(--secondary)'));
   });
 });
+
+test.describe('sheet dismiss', () => {
+  test('the close control is a 40px icon button with a centred SVG glyph', async ({ page }) => {
+    await page.goto('/components/sheet?tab=examples', { waitUntil: 'networkidle' });
+    await page.getByRole('button', { name: 'From right', exact: true }).click();
+    const close = page.locator('.cdk-overlay-container .rhombus-sheet__dismiss').getByRole('button', { name: 'Close' });
+    await expect(close).toBeVisible();
+    const box = (await close.boundingBox())!;
+    expect([box.width, box.height]).toEqual([40, 40]);
+    const glyph = (await close.locator('rhombus-icon svg').boundingBox())!;
+    expect([glyph.width, glyph.height]).toEqual([24, 24]);
+    expect(Math.abs(glyph.x + glyph.width / 2 - (box.x + box.width / 2))).toBeLessThan(0.5);
+    expect(Math.abs(glyph.y + glyph.height / 2 - (box.y + box.height / 2))).toBeLessThan(0.5);
+    await close.click();
+    await expect(close).toBeHidden();
+  });
+});

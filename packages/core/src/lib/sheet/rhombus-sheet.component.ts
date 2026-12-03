@@ -8,6 +8,8 @@ import {
   inject,
   input,
 } from '@angular/core';
+import { RhombusButtonComponent } from '../button/rhombus-button.component';
+import { RhombusIconComponent } from '../icon/rhombus-icon.component';
 import { RhombusSheetRef } from './rhombus-sheet-ref';
 
 let nextId = 0;
@@ -38,6 +40,7 @@ let nextId = 0;
 @Component({
   selector: 'rhombus-sheet',
   standalone: true,
+  imports: [RhombusButtonComponent, RhombusIconComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   styleUrl: './rhombus-sheet.component.scss',
@@ -48,14 +51,19 @@ let nextId = 0;
           <h2 class="rhombus-sheet__title" [id]="titleId">{{ title() }}</h2>
         }
         @if (dismissible()) {
-          <button
-            type="button"
+          <!-- The glyph is projected as a rhombus-icon (registry SVG), not the
+               button's leadingIcon (a font ligature), so it renders on a host
+               without the Material Icons font. -->
+          <rhombus-button
             class="rhombus-sheet__dismiss"
-            aria-label="Close"
+            iconButton
+            variant="ghost"
+            appearance="text"
+            ariaLabel="Close"
             (click)="dismiss()"
           >
-            &times;
-          </button>
+            <rhombus-icon name="close" />
+          </rhombus-button>
         }
       </header>
     }
@@ -68,7 +76,7 @@ let nextId = 0;
 export class RhombusSheetComponent {
   /** Heading; when set it becomes the sheet's accessible name (`aria-labelledby`). */
   readonly title = input<string>('');
-  /** Show the header close (×) button. Accepts a bare attribute. Defaults to `true`. */
+  /** Show the header close icon button. Accepts a bare attribute. Defaults to `true`. */
   readonly dismissible = input(true, { transform: booleanAttribute });
 
   protected readonly titleId = `rhombus-sheet-title-${nextId++}`;

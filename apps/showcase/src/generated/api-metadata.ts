@@ -3065,7 +3065,7 @@ export const API_METADATA: Record<string, ApiEntry> = {
       {
         "name": "dismissible",
         "type": "boolean",
-        "description": "Show the header close (×) button. Accepts a bare attribute. Defaults to `true`."
+        "description": "Show the header close icon button. Accepts a bare attribute. Defaults to `true`."
       }
     ],
     "outputs": [],

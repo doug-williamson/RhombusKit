@@ -39,6 +39,11 @@ const RHOMBUS_DEFAULT_GLYPHS: Record<string, RhombusGlyph> = {
     viewBox: '0 0 24 24',
     path: 'M12 22c5.52 0 10-4.48 10-10S17.52 2 12 2 2 6.48 2 12s4.48 10 10 10zm1-17.93c3.94.49 7 3.85 7 7.93s-3.05 7.44-7 7.93V4.07z',
   },
+  // The sheet's dismiss (and any other kit close action).
+  close: {
+    viewBox: '0 0 24 24',
+    path: 'M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z',
+  },
   // Trend arrows for the Stat KPI tile (decorative, but themed so they render on
   // a font-less host). Reused by any future data-viz primitive.
   trending_up: {
