@@ -1,6 +1,8 @@
-// Selection list — renders in the component host (not an overlay), so the
-// Material list design tokens are rebound to the CONTRACT here, keyed off the
-// component's host class. No --mat-sys-*, no ::ng-deep for the common case.
+@use '@angular/material' as mat;
+
+// Selection list — renders in the component host (not an overlay). Material list
+// tokens are rebound with mat.list-overrides() under the component's own classes;
+// no --mat-sys-*, no ::ng-deep.
 
 :host {
   display: block;
@@ -16,40 +18,30 @@
   margin: 0 0 0.25rem 0.75rem;
 }
 
-.rhombus-selection-list.mat-mdc-list {
-  --mat-list-list-item-label-text-color: var(--text-primary);
-  // Description line stays at --text-secondary (not --text-muted): the AA
-  // small-text trap nav-list hit.
-  --mat-list-list-item-supporting-text-color: var(--text-secondary);
-  --mat-list-list-item-hover-label-text-color: var(--text-primary);
-  --mat-list-list-item-hover-state-layer-color: var(--surface-2);
-  --mat-list-list-item-focus-label-text-color: var(--text-primary);
-  --mat-list-list-item-focus-state-layer-color: var(--surface-2);
-  --mat-list-list-item-leading-icon-color: var(--text-secondary);
-  --mat-list-list-item-selected-container-color: var(--nav-active-bg);
-  font-family: var(--font-sans);
-}
+// Rows take Material's list defaults through the material-preset bridge
+// (on-surface → --text-primary, on-surface-variant → --text-secondary), and
+// keyboard focus shows Material's focus state layer.
 
-// Selected-row text pairs with the nav-active background — set BOTH so text is
-// never left on the tint at --text-primary (the pair is AA-verified by nav-list).
+// Selected-row label and description both take --nav-active-text. Material only
+// sets mdc-list-item--selected on a single-select list with
+// hideSingleSelectionIndicator, so this applies in that mode alone.
+// No list override token colours the selected row's label (only its container),
+// so these keep the internal anchors.
+// verify-styles-disable-next-line no selected-label-text-color token in mat.list-overrides()
 .rhombus-selection-list .mat-mdc-list-option.mdc-list-item--selected {
+  // verify-styles-disable-next-line no selected-label-text-color token in mat.list-overrides()
   .mdc-list-item__primary-text,
   .rhombus-selection-list__description {
     color: var(--nav-active-text);
   }
 }
 
-// Keyboard focus ring.
-.rhombus-selection-list .mat-mdc-list-item.cdk-keyboard-focused::before,
-.rhombus-selection-list .mat-mdc-list-option.cdk-keyboard-focused::before {
-  outline: 2px solid var(--focus-border);
-  outline-offset: -2px;
-}
-
 // Danger action row (action mode).
-.rhombus-selection-list__danger.mat-mdc-list-item {
-  --mat-list-list-item-label-text-color: var(--error);
-  --mat-list-list-item-leading-icon-color: var(--error);
-  --mat-list-list-item-hover-state-layer-color: var(--error-bg);
-  --mat-list-list-item-focus-state-layer-color: var(--error-bg);
+.rhombus-selection-list__danger {
+  @include mat.list-overrides((
+    list-item-label-text-color: var(--error),
+    list-item-leading-icon-color: var(--error),
+    list-item-hover-state-layer-color: var(--error-bg),
+    list-item-focus-state-layer-color: var(--error-bg),
+  ));
 }

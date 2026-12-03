@@ -1,3 +1,5 @@
+@use '@angular/material' as mat;
+
 // Select option panel — the only place in @rhombuskit/core that styles
 // outside the component's BEM namespace. The mat-select panel renders
 // inside the CDK overlay (.cdk-overlay-container), appended to <body>
@@ -23,7 +25,8 @@
   --mat-option-selected-state-layer-color:      var(--surface-1);
 }
 
-.rhombus-select-panel.mat-mdc-select-panel {
-  --mat-select-panel-background-color: var(--surface-0);
-  background-color: var(--surface-0);
+.rhombus-select-panel {
+  @include mat.select-overrides((
+    panel-background-color: var(--surface-0),
+  ));
 }

@@ -1,0 +1,162 @@
+{
+  "packages/core/scss/_chip.scss": {
+    "length": 4,
+    "color": 0
+  },
+  "packages/core/scss/_form-field.scss": {
+    "length": 3,
+    "color": 0
+  },
+  "packages/core/src/lib/accordion/rhombus-accordion.component.scss": {
+    "length": 14,
+    "color": 0
+  },
+  "packages/core/src/lib/alert/rhombus-alert.component.scss": {
+    "length": 14,
+    "color": 0
+  },
+  "packages/core/src/lib/app-shell/rhombus-app-shell.component.scss": {
+    "length": 17,
+    "color": 0
+  },
+  "packages/core/src/lib/autocomplete/rhombus-autocomplete.component.scss": {
+    "length": 3,
+    "color": 0
+  },
+  "packages/core/src/lib/avatar/rhombus-avatar.component.scss": {
+    "length": 3,
+    "color": 0
+  },
+  "packages/core/src/lib/bottom-nav/rhombus-bottom-nav.component.scss": {
+    "length": 6,
+    "color": 0
+  },
+  "packages/core/src/lib/breadcrumbs/rhombus-breadcrumbs.component.scss": {
+    "length": 6,
+    "color": 0
+  },
+  "packages/core/src/lib/button/rhombus-button.component.scss": {
+    "length": 33,
+    "color": 0
+  },
+  "packages/core/src/lib/card/rhombus-card.component.scss": {
+    "length": 8,
+    "color": 0
+  },
+  "packages/core/src/lib/carousel/rhombus-carousel.component.scss": {
+    "length": 18,
+    "color": 0
+  },
+  "packages/core/src/lib/code-block/rhombus-code-block.component.scss": {
+    "length": 10,
+    "color": 0
+  },
+  "packages/core/src/lib/data-table/rhombus-data-table.component.scss": {
+    "length": 42,
+    "color": 0
+  },
+  "packages/core/src/lib/dialog/rhombus-dialog.component.scss": {
+    "length": 5,
+    "color": 0
+  },
+  "packages/core/src/lib/divider/rhombus-divider.component.scss": {
+    "length": 4,
+    "color": 0
+  },
+  "packages/core/src/lib/empty-state/rhombus-empty-state.component.scss": {
+    "length": 10,
+    "color": 0
+  },
+  "packages/core/src/lib/icon/rhombus-icon.component.ts": {
+    "length": 5,
+    "color": 0
+  },
+  "packages/core/src/lib/menu/rhombus-menu.component.scss": {
+    "length": 9,
+    "color": 0
+  },
+  "packages/core/src/lib/nav-list/rhombus-nav-list.component.scss": {
+    "length": 54,
+    "color": 0
+  },
+  "packages/core/src/lib/number-input/rhombus-number-input.component.scss": {
+    "length": 8,
+    "color": 0
+  },
+  "packages/core/src/lib/page-header/rhombus-page-header.component.scss": {
+    "length": 9,
+    "color": 0
+  },
+  "packages/core/src/lib/popover/rhombus-popover.component.scss": {
+    "length": 3,
+    "color": 0
+  },
+  "packages/core/src/lib/quantity-input/rhombus-quantity-input.component.scss": {
+    "length": 12,
+    "color": 0
+  },
+  "packages/core/src/lib/radio/rhombus-radio-group.component.scss": {
+    "length": 3,
+    "color": 0
+  },
+  "packages/core/src/lib/reorder-list/rhombus-reorder-list.component.scss": {
+    "length": 15,
+    "color": 0
+  },
+  "packages/core/src/lib/segmented/rhombus-segmented.component.scss": {
+    "length": 7,
+    "color": 0
+  },
+  "packages/core/src/lib/selection-list/rhombus-selection-list.component.scss": {
+    "length": 3,
+    "color": 0
+  },
+  "packages/core/src/lib/sheet/rhombus-sheet.component.scss": {
+    "length": 13,
+    "color": 0
+  },
+  "packages/core/src/lib/skeleton/rhombus-skeleton.component.scss": {
+    "length": 9,
+    "color": 0
+  },
+  "packages/core/src/lib/stat/rhombus-stat.component.scss": {
+    "length": 3,
+    "color": 0
+  },
+  "packages/core/src/lib/stepper/rhombus-stepper.component.scss": {
+    "length": 38,
+    "color": 0
+  },
+  "packages/core/src/lib/tag-input/rhombus-tag-input.component.scss": {
+    "length": 3,
+    "color": 0
+  },
+  "packages/core/src/lib/tag/rhombus-tag.component.scss": {
+    "length": 7,
+    "color": 0
+  },
+  "packages/core/src/lib/theme-toggle/rhombus-mode-menu.component.scss": {
+    "length": 1,
+    "color": 0
+  },
+  "packages/core/src/lib/theme-toggle/rhombus-palette-picker.component.scss": {
+    "length": 1,
+    "color": 0
+  },
+  "packages/core/src/lib/theme-toggle/rhombus-theme-menu.component.scss": {
+    "length": 3,
+    "color": 0
+  },
+  "packages/core/src/styles/_space.scss": {
+    "length": 2,
+    "color": 0
+  },
+  "packages/material-preset/src/styles/_bridge.scss": {
+    "length": 4,
+    "color": 0
+  },
+  "packages/material-preset/src/styles/_density.scss": {
+    "length": 24,
+    "color": 0
+  }
+}

@@ -35,6 +35,12 @@ jobs:
           cache: 'pnpm'
       - run: pnpm install --frozen-lockfile
       - run: pnpm exec nx run-many --target=lint --all
+      # Component styles: no .mdc-*/.mat-mdc-* selectors or ::ng-deep (strict), and
+      # raw px/rem + colour literals may only fall (per-file ratchet baseline).
+      - name: Verify component styles (overrides-only + literal ratchet)
+        run: node tools/verify-styles.mjs
+      - name: Unit-test the style guard
+        run: node --test tools/verify-styles.test.mjs
 
   typecheck:
     # nx test/build do NOT type-check spec files (isolatedModules + the lib
@@ -169,7 +175,9 @@ jobs:
     # for real and runs axe's color-contrast rule over every page in BOTH themes,
     # asserting the token pairs clear WCAG 2.1 AA. serve-static builds the
     # production showcase, then Playwright scans it.
-    runs-on: ubuntu-latest
+    # Pinned: ubuntu-latest is now 26.04, where Playwright 1.60 can't install
+    # Chromium or its system deps. Move back once Playwright supports 26.04.
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4

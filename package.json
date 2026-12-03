@@ -18,6 +18,9 @@
     "test:mcp": "tsx packages/mcp/test/mcp.verify.ts",
     "test:mcp-data": "node tools/generate-mcp-data.test.mjs",
     "test:stackblitz": "tsx tools/smoke-test-stackblitz.mjs",
+    "verify:styles": "node tools/verify-styles.mjs",
+    "test:verify-styles": "node --test tools/verify-styles.test.mjs",
+    "vr": "nx run showcase-vr:vr",
     "prepare": "husky"
   },
   "devDependencies": {
