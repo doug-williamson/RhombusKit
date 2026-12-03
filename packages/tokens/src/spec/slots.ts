@@ -163,6 +163,18 @@ const componentSlots = {
   ...slot('menu-container-color', 'var(--surface-0)', 'var(--surface-container)'),
   ...slot('progress-track-color', 'var(--surface-2)', 'var(--secondary-container)'),
   ...slot('divider-color', 'var(--border)', 'var(--outline-variant)'),
+  // Button. M3 buttons don't lift on hover, and use Material's own disabled
+  // colours (on-surface at 12% / 38%) instead of fading the whole button. The lg
+  // button matches a text field's height (density-driven in both profiles). 13px
+  // (sm label) is off the type ramp and 10px (lg block padding) off the grid, so
+  // tokens own them; m3 takes the role / grid step.
+  ...slot('button-hover-shadow', 'var(--shadow-sm)', 'none'),
+  ...slot('button-disabled-opacity', '0.4', '1'),
+  ...slot('button-height-lg', 'var(--control-height-lg)', 'var(--field-height)'),
+  ...slot('button-label-size-sm', '0.8125rem', 'var(--type-label-large-size)'),
+  ...slot('button-padding-block-lg', '0.625rem', 'var(--space-2)'),
+  // A ghost icon button's glyph: the accent in classic, on-surface-variant in m3.
+  ...slot('icon-button-color', 'var(--text-accent)', 'var(--on-surface-variant)'),
 };
 
 /** Every slot, keyed by its full custom-property name. */

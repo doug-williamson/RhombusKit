@@ -384,7 +384,13 @@ export const tokens = {
     "--rhombus-tooltip-label-color": "var(--tooltip-text)",
     "--rhombus-menu-container-color": "var(--surface-0)",
     "--rhombus-progress-track-color": "var(--surface-2)",
-    "--rhombus-divider-color": "var(--border)"
+    "--rhombus-divider-color": "var(--border)",
+    "--rhombus-button-hover-shadow": "var(--shadow-sm)",
+    "--rhombus-button-disabled-opacity": "0.4",
+    "--rhombus-button-height-lg": "var(--control-height-lg)",
+    "--rhombus-button-label-size-sm": "0.8125rem",
+    "--rhombus-button-padding-block-lg": "0.625rem",
+    "--rhombus-icon-button-color": "var(--text-accent)"
 } as Record<BaseTokenName, string>,
     themes: {
       'rhombus-light': {
@@ -488,6 +494,12 @@ export const tokens = {
         "--rhombus-menu-container-color": "var(--surface-container)",
         "--rhombus-progress-track-color": "var(--secondary-container)",
         "--rhombus-divider-color": "var(--outline-variant)",
+        "--rhombus-button-hover-shadow": "none",
+        "--rhombus-button-disabled-opacity": "1",
+        "--rhombus-button-height-lg": "var(--field-height)",
+        "--rhombus-button-label-size-sm": "var(--type-label-large-size)",
+        "--rhombus-button-padding-block-lg": "var(--space-2)",
+        "--rhombus-icon-button-color": "var(--on-surface-variant)",
         "--motion-ease-standard": "cubic-bezier(0.2, 0, 0, 1)",
         "--motion-ease-standard-decelerate": "cubic-bezier(0, 0, 0, 1)",
         "--motion-ease-standard-accelerate": "cubic-bezier(0.3, 0, 1, 1)",

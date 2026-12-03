@@ -35,10 +35,6 @@
     "length": 6,
     "color": 0
   },
-  "packages/core/src/lib/button/rhombus-button.component.scss": {
-    "length": 33,
-    "color": 0
-  },
   "packages/core/src/lib/card/rhombus-card.component.scss": {
     "length": 8,
     "color": 0

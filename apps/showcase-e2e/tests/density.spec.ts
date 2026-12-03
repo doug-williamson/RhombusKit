@@ -209,6 +209,33 @@ test.describe('Rule T — compact button touch targets track their box', () => {
   });
 });
 
+test.describe('density × profile — m3 heights stay density-driven', () => {
+  // Under m3 a lg button matches a text field (--field-height), which density
+  // moves. A profile that pinned a literal height would break compact/comfortable
+  // under m3 with nothing else failing, so measure the box at every level.
+  const LG = '.rhombus-button--lg.rhombus-button:not(.rhombus-button--icon-button)';
+  const LEVELS: { level: Density | null; px: number }[] = [
+    { level: null, px: 56 },
+    { level: 'compact', px: 52 },
+    { level: 'comfortable', px: 64 },
+  ];
+
+  for (const { level, px } of LEVELS) {
+    test(`m3 lg button = --field-height at ${level ?? 'default'} (${px}px)`, async ({ page }) => {
+      await page.goto('/components/button?tab=examples', { waitUntil: 'networkidle' });
+      await page.evaluate(() => document.documentElement.setAttribute('data-profile', 'm3'));
+      if (level) await setDensity(page, level);
+      else await clearDensity(page);
+
+      const fieldHeight = await page.evaluate(() =>
+        parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--field-height')) * 16,
+      );
+      expect(fieldHeight, '--field-height (rem) at this level').toBe(px);
+      expect(await heightOf(page, LG)).toBe(px);
+    });
+  }
+});
+
 test.describe('Rule T2 — touch-target rebinds never leak to the document', () => {
   test('compact declares no checkbox/radio touch-target size on :root', async ({ page }) => {
     await page.goto('/components/checkbox', { waitUntil: 'networkidle' });

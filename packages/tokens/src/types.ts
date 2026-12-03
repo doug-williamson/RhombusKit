@@ -230,6 +230,14 @@ export const BASE = [
   '--rhombus-menu-container-color',
   '--rhombus-progress-track-color',
   '--rhombus-divider-color',
+  // W2A button: hover lift, disabled treatment, lg height (m3: field height),
+  // the off-ramp sm label and off-grid lg block padding, ghost icon colour.
+  '--rhombus-button-hover-shadow',
+  '--rhombus-button-disabled-opacity',
+  '--rhombus-button-height-lg',
+  '--rhombus-button-label-size-sm',
+  '--rhombus-button-padding-block-lg',
+  '--rhombus-icon-button-color',
 ] as const;
 
 export type BaseTokenName = (typeof BASE)[number];

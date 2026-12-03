@@ -1,0 +1,80 @@
+import { test, expect, type Locator, type Page } from '@playwright/test';
+
+/**
+ * Core components under the m3 profile (`data-profile="m3"`), one describe per
+ * family as W2A moves it onto slots. Classic rendering is held by the visual
+ * regression suite (`nx run showcase-vr:vr`, zero diffs); these assertions pin
+ * what the m3 profile must change, computed in a real browser.
+ */
+
+/** Resolve a CSS value (e.g. `var(--field-height)`) to its computed form for `prop`. */
+function resolve(page: Page, prop: string, value: string): Promise<string> {
+  return page.evaluate(
+    ([p, v]) => {
+      const el = document.createElement('div');
+      el.style.setProperty(p, v);
+      document.body.appendChild(el);
+      const out = getComputedStyle(el).getPropertyValue(p);
+      el.remove();
+      return out;
+    },
+    [prop, value] as [string, string],
+  );
+}
+
+const css = (loc: Locator, prop: string) =>
+  loc.evaluate((el, p) => getComputedStyle(el).getPropertyValue(p), prop);
+
+/** Seed the stored theme and the showcase's stored m3 profile before any script runs. */
+async function seedM3(page: Page, theme: 'rhombus-light' | 'rhombus-dark' = 'rhombus-light') {
+  await page.addInitScript((t) => {
+    localStorage.setItem('rhombuskit:theme-preference', t);
+    localStorage.setItem('rhombuskit:profile', 'm3');
+  }, theme);
+}
+
+test.describe('button under m3', () => {
+  test.beforeEach(async ({ page }) => {
+    await seedM3(page);
+    await page.goto('/components/button?tab=examples', { waitUntil: 'networkidle' });
+    await expect(page.locator('html')).toHaveAttribute('data-profile', 'm3');
+  });
+
+  test('a lg button is as tall as a text field', async ({ page }) => {
+    const lg = page.getByRole('button', { name: 'Large', exact: true });
+    const height = (await lg.boundingBox())!.height;
+    expect(height).toBe(parseFloat(await resolve(page, 'height', 'var(--field-height)')));
+    expect(height).toBe(56);
+  });
+
+  test('the sm label is label-large', async ({ page }) => {
+    const sm = page.getByRole('button', { name: 'Small', exact: true });
+    expect(await css(sm, 'font-size')).toBe(await resolve(page, 'font-size', 'var(--type-label-large-size)'));
+    expect(await css(sm, 'font-size')).toBe('14px');
+  });
+
+  test('hover adds no shadow', async ({ page }) => {
+    const button = page.getByRole('button', { name: 'Primary', exact: true });
+    await button.hover();
+    expect(await css(button, 'box-shadow')).toBe('none');
+  });
+
+  test("a disabled filled button uses Material's disabled colours, not a fade", async ({ page }) => {
+    const disabled = page.getByRole('button', { name: 'Disabled', exact: true });
+    await expect(disabled).toBeDisabled();
+    expect(await css(disabled, 'opacity')).toBe('1');
+    expect(await css(disabled, 'background-color')).toBe(
+      await resolve(page, 'background-color', 'color-mix(in srgb, var(--mat-sys-on-surface) 12%, transparent)'),
+    );
+  });
+
+  test('a ghost icon button is fully rounded with an on-surface-variant glyph', async ({ page }) => {
+    const edit = page.getByRole('button', { name: 'Edit', exact: true });
+    expect(await css(edit, 'border-top-left-radius')).toBe(
+      await resolve(page, 'border-top-left-radius', 'var(--radius-full)'),
+    );
+    expect(await css(edit.locator('mat-icon, rhombus-icon').first(), 'color')).toBe(
+      await resolve(page, 'color', 'var(--on-surface-variant)'),
+    );
+  });
+});

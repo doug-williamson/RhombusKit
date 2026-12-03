@@ -1,5 +1,10 @@
-// RhombusKit button — every value flows through @rhombuskit/tokens CONTRACT
-// vars. No hard-coded colour / shadow / radius literals.
+// RhombusKit button — every value flows through @rhombuskit/tokens: CONTRACT
+// colours, type roles, the spacing grid, and the button's slot tokens
+// (--rhombus-button-*, --rhombus-icon-button-*), which the m3 profile remaps.
+// No hard-coded colour / shadow / radius literals.
+
+@use '@angular/material' as mat;
+@use '../../../scss/space';
 
 .rhombus-button {
   font-family: var(--font-sans);
@@ -49,22 +54,22 @@
   // Density never needs to rebind --mat-button-*-container-height: `height: auto`
   // at (0,2,0) has already neutralised all five.
   //
-  // Density (default-equal): min-height becomes --control-height-sm|md|lg, whose
-  // defaults are 2rem / 2.5rem / 3rem — identical token-for-token to the literals
-  // they replace, and each var() carries that same literal as its fallback, so
-  // the rendering is byte-identical at default density.
+  // Density owns the box: min-height is --control-height-sm|md|lg, and the lg
+  // height reads --rhombus-button-height-lg (classic --control-height-lg; m3
+  // --field-height, so a lg button matches a text field), density-driven either
+  // way. Size owns the type: md and lg sit on the label-large and title-medium
+  // roles' sizes, and sm's 13px is off the ramp, so tokens own it
+  // (--rhombus-button-label-size-sm; m3 takes label-large). The glyph is 1.25em
+  // and the label gap 0.5em OF THIS SIZE (:24, :20), so a size change rescales
+  // the icon with it.
   //
-  // `padding` and `font-size` are deliberately NOT substituted. Padding is a
-  // three-step ramp (inline 12/16/24, block 4/8/10) that no single scalar can
-  // express — flattening it onto one token would leave sm/md/lg differing only in
-  // height. It stays literal here and each non-default level gets an explicit
-  // rule at the bottom of this file. Font-size is out of scope entirely: the
-  // glyph is 1.25em and the label gap 0.5em OF THIS SIZE (:24, :20), so ramping
-  // type would silently rescale every button icon and invalidate the box
-  // assertion documented at :10-16. Density owns the box; size owns the type.
-  &--sm.rhombus-button { height: auto; min-height: var(--control-height-sm, 2rem);   font-size: 0.8125rem; padding: 0.25rem  0.75rem; }
-  &--md.rhombus-button { height: auto; min-height: var(--control-height-md, 2.5rem); font-size: 0.875rem;  padding: 0.5rem   1rem;    }
-  &--lg.rhombus-button { height: auto; min-height: var(--control-height-lg, 3rem);   font-size: 1rem;      padding: 0.625rem 1.5rem;  }
+  // Padding is a three-step ramp (inline 12/16/24, block 4/8/10) on the spacing
+  // grid, except lg's 10px block padding, which tokens own
+  // (--rhombus-button-padding-block-lg). Each non-default density level gets an
+  // explicit rule at the bottom of this file.
+  &--sm.rhombus-button { height: auto; min-height: var(--control-height-sm); font-size: var(--rhombus-button-label-size-sm); padding: space.space(1) space.space(3); }
+  &--md.rhombus-button { height: auto; min-height: var(--control-height-md); font-size: var(--type-label-large-size);      padding: space.space(2) space.space(4); }
+  &--lg.rhombus-button { height: auto; min-height: var(--rhombus-button-height-lg, var(--control-height-lg)); font-size: var(--type-title-medium-size); padding: var(--rhombus-button-padding-block-lg) space.space(6); }
 
   // --- Icon-only mode (compact square) ---
   // Material pins .mdc-button to min-width: 64px and horizontal padding at
@@ -72,18 +77,30 @@
   // .rhombus-button--icon-button.rhombus-button (0,2,0) — the same specificity
   // trick the size rules use — to release the min-width and zero the padding,
   // then size a square per the size scale (the square equals each size's
-  // min-height: 32 / 40 / 48px). The corner radius is
-  // left untouched so the variant fills, hover shadow, focus ring, and disabled
-  // treatment all carry over and the shape matches the brand's other buttons.
-  // The lone glyph is centred via the label flex.
+  // min-height: 32 / 40 / 48px). The variant fills, hover shadow, focus ring,
+  // and disabled treatment all carry over. The corner reads its own slot,
+  // --rhombus-icon-button-shape (classic: the brand button corner; m3: fully
+  // round). The lone glyph is centred via the label flex.
   // Both axes take the same primitive — that is what keeps the square square at
   // every density level, and it is why the icon-button preset needs no density
-  // rule of its own: the level blocks move its box for free. Defaults are
-  // 2 / 2.5 / 3rem, identical to the literals replaced.
+  // rule of its own: the level blocks move its box for free. The lg square stays
+  // on --control-height-lg in both profiles (M3 icon buttons don't grow to a
+  // field's height).
   &--icon-button.rhombus-button { min-width: 0; padding: 0; }
-  &--icon-button.rhombus-button--sm.rhombus-button { width: var(--control-height-sm, 2rem);   height: var(--control-height-sm, 2rem);   }
-  &--icon-button.rhombus-button--md.rhombus-button { width: var(--control-height-md, 2.5rem); height: var(--control-height-md, 2.5rem); }
-  &--icon-button.rhombus-button--lg.rhombus-button { width: var(--control-height-lg, 3rem);   height: var(--control-height-lg, 3rem);   }
+  &--icon-button.rhombus-button--sm.rhombus-button { width: var(--control-height-sm); height: var(--control-height-sm); }
+  &--icon-button.rhombus-button--md.rhombus-button { width: var(--control-height-md); height: var(--control-height-md); }
+  // min-height too: the lg size rule's --rhombus-button-height-lg would otherwise
+  // stretch the square under m3.
+  &--icon-button.rhombus-button--lg.rhombus-button { width: var(--control-height-lg); height: var(--control-height-lg); min-height: var(--control-height-lg); }
+  &--icon-button {
+    @include mat.button-overrides((
+      filled-container-shape:    var(--rhombus-icon-button-shape, var(--radius-sm)),
+      outlined-container-shape:  var(--rhombus-icon-button-shape, var(--radius-sm)),
+      text-container-shape:      var(--rhombus-icon-button-shape, var(--radius-sm)),
+      protected-container-shape: var(--rhombus-icon-button-shape, var(--radius-sm)),
+      tonal-container-shape:     var(--rhombus-icon-button-shape, var(--radius-sm)),
+    ));
+  }
   // verify-styles-disable-next-line no label layout/gap token in mat.button-overrides() (icon-spacing only spaces sibling icons)
   &--icon-button .mdc-button__label { gap: 0; justify-content: center; }
 
@@ -142,6 +159,16 @@
     &:hover:not(:disabled):not([aria-disabled='true']) {
       --mat-sys-primary: var(--surface-1);
     }
+
+    // A ghost icon button's glyph reads its own slot: the same accent in
+    // classic, on-surface-variant under m3 (M3's standard icon button).
+    &.rhombus-button--icon-button {
+      @include mat.button-overrides((
+        filled-label-text-color:   var(--rhombus-icon-button-color, var(--text-accent)),
+        outlined-label-text-color: var(--rhombus-icon-button-color, var(--text-accent)),
+        text-label-text-color:     var(--rhombus-icon-button-color, var(--text-accent)),
+      ));
+    }
   }
 
   &--danger {
@@ -157,17 +184,20 @@
   }
 
   // --- State ---
+  // Classic lifts on hover; M3 buttons don't (--rhombus-button-hover-shadow).
   &:hover:not(:disabled):not([aria-disabled='true']) {
-    box-shadow: var(--shadow-sm);
+    box-shadow: var(--rhombus-button-hover-shadow, var(--shadow-sm));
   }
 
   // A native <button> uses :disabled; the link variant is an <a>, which has no
   // :disabled state, so it carries aria-disabled='true' instead. Both render the
   // disabled look; the anchor also needs pointer-events suppressed (the UA gives
-  // a disabled <button> that for free).
+  // a disabled <button> that for free). Classic fades the whole button; under m3
+  // the opacity slot is 1 and Material's own disabled tokens (container
+  // on-surface at 12%, label at 38%) carry the state.
   &:disabled,
   &[aria-disabled='true'] {
-    opacity: 0.4;
+    opacity: var(--rhombus-button-disabled-opacity, 0.4);
     cursor: not-allowed;
     pointer-events: none;
   }
@@ -198,13 +228,19 @@
 // 16/20/32 at comfortable.
 $-rhombus-button-density-padding: (
   compact: (
+    // verify-styles-disable-next-line density plumbing (unfrozen by design)
     sm: 0.125rem 0.625rem,   //  2px / 10px
+    // verify-styles-disable-next-line density plumbing (unfrozen by design)
     md: 0.375rem 0.875rem,   //  6px / 14px
+    // verify-styles-disable-next-line density plumbing (unfrozen by design)
     lg: 0.5rem   1.25rem,    //  8px / 20px
   ),
   comfortable: (
+    // verify-styles-disable-next-line density plumbing (unfrozen by design)
     sm: 0.375rem 1rem,       //  6px / 16px
+    // verify-styles-disable-next-line density plumbing (unfrozen by design)
     md: 0.75rem  1.25rem,    // 12px / 20px
+    // verify-styles-disable-next-line density plumbing (unfrozen by design)
     lg: 0.875rem 2rem,       // 14px / 32px
   ),
 );
@@ -262,18 +298,30 @@ $-rhombus-button-density-padding: (
 //
 // NEVER emit --mat-button-*-touch-target-display (Rule T3): `none` deletes the
 // span outright.
+//
+// The target is the button's own box height, read from the same tokens the size
+// rules use (28 / 36 / 44px at compact). A non-icon lg button reads
+// --rhombus-button-height-lg, which m3 points at the (taller) field height.
+@mixin -touch-target($h) {
+  --mat-button-text-touch-target-size: #{$h};
+  --mat-button-filled-touch-target-size: #{$h};
+  --mat-button-outlined-touch-target-size: #{$h};
+  --mat-button-protected-touch-target-size: #{$h};
+  --mat-button-tonal-touch-target-size: #{$h};
+}
+
 $-rhombus-button-density-target: (
-  compact: (sm: 1.75rem, md: 2.25rem, lg: 2.75rem),   // 28 / 36 / 44px
+  compact: (sm: var(--control-height-sm), md: var(--control-height-md), lg: var(--control-height-lg)),
 );
 
 @each $level, $sizes in $-rhombus-button-density-target {
   @each $size, $h in $sizes {
     [data-density='#{$level}'] .rhombus-button--#{$size} {
-      --mat-button-text-touch-target-size: #{$h};
-      --mat-button-filled-touch-target-size: #{$h};
-      --mat-button-outlined-touch-target-size: #{$h};
-      --mat-button-protected-touch-target-size: #{$h};
-      --mat-button-tonal-touch-target-size: #{$h};
+      @include -touch-target($h);
     }
+  }
+
+  [data-density='#{$level}'] .rhombus-button--lg:not(.rhombus-button--icon-button) {
+    @include -touch-target(var(--rhombus-button-height-lg, var(--control-height-lg)));
   }
 }
