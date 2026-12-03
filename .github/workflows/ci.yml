@@ -64,6 +64,8 @@ jobs:
           cache: 'pnpm'
       - run: pnpm install --frozen-lockfile
       - run: pnpm exec tsc --noEmit -p packages/core/tsconfig.spec.json
+      # Same for the tokens package (e.g. the tokens.profiles.m3 key fixture).
+      - run: pnpm exec tsc --noEmit -p packages/tokens/tsconfig.spec.json
 
   schematics:
     # `ng add @rhombuskit/core` is verified outside jest (the @angular-devkit
