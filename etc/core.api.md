@@ -537,6 +537,12 @@
   readonly panel: _angular_core.InputSignal<RhombusPopoverComponent>
   toggle: () => void
 
+### RhombusProfile (type)
+  type RhombusProfile = 'classic' | 'm3'
+
+### RhombusProfileService (class)
+  readonly profile: _angular_core.WritableSignal<RhombusProfile>
+
 ### RhombusProgressBarComponent (class)
   readonly ariaLabel: _angular_core.InputSignal<string>
   readonly bufferValue: _angular_core.InputSignal<number>
@@ -959,3 +965,6 @@
 
 ### provideRhombusIcons (function)
   provideRhombusIcons: (icons: RhombusIconSet) => EnvironmentProviders
+
+### provideRhombusProfile (function)
+  provideRhombusProfile: (profile: RhombusProfile) => EnvironmentProviders

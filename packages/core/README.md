@@ -42,7 +42,7 @@ pnpm add @rhombuskit/core @rhombuskit/material-preset
 ```ts
 import { provideRhombusIcons } from '@rhombuskit/core';
 import { provideRhombusTheme } from '@rhombuskit/theme-engine';
-// import { provideRhombusDensity } from '@rhombuskit/core';
+// import { provideRhombusDensity, provideRhombusProfile } from '@rhombuskit/core';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -52,6 +52,8 @@ export const appConfig: ApplicationConfig = {
     // Material bridge above for Material-backed controls; register it here in
     // bootstrapApplication — route-level registration is ignored (warns in dev).
     // provideRhombusDensity('compact'),
+    // Optional Material 3 profile: M3 shapes, type, motion and tonal neutrals.
+    // provideRhombusProfile('m3'),
   ],
 };
 ```

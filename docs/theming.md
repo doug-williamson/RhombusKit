@@ -363,6 +363,51 @@ visible change, not hypothetical.
 > live `mat.density` scale in dev mode and warns. Remove the Material density scale and use
 > `provideRhombusDensity()` alone.
 
+## Profiles
+
+A profile restyles the whole kit toward a design language without changing your theme
+pack. Two ship: `classic`, RhombusKit's own look and the default, and `m3`, which moves the
+kit toward Material 3. Set it once at bootstrap:
+
+```ts
+import { provideRhombusProfile } from '@rhombuskit/core';
+
+bootstrapApplication(App, {
+  providers: [provideRhombusProfile('m3')], // 'classic' | 'm3'
+});
+```
+
+`'m3'` writes `data-profile="m3"` on `<html>`, and `'classic'` writes nothing. The m3 blocks
+already ship in `@rhombuskit/tokens/css` and `/scss`, so there is no extra import. Under m3:
+
+- **Slot tokens** take their M3 values. These are the `--rhombus-sys-*` system roles the
+  Material bridge reads, and component slots such as `--rhombus-button-shape` (fully
+  rounded), `--rhombus-field-shape` (4px) and `--rhombus-dialog-headline-*`
+  (headline-small).
+- **Motion** takes M3's easing curves, and durations of 100 / 150 / 250ms.
+- **The RhombusKit packs' neutrals** take M3 tonal surfaces generated from the brand violet:
+  `--bg`, `--surface-0`…`--surface-3`, `--border`, `--border-strong`, `--text-primary` and
+  `--text-secondary`. A custom pack keeps its own neutrals, but still gets the slots and
+  motion.
+
+Switch at runtime through `RhombusProfileService`:
+
+```ts
+inject(RhombusProfileService).profile.set('m3');
+```
+
+To keep a profile across reloads without a flash, restore the attribute in the same
+pre-paint script as the theme (see [No flash on first paint](#no-flash-on-first-paint)).
+Then pass the stored value to `provideRhombusProfile()`.
+
+To restyle one slot under the profile, override it at the profile's specificity:
+
+```css
+:root[data-profile='m3'] {
+  --rhombus-button-shape: var(--radius-md);
+}
+```
+
 ## Foundations: type, spacing, shape, state
 
 Four more scales sit beside [Density](#density) in the palette-level primitives — the M3

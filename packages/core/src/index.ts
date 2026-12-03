@@ -423,3 +423,12 @@ export type { RhombusCarouselTransition } from './lib/carousel/carousel.types';
 export { provideRhombusDensity } from './lib/density/rhombus-density.providers';
 export { RhombusDensityService } from './lib/density/rhombus-density.service';
 export type { RhombusDensity, RhombusTableDensity } from './lib/density/density.types';
+
+// Profile — an app-wide visual profile (classic / m3) set once at bootstrap with
+// `provideRhombusProfile()`, published as `data-profile="m3"` on <html> ('classic'
+// writes nothing). The M3 blocks ship in the default @rhombuskit/tokens CSS: slot
+// tokens, motion and the RhombusKit packs' neutral retint. Switch at runtime via
+// `RhombusProfileService.profile`. Omit the provider and nothing is written.
+export { provideRhombusProfile } from './lib/profile/rhombus-profile.providers';
+export { RhombusProfileService } from './lib/profile/rhombus-profile.service';
+export type { RhombusProfile } from './lib/profile/profile.types';
