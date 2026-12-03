@@ -66,13 +66,16 @@ interface ProfileRow {
 }
 
 const BASE_DEFAULTS: Record<string, string> = tokens.base.defaults;
+// The profile's maps are keyed by the exact names they set; this page looks
+// names up by string, so it reads them through a string-keyed view.
 const M3 = tokens.profiles.m3;
+const M3_ROOT: Record<string, string> = M3.root;
 const M3_LIGHT: Record<string, string> = M3.themes['rhombus-light'];
 const M3_DARK: Record<string, string> = M3.themes['rhombus-dark'];
 
 /** A slot's m3 value: the profile's root value, a per-theme pair, or unchanged. */
 function m3Value(name: string): string {
-  if (name in M3.root) return M3.root[name];
+  if (name in M3_ROOT) return M3_ROOT[name];
   if (name in M3_LIGHT) return `light ${M3_LIGHT[name]} · dark ${M3_DARK[name]}`;
   return 'unchanged';
 }
@@ -86,9 +89,9 @@ const slotRows = (prefix: string, exclude?: string): ProfileRow[] =>
 
 const COMPONENT_SLOT_ROWS = slotRows('--rhombus-', '--rhombus-sys-');
 const SYS_SLOT_ROWS = slotRows('--rhombus-sys-');
-const MOTION_PROFILE_ROWS: ProfileRow[] = Object.keys(M3.root)
+const MOTION_PROFILE_ROWS: ProfileRow[] = Object.keys(M3_ROOT)
   .filter((n) => n.startsWith('--motion-'))
-  .map((name) => ({ name, classic: val(name.slice(2)), m3: M3.root[name] }));
+  .map((name) => ({ name, classic: val(name.slice(2)), m3: M3_ROOT[name] }));
 const RETINT_ROWS: ProfileRow[] = Object.keys(M3_LIGHT)
   .filter((n) => !n.startsWith('--rhombus-'))
   .map((name) => ({
