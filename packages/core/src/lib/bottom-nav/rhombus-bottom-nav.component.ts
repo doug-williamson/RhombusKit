@@ -106,7 +106,10 @@ export class RhombusBottomNavComponent {
   readonly items = input.required<RhombusBottomNavItem[]>();
   /** Controlled active id (used when items have no `routerLink`). */
   readonly activeId = input<string>();
-  /** Active-indicator treatment. Defaults to `'color'`. */
+  /**
+   * Active-indicator treatment. Defaults to `'color'`. Under the m3 profile the
+   * active item always gets the pill: M3's navigation bar has no colour-only state.
+   */
   readonly indicator = input<BottomNavIndicator>('color');
   /** Accessible label for the nav landmark. Defaults to `'Primary'`. */
   readonly ariaLabel = input<string>('Primary');

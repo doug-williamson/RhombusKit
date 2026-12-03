@@ -159,9 +159,18 @@ test.describe('bottom nav under m3', () => {
     expect(label.y - (icon.y + icon.height)).toBe(4);
   });
 
-  test('the colour indicator recolours the active item in secondary', async ({ page }) => {
+  // M3's navigation bar has no colour-only state, and secondary vs on-surface-variant
+  // is ~1.0-1.5:1, so a colour-only active item would be imperceptible (WCAG 1.4.1).
+  test('the default colour indicator still marks the active item with the pill', async ({ page }) => {
     const active = colorNav(page).locator('.rhombus-bottom-nav__item--active');
     expect(await css(active, 'color')).toBe(await resolve(page, 'color', 'var(--secondary)'));
+    const icon = active.locator('.rhombus-bottom-nav__icon');
+    const box = (await icon.boundingBox())!;
+    expect([box.width, box.height]).toEqual([64, 32]);
+    expect(await css(icon, 'background-color')).toBe(
+      await resolve(page, 'background-color', 'var(--secondary)'),
+    );
+    expect(await css(icon, 'color')).toBe(await resolve(page, 'color', 'var(--on-secondary)'));
   });
 });
 

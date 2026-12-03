@@ -177,10 +177,11 @@ const componentSlots = {
   ...slot('icon-button-color', 'var(--text-accent)', 'var(--on-surface-variant)'),
   // Bottom nav. The height is the items' min-height (classic: a 44px touch
   // target; m3: the 64px flexible bar, whose content centres, so the block
-  // padding goes). The indicator slots style indicator="pill": m3 makes it a
-  // 64x32 --secondary pill (R13: --secondary-container on surface-container is
-  // about 1.1:1). The label's classic weight and tracking are what it inherits
-  // today (400 / normal); m3 takes label-medium.
+  // padding goes). The indicator slots style the pill (indicator="pill", and every
+  // bar under m3, which has no colour-only state): m3 makes it a 64x32 --secondary
+  // pill (R13: --secondary-container on surface-container is about 1.1:1). The
+  // label's classic weight and tracking are what it inherits today (400 / normal);
+  // m3 takes label-medium.
   ...slot('bottom-nav-height', '2.75rem', '4rem'),
   ...slot('bottom-nav-container-color', 'var(--surface-1)', 'var(--surface-container)'),
   ...slot('bottom-nav-divider-width', 'var(--border-width)', '0'),

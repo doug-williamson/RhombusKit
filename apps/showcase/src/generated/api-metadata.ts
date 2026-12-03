@@ -454,7 +454,7 @@ export const API_METADATA: Record<string, ApiEntry> = {
       {
         "name": "indicator",
         "type": "BottomNavIndicator",
-        "description": "Active-indicator treatment. Defaults to `'color'`.",
+        "description": "Active-indicator treatment. Defaults to `'color'`. Under the m3 profile the\nactive item always gets the pill: M3's navigation bar has no colour-only state.",
         "enumValues": [
           "color",
           "pill"

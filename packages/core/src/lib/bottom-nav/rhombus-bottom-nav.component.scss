@@ -68,8 +68,12 @@
 }
 
 // The pill indicator: the active icon in a filled pill (m3: the 64x32 M3
-// indicator in --secondary with an --on-secondary glyph, R13).
-.rhombus-bottom-nav[data-indicator='pill'] {
+// indicator in --secondary with an --on-secondary glyph, R13). Under m3 every
+// bar gets it: M3's navigation bar has no colour-only state, and the m3 active
+// and inactive colours (secondary / on-surface-variant) are too close to carry
+// the selection alone (WCAG 1.4.1). Classic keeps indicator="color" colour-only.
+.rhombus-bottom-nav[data-indicator='pill'],
+:root[data-profile='m3'] .rhombus-bottom-nav {
   .rhombus-bottom-nav__item--active .rhombus-bottom-nav__icon {
     background: var(--rhombus-bottom-nav-indicator-color, var(--nav-active-bg));
     color: var(--rhombus-bottom-nav-indicator-icon-color, var(--nav-active-text));
