@@ -244,6 +244,14 @@ const WAVE_A_NAMES = [
   '--state-dragged-opacity',
 ];
 
+// W1 — the M3 easing names. Same append-only contract; spelled out here.
+const M3_MOTION = [
+  '--motion-ease-standard-decelerate',
+  '--motion-ease-standard-accelerate',
+  '--motion-ease-emphasized-decelerate',
+  '--motion-ease-emphasized-accelerate',
+];
+
 const rootNames = Object.keys(parsed[':root']);
 const published = [
   ...new Set(
@@ -258,8 +266,8 @@ assert.deepEqual(missing, [], 'no previously published primitive may disappear f
 
 assert.deepEqual(
   published,
-  [...PRE_DENSITY, ...DENSITY_NAMES, ...WAVE_A_NAMES].sort(),
-  'the published surface is exactly the pre-density 17, the five density names, and the 80 Wave A names'
+  [...PRE_DENSITY, ...DENSITY_NAMES, ...WAVE_A_NAMES, ...M3_MOTION].sort(),
+  'the published surface is exactly the pre-density 17, the five density names, the 80 Wave A names and the 4 M3 easings'
 );
 
 // And the committed snapshot must agree, so a spec edit without a

@@ -94,6 +94,13 @@ export const motion = {
     emphasized: 'cubic-bezier(0.2, 0, 0, 1)',
     decelerate: 'cubic-bezier(0, 0, 0.2, 1)',
     accelerate: 'cubic-bezier(0.4, 0, 1, 1)',
+    // M3 names for the enter (decelerate) and exit (accelerate) variants of
+    // each family. Classic gives them today's two curves, so nothing moves; the
+    // m3 profile retunes all six to M3's values.
+    standardDecelerate:   'cubic-bezier(0, 0, 0.2, 1)',
+    standardAccelerate:   'cubic-bezier(0.4, 0, 1, 1)',
+    emphasizedDecelerate: 'cubic-bezier(0, 0, 0.2, 1)',
+    emphasizedAccelerate: 'cubic-bezier(0.4, 0, 1, 1)',
   },
 } as const;
 

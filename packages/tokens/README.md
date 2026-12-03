@@ -97,7 +97,7 @@ primitives** — values that are the same in every theme:
 | Spacing | 11 | `--space-0` … `--space-16` (4px grid) |
 | Corner radius | 7 | `--radius-none` … `--radius-full` (the M3 corner ramp) |
 | State layers | 4 | `--state-{hover,focus,pressed,dragged}-opacity` |
-| Motion | 8 | `--motion-duration-*`, `--motion-ease-*` |
+| Motion | 12 | `--motion-duration-*`, `--motion-ease-*` (incl. the M3 `standard-` / `emphasized-` `decelerate` / `accelerate` names) |
 | Border width | 2 | `--border-width`, `--border-width-strong` |
 | Density | 5 | `--control-height-*`, `--field-height`, `--row-height` |
 
