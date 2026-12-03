@@ -88,8 +88,11 @@
     // disappears (:130) — compact stops one step short of it, and we never emit
     // that token anyway.
     @include mat.form-field-overrides((
+      // verify-styles-disable-next-line density plumbing (unfrozen by design)
       container-vertical-padding:                 0.875rem, // 14px — Material -1
+      // verify-styles-disable-next-line density plumbing (unfrozen by design)
       filled-with-label-container-padding-top:    1.375rem, // 22px
+      // verify-styles-disable-next-line density plumbing (unfrozen by design)
       filled-with-label-container-padding-bottom: 0.375rem, //  6px
     ));
 
@@ -100,7 +103,9 @@
     // Row height is NOT restated here — it arrives free via --row-height's
     // substitute-var in _bridge.scss. Ramps at table/_m3-table.scss:48, :49.
     @include mat.table-overrides((
+      // verify-styles-disable-next-line density plumbing (unfrozen by design)
       header-container-height: 3.25rem, // 52px — Material -1
+      // verify-styles-disable-next-line density plumbing (unfrozen by design)
       footer-container-height: 3rem,    // 48px — Material -1
     ));
 
@@ -126,9 +131,13 @@
     //
     // Ramps at list/_m3-list.scss:84, :85, :86-87, :88-89.
     @include mat.list-overrides((
+      // verify-styles-disable-next-line density plumbing (unfrozen by design)
       list-item-one-line-container-height: 2.75rem, // 44px — Material -1
+      // verify-styles-disable-next-line density plumbing (unfrozen by design)
       list-item-two-line-container-height: 3.75rem, // 60px — Material -1
+      // verify-styles-disable-next-line density plumbing (unfrozen by design)
       list-item-leading-icon-start-space:  0.75rem, // 12px — must move in
+      // verify-styles-disable-next-line density plumbing (unfrozen by design)
       list-item-leading-icon-end-space:    0.75rem, // lockstep with start, or
                                                     // the icon decentres
     ));
@@ -145,6 +154,7 @@
     // 56 -> 52px at DEFAULT for every bridged app. Ramp at
     // paginator/_m3-paginator.scss:40 (56,52,48,40,40,40).
     @include mat.paginator-overrides((
+      // verify-styles-disable-next-line density plumbing (unfrozen by design)
       container-size: 3.25rem, // 52px — Material -1
     ));
 
@@ -155,7 +165,9 @@
     // :39 (56,52,48,44). The app-shell's own inert 56px min-height literal is a
     // separate pre-existing bug and is NOT touched here.
     @include mat.toolbar-overrides((
+      // verify-styles-disable-next-line density plumbing (unfrozen by design)
       standard-height: 3.75rem, // 60px — Material -1
+      // verify-styles-disable-next-line density plumbing (unfrozen by design)
       mobile-height:   3.25rem, // 52px — Material -1
     ));
   }
@@ -177,8 +189,11 @@
     //
     // Symmetric (outlined / no-label) padding is 20/20 for the same sum.
     @include mat.form-field-overrides((
+      // verify-styles-disable-next-line density plumbing (unfrozen by design)
       container-vertical-padding:                 1.25rem,  // 20px
+      // verify-styles-disable-next-line density plumbing (unfrozen by design)
       filled-with-label-container-padding-top:    1.75rem,  // 28px — H/2 - 28 = 4
+      // verify-styles-disable-next-line density plumbing (unfrozen by design)
       filled-with-label-container-padding-bottom: 0.75rem,  // 12px — sum stays 40
     ));
 
@@ -186,16 +201,22 @@
     // header keeps its 4px lead over the row exactly as Material holds it at
     // every index of its own ramp.
     @include mat.table-overrides((
+      // verify-styles-disable-next-line density plumbing (unfrozen by design)
       header-container-height: 4rem,    // 64px
+      // verify-styles-disable-next-line density plumbing (unfrozen by design)
       footer-container-height: 3.75rem, // 60px
     ));
 
     // A uniform +4 on the two driven heights, so the two-line row keeps its 16px
     // lead over one-line at every level.
     @include mat.list-overrides((
+      // verify-styles-disable-next-line density plumbing (unfrozen by design)
       list-item-one-line-container-height: 3.25rem, // 52px
+      // verify-styles-disable-next-line density plumbing (unfrozen by design)
       list-item-two-line-container-height: 4.25rem, // 68px
+      // verify-styles-disable-next-line density plumbing (unfrozen by design)
       list-item-leading-icon-start-space:  1.25rem, // 20px
+      // verify-styles-disable-next-line density plumbing (unfrozen by design)
       list-item-leading-icon-end-space:    1.25rem,
     ));
 
@@ -203,10 +224,13 @@
     // it a notch above the default 56px; +8 on the toolbar heights tracks the
     // control scale's own comfortable step.
     @include mat.paginator-overrides((
+      // verify-styles-disable-next-line density plumbing (unfrozen by design)
       container-size: 3.75rem, // 60px
     ));
     @include mat.toolbar-overrides((
+      // verify-styles-disable-next-line density plumbing (unfrozen by design)
       standard-height: 4.5rem, // 72px
+      // verify-styles-disable-next-line density plumbing (unfrozen by design)
       mobile-height:   4rem,   // 64px
     ));
   }

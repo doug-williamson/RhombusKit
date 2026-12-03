@@ -1677,14 +1677,24 @@ existing consumers must add the `@include` line above.
 
 | Material system tokens | sourced from |
 | --- | --- |
-| colour + elevation roles | the semantic CONTRACT (`--surface-0`, `--text-primary`, …) |
+| colour + elevation roles | the `--rhombus-sys-<role>` slots, which default to the semantic CONTRACT (`--surface-0`, `--text-primary`, …) |
+| the M3-only colour roles (tertiary, the extra surface-container steps, inverse, scrim) | their `--rhombus-sys-<role>` slots, under the [m3 profile](#profiles) only |
+| `--mat-sys-brand-family` / `-plain-family` and each role's `-font` | `--rhombus-sys-brand-family` / `--rhombus-sys-plain-family` |
 | `--mat-sys-*-state-layer-opacity` (4) | `--state-*-opacity` |
 | `--mat-sys-corner-*` (all 12, including the 5 directional composites) | `--radius-*` |
 | `--mat-sys-<role>-*` typography (14 of the 15 M3 roles) | `--type-*` |
 
+Component overrides that differ between profiles read a component slot: button, chip and
+form-field shapes, the dialog title and container, the card title, the tab label weight,
+the tooltip and menu colours, and the progress-bar track (`--rhombus-<component>-<slot>`).
+
 Because every value is a `var()` into a token, retuning a token re-themes RhombusKit's own
 components and Material's identically — that is the whole point of the layer, and it is why
 the preset holds no literal values of its own.
+
+Classic leaves the M3-only roles to `mat.theme()`, because declaring them would replace the
+values it supplies to the snack bar, bottom sheet and card. Under the m3 profile the bridge
+declares them, so those components take the generated tonal roles.
 
 > **`body-large` is deliberately unset — do not "complete" it.** Material resolves the form
 > field's container text, the select trigger, and selection-list rows through the
