@@ -231,6 +231,24 @@ const componentSlots = {
     { size: '1rem', lineHeight: '1.6', weight: '400', tracking: 'normal' },
     'body-large',
   ),
+  // Alert. m3 drops the severity stripe, takes the medium corner, sets the
+  // title / message on title-small / body-medium, and paints error alerts in
+  // the error-container pair. The title's 0.15rem gap is off the grid.
+  ...slot('alert-shape', 'var(--radius-lg)', 'var(--radius-md)'),
+  ...slot('alert-stripe-width', 'calc(var(--border-width) * 3)', '0'),
+  ...slot('alert-error-container-color', 'var(--toast-error-bg)', 'var(--error-container)'),
+  ...slot('alert-error-label-color', 'var(--toast-error-text)', 'var(--on-error-container)'),
+  ...textSlot(
+    'alert-text',
+    { size: '0.875rem', lineHeight: '1.5', weight: '400', tracking: 'normal' },
+    'body-medium',
+  ),
+  ...textSlot(
+    'alert-title',
+    { size: '0.875rem', lineHeight: '1.5', weight: '600', tracking: 'normal' },
+    'title-small',
+  ),
+  ...slot('alert-title-spacing', '0.15rem', 'var(--space-1)'),
 };
 
 /** Every slot, keyed by its full custom-property name. */

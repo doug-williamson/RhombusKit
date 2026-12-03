@@ -1,16 +1,20 @@
 // RhombusKit alert — bespoke persistent banner. Severity colours reuse the
 // shared --toast-<variant>-bg/text contract tokens; the left stripe is the
-// text colour. Layout/typography only here.
+// text colour. Every value is a token: the spacing grid and the alert's slot
+// tokens (--rhombus-alert-*), which the m3 profile remaps (no stripe, the medium
+// corner, title-small / body-medium, the error-container pair).
+@use '../../../scss/space';
+@use '../../../scss/type';
+
 .rhombus-alert {
   display: flex;
   align-items: flex-start;
-  gap: 0.75rem;
-  padding: 0.75rem 1rem;
-  border-radius: var(--radius-lg);
-  border-left: 3px solid currentColor;
+  gap: space.space(3);
+  padding: space.space(3) space.space(4);
+  border-radius: var(--rhombus-alert-shape, var(--radius-lg));
+  border-left: var(--rhombus-alert-stripe-width, calc(var(--border-width) * 3)) solid currentColor;
   font-family: var(--font-sans);
-  font-size: 0.875rem;
-  line-height: 1.5;
+  @include type.type-slot(alert-text);
 
   &--info {
     background-color: var(--toast-info-bg);
@@ -25,8 +29,8 @@
     color: var(--toast-warning-text);
   }
   &--error {
-    background-color: var(--toast-error-bg);
-    color: var(--toast-error-text);
+    background-color: var(--rhombus-alert-error-container-color, var(--toast-error-bg));
+    color: var(--rhombus-alert-error-label-color, var(--toast-error-text));
   }
 }
 
@@ -36,8 +40,8 @@
 }
 
 .rhombus-alert__title {
-  margin: 0 0 0.15rem;
-  font-weight: 600;
+  margin: 0 0 var(--rhombus-alert-title-spacing);
+  @include type.type-slot(alert-title);
 }
 
 .rhombus-alert__message {
@@ -52,9 +56,12 @@
 // Visually-hidden severity prefix (announced by screen readers).
 .rhombus-alert__severity {
   position: absolute;
+  // verify-styles-disable-next-line visually-hidden pattern (a 1px clip box, not a design value)
   width: 1px;
+  // verify-styles-disable-next-line visually-hidden pattern (a 1px clip box, not a design value)
   height: 1px;
   padding: 0;
+  // verify-styles-disable-next-line visually-hidden pattern (a 1px clip box, not a design value)
   margin: -1px;
   overflow: hidden;
   clip: rect(0, 0, 0, 0);
@@ -68,9 +75,10 @@
   border: none;
   cursor: pointer;
   color: inherit;
+  // verify-styles-disable-next-line size of the text x glyph (a glyph, not text: no type role)
   font-size: 1.25rem;
   line-height: 1;
-  padding: 0 0.25rem;
+  padding: 0 space.space(1);
   opacity: 0.7;
   transition: opacity var(--motion-duration-base) var(--motion-ease-standard);
 
@@ -79,8 +87,8 @@
   }
 
   &:focus-visible {
-    outline: 2px solid var(--focus-border);
-    outline-offset: 2px;
-    border-radius: 4px;
+    outline: var(--border-width-strong) solid var(--focus-border);
+    outline-offset: var(--border-width-strong);
+    border-radius: var(--radius-xs);
   }
 }

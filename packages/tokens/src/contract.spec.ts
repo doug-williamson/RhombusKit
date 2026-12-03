@@ -248,13 +248,26 @@ describe('slot tokens (base tier)', () => {
     '--rhombus-page-header-description-line-height': ['1.6', 'var(--type-body-large-line-height)'],
     '--rhombus-page-header-description-weight': ['400', 'var(--type-body-large-weight)'],
     '--rhombus-page-header-description-tracking': ['normal', 'var(--type-body-large-tracking)'],
+    '--rhombus-alert-shape': ['var(--radius-lg)', 'var(--radius-md)'],
+    '--rhombus-alert-stripe-width': ['calc(var(--border-width) * 3)', '0'],
+    '--rhombus-alert-error-container-color': ['var(--toast-error-bg)', 'var(--error-container)'],
+    '--rhombus-alert-error-label-color': ['var(--toast-error-text)', 'var(--on-error-container)'],
+    '--rhombus-alert-text-size': ['0.875rem', 'var(--type-body-medium-size)'],
+    '--rhombus-alert-text-line-height': ['1.5', 'var(--type-body-medium-line-height)'],
+    '--rhombus-alert-text-weight': ['400', 'var(--type-body-medium-weight)'],
+    '--rhombus-alert-text-tracking': ['normal', 'var(--type-body-medium-tracking)'],
+    '--rhombus-alert-title-size': ['0.875rem', 'var(--type-title-small-size)'],
+    '--rhombus-alert-title-line-height': ['1.5', 'var(--type-title-small-line-height)'],
+    '--rhombus-alert-title-weight': ['600', 'var(--type-title-small-weight)'],
+    '--rhombus-alert-title-tracking': ['normal', 'var(--type-title-small-tracking)'],
+    '--rhombus-alert-title-spacing': ['0.15rem', 'var(--space-1)'],
   };
 
   const SLOTS = BASE.filter((n) => n.startsWith('--rhombus-'));
 
-  it('BASE carries exactly the 38 system and 68 component slots', () => {
+  it('BASE carries exactly the 38 system and 81 component slots', () => {
     expect(Object.keys(SYS_CLASSIC)).toHaveLength(38);
-    expect(Object.keys(COMPONENT)).toHaveLength(68);
+    expect(Object.keys(COMPONENT)).toHaveLength(81);
     expect([...SLOTS].sort()).toEqual([...Object.keys(SYS_CLASSIC), ...Object.keys(COMPONENT)].sort());
   });
 

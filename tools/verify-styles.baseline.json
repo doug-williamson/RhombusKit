@@ -11,10 +11,6 @@
     "length": 14,
     "color": 0
   },
-  "packages/core/src/lib/alert/rhombus-alert.component.scss": {
-    "length": 14,
-    "color": 0
-  },
   "packages/core/src/lib/app-shell/rhombus-app-shell.component.scss": {
     "length": 17,
     "color": 0

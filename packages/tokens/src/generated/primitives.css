@@ -281,6 +281,19 @@
   --rhombus-page-header-description-line-height: 1.6;
   --rhombus-page-header-description-weight: 400;
   --rhombus-page-header-description-tracking: normal;
+  --rhombus-alert-shape: var(--radius-lg);
+  --rhombus-alert-stripe-width: calc(var(--border-width) * 3);
+  --rhombus-alert-error-container-color: var(--toast-error-bg);
+  --rhombus-alert-error-label-color: var(--toast-error-text);
+  --rhombus-alert-text-size: 0.875rem;
+  --rhombus-alert-text-line-height: 1.5;
+  --rhombus-alert-text-weight: 400;
+  --rhombus-alert-text-tracking: normal;
+  --rhombus-alert-title-size: 0.875rem;
+  --rhombus-alert-title-line-height: 1.5;
+  --rhombus-alert-title-weight: 600;
+  --rhombus-alert-title-tracking: normal;
+  --rhombus-alert-title-spacing: 0.15rem;
 }
 
 :root[data-density='compact'] {
@@ -383,6 +396,19 @@
   --rhombus-page-header-description-line-height: var(--type-body-large-line-height);
   --rhombus-page-header-description-weight: var(--type-body-large-weight);
   --rhombus-page-header-description-tracking: var(--type-body-large-tracking);
+  --rhombus-alert-shape: var(--radius-md);
+  --rhombus-alert-stripe-width: 0;
+  --rhombus-alert-error-container-color: var(--error-container);
+  --rhombus-alert-error-label-color: var(--on-error-container);
+  --rhombus-alert-text-size: var(--type-body-medium-size);
+  --rhombus-alert-text-line-height: var(--type-body-medium-line-height);
+  --rhombus-alert-text-weight: var(--type-body-medium-weight);
+  --rhombus-alert-text-tracking: var(--type-body-medium-tracking);
+  --rhombus-alert-title-size: var(--type-title-small-size);
+  --rhombus-alert-title-line-height: var(--type-title-small-line-height);
+  --rhombus-alert-title-weight: var(--type-title-small-weight);
+  --rhombus-alert-title-tracking: var(--type-title-small-tracking);
+  --rhombus-alert-title-spacing: var(--space-1);
   --motion-ease-standard: cubic-bezier(0.2, 0, 0, 1);
   --motion-ease-standard-decelerate: cubic-bezier(0, 0, 0, 1);
   --motion-ease-standard-accelerate: cubic-bezier(0.3, 0, 1, 1);

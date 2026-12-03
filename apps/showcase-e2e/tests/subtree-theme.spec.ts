@@ -78,4 +78,29 @@ test.describe('scoped [data-theme] subtree', () => {
     expect(subtreeColours).not.toEqual(pageColours);
     expect(await colours()).toEqual(subtreeColours);
   });
+
+  test('an error alert takes the subtree theme, not the page theme', async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem('rhombuskit:theme-preference', 'rhombus-light'));
+    await page.goto('/components/alert?tab=examples', { waitUntil: 'networkidle' });
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'rhombus-light');
+
+    const example = page.locator('section.showcase-section', { has: page.locator('.rhombus-alert--error') }).first();
+    const alert = example.locator('.rhombus-alert--error').first();
+    const colours = async () => [
+      await alert.evaluate((el) => getComputedStyle(el).backgroundColor),
+      await alert.evaluate((el) => getComputedStyle(el).color),
+    ];
+    const expected = async () => [
+      await resolveIn(example, 'background-color', 'var(--toast-error-bg)'),
+      await resolveIn(example, 'color', 'var(--toast-error-text)'),
+    ];
+
+    const pageColours = await expected();
+    expect(await colours()).toEqual(pageColours);
+
+    await example.evaluate((el) => el.setAttribute('data-theme', 'rhombus-dark'));
+    const subtreeColours = await expected();
+    expect(subtreeColours).not.toEqual(pageColours);
+    expect(await colours()).toEqual(subtreeColours);
+  });
 });

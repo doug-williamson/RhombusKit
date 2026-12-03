@@ -287,3 +287,29 @@ test.describe('page header under m3', () => {
     expect(await css(header, 'margin-bottom')).toBe('16px');
   });
 });
+
+test.describe('alert under m3', () => {
+  test.beforeEach(async ({ page }) => {
+    await seedM3(page);
+    await page.goto('/components/alert?tab=examples', { waitUntil: 'networkidle' });
+    await expect(page.locator('html')).toHaveAttribute('data-profile', 'm3');
+  });
+
+  test('has no stripe, a 12px corner, and title-small / body-medium text', async ({ page }) => {
+    const alert = page.locator('.rhombus-alert:has(.rhombus-alert__title)').first();
+    expect(await css(alert, 'border-left-width')).toBe('0px');
+    expect(await css(alert, 'border-top-left-radius')).toBe(
+      await resolve(page, 'border-top-left-radius', 'var(--radius-md)'),
+    );
+    await expectRole(page, alert.locator('.rhombus-alert__title'), 'title-small');
+    await expectRole(page, alert.locator('.rhombus-alert__message'), 'body-medium');
+  });
+
+  test('an error alert is the error-container pair', async ({ page }) => {
+    const error = page.locator('.rhombus-alert--error').first();
+    expect(await css(error, 'background-color')).toBe(
+      await resolve(page, 'background-color', 'var(--error-container)'),
+    );
+    expect(await css(error, 'color')).toBe(await resolve(page, 'color', 'var(--on-error-container)'));
+  });
+});

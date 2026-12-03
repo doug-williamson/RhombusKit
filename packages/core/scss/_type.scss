@@ -73,7 +73,7 @@ $prominent-roles: (label-large, label-medium);
 // A literal list for the same reason as $roles: an unknown name is a build error,
 // never a set of var()s that resolve to nothing. tools/scss-helpers.test.mjs fails
 // if this list and the base tier's text slots drift apart.
-$text-slots: (bottom-nav-label, card-title, dialog-headline, page-header-description, page-header-title, sheet-title);
+$text-slots: (alert-text, alert-title, bottom-nav-label, card-title, dialog-headline, page-header-description, page-header-title, sheet-title);
 
 /// Emit a text slot's size, line-height, weight and tracking.
 ///

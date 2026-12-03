@@ -278,6 +278,20 @@ export const BASE = [
   '--rhombus-page-header-description-line-height',
   '--rhombus-page-header-description-weight',
   '--rhombus-page-header-description-tracking',
+  // W2A alert: corner, severity stripe, the error pair, text and title styles.
+  '--rhombus-alert-shape',
+  '--rhombus-alert-stripe-width',
+  '--rhombus-alert-error-container-color',
+  '--rhombus-alert-error-label-color',
+  '--rhombus-alert-text-size',
+  '--rhombus-alert-text-line-height',
+  '--rhombus-alert-text-weight',
+  '--rhombus-alert-text-tracking',
+  '--rhombus-alert-title-size',
+  '--rhombus-alert-title-line-height',
+  '--rhombus-alert-title-weight',
+  '--rhombus-alert-title-tracking',
+  '--rhombus-alert-title-spacing',
 ] as const;
 
 export type BaseTokenName = (typeof BASE)[number];
