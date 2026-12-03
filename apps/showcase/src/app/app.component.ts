@@ -16,6 +16,7 @@ import {
 import { AnalyticsService } from './shared/analytics.service';
 import { CommandPaletteComponent } from './shared/command-palette.component';
 import { NAV_GROUPS } from './shared/navigation';
+import { ProfileToggleComponent } from './shared/profile-toggle.component';
 import { communityThemeCss } from './pages/themes/community-themes';
 
 /** The "learn" group split out of the sidebar into the header "Guides" menu. */
@@ -50,6 +51,7 @@ const GUIDES_GROUP = 'Get started';
     RhombusModeMenuComponent,
     RhombusPalettePickerComponent,
     CommandPaletteComponent,
+    ProfileToggleComponent,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
@@ -85,6 +87,7 @@ const GUIDES_GROUP = 'Get started';
         <kbd class="showcase-shell__search-kbd">⌘K</kbd>
       </button>
 
+      <app-profile-toggle shellHeaderActions class="showcase-shell__profile" />
       <rhombus-mode-menu shellHeaderActions />
       <rhombus-palette-picker shellHeaderActions />
 

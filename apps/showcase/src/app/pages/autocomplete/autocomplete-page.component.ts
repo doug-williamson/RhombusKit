@@ -146,7 +146,7 @@ interface User {
             <li><code>--text-primary</code> — option label colour.</li>
             <li><code>--text-accent</code> — active/selected option label.</li>
             <li><code>--surface-0</code> — panel background.</li>
-            <li><code>--surface-1</code> / <code>--surface-2</code> — hover / focus state layers.</li>
+            <li><code>--text-primary</code> at the state-layer opacity — hover / focus state layers (Material's own).</li>
             <li><code>--text-secondary</code> — loading / no-results message.</li>
           </ul>
         </section>

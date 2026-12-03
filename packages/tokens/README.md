@@ -97,18 +97,113 @@ primitives** — values that are the same in every theme:
 | Spacing | 11 | `--space-0` … `--space-16` (4px grid) |
 | Corner radius | 7 | `--radius-none` … `--radius-full` (the M3 corner ramp) |
 | State layers | 4 | `--state-{hover,focus,pressed,dragged}-opacity` |
-| Motion | 8 | `--motion-duration-*`, `--motion-ease-*` |
+| Motion | 12 | `--motion-duration-*`, `--motion-ease-*` (incl. the M3 `standard-` / `emphasized-` `decelerate` / `accelerate` names) |
 | Border width | 2 | `--border-width`, `--border-width-strong` |
 | Density | 5 | `--control-height-*`, `--field-height`, `--row-height` |
 
 Live specimens for all of these are at
 [rhombuskit.online/foundations](https://rhombuskit.online/foundations).
 
+### Base tier: M3 colour roles
+
+A second tier of semantic names carries the Material 3 colour roles: `--primary-container`,
+`--secondary`, `--tertiary` and their `on-*` / `-container` pairs, `--error-container`, the
+five `--surface-container-*` steps, `--surface-dim` / `--surface-bright`,
+`--on-surface-variant`, `--outline-variant`, the three `--inverse-*` roles and `--scrim`
+(25 in all).
+
+Unlike the CONTRACT, a theme pack doesn't have to define them:
+
+- The two RhombusKit packs set every role explicitly. The values are tonal colours
+  generated from the brand violet with Material's colour utilities.
+- Any other pack gets a default derived from its own CONTRACT colours, for example
+  `--surface-container: var(--surface-1)`. A few mix two of them with
+  `color-mix(in oklab, …)`, which needs Safari 16.2+, Chrome 111+ or Firefox 113+.
+
+The defaults sit in a zero-specificity `:where(:root, [data-theme])` block. That means:
+
+- **Any pack value wins.** A pack's `[data-theme="…"]` block beats the defaults in either
+  stylesheet order.
+- **Scoped themes resolve locally.** A theme on a subtree (`<section data-theme="…">`)
+  gets roles derived from that subtree's colours, not the page's.
+- **Pin a role inside its scope.** A `:root { --surface-container: … }` override does
+  not reach into a nested `[data-theme]` subtree. To pin a role everywhere, define it in
+  the pack itself.
+
+### Slot tokens
+
+Components and the Angular Material bridge read a third group of base-tier names instead
+of literal values:
+
+- `--rhombus-sys-<role>`: one per Material system colour role, plus the brand and plain
+  font families.
+- `--rhombus-<component>-<slot>`: a component property that a profile restyles, such as
+  `--rhombus-button-shape` or `--rhombus-dialog-headline-size`.
+
+Their defaults are the values RhombusKit has always rendered. Like the roles, a slot
+resolves where the base block declares it: on `<html>` and on every `[data-theme]`
+element. Two consequences:
+
+- **Overriding a slot.** A `:root { --rhombus-button-shape: … }` override restyles the
+  page, but not inside a nested `[data-theme]` scope, and not under the m3 profile (its
+  block outranks `:root`). See [Overriding under a profile](#overriding-under-a-profile).
+- **Retinting a subtree.** A slot whose default reads a CONTRACT colour (most
+  `--rhombus-sys-*` roles, for example) takes that colour from the nearest `[data-theme]`
+  element or `<html>`. A CONTRACT override on any other element, such as
+  `.sidebar { --border: … }`, no longer reaches what reads the slot. To retint a subtree,
+  give it a `data-theme` and put the overrides on that element:
+  `<aside data-theme="rhombus-light" class="sidebar">`.
+
+### Profiles: m3
+
+`data-profile="m3"` on `<html>` switches on the Material 3 profile. In Angular,
+`provideRhombusProfile('m3')` from `@rhombuskit/core` sets it for you. The slot and motion
+block ships with the base tier (also in `./css/primitives` and `./scss/primitives`, so a
+bring-your-own pack gets it); the neutral retint ships with the RhombusKit packs. There is
+nothing extra to import:
+
+- **Slots** take their M3 values: fully rounded buttons, a 4px field corner, a
+  headline-small dialog title, inverse-surface tooltips, and so on.
+- **Motion** takes M3's easing curves and duration steps.
+- **The RhombusKit packs' neutrals** (`--bg`, `--surface-0`…`--surface-3`, `--border`,
+  `--border-strong`, `--text-primary`, `--text-secondary`) take the tonal surface and
+  outline roles. A third-party pack keeps its own neutrals but still gets the slots and
+  motion.
+
+#### Overriding under a profile
+
+The profile's blocks outrank `:root` and the packs, so an override written for classic
+does not apply under m3:
+
+- **A slot or motion value.** Repeat the profile's selector, in a stylesheet loaded
+  after the tokens CSS (the selectors tie, so order decides). Include the nested-scope
+  half if you use scoped themes:
+
+  ```css
+  :root[data-profile='m3'],
+  :root[data-profile='m3'] [data-theme] {
+    --rhombus-button-shape: var(--radius-md);
+  }
+  ```
+
+- **A RhombusKit pack's neutrals.** Under m3 the retint replaces `--bg`, `--surface-*`,
+  `--border*` and `--text-primary` / `--text-secondary` on the RhombusKit packs, including
+  any you customised with `[data-theme='rhombus-light'] { … }` or `:root { … }`. Restate
+  them under the profile × theme selector, after the tokens CSS:
+  `:root[data-profile='m3'][data-theme='rhombus-light'] { --bg: …; }` (add
+  `:root[data-profile='m3'] [data-theme='rhombus-light']` for scoped themes).
+- **Third-party packs** are not retinted, so their neutrals need nothing.
+
 ## Stability
 
 Token CONTRACT **names** are covered by semver and CI-guarded (a snapshot diff is a
 review event); generated **values** are not. The published **primitive** names above are
 frozen append-only on the same terms, guarded by `primitives.snapshot.json`.
+
+**Base-tier** names (`BaseTokenName`) are a second tier of semantic tokens: the package
+supplies a default for every one, so a theme pack *may* override them but never has to.
+Adding a base name is therefore not breaking for third-party packs. Their names are frozen
+append-only too, guarded by `base.snapshot.json`.
 
 > The `--radius-*` **values** were retuned to the Material 3 corner ramp. The names did not
 > change, so this is not a breaking change under the policy above — but if you referenced a

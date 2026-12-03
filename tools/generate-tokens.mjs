@@ -20,14 +20,30 @@ const BANNER = '/* GENERATED — do not edit. Source: packages/tokens/src/spec/ 
 // tsx is required as a workspace devDependency.
 
 const { primitives, densityLevels } = await import('../packages/tokens/src/spec/primitives.ts');
-const { CONTRACT } = await import('../packages/tokens/src/types.ts');
-const { rhombusLight } = await import('../packages/tokens/src/spec/themes/rhombus-light.ts');
-const { rhombusDark } = await import('../packages/tokens/src/spec/themes/rhombus-dark.ts');
+const { CONTRACT, BASE } = await import('../packages/tokens/src/types.ts');
+const { baseDefaults } = await import('../packages/tokens/src/spec/base.ts');
+const { rhombusLight, rhombusLightBase } = await import('../packages/tokens/src/spec/themes/rhombus-light.ts');
+const { rhombusDark, rhombusDarkBase } = await import('../packages/tokens/src/spec/themes/rhombus-dark.ts');
+const { m3Profile } = await import('../packages/tokens/src/spec/profiles/m3.ts');
 
 const themes = {
   'rhombus-light': rhombusLight,
   'rhombus-dark': rhombusDark,
 };
+
+// Base-tier overrides per pack. Merged into the pack's own [data-theme] block
+// (one block per pack: a second block with the same selector is legal CSS, but
+// every block-keyed parser downstream would see only one of them).
+const themeBase = {
+  'rhombus-light': rhombusLightBase,
+  'rhombus-dark': rhombusDarkBase,
+};
+
+// tsx strips types without checking them, so the Record<BaseTokenName, …>
+// annotation alone cannot stop a missing default from shipping.
+for (const name of BASE) {
+  if (!(name in baseDefaults)) throw new Error(`spec/base.ts has no default for ${name}`);
+}
 
 // --- Helpers ---
 
@@ -71,12 +87,54 @@ const densityCSS = Object.entries(densityLevels)
   })
   .join('');
 
+// Base-tier defaults (types.ts BASE). `:where()` keeps the block at specificity
+// 0, so every pack's [data-theme="…"] block (0,1,0) overrides it whatever the
+// stylesheet order. Matching every [data-theme] element as well as :root makes
+// derived defaults re-resolve inside a scoped theme subtree. Emitted with the
+// primitives so bring-your-own-pack consumers (primitives.css + their pack) get
+// every base name too.
+const baseCSS = [
+  `\n:where(:root, [data-theme]) {\n`,
+  ...BASE.map((name) => `  ${name}: ${baseDefaults[name]};\n`),
+  '}\n',
+].join('');
+
+// Profile blocks. `provideRhombusProfile('m3')` sets data-profile="m3" on <html>.
+// The root block also matches every [data-theme] under it, because the base
+// block re-declares each slot's classic default on every [data-theme] element.
+// It names no pack, so it rides with the base tier in the primitives artefacts:
+// a bring-your-own-pack consumer gets the profile too. The profile × theme
+// blocks retint the neutrals of the RhombusKit packs, at the root or on a
+// scoped subtree, so they ship in the theme artefacts only. (0,2,0)/(0,3,0)
+// outrank the packs' (0,1,0), so stylesheet order doesn't matter.
+function declBlock(selector, values) {
+  const lines = Object.entries(values)
+    .map(([k, v]) => `  ${k}: ${v};`)
+    .join('\n');
+  return `${selector} {\n${lines}\n}`;
+}
+
+const profileRootBlock = declBlock(
+  ":root[data-profile='m3'], :root[data-profile='m3'] [data-theme]",
+  m3Profile.root
+);
+const profileThemeBlocks = Object.entries(m3Profile.themes).map(([packName, values]) =>
+  declBlock(
+    `:root[data-profile='m3'][data-theme='${packName}'], :root[data-profile='m3'] [data-theme='${packName}']`,
+    values
+  )
+);
+
 const primitivesCSS = [
   BANNER,
   ':root {\n',
   ...Object.entries(flatPrimitives).map(([k, v]) => `  --${k}: ${v};\n`),
   '}\n',
+  baseCSS,
   densityCSS,
+  '\n',
+  profileRootBlock,
+  '\n',
 ].join('');
 
 writeFileSync(resolve(generatedDir, 'primitives.css'), primitivesCSS);
@@ -96,16 +154,26 @@ writeFileSync(resolve(generatedDir, 'contract.css'), contractCSS);
 
 // --- Generate theme-rhombus.css (batteries-included: primitives + both theme blocks) ---
 
-const themeBlocks = Object.entries(themes).map(([packName, values]) => {
-  const lines = Object.entries(values).map(([k, v]) => `  ${k}: ${v};`).join('\n');
+/** One pack block: CONTRACT values, then the pack's base-tier overrides. */
+function packBlock(packName, values) {
+  const lines = Object.entries({ ...values, ...themeBase[packName] })
+    .map(([k, v]) => `  ${k}: ${v};`)
+    .join('\n');
   return `[data-theme="${packName}"] {\n${lines}\n}`;
-}).join('\n\n');
+}
 
+const themeBlocks = Object.entries(themes)
+  .map(([packName, values]) => packBlock(packName, values))
+  .join('\n\n');
+
+// The profile × theme blocks follow the packs (see profileRootBlock above).
 const themeCSS = [
   BANNER,
   primitivesCSS,
   '\n',
   themeBlocks,
+  '\n\n',
+  profileThemeBlocks.join('\n\n'),
   '\n',
 ].join('');
 
@@ -124,7 +192,11 @@ const primitivesSCSS = [
   ':root {\n',
   ...Object.entries(flatPrimitives).map(([k, v]) => `  --${k}: ${v};\n`),
   '}\n',
+  baseCSS,
   densityCSS,
+  '\n',
+  profileRootBlock,
+  '\n',
 ].join('');
 
 writeFileSync(resolve(generatedDir, '_primitives.scss'), primitivesSCSS);
@@ -151,10 +223,8 @@ writeFileSync(resolve(generatedDir, '_contract.scss'), contractSCSS);
 const themeSCSS = [
   BANNER,
   '@use \'sass:map\';\n\n',
-  ...Object.entries(themes).map(([packName, values]) => {
-    const lines = Object.entries(values).map(([k, v]) => `  ${k}: ${v};`).join('\n');
-    return `[data-theme="${packName}"] {\n${lines}\n}\n`;
-  }),
+  ...Object.entries(themes).map(([packName, values]) => `${packBlock(packName, values)}\n`),
+  ...profileThemeBlocks.map((block) => `${block}\n`),
 ].join('\n');
 
 writeFileSync(resolve(generatedDir, '_theme-rhombus.scss'), themeSCSS);
@@ -188,7 +258,7 @@ const densityTS = Object.fromEntries(
 
 const tokensTS = [
   BANNER,
-  "import type { SemanticTokenName } from '../types';\n\n",
+  "import type { BaseTokenName, SemanticTokenName } from '../types';\n\n",
   `export const tokens = {\n`,
   `  primitives: ${JSON.stringify(flatPrimitives, null, 2)} as const,\n`,
   `  density: ${JSON.stringify(densityTS, null, 2)} as const,\n`,
@@ -196,6 +266,27 @@ const tokensTS = [
   ...Object.entries(themes).map(([packName, values]) =>
     `    '${packName}': ${JSON.stringify(values, null, 4)} as Record<SemanticTokenName, string>,\n`
   ),
+  `  },\n`,
+  // Base tier: the defaults every consumer gets, and each RhombusKit pack's
+  // overrides on top of them.
+  `  base: {\n`,
+  `    defaults: ${JSON.stringify(baseDefaults, null, 4)} as Record<BaseTokenName, string>,\n`,
+  `    themes: {\n`,
+  ...Object.entries(themeBase).map(([packName, values]) =>
+    `      '${packName}': ${JSON.stringify(values, null, 6)} as Partial<Record<BaseTokenName, string>>,\n`
+  ),
+  `    },\n`,
+  `  },\n`,
+  // Profiles: the blocks data-profile switches on (see profileRootBlock above).
+  `  profiles: {\n`,
+  `    m3: {\n`,
+  `      root: ${JSON.stringify(m3Profile.root, null, 8).replace(/\n}$/, '\n      }')} as Record<string, string>,\n`,
+  `      themes: {\n`,
+  ...Object.entries(m3Profile.themes).map(([packName, values]) =>
+    `        '${packName}': ${JSON.stringify(values, null, 10).replace(/\n}$/, '\n        }')} as Record<string, string>,\n`
+  ),
+  `      },\n`,
+  `    },\n`,
   `  },\n`,
   `} as const;\n\n`,
   `export type { SemanticTokenName } from '../types';\n`,

@@ -1,9 +1,10 @@
 import { ApplicationConfig, provideZoneChangeDetection } from '@angular/core';
 import { TitleStrategy, provideRouter } from '@angular/router';
-import { provideRhombusDensity, provideRhombusIcons } from '@rhombuskit/core';
+import { provideRhombusDensity, provideRhombusIcons, provideRhombusProfile } from '@rhombuskit/core';
 import { provideRhombusThemes } from '@rhombuskit/theme-engine';
 import { appRoutes } from './app.routes';
 import { COMMUNITY_REGISTERED_THEMES } from './pages/themes/community-themes';
+import { readStoredProfile } from './shared/profile-preference';
 import { RhombusTitleStrategy } from './shared/rhombus-title.strategy';
 
 export const appConfig: ApplicationConfig = {
@@ -28,5 +29,9 @@ export const appConfig: ApplicationConfig = {
     // now emits data-density="default" on <html> — the /density page reflects it
     // and the geometry baseline observes it.
     provideRhombusDensity('default'),
+    // The header's Classic / M3 switch persists the profile; the pre-paint script
+    // in index.html restores data-profile before first paint, and this seeds the
+    // service with the same value (always 'classic' during prerender).
+    provideRhombusProfile(readStoredProfile()),
   ],
 };

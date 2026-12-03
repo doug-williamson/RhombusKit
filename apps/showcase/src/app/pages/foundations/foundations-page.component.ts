@@ -1,6 +1,8 @@
+import { NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { tokens } from '@rhombuskit/tokens';
+import { ProfileToggleComponent } from '../../shared/profile-toggle.component';
 
 const PRIM = tokens.primitives;
 type PrimKey = keyof typeof PRIM;
@@ -57,6 +59,46 @@ const RADIUS_ROWS = Object.keys(PRIM)
     label: val(k).endsWith('rem') ? toPx(val(k)) : val(k),
   }));
 
+interface ProfileRow {
+  name: string;
+  classic: string;
+  m3: string;
+}
+
+const BASE_DEFAULTS: Record<string, string> = tokens.base.defaults;
+const M3 = tokens.profiles.m3;
+const M3_LIGHT: Record<string, string> = M3.themes['rhombus-light'];
+const M3_DARK: Record<string, string> = M3.themes['rhombus-dark'];
+
+/** A slot's m3 value: the profile's root value, a per-theme pair, or unchanged. */
+function m3Value(name: string): string {
+  if (name in M3.root) return M3.root[name];
+  if (name in M3_LIGHT) return `light ${M3_LIGHT[name]} · dark ${M3_DARK[name]}`;
+  return 'unchanged';
+}
+
+// Derived from the generated token data, like the scales above: a slot added to
+// the spec appears here with no edit to this page.
+const slotRows = (prefix: string, exclude?: string): ProfileRow[] =>
+  Object.keys(BASE_DEFAULTS)
+    .filter((n) => n.startsWith(prefix) && !(exclude && n.startsWith(exclude)))
+    .map((name) => ({ name, classic: BASE_DEFAULTS[name], m3: m3Value(name) }));
+
+const COMPONENT_SLOT_ROWS = slotRows('--rhombus-', '--rhombus-sys-');
+const SYS_SLOT_ROWS = slotRows('--rhombus-sys-');
+const MOTION_PROFILE_ROWS: ProfileRow[] = Object.keys(M3.root)
+  .filter((n) => n.startsWith('--motion-'))
+  .map((name) => ({ name, classic: val(name.slice(2)), m3: M3.root[name] }));
+const RETINT_ROWS: ProfileRow[] = Object.keys(M3_LIGHT)
+  .filter((n) => !n.startsWith('--rhombus-'))
+  .map((name) => ({
+    name,
+    classic: `light ${tokens.themes['rhombus-light'][name as keyof (typeof tokens.themes)['rhombus-light']]} · dark ${
+      tokens.themes['rhombus-dark'][name as keyof (typeof tokens.themes)['rhombus-dark']]
+    }`,
+    m3: `light ${M3_LIGHT[name]} · dark ${M3_DARK[name]}`,
+  }));
+
 const STATE_ROWS = Object.keys(PRIM)
   .filter((k) => k.startsWith('state-'))
   .map((k) => ({
@@ -68,7 +110,7 @@ const STATE_ROWS = Object.keys(PRIM)
 @Component({
   selector: 'app-foundations-page',
   standalone: true,
-  imports: [RouterLink],
+  imports: [NgTemplateOutlet, RouterLink, ProfileToggleComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './foundations-page.component.scss',
   template: `
@@ -212,6 +254,53 @@ const STATE_ROWS = Object.keys(PRIM)
           and an unwrapped one looking the same.
         </p>
       </section>
+
+      <section class="showcase-section" id="profiles">
+        <h2>Profiles: classic and M3</h2>
+        <p>
+          A profile restyles the kit without touching your theme pack.
+          <code>provideRhombusProfile('m3')</code> sets
+          <code>data-profile="m3"</code> on <code>&lt;html&gt;</code>, and the M3
+          values below take over. Switch here, or with the control in the header,
+          to compare every page in place.
+        </p>
+        <app-profile-toggle />
+
+        <h3>Component slots</h3>
+        <ng-container *ngTemplateOutlet="profileTable; context: { $implicit: componentSlotRows }" />
+
+        <h3>Neutral retint (RhombusKit packs)</h3>
+        <p>
+          Under M3 the neutral CONTRACT colours take tonal surfaces generated from
+          the brand violet. Custom packs keep their own neutrals.
+        </p>
+        <ng-container *ngTemplateOutlet="profileTable; context: { $implicit: retintRows }" />
+
+        <h3>Motion</h3>
+        <ng-container *ngTemplateOutlet="profileTable; context: { $implicit: motionRows }" />
+
+        <details class="foundations__details">
+          <summary>System slots ({{ sysSlotRows.length }}), read by the Material bridge</summary>
+          <ng-container *ngTemplateOutlet="profileTable; context: { $implicit: sysSlotRows }" />
+        </details>
+
+        <ng-template #profileTable let-rows>
+          <div class="profile-table" role="table">
+            <div class="profile-table__row profile-table__row--head" role="row">
+              <span role="columnheader">Token</span>
+              <span role="columnheader">Classic</span>
+              <span role="columnheader">M3</span>
+            </div>
+            @for (row of rows; track row.name) {
+              <div class="profile-table__row" role="row">
+                <code role="cell">{{ row.name }}</code>
+                <code role="cell">{{ row.classic }}</code>
+                <code role="cell">{{ row.m3 }}</code>
+              </div>
+            }
+          </div>
+        </ng-template>
+      </section>
     </div>
   `,
 })
@@ -220,4 +309,8 @@ export default class FoundationsPageComponent {
   protected readonly spaceRows = SPACE_ROWS;
   protected readonly radiusRows = RADIUS_ROWS;
   protected readonly stateRows = STATE_ROWS;
+  protected readonly componentSlotRows = COMPONENT_SLOT_ROWS;
+  protected readonly sysSlotRows = SYS_SLOT_ROWS;
+  protected readonly motionRows = MOTION_PROFILE_ROWS;
+  protected readonly retintRows = RETINT_ROWS;
 }

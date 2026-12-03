@@ -1,0 +1,179 @@
+import type { BaseTokenName } from '../types';
+
+/**
+ * Slot tokens: the base-tier names that components and the material-preset
+ * bridge read instead of literals, so a profile can restyle them in one place.
+ *
+ * - `--rhombus-sys-<role>`: one per `--mat-sys-*` colour role (and the two font
+ *   families) the bridge sets.
+ * - `--rhombus-<component>-<slot>`: a component property that differs between
+ *   profiles (a shape, a container colour, a text style).
+ *
+ * Every slot has a `classic` value, which is its base-tier default and equals
+ * what rendered before the slot existed, so routing a consumer through it
+ * changes nothing. A slot with an `m3` value is restyled by the m3 profile.
+ */
+export interface SlotDef {
+  classic: string;
+  m3?: string;
+}
+
+type SlotName = Extract<BaseTokenName, `--rhombus-${string}`>;
+
+/** A text style's four properties, as `var()`s or literals. */
+export interface TextSlotValues {
+  size: string;
+  lineHeight: string;
+  weight: string;
+  tracking: string;
+}
+
+const TEXT_PROPS = {
+  size: 'size',
+  lineHeight: 'line-height',
+  weight: 'weight',
+  tracking: 'tracking',
+} as const satisfies Record<keyof TextSlotValues, string>;
+
+type TextSlotName<P extends string> = `--rhombus-${P}-${(typeof TEXT_PROPS)[keyof TextSlotValues]}`;
+
+/** One component slot, `--rhombus-<name>`. */
+export function slot<N extends string>(name: N, classic: string, m3?: string): Record<`--rhombus-${N}`, SlotDef> {
+  return { [`--rhombus-${name}`]: m3 === undefined ? { classic } : { classic, m3 } } as Record<`--rhombus-${N}`, SlotDef>;
+}
+
+/** One system slot, `--rhombus-sys-<role>`. */
+function sys<R extends string>(role: R, classic: string, m3?: string): Record<`--rhombus-sys-${R}`, SlotDef> {
+  return slot(`sys-${role}`, classic, m3);
+}
+
+/**
+ * A text style as four slots, `--rhombus-<name>-{size,line-height,weight,tracking}`.
+ * Classic keeps today's values; m3 reads the four `--type-<m3Role>-*` primitives.
+ */
+export function textSlot<P extends string>(
+  name: P,
+  classic: TextSlotValues,
+  m3Role: string,
+): Record<TextSlotName<P>, SlotDef> {
+  const out: Record<string, SlotDef> = {};
+  for (const key of Object.keys(TEXT_PROPS) as (keyof TextSlotValues)[]) {
+    const prop = TEXT_PROPS[key];
+    out[`--rhombus-${name}-${prop}`] = { classic: classic[key], m3: `var(--type-${m3Role}-${prop})` };
+  }
+  return out as Record<TextSlotName<P>, SlotDef>;
+}
+
+/**
+ * System slots. Classic = the bridge's right-hand side before W1. The m3 column
+ * maps each to its Material 3 role; roles with no base-tier name map to the
+ * CONTRACT name the m3 profile retints (surface → `--bg`, on-surface →
+ * `--text-primary`, outline → `--border-strong`). `sys-primary` /
+ * `sys-on-primary` differ per theme, so the profile's theme blocks set them.
+ *
+ * The M3-only roles (tertiary, the extra surface steps, inverse, scrim) default
+ * to the role itself: the bridge declares their `--mat-sys-*` names only under
+ * the m3 profile, because declaring them in classic would replace the values
+ * `mat.theme()` sets.
+ */
+const sysSlots = {
+  ...sys('primary', 'var(--btn-primary-bg)'),
+  ...sys('on-primary', 'var(--btn-primary-text)'),
+  ...sys('primary-container', 'var(--surface-2)', 'var(--primary-container)'),
+  ...sys('on-primary-container', 'var(--text-primary)', 'var(--on-primary-container)'),
+  ...sys('secondary', 'var(--text-secondary)', 'var(--secondary)'),
+  ...sys('on-secondary', 'var(--bg)', 'var(--on-secondary)'),
+  ...sys('secondary-container', 'var(--surface-1)', 'var(--secondary-container)'),
+  ...sys('on-secondary-container', 'var(--text-primary)', 'var(--on-secondary-container)'),
+  ...sys('surface', 'var(--surface-0)', 'var(--bg)'),
+  ...sys('on-surface', 'var(--text-primary)'),
+  ...sys('surface-variant', 'var(--surface-1)', 'var(--surface-container-highest)'),
+  ...sys('on-surface-variant', 'var(--text-secondary)', 'var(--on-surface-variant)'),
+  ...sys('background', 'var(--bg)'),
+  ...sys('surface-container', 'var(--surface-1)', 'var(--surface-container)'),
+  ...sys('surface-container-high', 'var(--surface-2)', 'var(--surface-container-high)'),
+  ...sys('outline', 'var(--border)', 'var(--border-strong)'),
+  ...sys('outline-variant', 'var(--border)', 'var(--outline-variant)'),
+  ...sys('error', 'var(--error)'),
+  ...sys('error-container', 'var(--error-bg)', 'var(--error-container)'),
+  ...sys('on-error', 'var(--bg)'),
+  ...sys('on-error-container', 'var(--error)', 'var(--on-error-container)'),
+  ...sys('shadow', 'var(--shadow-md)'),
+  ...sys('secondary-fixed-dim', 'var(--focus-ring)'),
+  ...sys('tertiary', 'var(--tertiary)'),
+  ...sys('on-tertiary', 'var(--on-tertiary)'),
+  ...sys('tertiary-container', 'var(--tertiary-container)'),
+  ...sys('on-tertiary-container', 'var(--on-tertiary-container)'),
+  ...sys('surface-container-lowest', 'var(--surface-container-lowest)'),
+  ...sys('surface-container-low', 'var(--surface-container-low)'),
+  ...sys('surface-container-highest', 'var(--surface-container-highest)'),
+  ...sys('surface-dim', 'var(--surface-dim)'),
+  ...sys('surface-bright', 'var(--surface-bright)'),
+  ...sys('inverse-surface', 'var(--inverse-surface)'),
+  ...sys('inverse-on-surface', 'var(--inverse-on-surface)'),
+  ...sys('inverse-primary', 'var(--inverse-primary)'),
+  ...sys('scrim', 'var(--scrim)'),
+  ...sys('brand-family', 'var(--font-sans)'),
+  ...sys('plain-family', 'var(--font-sans)'),
+};
+
+/**
+ * Component slots. Classic = what the bridge and component SCSS render today;
+ * m3 = the profile's value. Heights stay on the density-driven
+ * `--control-height-*` primitives in both profiles, so density keeps working
+ * under m3.
+ */
+const componentSlots = {
+  ...slot('button-shape', 'var(--radius-sm)', 'var(--radius-full)'),
+  ...slot('icon-button-shape', 'var(--radius-sm)', 'var(--radius-full)'),
+  ...slot('field-shape', 'var(--radius-sm)', 'var(--radius-xs)'),
+  ...slot('chip-shape', 'var(--radius-full)', 'var(--radius-sm)'),
+  ...slot('chip-selected-shape', 'var(--rhombus-chip-shape)', 'var(--radius-full)'),
+  ...slot('chip-height', 'var(--control-height-sm)', 'var(--control-height-sm)'),
+  ...textSlot(
+    'dialog-headline',
+    {
+      size: '1.125rem',
+      lineHeight: 'var(--type-headline-small-line-height)',
+      weight: '600',
+      tracking: 'var(--type-headline-small-tracking)',
+    },
+    'headline-small',
+  ),
+  ...slot('dialog-container-color', 'var(--surface-0)', 'var(--surface-container-high)'),
+  ...textSlot(
+    'card-title',
+    {
+      size: 'var(--type-title-medium-size)',
+      lineHeight: 'var(--type-title-medium-line-height)',
+      weight: '600',
+      tracking: 'var(--type-title-medium-tracking)',
+    },
+    'title-medium',
+  ),
+  ...slot('card-elevated-container-color', 'var(--surface-0)', 'var(--surface-container-low)'),
+  ...slot('card-filled-container-color', 'var(--surface-1)', 'var(--surface-container-highest)'),
+  ...slot('card-outline-color', 'var(--border)', 'var(--outline-variant)'),
+  ...slot('tab-label-weight', 'var(--type-body-medium-weight)', 'var(--type-title-small-weight)'),
+  ...slot('segmented-height', 'var(--control-height-md)', 'var(--control-height-md)'),
+  ...slot('segmented-selected-container-color', 'var(--nav-active-bg)', 'var(--secondary-container)'),
+  ...slot('segmented-selected-label-color', 'var(--nav-active-text)', 'var(--on-secondary-container)'),
+  ...slot('tooltip-container-color', 'var(--tooltip-bg)', 'var(--inverse-surface)'),
+  ...slot('tooltip-label-color', 'var(--tooltip-text)', 'var(--inverse-on-surface)'),
+  ...slot('menu-container-color', 'var(--surface-0)', 'var(--surface-container)'),
+  ...slot('progress-track-color', 'var(--surface-2)', 'var(--secondary-container)'),
+  ...slot('divider-color', 'var(--border)', 'var(--outline-variant)'),
+};
+
+/** Every slot, keyed by its full custom-property name. */
+export const slotDefs: Record<SlotName, SlotDef> = { ...sysSlots, ...componentSlots };
+
+/** Base-tier defaults for the slots: their classic values. */
+export const slotDefaults = Object.fromEntries(
+  Object.entries(slotDefs).map(([name, def]) => [name, def.classic]),
+) as Record<SlotName, string>;
+
+/** The m3 profile's value for every slot it restyles. */
+export const slotM3 = Object.fromEntries(
+  Object.entries(slotDefs).flatMap(([name, def]) => (def.m3 === undefined ? [] : [[name, def.m3]])),
+) as Partial<Record<BaseTokenName, string>>;

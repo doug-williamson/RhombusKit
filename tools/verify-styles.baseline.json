@@ -150,13 +150,5 @@
   "packages/core/src/styles/_space.scss": {
     "length": 2,
     "color": 0
-  },
-  "packages/material-preset/src/styles/_bridge.scss": {
-    "length": 4,
-    "color": 0
-  },
-  "packages/material-preset/src/styles/_density.scss": {
-    "length": 24,
-    "color": 0
   }
 }

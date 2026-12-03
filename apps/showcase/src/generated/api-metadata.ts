@@ -2365,6 +2365,15 @@ export const API_METADATA: Record<string, ApiEntry> = {
       }
     ]
   },
+  "RhombusProfileService": {
+    "name": "RhombusProfileService",
+    "kind": "class",
+    "selector": null,
+    "description": "Publishes the app-wide profile on `<html>`: `data-profile=\"m3\"` for `'m3'`,\nno attribute for `'classic'`.\n\nConstructed **eagerly** by `provideRhombusProfile()`'s environment\ninitializer, for the same reason as `RhombusDensityService`: a root service\nnobody injects is never built. Components that vary by profile inject it and\nread `profile()`, which also carries runtime switches.\n\nWrites through the injected document on the server too, so prerendered HTML\ncarries the bootstrap profile and hydration's identical write is a no-op.",
+    "inputs": [],
+    "outputs": [],
+    "methods": []
+  },
   "RhombusProgressBarComponent": {
     "name": "RhombusProgressBarComponent",
     "kind": "class",

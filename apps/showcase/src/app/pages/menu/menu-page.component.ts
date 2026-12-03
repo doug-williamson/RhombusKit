@@ -147,8 +147,8 @@ import { ExampleComponent } from '../../shared/example.component';
             <li><code>--border</code> / <code>--border-strong</code> — trigger border (default + hover)</li>
             <li><code>--focus-border</code> — trigger focus outline</li>
             <li><code>--surface-0</code> — panel background</li>
-            <li><code>--surface-1</code> — trigger and item hover state</li>
-            <li><code>--surface-2</code> — item focus state</li>
+            <li><code>--surface-1</code> — trigger hover state</li>
+            <li><code>--text-primary</code> at the state-layer opacity — item hover and focus states (Material's own state layer)</li>
             <li><code>--error</code> — <code>variant: 'danger'</code> item label and icon</li>
           </ul>
         </section>

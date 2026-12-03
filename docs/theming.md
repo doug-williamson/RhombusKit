@@ -11,13 +11,14 @@ system with your own theme without breaking the contract.
 - [Theme builder](#theme-builder)
 - [Overriding token values](#overriding-token-values)
 - [Density](#density)
+- [Profiles](#profiles)
 - [Foundations: type, spacing, shape, state](#foundations-type-spacing-shape-state)
 - [The Material bridge](#the-material-bridge)
 
 ## How theming works
 
 RhombusKit's colour, shadow, type, spacing, shape, state-layer, geometry, and font
-decisions live in a three-tier
+decisions live in a layered
 token system in [`@rhombuskit/tokens`](https://www.npmjs.com/package/@rhombuskit/tokens):
 
 1. **Primitives** — the raw palette (`violet-600`, `slate-100`, …). Internal.
@@ -25,6 +26,11 @@ token system in [`@rhombuskit/tokens`](https://www.npmjs.com/package/@rhombuskit
    `--surface-0`, `--text-primary`, `--btn-primary-bg`, `--toast-error-text`, …
 3. **Theme packs** — concrete value maps for each theme that bind CONTRACT names to
    primitives. `rhombus-light` and `rhombus-dark` ship in the box.
+4. **Base tier** — names a pack may leave out: the M3 colour roles and the
+   `--rhombus-*` slot tokens that components and the Material bridge read. Their defaults
+   derive from the CONTRACT and re-resolve on `<html>` and on every `[data-theme]`
+   element; [profiles](#profiles) remap them. See the
+   [tokens README](../packages/tokens/README.md#base-tier-m3-colour-roles).
 
 A theme pack is emitted as a CSS block scoped to a `data-theme` attribute on `<html>`:
 
@@ -234,6 +240,13 @@ Because everything resolves through `var(--…)`, this re-tints RhombusKit compo
 Material components alike. Keep an eye on contrast — RhombusKit's defaults are tuned to
 WCAG 2.1 AA in both themes.
 
+Put overrides on a `[data-theme]` element (or `<html>`), as above. The base tier's slot
+tokens take their CONTRACT colours from the nearest such element, so an override on a
+plain element (`.sidebar { --border: … }`) doesn't reach what reads a slot. To retint a
+subtree, give it a `data-theme` and override there. Under the m3 [profile](#profiles),
+the RhombusKit packs' neutrals are retinted; restate custom neutrals under the profile
+selector as described there.
+
 ## Density
 
 Density is a single app-wide choice of control **geometry** — `compact`, `default`, or
@@ -363,6 +376,61 @@ visible change, not hypothetical.
 > live `mat.density` scale in dev mode and warns. Remove the Material density scale and use
 > `provideRhombusDensity()` alone.
 
+## Profiles
+
+A profile restyles the whole kit toward a design language without changing your theme
+pack. Two ship: `classic`, RhombusKit's own look and the default, and `m3`, which moves the
+kit toward Material 3. Set it once at bootstrap:
+
+```ts
+import { provideRhombusProfile } from '@rhombuskit/core';
+
+bootstrapApplication(App, {
+  providers: [provideRhombusProfile('m3')], // 'classic' | 'm3'
+});
+```
+
+`'m3'` writes `data-profile="m3"` on `<html>`, and `'classic'` writes nothing. The m3 blocks
+already ship in `@rhombuskit/tokens/css` and `/scss` (the slot and motion block also in the
+primitives entry, for bring-your-own packs), so there is no extra import. Under m3:
+
+- **Slot tokens** take their M3 values. These are the `--rhombus-sys-*` system roles the
+  Material bridge reads, and component slots such as `--rhombus-button-shape` (fully
+  rounded), `--rhombus-field-shape` (4px) and `--rhombus-dialog-headline-*`
+  (headline-small).
+- **Motion** takes M3's easing curves, and durations of 100 / 150 / 250ms.
+- **The RhombusKit packs' neutrals** take M3 tonal surfaces generated from the brand violet:
+  `--bg`, `--surface-0`…`--surface-3`, `--border`, `--border-strong`, `--text-primary` and
+  `--text-secondary`. A custom pack keeps its own neutrals, but still gets the slots and
+  motion.
+
+Switch at runtime through `RhombusProfileService`:
+
+```ts
+inject(RhombusProfileService).profile.set('m3');
+```
+
+To keep a profile across reloads without a flash, restore the attribute in the same
+pre-paint script as the theme (see [No flash on first paint](#no-flash-on-first-paint)).
+Then pass the stored value to `provideRhombusProfile()`.
+
+The profile's blocks outrank `:root` and the packs, so an override written for classic
+doesn't apply under m3. To restyle a slot under the profile, repeat the profile's selector
+in a stylesheet loaded after the tokens CSS (the selectors tie, so order decides), with the
+nested-scope half if you use scoped themes:
+
+```css
+:root[data-profile='m3'],
+:root[data-profile='m3'] [data-theme] {
+  --rhombus-button-shape: var(--radius-md);
+}
+```
+
+Customised neutrals on a RhombusKit pack are replaced by the retint under m3. Restate them
+under `:root[data-profile='m3'][data-theme='rhombus-light']` (and
+`:root[data-profile='m3'] [data-theme='rhombus-light']` for scoped themes), after the
+tokens CSS.
+
 ## Foundations: type, spacing, shape, state
 
 Four more scales sit beside [Density](#density) in the palette-level primitives — the M3
@@ -464,8 +532,9 @@ system in tokens instead of hard-coded pixels:
 ## The Material bridge
 
 [`@rhombuskit/material-preset`](https://www.npmjs.com/package/@rhombuskit/material-preset)
-maps Angular Material's M3 system tokens (`--mat-sys-*`) onto the RhombusKit CONTRACT —
-e.g. `--mat-sys-primary: var(--btn-primary-bg)`, `--mat-sys-surface: var(--surface-0)`.
+maps Angular Material's M3 system tokens (`--mat-sys-*`) onto RhombusKit's system slots,
+which default to the CONTRACT — e.g. `--mat-sys-primary` reads `--rhombus-sys-primary`,
+whose classic value is `var(--btn-primary-bg)` (and the m3 [profile](#profiles) remaps it).
 With the bridge included, Material components inherit the active theme automatically; no
 `.mat-mdc-*` overrides, no hard-coded colours, and no hand-maintained `mat.theme()` →
 `--mat-sys-*` mapping to keep in sync.
@@ -480,10 +549,11 @@ With the bridge included, Material components inherit the active theme automatic
 }
 ```
 
-Because every value is a `var(--contract-token)`, the bridge tracks light/dark and every
-registered palette with no per-theme configuration — so you can delete any local
-`mat.theme()` bridge SCSS. Include it on a scoped selector instead to theme a Material
-subtree; note that components rendered in the body-level CDK overlay (menu, tooltip,
+Because every value is a `var(--…)` reference to a slot or CONTRACT token, the bridge
+tracks light/dark and every registered palette with no per-theme configuration — so you
+can delete any local `mat.theme()` bridge SCSS. Include it on a scoped selector instead to
+theme a Material subtree; give that element a `data-theme` so the slots re-resolve there
+(see [Overriding token values](#overriding-token-values)). Note that components rendered in the body-level CDK overlay (menu, tooltip,
 toast, datepicker and select panels) are only reached by a `:root` / `html` include.
 Before v1.9 the bridge auto-applied at `:root` on import; that auto-apply was removed, so
 existing consumers must add the `@include` line above.
@@ -492,14 +562,24 @@ existing consumers must add the `@include` line above.
 
 | Material system tokens | sourced from |
 | --- | --- |
-| colour + elevation roles | the semantic CONTRACT (`--surface-0`, `--text-primary`, …) |
+| colour + elevation roles | the `--rhombus-sys-<role>` slots, which default to the semantic CONTRACT (`--surface-0`, `--text-primary`, …) |
+| the M3-only colour roles (tertiary, the extra surface-container steps, inverse, scrim) | their `--rhombus-sys-<role>` slots, under the [m3 profile](#profiles) only |
+| `--mat-sys-brand-family` / `-plain-family` and each role's `-font` | `--rhombus-sys-brand-family` / `--rhombus-sys-plain-family` |
 | `--mat-sys-*-state-layer-opacity` (4) | `--state-*-opacity` |
 | `--mat-sys-corner-*` (all 12, including the 5 directional composites) | `--radius-*` |
 | `--mat-sys-<role>-*` typography (14 of the 15 M3 roles) | `--type-*` |
 
+Component overrides that differ between profiles read a component slot: button, chip and
+form-field shapes, the dialog title and container, the card title, the tab label weight,
+the tooltip and menu colours, and the progress-bar track (`--rhombus-<component>-<slot>`).
+
 Because every value is a `var()` into a token, retuning a token re-themes RhombusKit's own
 components and Material's identically — that is the whole point of the layer, and it is why
 the preset holds no literal values of its own.
+
+Classic leaves the M3-only roles to `mat.theme()`, because declaring them would replace the
+values it supplies to the snack bar, bottom sheet and card. Under the m3 profile the bridge
+declares them, so those components take the generated tonal roles.
 
 > **`body-large` is deliberately unset — do not "complete" it.** Material resolves the form
 > field's container text, the select trigger, and selection-list rows through the

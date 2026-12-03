@@ -11,12 +11,14 @@
   display: block;
 }
 
-// Option-level tokens inherit, so setting them on the overlay container reaches
-// every <mat-option> in the autocomplete (and select) panels.
+// Option-level tokens inherit, so setting them on the overlay container would
+// reach every <mat-option> in the autocomplete (and select) panels. NOTE: CDK 21
+// opens the panel as a popover beside the input, outside .cdk-overlay-container,
+// so this block does not reach the options today; they take Material's defaults
+// through the bridge. Hover and focus state layers are deliberately left to
+// Material in any case: the content colour at the state-layer opacity.
 .cdk-overlay-container {
   --mat-option-label-text-color:                var(--text-primary);
-  --mat-option-hover-state-layer-color:         var(--surface-1);
-  --mat-option-focus-state-layer-color:         var(--surface-2);
   --mat-option-selected-state-label-text-color: var(--text-accent);
   --mat-option-selected-state-layer-color:      var(--surface-1);
 }

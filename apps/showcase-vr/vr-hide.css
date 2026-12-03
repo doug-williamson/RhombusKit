@@ -1,0 +1,7 @@
+/* Applied to every VR capture (expect.toHaveScreenshot.stylePath). Hides showcase
+   chrome that is not under test, so a header control added for the docs does not
+   shift every baseline: the Classic / M3 switch. Projects select the profile
+   through storage, not through this control. */
+.showcase-shell__profile {
+  display: none !important;
+}

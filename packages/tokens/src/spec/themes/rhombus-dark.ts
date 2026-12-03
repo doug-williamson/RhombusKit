@@ -1,5 +1,7 @@
-import type { SemanticTokenName } from '../../types';
+import type { BaseTokenName, SemanticTokenName } from '../../types';
 import { slate, violet, green, amber, red } from '../primitives';
+import { m3Scheme } from '../m3/scheme.generated';
+import { m3Roles } from '../m3/roles';
 
 export const rhombusDark: Record<SemanticTokenName, string> = {
   '--bg':           slate[950],
@@ -92,4 +94,13 @@ export const rhombusDark: Record<SemanticTokenName, string> = {
   '--code-number':      red[500],
   '--code-comment':     slate[400],
   '--code-punctuation': slate[300],
+};
+
+// Base-tier overrides for the dark pack: emitted into the SAME
+// [data-theme] block as the CONTRACT values above. Any base name left out takes
+// its default from spec/base.ts.
+export const rhombusDarkBase: Partial<Record<BaseTokenName, string>> = {
+  // Every M3 colour role, from the generated tonal scheme (seed violet-600).
+  ...m3Roles(m3Scheme.dark),
+  '--scrim': 'rgb(0 0 0 / 32%)',
 };

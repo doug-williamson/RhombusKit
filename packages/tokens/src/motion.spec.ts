@@ -13,16 +13,29 @@ describe('motion primitives', () => {
     expect(ms).toEqual([...ms].sort((a, b) => a - b));
   });
 
-  it('exposes four semantic easing curves as cubic-beziers', () => {
+  it('exposes the semantic easing curves as cubic-beziers', () => {
     expect(Object.keys(motion.ease)).toEqual([
       'standard',
       'emphasized',
       'decelerate',
       'accelerate',
+      // M3 names (W1). Classic values equal the two curves above, so nothing
+      // moves until the m3 profile retunes them.
+      'standardDecelerate',
+      'standardAccelerate',
+      'emphasizedDecelerate',
+      'emphasizedAccelerate',
     ]);
     for (const v of Object.values(motion.ease)) {
       expect(v).toMatch(/^cubic-bezier\([-0-9.,\s]+\)$/);
     }
+  });
+
+  it('gives the M3 names the classic decelerate / accelerate curves', () => {
+    expect(motion.ease.standardDecelerate).toBe(motion.ease.decelerate);
+    expect(motion.ease.emphasizedDecelerate).toBe(motion.ease.decelerate);
+    expect(motion.ease.standardAccelerate).toBe(motion.ease.accelerate);
+    expect(motion.ease.emphasizedAccelerate).toBe(motion.ease.accelerate);
   });
 
   it('is wired into the primitives barrel so the generator emits it', () => {

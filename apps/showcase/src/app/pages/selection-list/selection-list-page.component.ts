@@ -130,9 +130,9 @@ import { ExampleComponent } from '../../shared/example.component';
           <p>The list renders in the component host, so its Material tokens are rebound to the contract on the host class:</p>
           <ul>
             <li><code>--text-primary</code> — option label; <code>--text-secondary</code> — description line.</li>
-            <li><code>--surface-2</code> — hover / focus state layer.</li>
+            <li><code>--text-primary</code> at the state-layer opacity — hover / focus state layer (Material's own).</li>
             <li><code>--nav-active-bg</code> / <code>--nav-active-text</code> — selected-row tint (an AA-verified pair, shared with Nav List and Segmented).</li>
-            <li><code>--error</code> / <code>--error-bg</code> — danger action rows.</li>
+            <li><code>--error</code> — danger action rows: label, icon and hover / focus state layer.</li>
           </ul>
         </section>
 

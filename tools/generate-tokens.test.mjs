@@ -75,20 +75,30 @@ function blocks(source) {
 const parsed = blocks(css);
 const selectors = Object.keys(parsed);
 
+// The base-tier defaults block (see A5). Specificity 0, so every [data-theme]
+// pack overrides it, and it re-resolves inside a scoped [data-theme] subtree.
+const BASE_SEL = ':where(:root, [data-theme])';
+const densitySelectors = selectors.filter((s) => s.startsWith(':root[data-density='));
+
 // ---------------------------------------------------------------------------
 // A1 — structure and values.
 // ---------------------------------------------------------------------------
 
 assert.deepEqual(
-  selectors.sort(),
-  [":root", ":root[data-density='comfortable']", ":root[data-density='compact']"],
-  'exactly three blocks: :root plus one per non-default level'
+  [...selectors].sort(),
+  [
+    ":root",
+    ":root[data-density='comfortable']",
+    ":root[data-density='compact']",
+    ":root[data-profile='m3'], :root[data-profile='m3'] [data-theme]",
+    BASE_SEL,
+  ].sort(),
+  'exactly five blocks: :root, the base-tier defaults, one per non-default level, and the m3 root (A6)'
 );
 
 // `:root[data-density='x']` (0,2,0) rather than `[data-density='x']` (0,1,0),
 // so a level block beats the base `:root` block order-independently.
-for (const sel of selectors) {
-  if (sel === ':root') continue;
+for (const sel of densitySelectors) {
   assert.ok(
     sel.startsWith(':root['),
     `level block must be :root-anchored for specificity, got: ${sel}`
@@ -103,7 +113,7 @@ assert.ok(
   'no [data-density=default] block may be emitted'
 );
 
-for (const sel of selectors) {
+for (const sel of [':root', ...densitySelectors]) {
   for (const name of DENSITY_NAMES) {
     assert.ok(
       parsed[sel][name],
@@ -149,7 +159,8 @@ for (const [sel, decls] of Object.entries(expected)) {
 // (a) Every height clears the 1.5rem floor. --control-height-sm at compact is
 //     the smallest box the system produces, and icon-only buttons zero their
 //     min-width, so that value alone holds WCAG 2.2 SC 2.5.8 for them.
-for (const [sel, decls] of Object.entries(parsed)) {
+for (const sel of [':root', ...densitySelectors]) {
+  const decls = parsed[sel];
   for (const name of DENSITY_NAMES) {
     const rem = Number.parseFloat(decls[name]);
     assert.ok(
@@ -239,6 +250,14 @@ const WAVE_A_NAMES = [
   '--state-dragged-opacity',
 ];
 
+// W1 — the M3 easing names. Same append-only contract; spelled out here.
+const M3_MOTION = [
+  '--motion-ease-standard-decelerate',
+  '--motion-ease-standard-accelerate',
+  '--motion-ease-emphasized-decelerate',
+  '--motion-ease-emphasized-accelerate',
+];
+
 const rootNames = Object.keys(parsed[':root']);
 const published = [
   ...new Set(
@@ -253,8 +272,8 @@ assert.deepEqual(missing, [], 'no previously published primitive may disappear f
 
 assert.deepEqual(
   published,
-  [...PRE_DENSITY, ...DENSITY_NAMES, ...WAVE_A_NAMES].sort(),
-  'the published surface is exactly the pre-density 17, the five density names, and the 80 Wave A names'
+  [...PRE_DENSITY, ...DENSITY_NAMES, ...WAVE_A_NAMES, ...M3_MOTION].sort(),
+  'the published surface is exactly the pre-density 17, the five density names, the 80 Wave A names and the 4 M3 easings'
 );
 
 // And the committed snapshot must agree, so a spec edit without a
@@ -417,7 +436,240 @@ for (const key of DENSITY_KEYS) {
   );
 }
 
+// ---------------------------------------------------------------------------
+// A5 — the base tier.
+// ---------------------------------------------------------------------------
+// CONTRACT names are the THEME tier: every pack must define every one, so adding
+// a name is a breaking change for third-party packs. BASE names are the second
+// tier: the generator defaults every one in a specificity-0
+// `:where(:root, [data-theme])` block, and a pack MAY override any subset. That
+// is what lets later waves add M3 colour roles and slot tokens without a major.
+const { CONTRACT, BASE } = await import('../packages/tokens/src/types.ts');
+const { baseDefaults } = await import('../packages/tokens/src/spec/base.ts');
+const { rhombusLightBase } = await import('../packages/tokens/src/spec/themes/rhombus-light.ts');
+const { rhombusDarkBase } = await import('../packages/tokens/src/spec/themes/rhombus-dark.ts');
+const packBase = { 'rhombus-light': rhombusLightBase, 'rhombus-dark': rhombusDarkBase };
+
+// Same prefixes verify-tokens.mjs freezes as published primitives. A BASE name
+// under one of them would be scraped into primitives.snapshot.json as well.
+const PUBLISHED_PREFIXES = ['--radius-', '--type-', '--space-', '--state-', '--motion-duration-', '--motion-ease-', '--border-width', '--control-height-', '--field-height', '--row-height'];
+
+assert.ok(BASE.length > 0, 'BASE must name at least one token');
+assert.equal(new Set(BASE).size, BASE.length, 'BASE has duplicate names');
+for (const name of BASE) {
+  assert.match(name, /^--[a-z][a-z0-9-]*$/, `${name} must be a kebab-case custom property`);
+  assert.ok(!CONTRACT.includes(name), `${name} is in both tiers`);
+  assert.ok(
+    !PUBLISHED_PREFIXES.some((p) => name.startsWith(p)),
+    `${name} sits under a published-primitive prefix`
+  );
+}
+
+// `@use 'sass:map';` precedes the first pack block; drop it so the block parser
+// doesn't fold it into that block's selector.
+const scssTheme = readFileSync(
+  resolve(root, 'packages/tokens/src/generated/_theme-rhombus.scss'),
+  'utf8'
+).replace(/^@use [^;]*;/gm, '');
+const contractCss = readFileSync(
+  resolve(root, 'packages/tokens/src/generated/contract.css'),
+  'utf8'
+);
+
+// Every artefact a consumer can enter through carries the same base block:
+// primitives.css (bring-your-own-pack), _primitives.scss (the SCSS entry), and
+// theme-rhombus.css (which embeds primitives.css).
+for (const [label, source] of [
+  ['primitives.css', css],
+  ['_primitives.scss', scss],
+  ['theme-rhombus.css', themeCss],
+]) {
+  const b = blocks(source);
+  assert.ok(b[BASE_SEL], `${label} is missing the ${BASE_SEL} base-tier block`);
+  assert.deepEqual(
+    Object.keys(b[BASE_SEL]).sort(),
+    [...BASE].sort(),
+    `${label}: the base block must define exactly the BASE names`
+  );
+  for (const name of BASE) {
+    assert.equal(b[BASE_SEL][name], baseDefaults[name], `${label} base { ${name} }`);
+  }
+  // Order: primitives :root, then base defaults, then density levels, then packs.
+  const at = (sel) => source.indexOf(`\n${sel} {`);
+  const order = [':root', BASE_SEL, ":root[data-density='compact']"];
+  if (label === 'theme-rhombus.css') order.push('[data-theme="rhombus-light"]');
+  const positions = order.map(at);
+  assert.ok(positions.every((p) => p >= 0), `${label}: missing one of ${order.join(', ')}`);
+  assert.deepEqual(
+    [...positions].sort((x, y) => x - y),
+    positions,
+    `${label}: blocks must appear in the order ${order.join(' → ')}`
+  );
+}
+
+// A pack's base overrides land in the SAME block as its CONTRACT values (a second
+// block with the same selector would shadow the first in this test's parser and
+// read as a missing override), in both theme artefacts.
+for (const [label, source] of [
+  ['theme-rhombus.css', themeCss],
+  ['_theme-rhombus.scss', scssTheme],
+]) {
+  const b = blocks(source);
+  for (const [pack, overrides] of Object.entries(packBase)) {
+    const sel = `[data-theme="${pack}"]`;
+    assert.ok(b[sel], `${label}: missing ${sel}`);
+    for (const name of Object.keys(b[sel])) {
+      assert.ok(
+        CONTRACT.includes(name) || BASE.includes(name),
+        `${label} ${sel} defines ${name}, which is in neither tier`
+      );
+    }
+    for (const [name, value] of Object.entries(overrides)) {
+      assert.equal(b[sel][name], value, `${label} ${sel} { ${name} } (pack base override)`);
+    }
+    assert.equal(
+      (source.match(new RegExp(`\\[data-theme="${pack}"\\]\\s*\\{`, 'g')) ?? []).length,
+      1,
+      `${label}: exactly one ${sel} block`
+    );
+  }
+}
+
+// contract.css documents the THEME tier only: base names are optional for packs.
+const contractNames = [...contractCss.matchAll(/^\s*(--[\w-]+)\s*:/gm)].map((m) => m[1]);
+assert.deepEqual(contractNames.sort(), [...CONTRACT].sort(), 'contract.css must list exactly CONTRACT');
+
+// tokens.base mirrors the spec for docs pages that derive from generated data.
+assert.deepEqual(tokens.base?.defaults, baseDefaults, 'tokens.base.defaults must equal spec/base.ts');
+for (const [pack, overrides] of Object.entries(packBase)) {
+  assert.deepEqual(tokens.base?.themes?.[pack], overrides, `tokens.base.themes['${pack}']`);
+}
+
+// ---------------------------------------------------------------------------
+// A6 — the m3 profile.
+// ---------------------------------------------------------------------------
+// `provideRhombusProfile('m3')` sets data-profile="m3" on <html>; the default
+// theme CSS carries the blocks it switches on, the way density does. The root
+// block also matches every [data-theme] under an m3 root, because the base block
+// re-declares every slot's classic default on each [data-theme] element.
+// (0,2,0)/(0,3,0) beat the packs' (0,1,0), so stylesheet order doesn't matter.
+const { m3Profile } = await import('../packages/tokens/src/spec/profiles/m3.ts');
+const { slotM3 } = await import('../packages/tokens/src/spec/slots.ts');
+const { m3Scheme } = await import('../packages/tokens/src/spec/m3/scheme.generated.ts');
+
+const PROFILE_SEL = ":root[data-profile='m3'], :root[data-profile='m3'] [data-theme]";
+const profileThemeSel = (pack) =>
+  `:root[data-profile='m3'][data-theme='${pack}'], :root[data-profile='m3'] [data-theme='${pack}']`;
+const PACKS = ['rhombus-light', 'rhombus-dark'];
+const KNOWN = new Set([...CONTRACT, ...BASE, ...published]);
+
+// Spelled out here, independently of the spec, so a typo there fails.
+const M3_MOTION_VALUES = {
+  '--motion-ease-standard': 'cubic-bezier(0.2, 0, 0, 1)',
+  '--motion-ease-standard-decelerate': 'cubic-bezier(0, 0, 0, 1)',
+  '--motion-ease-standard-accelerate': 'cubic-bezier(0.3, 0, 1, 1)',
+  '--motion-ease-decelerate': 'cubic-bezier(0, 0, 0, 1)',
+  '--motion-ease-accelerate': 'cubic-bezier(0.3, 0, 1, 1)',
+  '--motion-ease-emphasized': 'cubic-bezier(0.05, 0.7, 0.1, 1)',
+  '--motion-ease-emphasized-decelerate': 'cubic-bezier(0.05, 0.7, 0.1, 1)',
+  '--motion-ease-emphasized-accelerate': 'cubic-bezier(0.3, 0, 0.8, 0.15)',
+  '--motion-duration-fast': '100ms',
+  '--motion-duration-base': '150ms',
+  '--motion-duration-slow': '250ms',
+};
+const RETINT = {
+  '--bg': 'surface',
+  '--surface-0': 'surfaceContainerLow',
+  '--surface-1': 'surfaceContainer',
+  '--surface-2': 'surfaceContainerHigh',
+  '--surface-3': 'surfaceContainerHighest',
+  '--border': 'outlineVariant',
+  '--border-strong': 'outline',
+  '--text-primary': 'onSurface',
+  '--text-secondary': 'onSurfaceVariant',
+};
+const SYS_PRIMARY = {
+  // on-primary follows the pack's own label token, so a consumer who retints
+  // --btn-primary-bg and its --btn-primary-text keeps a legible filled button.
+  'rhombus-light': { '--rhombus-sys-primary': 'var(--btn-primary-bg)', '--rhombus-sys-on-primary': 'var(--btn-primary-text)' },
+  'rhombus-dark': { '--rhombus-sys-primary': 'var(--text-accent)', '--rhombus-sys-on-primary': '#2e1065' },
+};
+
+// The root block names no pack, so it rides with the base tier in the
+// primitives artefacts: a bring-your-own-pack consumer (primitives + own pack)
+// gets the profile too. theme-rhombus.css embeds primitives.css; the SCSS entry
+// forwards _primitives.scss, so _theme-rhombus.scss must not repeat it.
+for (const [label, source] of [
+  ['primitives.css', css],
+  ['_primitives.scss', scss],
+  ['theme-rhombus.css', themeCss],
+]) {
+  const root = blocks(source)[PROFILE_SEL];
+  assert.ok(root, `${label} is missing the ${PROFILE_SEL} block`);
+  for (const [name, value] of Object.entries(slotM3)) {
+    assert.equal(root[name], value, `${label} m3 { ${name} } (slot m3 value)`);
+  }
+  for (const [name, value] of Object.entries(M3_MOTION_VALUES)) {
+    assert.equal(root[name], value, `${label} m3 { ${name} }`);
+  }
+  for (const name of ['--rhombus-sys-primary', '--rhombus-sys-on-primary']) {
+    assert.ok(!(name in root), `${label}: ${name} differs per theme, so only the profile × theme blocks set it`);
+  }
+  for (const name of Object.keys(root)) {
+    assert.ok(KNOWN.has(name), `${label} ${PROFILE_SEL} defines ${name}, which is in neither tier`);
+  }
+  assert.equal(source.split(`\n${PROFILE_SEL} {`).length - 1, 1, `${label}: exactly one m3 root block`);
+}
+assert.ok(!scssTheme.includes(`\n${PROFILE_SEL} {`), '_theme-rhombus.scss must not repeat the root block');
+// The profile × theme blocks name the RhombusKit packs: theme artefacts only.
+for (const [label, source] of [
+  ['primitives.css', css],
+  ['_primitives.scss', scss],
+]) {
+  assert.ok(!source.includes("[data-theme='rhombus-"), `${label} must not carry profile × theme blocks`);
+}
+
+for (const [label, source] of [
+  ['theme-rhombus.css', themeCss],
+  ['_theme-rhombus.scss', scssTheme],
+]) {
+  const b = blocks(source);
+  for (const pack of PACKS) {
+    const sel = profileThemeSel(pack);
+    const scheme = m3Scheme[pack === 'rhombus-light' ? 'light' : 'dark'];
+    assert.ok(b[sel], `${label} is missing ${sel}`);
+    const expectedTheme = {
+      ...Object.fromEntries(Object.entries(RETINT).map(([name, role]) => [name, scheme[role]])),
+      ...SYS_PRIMARY[pack],
+    };
+    assert.deepEqual(b[sel], expectedTheme, `${label} ${sel}: the neutral retint + sys primary`);
+  }
+  // Every profile name is a known token: a misspelt slot would otherwise ship
+  // as an inert custom property.
+  for (const sel of PACKS.map(profileThemeSel)) {
+    for (const name of Object.keys(b[sel])) {
+      assert.ok(KNOWN.has(name), `${label} ${sel} defines ${name}, which is in neither tier`);
+    }
+  }
+  if (label === 'theme-rhombus.css') {
+    const order = [
+      ':root',
+      BASE_SEL,
+      ":root[data-density='compact']",
+      PROFILE_SEL,
+      '[data-theme="rhombus-light"]',
+      '[data-theme="rhombus-dark"]',
+      profileThemeSel('rhombus-light'),
+      profileThemeSel('rhombus-dark'),
+    ];
+    const positions = order.map((sel) => source.indexOf(`\n${sel} {`));
+    assert.ok(positions.every((p) => p >= 0), `${label}: missing one of ${order.join(', ')}`);
+    assert.deepEqual([...positions].sort((x, y) => x - y), positions, `${label}: order ${order.join(' → ')}`);
+  }
+}
+assert.deepEqual(tokens.profiles?.m3, m3Profile, 'tokens.profiles.m3 must equal spec/profiles/m3.ts');
+
 console.log(
-  `generate-tokens: OK — 3 blocks × 3 artefacts, ${DENSITY_NAMES.length} density names, ` +
+  `generate-tokens: OK — 5 blocks × 3 artefacts, ${BASE.length} base names, ${DENSITY_NAMES.length} density names, ` +
     `${new Set(published).size} published primitives, tokens.density × 2 levels`
 );
