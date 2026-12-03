@@ -228,13 +228,23 @@ describe('slot tokens (base tier)', () => {
     '--rhombus-bottom-nav-label-line-height': ['1', 'var(--type-label-medium-line-height)'],
     '--rhombus-bottom-nav-label-weight': ['400', 'var(--type-label-medium-weight)'],
     '--rhombus-bottom-nav-label-tracking': ['normal', 'var(--type-label-medium-tracking)'],
+    '--rhombus-sheet-container-color': ['var(--surface-0)', 'var(--surface-container-low)'],
+    '--rhombus-sheet-divider-width': ['var(--border-width)', '0'],
+    '--rhombus-sheet-bottom-shape': ['0', 'var(--radius-xl)'],
+    '--rhombus-sheet-bottom-max-width': ['100vw', '40rem'],
+    '--rhombus-sheet-handle-display': ['none', 'block'],
+    '--rhombus-sheet-handle-color': ['color-mix(in srgb, var(--text-secondary) 40%, transparent)', 'color-mix(in srgb, var(--on-surface-variant) 40%, transparent)'],
+    '--rhombus-sheet-title-size': ['1.125rem', 'var(--type-title-large-size)'],
+    '--rhombus-sheet-title-line-height': ['1.3', 'var(--type-title-large-line-height)'],
+    '--rhombus-sheet-title-weight': ['600', 'var(--type-title-large-weight)'],
+    '--rhombus-sheet-title-tracking': ['normal', 'var(--type-title-large-tracking)'],
   };
 
   const SLOTS = BASE.filter((n) => n.startsWith('--rhombus-'));
 
-  it('BASE carries exactly the 38 system and 48 component slots', () => {
+  it('BASE carries exactly the 38 system and 58 component slots', () => {
     expect(Object.keys(SYS_CLASSIC)).toHaveLength(38);
-    expect(Object.keys(COMPONENT)).toHaveLength(48);
+    expect(Object.keys(COMPONENT)).toHaveLength(58);
     expect([...SLOTS].sort()).toEqual([...Object.keys(SYS_CLASSIC), ...Object.keys(COMPONENT)].sort());
   });
 

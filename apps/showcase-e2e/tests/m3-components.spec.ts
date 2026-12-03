@@ -181,3 +181,77 @@ test.describe('sheet dismiss', () => {
     await expect(close).toBeHidden();
   });
 });
+
+test.describe('bottom sheet', () => {
+  const container = (page: Page) => page.locator('.rhombus-sheet-panel--bottom > .cdk-dialog-container');
+  const openBottom = async (page: Page) => {
+    await page.goto('/components/sheet?tab=examples', { waitUntil: 'networkidle' });
+    await page.getByRole('button', { name: 'From bottom', exact: true }).click();
+    await expect(container(page)).toBeVisible();
+    // Let the slide-in settle before measuring.
+    await expect(page.locator('.rhombus-sheet-panel--open')).toHaveCount(1);
+    await page.waitForFunction(() => {
+      const el = document.querySelector('.rhombus-sheet-panel--bottom > .cdk-dialog-container');
+      return !!el && getComputedStyle(el).transform === 'none';
+    });
+  };
+
+  test('classic: full width from the left edge, square corners, no handle', async ({ page }) => {
+    await openBottom(page);
+    const box = (await container(page).boundingBox())!;
+    expect(box.x).toBe(0);
+    expect(await css(container(page), 'border-top-left-radius')).toBe('0px');
+    await expect(page.locator('.rhombus-sheet__handle')).toBeHidden();
+  });
+
+  test.describe('under m3 at 412px', () => {
+    test.use({ viewport: { width: 412, height: 915 } });
+    test.beforeEach(async ({ page }) => seedM3(page));
+
+    test('shows the drag handle and 28px top corners', async ({ page }) => {
+      await openBottom(page);
+      const handle = page.locator('.rhombus-sheet__handle');
+      await expect(handle).toBeVisible();
+      const h = (await handle.boundingBox())!;
+      expect([h.width, h.height]).toEqual([32, 4]);
+      expect(await css(handle, 'background-color')).toBe(
+        await resolve(page, 'background-color', 'color-mix(in srgb, var(--on-surface-variant) 40%, transparent)'),
+      );
+      expect(await css(container(page), 'border-top-left-radius')).toBe('28px');
+      expect(await css(container(page), 'border-bottom-left-radius')).toBe('0px');
+      expect((await container(page).boundingBox())!.width).toBe(412);
+    });
+
+    test('is surface-container-low with a title-large heading and no header divider', async ({ page }) => {
+      await openBottom(page);
+      expect(await css(container(page), 'background-color')).toBe(
+        await resolve(page, 'background-color', 'var(--surface-container-low)'),
+      );
+      expect(await css(page.locator('.rhombus-sheet__header'), 'border-bottom-width')).toBe('0px');
+      const title = page.locator('.rhombus-sheet__title');
+      for (const [prop, role] of [
+        ['font-size', 'size'],
+        ['line-height', 'line-height'],
+        ['font-weight', 'weight'],
+      ] as const) {
+        expect(await css(title, prop)).toBe(await resolve(page, prop, `var(--type-title-large-${role})`));
+      }
+    });
+  });
+
+  test.describe('under m3 on a desktop', () => {
+    test.use({ viewport: { width: 1280, height: 800 } });
+    test.beforeEach(async ({ page }) => seedM3(page));
+
+    test('is 40rem wide, centred, and a click beside it closes it', async ({ page }) => {
+      await openBottom(page);
+      const box = (await container(page).boundingBox())!;
+      expect(box.width).toBe(640);
+      const viewport = page.viewportSize()!;
+      const docWidth = await page.evaluate(() => document.documentElement.clientWidth);
+      expect(Math.abs(box.x - (docWidth - 640) / 2)).toBeLessThanOrEqual(1);
+      await page.mouse.click(20, viewport.height - 20);
+      await expect(container(page)).toBeHidden();
+    });
+  });
+});

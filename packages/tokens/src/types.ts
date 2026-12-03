@@ -255,6 +255,18 @@ export const BASE = [
   '--rhombus-bottom-nav-label-line-height',
   '--rhombus-bottom-nav-label-weight',
   '--rhombus-bottom-nav-label-tracking',
+  // W2A sheet: container colour, header divider, the bottom sheet's top corners,
+  // max width and drag handle, and the title text style.
+  '--rhombus-sheet-container-color',
+  '--rhombus-sheet-divider-width',
+  '--rhombus-sheet-bottom-shape',
+  '--rhombus-sheet-bottom-max-width',
+  '--rhombus-sheet-handle-display',
+  '--rhombus-sheet-handle-color',
+  '--rhombus-sheet-title-size',
+  '--rhombus-sheet-title-line-height',
+  '--rhombus-sheet-title-weight',
+  '--rhombus-sheet-title-tracking',
 ] as const;
 
 export type BaseTokenName = (typeof BASE)[number];

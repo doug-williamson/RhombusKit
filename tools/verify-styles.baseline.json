@@ -103,10 +103,6 @@
     "length": 3,
     "color": 0
   },
-  "packages/core/src/lib/sheet/rhombus-sheet.component.scss": {
-    "length": 9,
-    "color": 0
-  },
   "packages/core/src/lib/skeleton/rhombus-skeleton.component.scss": {
     "length": 9,
     "color": 0

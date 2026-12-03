@@ -45,6 +45,9 @@ let nextId = 0;
   encapsulation: ViewEncapsulation.None,
   styleUrl: './rhombus-sheet.component.scss',
   template: `
+    <!-- Decorative drag handle: always rendered, shown on a bottom sheet when
+         --rhombus-sheet-handle-display says so (m3). -->
+    <div class="rhombus-sheet__handle" aria-hidden="true"></div>
     @if (title() || dismissible()) {
       <header class="rhombus-sheet__header">
         @if (title()) {

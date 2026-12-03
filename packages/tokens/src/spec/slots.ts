@@ -197,6 +197,25 @@ const componentSlots = {
     { size: '0.6875rem', lineHeight: '1', weight: '400', tracking: 'normal' },
     'label-medium',
   ),
+  // Sheet. m3 makes the bottom sheet M3's modal bottom sheet: 28px top corners,
+  // at most 40rem wide (centred), a drag handle, surface-container-low, no
+  // header divider, a title-large heading. The handle is rendered in both
+  // profiles and hidden in classic; its classic colour is the classic analogue.
+  ...slot('sheet-container-color', 'var(--surface-0)', 'var(--surface-container-low)'),
+  ...slot('sheet-divider-width', 'var(--border-width)', '0'),
+  ...slot('sheet-bottom-shape', '0', 'var(--radius-xl)'),
+  ...slot('sheet-bottom-max-width', '100vw', '40rem'),
+  ...slot('sheet-handle-display', 'none', 'block'),
+  ...slot(
+    'sheet-handle-color',
+    'color-mix(in srgb, var(--text-secondary) 40%, transparent)',
+    'color-mix(in srgb, var(--on-surface-variant) 40%, transparent)',
+  ),
+  ...textSlot(
+    'sheet-title',
+    { size: '1.125rem', lineHeight: '1.3', weight: '600', tracking: 'normal' },
+    'title-large',
+  ),
 };
 
 /** Every slot, keyed by its full custom-property name. */
