@@ -88,11 +88,15 @@ describe('RhombusIconToggleComponent', () => {
     expect(iconName()).toBe('edit');
   });
 
-  it('reflects variant and size', () => {
-    host.variant.set('filled');
+  it('reflects every variant, and the size', () => {
+    const variants: IconToggleVariant[] = ['standard', 'filled', 'tonal', 'outlined'];
+    for (const variant of variants) {
+      host.variant.set(variant);
+      fixture.detectChanges();
+      expect(toggle.getAttribute('data-variant')).toBe(variant);
+    }
     host.size.set('lg');
     fixture.detectChanges();
-    expect(toggle.getAttribute('data-variant')).toBe('filled');
     expect(toggle.getAttribute('data-size')).toBe('lg');
   });
 

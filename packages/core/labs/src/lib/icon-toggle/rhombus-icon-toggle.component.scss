@@ -1,6 +1,7 @@
 // <rhombus-icon-toggle> (labs). M3 toggle icon button on Material's
 // matIconButton: 40px (md) or 56px (lg), with Material's 48px touch target.
-// Unpressed: the variant's container at --radius-md; pressed: primary, full round.
+// Unpressed: the variant's container at --radius-md; pressed: the variant's pressed
+// colours, full round.
 // The sizes are M3 spec sizes; they become slots if the primitive graduates.
 @use '@angular/material' as mat;
 
@@ -13,8 +14,15 @@ $lg-size: 3.5rem;
   --rhombus-icon-toggle-container: var(--secondary-container);
   --rhombus-icon-toggle-content: var(--on-secondary-container);
   --rhombus-icon-toggle-shape: var(--radius-md);
+  --rhombus-icon-toggle-outline: transparent;
 
   display: inline-flex;
+
+  // M3 standard: no container; the icon alone carries the state.
+  &[data-variant='standard'] {
+    --rhombus-icon-toggle-container: transparent;
+    --rhombus-icon-toggle-content: var(--on-surface-variant);
+  }
 
   // M3's primary icon on a surface, as the contract's accent text: the sys
   // primary is a fill, under 3:1 on this surface in classic dark.
@@ -23,10 +31,30 @@ $lg-size: 3.5rem;
     --rhombus-icon-toggle-content: var(--text-accent);
   }
 
+  // M3 outlined: a ring, no container.
+  &[data-variant='outlined'] {
+    --rhombus-icon-toggle-container: transparent;
+    --rhombus-icon-toggle-content: var(--on-surface-variant);
+    --rhombus-icon-toggle-outline: var(--outline-variant);
+  }
+
   &[data-pressed] {
     --rhombus-icon-toggle-container: var(--rhombus-sys-primary);
     --rhombus-icon-toggle-content: var(--rhombus-sys-on-primary);
     --rhombus-icon-toggle-shape: var(--radius-full);
+  }
+
+  // Pressed standard stays containerless: an accent icon (AA on the surfaces).
+  &[data-pressed][data-variant='standard'] {
+    --rhombus-icon-toggle-container: transparent;
+    --rhombus-icon-toggle-content: var(--text-accent);
+  }
+
+  // Pressed outlined drops the ring and fills with the inverse surface (M3).
+  &[data-pressed][data-variant='outlined'] {
+    --rhombus-icon-toggle-container: var(--inverse-surface);
+    --rhombus-icon-toggle-content: var(--inverse-on-surface);
+    --rhombus-icon-toggle-outline: transparent;
   }
 
   @include mat.icon-button-overrides(
@@ -44,13 +72,16 @@ $lg-size: 3.5rem;
   }
 }
 
-// The container fill, on the button's own class (Material's icon button has no
-// container colour; it is a state layer over transparent).
+// The container fill and the outlined ring, on the button's own class (Material's
+// icon button has no container or outline token; it is a state layer over
+// transparent). The ring is an inset shadow so it never changes the box.
 .rhombus-icon-toggle .rhombus-icon-toggle__button {
   background-color: var(--rhombus-icon-toggle-container);
+  box-shadow: inset 0 0 0 var(--border-width) var(--rhombus-icon-toggle-outline);
   transition:
     border-radius var(--motion-duration-base) var(--motion-ease-emphasized),
-    background-color var(--motion-duration-base) var(--motion-ease-standard);
+    background-color var(--motion-duration-base) var(--motion-ease-standard),
+    box-shadow var(--motion-duration-base) var(--motion-ease-standard);
 }
 
 @media (prefers-reduced-motion: reduce) {

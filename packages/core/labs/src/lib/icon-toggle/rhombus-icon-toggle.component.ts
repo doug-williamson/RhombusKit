@@ -9,8 +9,11 @@ import {
 import { MatIconButton } from '@angular/material/button';
 import { RhombusIconComponent } from '@rhombuskit/core';
 
-/** Icon toggle fill: `tonal` (secondary container) or `filled`. */
-export type IconToggleVariant = 'tonal' | 'filled';
+/**
+ * Icon toggle style (the M3 four): `standard` (no container), `filled`, `tonal`
+ * (secondary container) or `outlined` (a ring).
+ */
+export type IconToggleVariant = 'standard' | 'filled' | 'tonal' | 'outlined';
 
 /** Icon toggle size: 40px `md` or 56px `lg` (the touch target is at least 48px). */
 export type IconToggleSize = 'md' | 'lg';
@@ -19,9 +22,10 @@ export type IconToggleSize = 'md' | 'lg';
  * `<rhombus-icon-toggle>` — an M3 toggle icon button (labs: unstable, no semver).
  *
  * A Material icon button with `aria-pressed`: `[(pressed)]` holds the state.
- * Unpressed it has `--radius-md` corners and its variant's container; pressed
- * it fills with primary and morphs to a full round on the emphasized curve
- * (instantly under reduced motion). `pressedIcon` swaps the glyph while
+ * Unpressed it has `--radius-md` corners and its variant's container. Pressed,
+ * filled and tonal fill with primary, outlined fills with the inverse surface,
+ * and standard (no container) turns its icon to the accent colour; the shape
+ * morphs to a full round on the emphasized curve (instantly under reduced motion). `pressedIcon` swaps the glyph while
  * pressed; the accessible name (`ariaLabel`, required) stays the same, since
  * `aria-pressed` carries the state.
  *
@@ -63,7 +67,7 @@ export class RhombusIconToggleComponent {
   readonly icon = input.required<string>();
   /** Glyph name while pressed. */
   readonly pressedIcon = input<string | undefined>(undefined);
-  /** `'tonal'` (default) or `'filled'`. */
+  /** `'standard'`, `'filled'`, `'tonal'` (default) or `'outlined'`. */
   readonly variant = input<IconToggleVariant>('tonal');
   /** `'md'` (40px, default) or `'lg'` (56px). */
   readonly size = input<IconToggleSize>('md');

@@ -15,7 +15,7 @@
   type IconToggleSize = 'md' | 'lg'
 
 ### IconToggleVariant (type)
-  type IconToggleVariant = 'tonal' | 'filled'
+  type IconToggleVariant = 'standard' | 'filled' | 'tonal' | 'outlined'
 
 ### RhombusFabComponent (class)
   readonly ariaLabel: _angular_core.InputSignal<string>
