@@ -1,18 +1,10 @@
 {
-  "packages/core/scss/_form-field.scss": {
-    "length": 3,
-    "color": 0
-  },
   "packages/core/src/lib/accordion/rhombus-accordion.component.scss": {
     "length": 14,
     "color": 0
   },
   "packages/core/src/lib/app-shell/rhombus-app-shell.component.scss": {
     "length": 17,
-    "color": 0
-  },
-  "packages/core/src/lib/autocomplete/rhombus-autocomplete.component.scss": {
-    "length": 3,
     "color": 0
   },
   "packages/core/src/lib/avatar/rhombus-avatar.component.scss": {
@@ -59,14 +51,6 @@
     "length": 3,
     "color": 0
   },
-  "packages/core/src/lib/quantity-input/rhombus-quantity-input.component.scss": {
-    "length": 12,
-    "color": 0
-  },
-  "packages/core/src/lib/radio/rhombus-radio-group.component.scss": {
-    "length": 3,
-    "color": 0
-  },
   "packages/core/src/lib/reorder-list/rhombus-reorder-list.component.scss": {
     "length": 15,
     "color": 0
@@ -81,10 +65,6 @@
   },
   "packages/core/src/lib/stepper/rhombus-stepper.component.scss": {
     "length": 38,
-    "color": 0
-  },
-  "packages/core/src/lib/tag-input/rhombus-tag-input.component.scss": {
-    "length": 3,
     "color": 0
   }
 }

@@ -1,16 +1,19 @@
 // RhombusKit radio group. Colour flows through the @rhombuskit/material-preset
 // bridge (--mat-sys-* → CONTRACT vars); only layout + typography here.
+
+@use '../../../scss/space';
+
 .rhombus-radio-group {
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
+  gap: space.space(1);
   font-family: var(--font-sans);
 }
 
 .rhombus-radio-group__label {
   display: block;
-  margin-bottom: 0.25rem;
+  margin-bottom: space.space(1);
   font-family: var(--font-sans);
-  font-size: 0.875rem;
+  font-size: var(--type-body-medium-size);
   color: var(--text-secondary);
 }

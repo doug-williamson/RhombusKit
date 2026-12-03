@@ -11,17 +11,10 @@
   display: block;
 }
 
-// Option-level tokens inherit, so setting them on the overlay container would
-// reach every <mat-option> in the autocomplete (and select) panels. NOTE: CDK 21
-// opens the panel as a popover beside the input, outside .cdk-overlay-container,
-// so this block does not reach the options today; they take Material's defaults
-// through the bridge. Hover and focus state layers are deliberately left to
-// Material in any case: the content colour at the state-layer opacity.
-.cdk-overlay-container {
-  --mat-option-label-text-color:                var(--text-primary);
-  --mat-option-selected-state-label-text-color: var(--text-accent);
-  --mat-option-selected-state-layer-color:      var(--surface-1);
-}
+// Options are left to Material's option tokens through the material-preset
+// bridge, as in rhombus-select: label --mat-sys-on-surface, selected pair
+// secondary-container (classic: --surface-1 / --text-primary; m3: the M3 pair),
+// and the content colour at the state-layer opacity for hover and focus.
 
 // The panel background token is registered non-inheriting, so it must sit on the
 // panel element itself.
@@ -68,8 +61,11 @@
 // screen readers, since disabled panel options aren't reliably read.
 .rhombus-autocomplete__live {
   position: absolute;
+  // verify-styles-disable-next-line visually-hidden pattern (1px clip box)
   width: 1px;
+  // verify-styles-disable-next-line visually-hidden pattern (1px clip box)
   height: 1px;
+  // verify-styles-disable-next-line visually-hidden pattern (1px clip box)
   margin: -1px;
   padding: 0;
   border: 0;

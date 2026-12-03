@@ -25,8 +25,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: var(--control-height-md, 2.5rem);
-  height: var(--control-height-md, 2.5rem);
+  width: var(--control-height-md);
+  height: var(--control-height-md);
   padding: 0;
   border: var(--border-width) solid var(--border-strong);
   border-radius: var(--radius-full);
@@ -50,7 +50,7 @@
   // global --focus-ring halo paints beneath the outline on purpose.
   &:focus-visible {
     outline: var(--border-width-strong) solid var(--focus-border);
-    outline-offset: 2px;
+    outline-offset: var(--border-width-strong);
   }
 
   // One disabled mechanism: colour + native [disabled]. No opacity.
@@ -61,11 +61,11 @@
   }
 }
 
-// Same paths as number-input's ±; 1.25rem = rhombus-icon `sm`, so the planned
+// Same paths as number-input's ±; space(5) = rhombus-icon `sm`, so the planned
 // font-less-icons swap to <rhombus-icon> is geometry-neutral.
 .rhombus-quantity-input__glyph {
-  width: 1.25rem;
-  height: 1.25rem;
+  width: space.space(5);
+  height: space.space(5);
   fill: none;
   stroke: currentColor;
   stroke-width: 2;
@@ -74,18 +74,18 @@
 }
 
 // A bare number between two buttons reads as static text; the hover wash and
-// the focus ring are what say "you can type here". 3rem fits 3–4 tabular digits —
+// the focus ring are what say "you can type here". space(12) fits 3–4 tabular digits —
 // wider counts belong in Number Input.
 .rhombus-quantity-input__field {
-  width: 3rem;
-  height: var(--control-height-md, 2.5rem);
+  width: space.space(12);
+  height: var(--control-height-md);
   padding: 0;
   border: 0;
   border-radius: var(--radius-sm);
   background: transparent;
   color: inherit;
   font: inherit;
-  font-size: 1rem;
+  font-size: var(--type-body-large-size);
   text-align: center;
   font-variant-numeric: tabular-nums;
   // Hide the native spinner — the ± buttons replace it.
@@ -104,7 +104,7 @@
 
   &:focus-visible {
     outline: var(--border-width-strong) solid var(--focus-border);
-    outline-offset: 2px;
+    outline-offset: var(--border-width-strong);
   }
 
   &:disabled {
@@ -116,9 +116,12 @@
 // which skips the refocus (that would raise the on-screen keypad every time).
 .rhombus-quantity-input__live {
   position: absolute;
+  // verify-styles-disable-next-line visually-hidden pattern (1px clip box)
   width: 1px;
+  // verify-styles-disable-next-line visually-hidden pattern (1px clip box)
   height: 1px;
   padding: 0;
+  // verify-styles-disable-next-line visually-hidden pattern (1px clip box)
   margin: -1px;
   overflow: hidden;
   clip: rect(0 0 0 0);

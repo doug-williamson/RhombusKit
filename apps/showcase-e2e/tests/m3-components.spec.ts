@@ -516,3 +516,39 @@ test.describe('menu family', () => {
     });
   });
 });
+
+test.describe('select options follow the material-preset bridge', () => {
+  /**
+   * Pick the first option, reopen the panel, move the active option off it, and
+   * return its label: Material paints the selected label colour only while the
+   * option is not active, focused or hovered.
+   */
+  async function selectedLabel(page: Page) {
+    await page.goto('/components/select?tab=examples', { waitUntil: 'networkidle' });
+    const trigger = page.locator('rhombus-select .mat-mdc-select-trigger').first();
+    await trigger.click();
+    const panel = page.locator('.rhombus-select-panel').first();
+    await panel.locator('[role="option"]:not([aria-disabled="true"])').first().click();
+    // A single select closes on pick: wait for that, then reopen.
+    const closed = await panel.waitFor({ state: 'hidden', timeout: 3000 }).then(() => true, () => false);
+    if (closed) await trigger.click();
+    const selected = panel.locator('[role="option"][aria-selected="true"]').first();
+    await selected.waitFor({ state: 'visible' });
+    await page.mouse.move(0, 0);
+    await page.keyboard.press('ArrowDown');
+    await expect(selected).not.toHaveClass(/mat-mdc-option-active/);
+    return selected.locator('.mdc-list-item__primary-text');
+  }
+
+  test('classic: the selected label is --text-primary', async ({ page }) => {
+    const label = await selectedLabel(page);
+    expect(await css(label, 'color')).toBe(await resolve(page, 'color', 'var(--text-primary)'));
+  });
+
+  test('m3: the selected label is on-secondary-container', async ({ page }) => {
+    await seedM3(page);
+    const label = await selectedLabel(page);
+    await expect(page.locator('html')).toHaveAttribute('data-profile', 'm3');
+    expect(await css(label, 'color')).toBe(await resolve(page, 'color', 'var(--on-secondary-container)'));
+  });
+});
