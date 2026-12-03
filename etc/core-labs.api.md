@@ -20,6 +20,12 @@
   readonly label: _angular_core.InputSignal<string>
   readonly size: _angular_core.InputSignal<FabSize>
 
+### RhombusSearchBarComponent (class)
+  readonly ariaLabel: _angular_core.InputSignal<string>
+  readonly control: _angular_core.InputSignal<FormControl<string>>
+  readonly placeholder: _angular_core.InputSignal<string>
+  readonly submitted: _angular_core.OutputEmitterRef<string>
+
 ### RhombusTopAppBarComponent (class)
   readonly scrollTarget: _angular_core.InputSignal<TopAppBarScrollTarget>
   readonly scrolled: _angular_core.Signal<boolean>
