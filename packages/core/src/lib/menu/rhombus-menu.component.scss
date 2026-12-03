@@ -13,7 +13,6 @@
   align-items: center;
   gap: var(--rhombus-menu-trigger-icon-gap);
   font-family: var(--font-sans);
-  @include type.type-slot(menu-trigger-label);
   color: var(--text-primary);
   background: transparent;
   border: var(--rhombus-menu-trigger-border-width, var(--border-width)) solid var(--border);
@@ -23,6 +22,9 @@
   transition: background-color var(--motion-duration-base) var(--motion-ease-standard),
     border-color var(--motion-duration-base) var(--motion-ease-standard),
     color var(--motion-duration-base) var(--motion-ease-standard);
+  // A <button>: its line-height, weight and tracking are the UA's (or a host
+  // reset's) in classic, so only m3 declares them.
+  @include type.type-slot(menu-trigger-label, $m3-only: (line-height, weight, tracking));
 
   &:hover {
     background-color: var(--surface-1);

@@ -14,6 +14,7 @@
 // m3 value is the right role. `type-slot(<name>)` is the set-as-a-unit for those.
 
 @use 'sass:list';
+@use 'sass:map';
 
 // Mirrors the 15 roles in @rhombuskit/tokens' primitives spec. Kept as a literal
 // list rather than derived, so a role that exists here but NOT in the tokens
@@ -75,19 +76,49 @@ $prominent-roles: (label-large, label-medium);
 // if this list and the base tier's text slots drift apart.
 $text-slots: (accordion-content, accordion-description, accordion-title, alert-text, alert-title, bottom-nav-label, breadcrumbs-text, card-title, dialog-headline, dialog-supporting-text, divider-label, empty-state-body, empty-state-heading, menu-trigger-label, nav-list-badge, nav-list-heading, nav-list-item, page-header-description, page-header-title, segmented-group-label, selection-list-label, sheet-title, tag-label-md, tag-label-sm);
 
+// The parts of a text slot, keyed by the property each one sets.
+$slot-parts: (
+  size: font-size,
+  line-height: line-height,
+  tracking: letter-spacing,
+  weight: font-weight,
+);
+
 /// Emit a text slot's size, line-height, weight and tracking.
 ///
+/// A property the component never set in classic has the classic slot value
+/// `initial`, which leaves it inherited, exactly as before. On a `<button>` that
+/// is not enough: the UA stylesheet (or a host reset such as Tailwind's preflight)
+/// gave those properties their value, and no slot value reproduces both. List
+/// them in `$m3-only`: they are then declared only under the m3 profile, at zero
+/// added specificity, so classic declares nothing and the cascade is untouched.
+///
 /// @param {String} $name - one of $text-slots (e.g. `dialog-headline`)
+/// @param {List} $m3-only - parts (size, line-height, tracking, weight) to set under m3 only
 ///
 /// @example scss
 ///   .rhombus-sheet__title { @include type.type-slot(sheet-title); }
-@mixin type-slot($name) {
+///   .rhombus-menu__trigger { @include type.type-slot(menu-trigger-label, $m3-only: (weight)); }
+@mixin type-slot($name, $m3-only: ()) {
   @if not list.index($text-slots, $name) {
     @error 'Unknown text slot `#{$name}`. Valid text slots are: #{$text-slots}.';
   }
+  @each $part in $m3-only {
+    @if not map.has-key($slot-parts, $part) {
+      @error 'Unknown text slot part `#{$part}`. Valid parts are: #{map.keys($slot-parts)}.';
+    }
+  }
 
-  font-size: var(--rhombus-#{$name}-size);
-  line-height: var(--rhombus-#{$name}-line-height);
-  letter-spacing: var(--rhombus-#{$name}-tracking);
-  font-weight: var(--rhombus-#{$name}-weight);
+  @each $part, $property in $slot-parts {
+    @if not list.index($m3-only, $part) {
+      #{$property}: var(--rhombus-#{$name}-#{$part});
+    }
+  }
+  @if list.length($m3-only) > 0 {
+    :where(:root[data-profile='m3']) & {
+      @each $part in $m3-only {
+        #{map.get($slot-parts, $part)}: var(--rhombus-#{$name}-#{$part});
+      }
+    }
+  }
 }

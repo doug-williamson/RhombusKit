@@ -49,6 +49,26 @@ test('type-slot() emits the four slot properties', () => {
   assert.match(css, /font-weight: var\(--rhombus-dialog-headline-weight\)/);
 });
 
+test('type-slot() declares $m3-only parts under the m3 profile only, at zero added specificity', () => {
+  const css = compile(
+    `@use 'type'; .a { @include type.type-slot(menu-trigger-label, $m3-only: (line-height, weight)); }`,
+  );
+  const [classic, m3] = [/\.a \{([^}]*)\}/.exec(css)?.[1] ?? '', /:where\(:root\[data-profile=m3\]\) \.a \{([^}]*)\}/.exec(css)?.[1] ?? ''];
+  assert.match(classic, /font-size: var\(--rhombus-menu-trigger-label-size\)/);
+  assert.match(classic, /letter-spacing: var\(--rhombus-menu-trigger-label-tracking\)/);
+  assert.doesNotMatch(classic, /line-height|font-weight/);
+  assert.match(m3, /line-height: var\(--rhombus-menu-trigger-label-line-height\)/);
+  assert.match(m3, /font-weight: var\(--rhombus-menu-trigger-label-weight\)/);
+  assert.doesNotMatch(m3, /font-size|letter-spacing/);
+});
+
+test('type-slot() with an unknown $m3-only part fails the build', () => {
+  assert.throws(
+    () => compile(`@use 'type'; .a { @include type.type-slot(menu-trigger-label, $m3-only: (colour)); }`),
+    /Unknown text slot part `colour`/,
+  );
+});
+
 test('type-slot() with an unknown text slot fails the build', () => {
   assert.throws(
     () => compile(`@use 'type'; .a { @include type.type-slot(bogus-title); }`),

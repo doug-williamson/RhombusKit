@@ -180,8 +180,8 @@ const componentSlots = {
   // padding goes). The indicator slots style the pill (indicator="pill", and every
   // bar under m3, which has no colour-only state): m3 makes it a 64x32 --secondary
   // pill (R13: --secondary-container on surface-container is about 1.1:1). The
-  // label's classic weight and tracking are what it inherits today (400 / normal);
-  // m3 takes label-medium.
+  // label never set its weight or tracking, so classic's are `initial` (they
+  // inherit, as before); m3 takes label-medium.
   ...slot('bottom-nav-height', '2.75rem', '4rem'),
   ...slot('bottom-nav-container-color', 'var(--surface-1)', 'var(--surface-container)'),
   ...slot('bottom-nav-divider-width', 'var(--border-width)', '0'),
@@ -195,7 +195,7 @@ const componentSlots = {
   ...slot('bottom-nav-indicator-padding-inline', '0.875rem', 'var(--space-5)'),
   ...textSlot(
     'bottom-nav-label',
-    { size: '0.6875rem', lineHeight: '1', weight: '400', tracking: 'normal' },
+    { size: '0.6875rem', lineHeight: '1', weight: 'initial', tracking: 'initial' },
     'label-medium',
   ),
   // Sheet. m3 makes the bottom sheet M3's modal bottom sheet: 28px top corners,
@@ -214,7 +214,7 @@ const componentSlots = {
   ),
   ...textSlot(
     'sheet-title',
-    { size: '1.125rem', lineHeight: '1.3', weight: '600', tracking: 'normal' },
+    { size: '1.125rem', lineHeight: '1.3', weight: '600', tracking: 'initial' },
     'title-large',
   ),
   // Page header. m3 drops the divider, tightens the bottom margin to space-4
@@ -229,7 +229,7 @@ const componentSlots = {
   ),
   ...textSlot(
     'page-header-description',
-    { size: '1rem', lineHeight: '1.6', weight: '400', tracking: 'normal' },
+    { size: '1rem', lineHeight: '1.6', weight: 'initial', tracking: 'initial' },
     'body-large',
   ),
   // Alert. m3 drops the severity stripe, takes the medium corner, sets the
@@ -241,12 +241,12 @@ const componentSlots = {
   ...slot('alert-error-label-color', 'var(--toast-error-text)', 'var(--on-error-container)'),
   ...textSlot(
     'alert-text',
-    { size: '0.875rem', lineHeight: '1.5', weight: '400', tracking: 'normal' },
+    { size: '0.875rem', lineHeight: '1.5', weight: 'initial', tracking: 'initial' },
     'body-medium',
   ),
   ...textSlot(
     'alert-title',
-    { size: '0.875rem', lineHeight: '1.5', weight: '600', tracking: 'normal' },
+    { size: '0.875rem', lineHeight: '1.5', weight: '600', tracking: 'initial' },
     'title-small',
   ),
   ...slot('alert-title-spacing', '0.15rem', 'var(--space-1)'),
@@ -259,34 +259,36 @@ const componentSlots = {
   ...slot('segmented-label-color', 'var(--text-secondary)', 'var(--text-primary)'),
   ...slot('segmented-outline-color', 'var(--border)', 'var(--border-strong)'),
   ...slot('segmented-label-size-sm', '0.8125rem', 'var(--type-label-large-size)'),
-  ...textSlot('segmented-group-label', { size: '0.8125rem', lineHeight: 'initial', weight: '500', tracking: 'normal' }, 'label-large'),
+  ...textSlot('segmented-group-label', { size: '0.8125rem', lineHeight: 'initial', weight: '500', tracking: 'initial' }, 'label-large'),
   ...slot('segmented-group-label-spacing', '0.375rem', 'var(--space-2)'),
   ...slot('segmented-icon-gap', '0.375rem', 'var(--space-2)'),
   // Tag. m3 sets the labels on label-medium / label-small (weight 500, not 600,
   // and a 16px line instead of 1); the off-grid paddings (10px md inline, 2px sm
   // block) take the nearest grid step that keeps the pill compact.
-  ...textSlot('tag-label-md', { size: '0.75rem', lineHeight: '1', weight: '600', tracking: 'normal' }, 'label-medium'),
-  ...textSlot('tag-label-sm', { size: '0.6875rem', lineHeight: '1', weight: '600', tracking: 'normal' }, 'label-small'),
+  ...textSlot('tag-label-md', { size: '0.75rem', lineHeight: '1', weight: '600', tracking: 'initial' }, 'label-medium'),
+  ...textSlot('tag-label-sm', { size: '0.6875rem', lineHeight: '1', weight: '600', tracking: 'initial' }, 'label-small'),
   ...slot('tag-padding-inline-md', '0.625rem', 'var(--space-3)'),
   ...slot('tag-padding-block-sm', '0.125rem', '0'),
   // Nav list. m3 is M3's navigation drawer: full-pill items on label-large with
   // the secondary-container active pair (no bold), a 12px icon gap, sentence-case
-  // title-small section headings, label-small count badges. A line-height the
-  // component never set is `initial` in classic: the slot is then invalid, so
-  // the property inherits from the page exactly as before.
+  // title-small section headings, label-small count badges. A part the component
+  // never set is `initial` in classic: the slot is then invalid, so the property
+  // inherits exactly as before. Items and headings can be <button>s, whose UA (or a
+  // host reset) gave those parts, so the component declares them under m3 only.
   ...slot('nav-list-item-shape', 'var(--radius-md)', 'var(--radius-full)'),
   ...slot('nav-list-item-gap', '0.625rem', 'var(--space-3)'),
   ...slot('nav-list-active-container-color', 'var(--nav-active-bg)', 'var(--secondary-container)'),
   ...slot('nav-list-active-label-color', 'var(--nav-active-text)', 'var(--on-secondary-container)'),
   ...slot('nav-list-active-weight', '600', 'var(--type-label-large-weight)'),
-  ...textSlot('nav-list-item', { size: '0.875rem', lineHeight: '1.25', weight: '400', tracking: 'normal' }, 'label-large'),
+  ...textSlot('nav-list-item', { size: '0.875rem', lineHeight: '1.25', weight: 'initial', tracking: 'initial' }, 'label-large'),
   ...textSlot('nav-list-heading', { size: '0.6875rem', lineHeight: 'initial', weight: '600', tracking: '0.08em' }, 'title-small'),
   ...slot('nav-list-heading-transform', 'uppercase', 'none'),
-  ...textSlot('nav-list-badge', { size: '0.6875rem', lineHeight: '1', weight: '600', tracking: 'normal' }, 'label-small'),
+  ...textSlot('nav-list-badge', { size: '0.6875rem', lineHeight: '1', weight: '600', tracking: 'initial' }, 'label-small'),
   // Menu. m3 makes the text trigger an M3 text button: borderless, a full pill,
   // label-large, and block padding that centres the label in a control-height-md
-  // box (density-driven). The trigger is always a <button>, so its classic
-  // line-height is the UA's normal. The icon trigger takes M3's 40px icon button.
+  // box (density-driven). The trigger is a <button> whose line-height, weight and
+  // tracking came from the UA (or a host reset), so classic declares none of them
+  // (`initial`; set under m3 only). The icon trigger takes M3's 40px icon button.
   ...slot('menu-trigger-border-width', 'var(--border-width)', '0'),
   ...slot('menu-trigger-shape', 'var(--radius-lg)', 'var(--radius-full)'),
   ...slot('menu-trigger-icon-gap', '0.375rem', 'var(--space-2)'),
@@ -295,7 +297,7 @@ const componentSlots = {
     '0.4rem',
     'calc((var(--control-height-md) - var(--type-label-large-line-height)) / 2)',
   ),
-  ...textSlot('menu-trigger-label', { size: '0.875rem', lineHeight: 'normal', weight: '400', tracking: 'normal' }, 'label-large'),
+  ...textSlot('menu-trigger-label', { size: '0.875rem', lineHeight: 'initial', weight: 'initial', tracking: 'initial' }, 'label-large'),
   ...slot('menu-icon-trigger-size', '2.25rem', 'var(--control-height-md)'),
   // Selection list. m3 sets the group label as a sentence-case title-small
   // heading; its line-height was never set, so classic's is `initial`.
@@ -303,24 +305,24 @@ const componentSlots = {
   ...slot('selection-list-label-transform', 'uppercase', 'none'),
   // Dialog. m3 follows the M3 dialog: 16px from headline to supporting text, a
   // body-medium supporting text, and 8px between action buttons. The supporting
-  // text's weight and tracking were inherited (400 / normal).
+  // text's weight and tracking were inherited, so classic's are `initial`.
   ...slot('dialog-title-spacing', 'var(--space-3)', 'var(--space-4)'),
-  ...textSlot('dialog-supporting-text', { size: '0.875rem', lineHeight: '1.6', weight: '400', tracking: 'normal' }, 'body-medium'),
+  ...textSlot('dialog-supporting-text', { size: '0.875rem', lineHeight: '1.6', weight: 'initial', tracking: 'initial' }, 'body-medium'),
   ...slot('dialog-actions-gap', 'var(--space-3)', 'var(--space-2)'),
   // Layout and status. m3 sets the labelled divider's label as label-medium, the
   // empty state's heading and body as title-small / body-medium, and breadcrumbs
-  // as body-medium. Line-heights a component never set are `initial`; inherited
-  // weights and tracking are 400 / normal.
-  ...textSlot('divider-label', { size: '0.8125rem', lineHeight: '1', weight: '500', tracking: 'normal' }, 'label-medium'),
-  ...textSlot('empty-state-heading', { size: '0.875rem', lineHeight: 'initial', weight: '500', tracking: 'normal' }, 'title-small'),
-  ...textSlot('empty-state-body', { size: '0.8125rem', lineHeight: '1.5', weight: '400', tracking: 'normal' }, 'body-medium'),
-  ...textSlot('breadcrumbs-text', { size: '0.875rem', lineHeight: 'initial', weight: '400', tracking: 'normal' }, 'body-medium'),
+  // as body-medium. A line-height, weight or tracking a component never set is
+  // `initial` in classic (inherited, as before).
+  ...textSlot('divider-label', { size: '0.8125rem', lineHeight: '1', weight: '500', tracking: 'initial' }, 'label-medium'),
+  ...textSlot('empty-state-heading', { size: '0.875rem', lineHeight: 'initial', weight: '500', tracking: 'initial' }, 'title-small'),
+  ...textSlot('empty-state-body', { size: '0.8125rem', lineHeight: '1.5', weight: 'initial', tracking: 'initial' }, 'body-medium'),
+  ...textSlot('breadcrumbs-text', { size: '0.875rem', lineHeight: 'initial', weight: 'initial', tracking: 'initial' }, 'body-medium'),
   // Accordion. m3 sets Material's expansion-panel roles: a title-medium title, a
   // body-medium description and body-large content. The trigger inherits its font,
-  // so a size or line-height the component never set is `initial` (inherits).
-  ...textSlot('accordion-title', { size: 'initial', lineHeight: 'initial', weight: '600', tracking: 'normal' }, 'title-medium'),
-  ...textSlot('accordion-description', { size: '0.8125rem', lineHeight: 'initial', weight: '400', tracking: 'normal' }, 'body-medium'),
-  ...textSlot('accordion-content', { size: 'initial', lineHeight: '1.6', weight: '400', tracking: 'normal' }, 'body-large'),
+  // so any part the component never set is `initial` (inherits).
+  ...textSlot('accordion-title', { size: 'initial', lineHeight: 'initial', weight: '600', tracking: 'initial' }, 'title-medium'),
+  ...textSlot('accordion-description', { size: '0.8125rem', lineHeight: 'initial', weight: 'initial', tracking: 'initial' }, 'body-medium'),
+  ...textSlot('accordion-content', { size: 'initial', lineHeight: '1.6', weight: 'initial', tracking: 'initial' }, 'body-large'),
 };
 
 /** Every slot, keyed by its full custom-property name. */

@@ -33,13 +33,15 @@
   margin: 0;
   // verify-styles-disable-next-line off-grid 6px: the heading hugs the group below
   padding: space.space(2) space.space(3) 0.375rem;
-  @include type.type-slot(nav-list-heading);
   text-transform: var(--rhombus-nav-list-heading-transform, uppercase);
   // --text-secondary (not the lighter --text-muted): the nav-list's home is the
   // app-shell sidenav (surface-1), where muted slate-500 on slate-100 lands at
   // 4.34:1 and fails WCAG AA for this 11px label. Secondary clears it (6.92:1);
   // the uppercase / size / weight still read it as a heading.
   color: var(--text-secondary);
+  // The heading is a <p> or a <button>: classic never set its line-height (the <p>
+  // inherits it, the <button> takes the UA's or a host reset's), so only m3 does.
+  @include type.type-slot(nav-list-heading, $m3-only: (line-height));
 }
 
 // Collapsible heading — a disclosure <button> that keeps the heading typography
@@ -55,9 +57,6 @@ button.rhombus-nav-list__heading {
   // <button> does not inherit font-family; the rest (size/weight/transform) is
   // set by the .rhombus-nav-list__heading rule above.
   font-family: inherit;
-  // A <button> gets line-height: normal from the UA font shorthand, where the <p>
-  // heading inherits. The slot is `initial` in classic, so this fallback keeps it.
-  line-height: var(--rhombus-nav-list-heading-line-height, normal);
   cursor: pointer;
   border-radius: var(--radius-md);
 
@@ -100,11 +99,13 @@ button.rhombus-nav-list__heading {
   border-radius: var(--rhombus-nav-list-item-shape, var(--radius-md));
   color: var(--text-secondary);
   text-decoration: none;
-  @include type.type-slot(nav-list-item);
   cursor: pointer;
   transition:
     background-color var(--motion-duration-fast) var(--motion-ease-standard),
     color var(--motion-duration-fast) var(--motion-ease-standard);
+  // Items are <a>s or <button>s: classic never set their weight or tracking (the
+  // <a> inherits, the <button> takes the UA's or a host reset's), so only m3 does.
+  @include type.type-slot(nav-list-item, $m3-only: (weight, tracking));
 
   // Hover uses --surface-2, not --surface-1: the nav-list's home is the
   // app-shell sidenav, which is itself --surface-1, so a surface-1 hover would be

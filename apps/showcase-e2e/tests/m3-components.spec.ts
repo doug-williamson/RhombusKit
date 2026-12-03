@@ -622,6 +622,95 @@ test.describe('popover at the viewport edge', () => {
     expect(box.x + box.width).toBeLessThanOrEqual(412 - 8);
   });
 });
+// A text slot's classic value for a property the component never set must leave
+// that property to the host, as before W2A: inherited on ordinary elements, and
+// the UA's or the host's reset on a <button>. The showcase host is 400 / normal,
+// so VR cannot see a forced 400 / normal; this host is not. (Tailwind-style
+// preflight resets make buttons inherit weight, tracking and line-height.)
+test.describe('classic text slots leave what they never set to the host', () => {
+  const HOST_CSS = 'button { font-weight: inherit; letter-spacing: inherit; line-height: inherit }';
+  const PROPS = { weight: 'font-weight', tracking: 'letter-spacing', lineHeight: 'line-height' } as const;
+  type Prop = keyof typeof PROPS;
+
+  /**
+   * Give the first match's parent a non-default weight / tracking / px line-height
+   * (inline, so no wrapper rule masks it), then list each property that the
+   * element does not inherit.
+   */
+  async function notInherited(page: Page, selector: string, props: Prop[]) {
+    const el = page.locator(selector).first();
+    await el.waitFor({ state: 'attached' });
+    return el.evaluate(
+      (node, names) => {
+        const parent = node.parentElement!;
+        parent.style.setProperty('font-weight', '300');
+        parent.style.setProperty('letter-spacing', '0.5px');
+        parent.style.setProperty('line-height', '27px');
+        return names
+          .map((p) => [p, getComputedStyle(node).getPropertyValue(p), getComputedStyle(parent).getPropertyValue(p)])
+          .filter(([, own, inherited]) => own !== inherited)
+          .map(([p, own, inherited]) => `${p}: ${own} (parent ${inherited})`);
+      },
+      props.map((p) => PROPS[p]),
+    );
+  }
+
+  const CASES: [string, string, Prop[]][] = [
+    ['bottom-nav', '.rhombus-bottom-nav__label', ['weight', 'tracking']],
+    ['page-header', '.rhombus-page-header__description', ['weight', 'tracking']],
+    ['alert', '.rhombus-alert', ['weight', 'tracking']],
+    ['alert', '.rhombus-alert__title', ['tracking']],
+    ['segmented', '.rhombus-segmented__label', ['tracking']],
+    ['tag', '.rhombus-tag', ['tracking']],
+    ['nav-list', 'a.rhombus-nav-list__item:not(.rhombus-nav-list__item--active)', ['weight', 'tracking']],
+    ['nav-list', 'button.rhombus-nav-list__item', ['weight', 'tracking']],
+    ['nav-list', 'p.rhombus-nav-list__heading', ['lineHeight']],
+    ['nav-list', 'button.rhombus-nav-list__heading', ['lineHeight']],
+    ['nav-list', '.rhombus-nav-list__badge:not(.rhombus-nav-list__badge--dot)', ['tracking']],
+    ['menu', '.rhombus-menu__trigger:not(.rhombus-menu__trigger--icon)', ['weight', 'tracking', 'lineHeight']],
+    ['divider', '.rhombus-divider__label', ['tracking']],
+    ['empty-state', '.rhombus-empty-state__heading', ['tracking']],
+    ['empty-state', '.rhombus-empty-state__body', ['weight', 'tracking']],
+    ['breadcrumbs', '.rhombus-breadcrumbs', ['weight', 'tracking']],
+    ['accordion', '.rhombus-accordion__title', ['tracking']],
+    ['accordion', '.rhombus-accordion__description', ['weight', 'tracking']],
+    ['accordion', '.rhombus-accordion__panel:has([aria-expanded="true"]) .rhombus-accordion__content', ['weight', 'tracking']],
+  ];
+
+  for (const slug of [...new Set(CASES.map(([s]) => s))]) {
+    test(`${slug}`, async ({ page }) => {
+      await page.goto(`/components/${slug}?tab=examples`, { waitUntil: 'networkidle' });
+      await page.addStyleTag({ content: HOST_CSS });
+      if (slug === 'segmented') {
+        // No example sets [label]: a probe beside a rendered group takes the same
+        // global rule (encapsulation None), as in 'the group label is label-large'.
+        await page.locator('.rhombus-segmented').first().evaluate((el) => {
+          const probe = document.createElement('label');
+          probe.className = 'rhombus-segmented__label';
+          probe.textContent = 'Layout';
+          el.parentElement!.insertBefore(probe, el);
+        });
+      }
+      const found: string[] = [];
+      for (const [, selector, props] of CASES.filter(([s]) => s === slug)) {
+        for (const miss of await notInherited(page, selector, props)) found.push(`${selector} ${miss}`);
+      }
+      expect(found).toEqual([]);
+    });
+  }
+
+  test('dialog and sheet', async ({ page }) => {
+    await page.goto('/components/dialog?tab=examples', { waitUntil: 'networkidle' });
+    await page.addStyleTag({ content: HOST_CSS });
+    await page.getByRole('button', { name: /Move items/ }).click();
+    expect(await notInherited(page, '.cdk-overlay-container .rhombus-dialog__content', ['weight', 'tracking'])).toEqual([]);
+    await page.goto('/components/sheet?tab=examples', { waitUntil: 'networkidle' });
+    await page.addStyleTag({ content: HOST_CSS });
+    await page.getByRole('button', { name: 'From right', exact: true }).click();
+    expect(await notInherited(page, '.cdk-overlay-container .rhombus-sheet__title', ['tracking'])).toEqual([]);
+  });
+});
+
 test.describe('dialog chrome', () => {
   const host = (page: Page) => page.locator('.cdk-overlay-container rhombus-dialog');
   const open = async (page: Page) => {
