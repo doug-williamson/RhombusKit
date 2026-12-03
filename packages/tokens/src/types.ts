@@ -301,6 +301,17 @@ export const BASE = [
   '--rhombus-segmented-group-label-size',
   '--rhombus-segmented-group-label-spacing',
   '--rhombus-segmented-icon-gap',
+  // W2A tag: the md / sm label text styles and the two off-grid paddings.
+  '--rhombus-tag-label-md-size',
+  '--rhombus-tag-label-md-line-height',
+  '--rhombus-tag-label-md-weight',
+  '--rhombus-tag-label-md-tracking',
+  '--rhombus-tag-label-sm-size',
+  '--rhombus-tag-label-sm-line-height',
+  '--rhombus-tag-label-sm-weight',
+  '--rhombus-tag-label-sm-tracking',
+  '--rhombus-tag-padding-inline-md',
+  '--rhombus-tag-padding-block-sm',
 ] as const;
 
 export type BaseTokenName = (typeof BASE)[number];

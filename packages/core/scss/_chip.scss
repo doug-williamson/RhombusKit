@@ -3,6 +3,8 @@
 // Every value through @rhombuskit/tokens CONTRACT vars; no hard-coded
 // colour / shadow / radius literals; no .mat-mdc-* selectors.
 
+@use 'space';
+
 .rhombus-chip {
   // Density (default-equal). Material renders
   //   .mat-mdc-standard-chip { height: var(--mat-chip-container-height, 32px) }
@@ -23,7 +25,7 @@
   // (chips render no touch-target element at all). Inline padding is left
   // untouched: Material's own ramp moves container-height only, and reaching the
   // padding would need nine .mdc-evolution-chip selectors for a <=4px gain.
-  --mat-chip-container-height: var(--control-height-sm, 2rem);
+  --mat-chip-container-height: var(--rhombus-chip-height, var(--control-height-sm));
 
   // Variant: primary
   // Unselected: subtle tint over the nav-active surface (matches the
@@ -79,16 +81,25 @@
   }
 }
 
+// Selected shape (m3 only). Material has no selected-shape token, so the selected
+// chip rebinds the container shape itself; aria-selected sits on the chip's inner
+// action button, hence :has(). Classic needs no rule: its selected shape IS the
+// chip shape, which the bridge sets, and leaving the rule out keeps chips in apps
+// without the bridge exactly as they were.
+:root[data-profile='m3'] .rhombus-chip:has([aria-selected='true']) {
+  --mat-chip-container-shape-radius: var(--rhombus-chip-selected-shape, var(--rhombus-chip-shape, var(--radius-full)));
+}
+
 .rhombus-chip-group {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
+  gap: space.space(2);
   font-family: var(--font-sans);
 }
 
 // --- Density: the chip-group gap (INTERNAL) ----------------------------------
-// per-level-override-only. The 0.5rem above is KEPT as a literal and the default
-// level emits nothing — an earlier draft substituted a --stack-gap whose default
+// per-level-override-only. The space(2) gap above is the default level's, and the
+// default level emits nothing — an earlier draft substituted a --stack-gap whose default
 // was 0.75rem, a silent +4px at default density in every app that never opted in.
 //
 // Not tokenized: one scalar cannot serve a chip-group gap, a nav-list row gap
@@ -100,9 +111,10 @@
 // (0,1,0) on specificity alone, and it additionally fires inside a scoped
 // [data-density] subtree, which a :root-anchored rule never could.
 [data-density='compact'] .rhombus-chip-group {
+  // verify-styles-disable-next-line density plumbing (unfrozen by design)
   gap: 0.375rem;
 }
 
 [data-density='comfortable'] .rhombus-chip-group {
-  gap: 0.75rem;
+  gap: space.space(3);
 }

@@ -70,6 +70,41 @@ function slotReads(src) {
   return out;
 }
 
+/**
+ * Drop the fallbacks of slot reads nested in a value: a fallback that reads another
+ * slot (`var(--rhombus-chip-shape, var(--radius-full))`) mirrors a default that
+ * names that slot (`var(--rhombus-chip-shape)`). The nested read is checked as a
+ * read of its own.
+ */
+export function stripSlotFallbacks(value) {
+  let out = '';
+  for (let i = 0; i < value.length; ) {
+    const m = /^var\(\s*(--rhombus-[a-z0-9-]+)\s*,/.exec(value.slice(i));
+    if (!m) {
+      out += value[i++];
+      continue;
+    }
+    let depth = 0;
+    let j = i + m[0].length;
+    for (; j < value.length; j++) {
+      if (value[j] === '(') depth++;
+      else if (value[j] === ')') {
+        if (depth === 0) break;
+        depth--;
+      }
+    }
+    out += `var(${m[1]})`;
+    i = j + 1;
+  }
+  return out;
+}
+
+test('a nested slot read is compared without its own fallback', () => {
+  assert.equal(stripSlotFallbacks('var(--rhombus-a, var(--radius-full))'), 'var(--rhombus-a)');
+  assert.equal(stripSlotFallbacks('calc(var(--rhombus-a, var(--x, 1px)) * 2)'), 'calc(var(--rhombus-a) * 2)');
+  assert.equal(stripSlotFallbacks('var(--radius-full)'), 'var(--radius-full)');
+});
+
 /** A classic value that needs a literal length or colour cannot be mirrored in a component style. */
 const needsLiteral = (value) => /\d(px|rem)\b|#[0-9a-f]{3,8}\b|\b(rgba?|hsla?)\(/i.test(value);
 
@@ -137,7 +172,7 @@ test('every slot read carries its classic value as the fallback, unless that nee
     if (classic === undefined || r.local) continue;
     if (r.fallback === null) {
       if (!needsLiteral(classic)) problems.push(`${r.file}:${r.line} var(${r.name}) needs fallback ${classic}`);
-    } else if (r.fallback !== classic) {
+    } else if (stripSlotFallbacks(r.fallback) !== classic) {
       problems.push(`${r.file}:${r.line} var(${r.name}, ${r.fallback}) — the base default is ${classic}`);
     }
   }

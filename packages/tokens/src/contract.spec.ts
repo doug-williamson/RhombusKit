@@ -268,13 +268,23 @@ describe('slot tokens (base tier)', () => {
     '--rhombus-segmented-group-label-size': ['0.8125rem', 'var(--type-label-large-size)'],
     '--rhombus-segmented-group-label-spacing': ['0.375rem', 'var(--space-2)'],
     '--rhombus-segmented-icon-gap': ['0.375rem', 'var(--space-2)'],
+    '--rhombus-tag-label-md-size': ['0.75rem', 'var(--type-label-medium-size)'],
+    '--rhombus-tag-label-md-line-height': ['1', 'var(--type-label-medium-line-height)'],
+    '--rhombus-tag-label-md-weight': ['600', 'var(--type-label-medium-weight)'],
+    '--rhombus-tag-label-md-tracking': ['normal', 'var(--type-label-medium-tracking)'],
+    '--rhombus-tag-label-sm-size': ['0.6875rem', 'var(--type-label-small-size)'],
+    '--rhombus-tag-label-sm-line-height': ['1', 'var(--type-label-small-line-height)'],
+    '--rhombus-tag-label-sm-weight': ['600', 'var(--type-label-small-weight)'],
+    '--rhombus-tag-label-sm-tracking': ['normal', 'var(--type-label-small-tracking)'],
+    '--rhombus-tag-padding-inline-md': ['0.625rem', 'var(--space-3)'],
+    '--rhombus-tag-padding-block-sm': ['0.125rem', '0'],
   };
 
   const SLOTS = BASE.filter((n) => n.startsWith('--rhombus-'));
 
-  it('BASE carries exactly the 38 system and 88 component slots', () => {
+  it('BASE carries exactly the 38 system and 98 component slots', () => {
     expect(Object.keys(SYS_CLASSIC)).toHaveLength(38);
-    expect(Object.keys(COMPONENT)).toHaveLength(88);
+    expect(Object.keys(COMPONENT)).toHaveLength(98);
     expect([...SLOTS].sort()).toEqual([...Object.keys(SYS_CLASSIC), ...Object.keys(COMPONENT)].sort());
   });
 

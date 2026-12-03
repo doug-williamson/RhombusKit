@@ -347,3 +347,45 @@ test.describe('segmented under m3', () => {
     );
   });
 });
+
+test.describe('tag under m3', () => {
+  test('md and sm labels sit on label-medium and label-small', async ({ page }) => {
+    await seedM3(page);
+    await page.goto('/components/tag?tab=examples', { waitUntil: 'networkidle' });
+    await expect(page.locator('html')).toHaveAttribute('data-profile', 'm3');
+    await expectRole(page, page.locator('rhombus-tag[data-size="md"]').first(), 'label-medium');
+    await expectRole(page, page.locator('rhombus-tag[data-size="sm"]').first(), 'label-small');
+  });
+});
+
+test.describe('chip shape', () => {
+  /** Select the first chip of the single-select example; return it and an unselected sibling. */
+  async function pick(page: Page) {
+    const listbox = page.locator('section.showcase-section', { has: page.getByRole('heading', { name: 'Single-select' }) });
+    const chips = listbox.locator('.rhombus-chip');
+    await chips.first().getByRole('option').click();
+    await expect(chips.first().getByRole('option')).toHaveAttribute('aria-selected', 'true');
+    return { selected: chips.first(), unselected: chips.nth(1) };
+  }
+
+  test('classic keeps one shape for selected and unselected chips', async ({ page }) => {
+    await page.goto('/components/chip?tab=examples', { waitUntil: 'networkidle' });
+    const { selected, unselected } = await pick(page);
+    const full = await resolve(page, 'border-top-left-radius', 'var(--radius-full)');
+    expect(await css(unselected, 'border-top-left-radius')).toBe(full);
+    expect(await css(selected, 'border-top-left-radius')).toBe(full);
+  });
+
+  test('under m3 the chip is 8px-cornered and the selected chip a full pill', async ({ page }) => {
+    await seedM3(page);
+    await page.goto('/components/chip?tab=examples', { waitUntil: 'networkidle' });
+    await expect(page.locator('html')).toHaveAttribute('data-profile', 'm3');
+    const { selected, unselected } = await pick(page);
+    expect(await css(unselected, 'border-top-left-radius')).toBe(
+      await resolve(page, 'border-top-left-radius', 'var(--radius-sm)'),
+    );
+    expect(await css(selected, 'border-top-left-radius')).toBe(
+      await resolve(page, 'border-top-left-radius', 'var(--radius-full)'),
+    );
+  });
+});

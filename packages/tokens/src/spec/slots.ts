@@ -260,6 +260,13 @@ const componentSlots = {
   ...slot('segmented-group-label-size', '0.8125rem', 'var(--type-label-large-size)'),
   ...slot('segmented-group-label-spacing', '0.375rem', 'var(--space-2)'),
   ...slot('segmented-icon-gap', '0.375rem', 'var(--space-2)'),
+  // Tag. m3 sets the labels on label-medium / label-small (weight 500, not 600,
+  // and a 16px line instead of 1); the off-grid paddings (10px md inline, 2px sm
+  // block) take the nearest grid step that keeps the pill compact.
+  ...textSlot('tag-label-md', { size: '0.75rem', lineHeight: '1', weight: '600', tracking: 'normal' }, 'label-medium'),
+  ...textSlot('tag-label-sm', { size: '0.6875rem', lineHeight: '1', weight: '600', tracking: 'normal' }, 'label-small'),
+  ...slot('tag-padding-inline-md', '0.625rem', 'var(--space-3)'),
+  ...slot('tag-padding-block-sm', '0.125rem', '0'),
 };
 
 /** Every slot, keyed by its full custom-property name. */

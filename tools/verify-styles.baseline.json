@@ -1,8 +1,4 @@
 {
-  "packages/core/scss/_chip.scss": {
-    "length": 4,
-    "color": 0
-  },
   "packages/core/scss/_form-field.scss": {
     "length": 3,
     "color": 0
@@ -105,10 +101,6 @@
   },
   "packages/core/src/lib/tag-input/rhombus-tag-input.component.scss": {
     "length": 3,
-    "color": 0
-  },
-  "packages/core/src/lib/tag/rhombus-tag.component.scss": {
-    "length": 7,
     "color": 0
   },
   "packages/core/src/lib/theme-toggle/rhombus-mode-menu.component.scss": {
