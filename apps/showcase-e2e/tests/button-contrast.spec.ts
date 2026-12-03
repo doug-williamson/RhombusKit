@@ -105,8 +105,8 @@ for (const theme of THEMES) {
       await page.locator('[data-cell]').first().waitFor({ state: 'visible' });
 
       const samples = await sample(page, '[data-cell]');
-      // 4 variants × 3 appearances; the disabled row carries no data-cell.
-      expect(samples.map((s) => s.cell).sort()).toHaveLength(12);
+      // 4 variants × 5 appearances; the disabled row carries no data-cell.
+      expect(samples.map((s) => s.cell).sort()).toHaveLength(20);
 
       const failed = failures(samples);
       expect(

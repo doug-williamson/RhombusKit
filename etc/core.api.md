@@ -32,7 +32,7 @@
   link?: string | unknown[]
 
 ### ButtonAppearance (type)
-  type ButtonAppearance = 'filled' | 'outlined' | 'text'
+  type ButtonAppearance = 'filled' | 'outlined' | 'text' | 'tonal' | 'elevated'
 
 ### ButtonSize (type)
   type ButtonSize = 'sm' | 'md' | 'lg'

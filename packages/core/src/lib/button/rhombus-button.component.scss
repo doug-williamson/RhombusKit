@@ -11,6 +11,20 @@
   cursor: pointer;
   transition: box-shadow var(--motion-duration-base) var(--motion-ease-standard), opacity var(--motion-duration-base) var(--motion-ease-standard);
 
+  // The bridge shapes filled / outlined / text app-wide. Tonal and elevated are
+  // shaped here, on RhombusKit's own button only, so a consumer's bare
+  // matButton="tonal" keeps Material's corner. Elevated's shadow defaults to
+  // --mat-sys-level1/2, which only mat.theme() declares, so it reads the kit's
+  // shadow scale instead (raised at rest, higher on hover).
+  @include mat.button-overrides((
+    tonal-container-shape:                      var(--rhombus-button-shape, var(--radius-sm)),
+    protected-container-shape:                  var(--rhombus-button-shape, var(--radius-sm)),
+    protected-container-elevation-shadow:       var(--shadow-sm),
+    protected-focus-container-elevation-shadow: var(--shadow-sm),
+    protected-hover-container-elevation-shadow: var(--shadow-md),
+    protected-pressed-container-elevation-shadow: var(--shadow-sm),
+  ));
+
   // Leading/trailing icon treatment. Material wraps the projected content in a
   // *block* `.mdc-button__label` where a default <mat-icon> is 24px and
   // vertical-align: baseline — so it renders oversized, gap-less, and ~6.5px above
@@ -131,14 +145,28 @@
   // for those two appearances only (scoped via RhombusKit's own classes, never
   // .mat-mdc-*), so the state layer and ripple follow the label; the filled
   // appearance keeps its fill colour untouched.
+  //
+  // Elevated paints its label from --mat-sys-primary as well, on a surface
+  // container, so it joins text / outlined here and every variant binds its
+  // label. Tonal is new in both profiles, so it reads the base tier's M3
+  // container pairs directly (primary: secondary-container, M3's tonal button;
+  // danger: error-container), which the RhombusKit packs tune for contrast. The
+  // bridge's classic sys slots would give danger error on error-bg, 4.41:1.
   &--primary.rhombus-button--text,
-  &--primary.rhombus-button--outlined {
+  &--primary.rhombus-button--outlined,
+  &--primary.rhombus-button--elevated {
     --mat-sys-primary: var(--text-accent);
   }
 
   &--primary {
     --mat-button-outlined-label-text-color: var(--text-accent);
     --mat-button-text-label-text-color:     var(--text-accent);
+    @include mat.button-overrides((
+      tonal-container-color:      var(--secondary-container),
+      tonal-label-text-color:     var(--on-secondary-container),
+      tonal-state-layer-color:    var(--on-secondary-container),
+      protected-label-text-color: var(--text-accent),
+    ));
   }
 
   &--secondary {
@@ -146,6 +174,11 @@
     --mat-sys-on-primary: var(--text-primary);
     --mat-button-outlined-label-text-color: var(--text-primary);
     --mat-button-text-label-text-color:     var(--text-primary);
+    @include mat.button-overrides((
+      tonal-container-color:      var(--surface-2),
+      tonal-label-text-color:     var(--text-primary),
+      protected-label-text-color: var(--text-primary),
+    ));
   }
 
   &--ghost {
@@ -155,6 +188,13 @@
     --mat-sys-on-primary: var(--text-accent);
     --mat-button-outlined-label-text-color: var(--text-accent);
     --mat-button-text-label-text-color:     var(--text-accent);
+    // The tonal container follows --mat-sys-primary, so it is transparent at
+    // rest and takes the hover fill below, like the filled ghost.
+    @include mat.button-overrides((
+      tonal-container-color:      var(--mat-sys-primary),
+      tonal-label-text-color:     var(--text-accent),
+      protected-label-text-color: var(--text-accent),
+    ));
 
     &:hover:not(:disabled):not([aria-disabled='true']) {
       --mat-sys-primary: var(--surface-1);
@@ -164,9 +204,11 @@
     // classic, on-surface-variant under m3 (M3's standard icon button).
     &.rhombus-button--icon-button {
       @include mat.button-overrides((
-        filled-label-text-color:   var(--rhombus-icon-button-color, var(--text-accent)),
-        outlined-label-text-color: var(--rhombus-icon-button-color, var(--text-accent)),
-        text-label-text-color:     var(--rhombus-icon-button-color, var(--text-accent)),
+        filled-label-text-color:    var(--rhombus-icon-button-color, var(--text-accent)),
+        outlined-label-text-color:  var(--rhombus-icon-button-color, var(--text-accent)),
+        text-label-text-color:      var(--rhombus-icon-button-color, var(--text-accent)),
+        tonal-label-text-color:     var(--rhombus-icon-button-color, var(--text-accent)),
+        protected-label-text-color: var(--rhombus-icon-button-color, var(--text-accent)),
       ));
     }
   }
@@ -176,8 +218,15 @@
     --mat-sys-on-primary: var(--bg);
     --mat-button-outlined-label-text-color: var(--error);
     --mat-button-text-label-text-color:     var(--error);
+    @include mat.button-overrides((
+      tonal-container-color:      var(--error-container),
+      tonal-label-text-color:     var(--on-error-container),
+      tonal-state-layer-color:    var(--on-error-container),
+      protected-label-text-color: var(--error),
+    ));
 
-    &:hover:not(:disabled):not([aria-disabled='true']) {
+    // Tonal keeps its own container pair on hover (the state layer marks it).
+    &:hover:not(:disabled):not([aria-disabled='true']):not(.rhombus-button--tonal) {
       --mat-sys-primary: var(--error-bg);
       color: var(--error);
     }
@@ -185,7 +234,9 @@
 
   // --- State ---
   // Classic lifts on hover; M3 buttons don't (--rhombus-button-hover-shadow).
-  &:hover:not(:disabled):not([aria-disabled='true']) {
+  // Elevated is excluded: its container already carries Material's elevation
+  // shadow (level 1, level 2 on hover), which this rule would replace.
+  &:hover:not(:disabled):not([aria-disabled='true']):not(.rhombus-button--elevated) {
     box-shadow: var(--rhombus-button-hover-shadow, var(--shadow-sm));
   }
 
@@ -273,13 +324,8 @@ $-rhombus-button-density-padding: (
 //
 // FIVE names because Material has no shared one (tokens at
 // button/_m3-button.scss:25,32,38,45,51; all five verified consumed in
-// fesm2022/button.mjs). <rhombus-button>'s ButtonAppearance is a CLOSED union of
-// text|filled|outlined — protected and tonal are supported by MatButton but are
-// deliberately not part of RhombusKit's public API, so those two declarations are
-// currently unreachable. They are declared anyway: the cost is two lines, and if
-// the union ever widens the rebind is already correct rather than silently
-// missing. (Stated precisely because the design doc claims all five appearances
-// are "accepted", which misreads the component's own docstring.)
+// fesm2022/button.mjs), one per ButtonAppearance: text, filled, outlined,
+// elevated (Material's `protected` tokens) and tonal.
 //
 // NOT --mat-icon-button-touch-target-size: icon-only mode is a RhombusKit class
 // on a [matButton], never matIconButton, so it keeps its appearance token and the

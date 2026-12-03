@@ -591,11 +591,13 @@ export const API_METADATA: Record<string, ApiEntry> = {
       {
         "name": "appearance",
         "type": "ButtonAppearance",
-        "description": "MatButton appearance: `filled` (default) | `outlined` | `text`.",
+        "description": "MatButton appearance: `filled` (default) | `outlined` | `text` | `tonal` | `elevated`.",
         "enumValues": [
           "filled",
           "outlined",
-          "text"
+          "text",
+          "tonal",
+          "elevated"
         ]
       },
       {

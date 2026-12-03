@@ -33,6 +33,18 @@ async function seedM3(page: Page, theme: 'rhombus-light' | 'rhombus-dark' = 'rho
   }, theme);
 }
 
+test.describe('button appearances in classic', () => {
+  test('tonal and elevated buttons take the classic button corner', async ({ page }) => {
+    await page.goto('/components/button?tab=examples', { waitUntil: 'networkidle' });
+    for (const cell of ['primary/tonal', 'primary/elevated']) {
+      const button = page.locator(`[data-cell="${cell}"] button`);
+      expect(await css(button, 'border-top-left-radius')).toBe(
+        await resolve(page, 'border-top-left-radius', 'var(--radius-sm)'),
+      );
+    }
+  });
+});
+
 test.describe('button under m3', () => {
   test.beforeEach(async ({ page }) => {
     await seedM3(page);
@@ -66,6 +78,21 @@ test.describe('button under m3', () => {
     expect(await css(disabled, 'background-color')).toBe(
       await resolve(page, 'background-color', 'color-mix(in srgb, var(--mat-sys-on-surface) 12%, transparent)'),
     );
+  });
+
+  test('tonal and elevated buttons take the full corner', async ({ page }) => {
+    for (const cell of ['primary/tonal', 'primary/elevated']) {
+      const button = page.locator(`[data-cell="${cell}"] button`);
+      expect(await css(button, 'border-top-left-radius')).toBe(
+        await resolve(page, 'border-top-left-radius', 'var(--radius-full)'),
+      );
+    }
+  });
+
+  test('a hovered elevated button keeps its elevation', async ({ page }) => {
+    const elevated = page.locator('[data-cell="primary/elevated"] button');
+    await elevated.hover();
+    expect(await css(elevated, 'box-shadow')).not.toBe('none');
   });
 
   test('a ghost icon button is fully rounded with an on-surface-variant glyph', async ({ page }) => {
