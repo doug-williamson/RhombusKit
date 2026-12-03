@@ -7,10 +7,6 @@
     "length": 10,
     "color": 0
   },
-  "packages/core/src/lib/data-table/rhombus-data-table.component.scss": {
-    "length": 42,
-    "color": 0
-  },
   "packages/core/src/lib/stepper/rhombus-stepper.component.scss": {
     "length": 38,
     "color": 0
