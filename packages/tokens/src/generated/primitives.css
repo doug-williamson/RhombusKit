@@ -145,6 +145,10 @@
   --row-height: 3.25rem;
 }
 
+:where(:root, [data-theme]) {
+  --scrim: rgb(0 0 0 / 32%);
+}
+
 :root[data-density='compact'] {
   --control-height-sm: 1.75rem;
   --control-height-md: 2.25rem;

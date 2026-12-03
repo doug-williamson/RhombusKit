@@ -20,14 +20,29 @@ const BANNER = '/* GENERATED — do not edit. Source: packages/tokens/src/spec/ 
 // tsx is required as a workspace devDependency.
 
 const { primitives, densityLevels } = await import('../packages/tokens/src/spec/primitives.ts');
-const { CONTRACT } = await import('../packages/tokens/src/types.ts');
-const { rhombusLight } = await import('../packages/tokens/src/spec/themes/rhombus-light.ts');
-const { rhombusDark } = await import('../packages/tokens/src/spec/themes/rhombus-dark.ts');
+const { CONTRACT, BASE } = await import('../packages/tokens/src/types.ts');
+const { baseDefaults } = await import('../packages/tokens/src/spec/base.ts');
+const { rhombusLight, rhombusLightBase } = await import('../packages/tokens/src/spec/themes/rhombus-light.ts');
+const { rhombusDark, rhombusDarkBase } = await import('../packages/tokens/src/spec/themes/rhombus-dark.ts');
 
 const themes = {
   'rhombus-light': rhombusLight,
   'rhombus-dark': rhombusDark,
 };
+
+// Base-tier overrides per pack. Merged into the pack's own [data-theme] block
+// (one block per pack: a second block with the same selector is legal CSS, but
+// every block-keyed parser downstream would see only one of them).
+const themeBase = {
+  'rhombus-light': rhombusLightBase,
+  'rhombus-dark': rhombusDarkBase,
+};
+
+// tsx strips types without checking them, so the Record<BaseTokenName, …>
+// annotation alone cannot stop a missing default from shipping.
+for (const name of BASE) {
+  if (!(name in baseDefaults)) throw new Error(`spec/base.ts has no default for ${name}`);
+}
 
 // --- Helpers ---
 
@@ -71,11 +86,24 @@ const densityCSS = Object.entries(densityLevels)
   })
   .join('');
 
+// Base-tier defaults (types.ts BASE). `:where()` keeps the block at specificity
+// 0, so every pack's [data-theme="…"] block (0,1,0) overrides it whatever the
+// stylesheet order. Matching every [data-theme] element as well as :root makes
+// derived defaults re-resolve inside a scoped theme subtree. Emitted with the
+// primitives so bring-your-own-pack consumers (primitives.css + their pack) get
+// every base name too.
+const baseCSS = [
+  `\n:where(:root, [data-theme]) {\n`,
+  ...BASE.map((name) => `  ${name}: ${baseDefaults[name]};\n`),
+  '}\n',
+].join('');
+
 const primitivesCSS = [
   BANNER,
   ':root {\n',
   ...Object.entries(flatPrimitives).map(([k, v]) => `  --${k}: ${v};\n`),
   '}\n',
+  baseCSS,
   densityCSS,
 ].join('');
 
@@ -96,10 +124,17 @@ writeFileSync(resolve(generatedDir, 'contract.css'), contractCSS);
 
 // --- Generate theme-rhombus.css (batteries-included: primitives + both theme blocks) ---
 
-const themeBlocks = Object.entries(themes).map(([packName, values]) => {
-  const lines = Object.entries(values).map(([k, v]) => `  ${k}: ${v};`).join('\n');
+/** One pack block: CONTRACT values, then the pack's base-tier overrides. */
+function packBlock(packName, values) {
+  const lines = Object.entries({ ...values, ...themeBase[packName] })
+    .map(([k, v]) => `  ${k}: ${v};`)
+    .join('\n');
   return `[data-theme="${packName}"] {\n${lines}\n}`;
-}).join('\n\n');
+}
+
+const themeBlocks = Object.entries(themes)
+  .map(([packName, values]) => packBlock(packName, values))
+  .join('\n\n');
 
 const themeCSS = [
   BANNER,
@@ -124,6 +159,7 @@ const primitivesSCSS = [
   ':root {\n',
   ...Object.entries(flatPrimitives).map(([k, v]) => `  --${k}: ${v};\n`),
   '}\n',
+  baseCSS,
   densityCSS,
 ].join('');
 
@@ -151,10 +187,7 @@ writeFileSync(resolve(generatedDir, '_contract.scss'), contractSCSS);
 const themeSCSS = [
   BANNER,
   '@use \'sass:map\';\n\n',
-  ...Object.entries(themes).map(([packName, values]) => {
-    const lines = Object.entries(values).map(([k, v]) => `  ${k}: ${v};`).join('\n');
-    return `[data-theme="${packName}"] {\n${lines}\n}\n`;
-  }),
+  ...Object.entries(themes).map(([packName, values]) => `${packBlock(packName, values)}\n`),
 ].join('\n');
 
 writeFileSync(resolve(generatedDir, '_theme-rhombus.scss'), themeSCSS);
@@ -188,7 +221,7 @@ const densityTS = Object.fromEntries(
 
 const tokensTS = [
   BANNER,
-  "import type { SemanticTokenName } from '../types';\n\n",
+  "import type { BaseTokenName, SemanticTokenName } from '../types';\n\n",
   `export const tokens = {\n`,
   `  primitives: ${JSON.stringify(flatPrimitives, null, 2)} as const,\n`,
   `  density: ${JSON.stringify(densityTS, null, 2)} as const,\n`,
@@ -196,6 +229,16 @@ const tokensTS = [
   ...Object.entries(themes).map(([packName, values]) =>
     `    '${packName}': ${JSON.stringify(values, null, 4)} as Record<SemanticTokenName, string>,\n`
   ),
+  `  },\n`,
+  // Base tier: the defaults every consumer gets, and each RhombusKit pack's
+  // overrides on top of them.
+  `  base: {\n`,
+  `    defaults: ${JSON.stringify(baseDefaults, null, 4)} as Record<BaseTokenName, string>,\n`,
+  `    themes: {\n`,
+  ...Object.entries(themeBase).map(([packName, values]) =>
+    `      '${packName}': ${JSON.stringify(values, null, 6)} as Partial<Record<BaseTokenName, string>>,\n`
+  ),
+  `    },\n`,
   `  },\n`,
   `} as const;\n\n`,
   `export type { SemanticTokenName } from '../types';\n`,

@@ -113,6 +113,27 @@ export const CONTRACT = [
 
 export type SemanticTokenName = (typeof CONTRACT)[number];
 
+// BASE TIER. CONTRACT above is the THEME tier: every pack must define every
+// name, so adding one breaks every third-party pack (a major). BASE names are
+// the second tier: `spec/base.ts` gives every one a default, which the generator
+// emits in a specificity-0 `:where(:root, [data-theme])` block, and a pack may
+// override any subset. New colour roles and slot tokens land here, so they are
+// additive for consumers.
+//
+// The base block re-declares on every `[data-theme]` element, so a default that
+// derives from CONTRACT names (`var(--surface-1)`) re-resolves inside a scoped
+// theme subtree instead of carrying the page theme's value into it.
+//
+// Same stability rule as CONTRACT: names are APPEND-ONLY within a major,
+// enforced by `tools/verify-tokens.mjs` against `base.snapshot.json`.
+export const BASE = [
+  // Modal backdrop. The same value in every pack (M3's scrim is plain black;
+  // the 32% alpha is baked in so it is usable as a background directly).
+  '--scrim',
+] as const;
+
+export type BaseTokenName = (typeof BASE)[number];
+
 export interface ThemePack {
   name: string;
   values: Record<SemanticTokenName, string>;

@@ -1,6 +1,6 @@
 /* GENERATED — do not edit. Source: packages/tokens/src/spec/ */
 
-import type { SemanticTokenName } from '../types';
+import type { BaseTokenName, SemanticTokenName } from '../types';
 
 export const tokens = {
   primitives: {
@@ -288,6 +288,19 @@ export const tokens = {
     "--code-comment": "#94a3b8",
     "--code-punctuation": "#cbd5e1"
 } as Record<SemanticTokenName, string>,
+  },
+  base: {
+    defaults: {
+    "--scrim": "rgb(0 0 0 / 32%)"
+} as Record<BaseTokenName, string>,
+    themes: {
+      'rhombus-light': {
+      "--scrim": "rgb(0 0 0 / 32%)"
+} as Partial<Record<BaseTokenName, string>>,
+      'rhombus-dark': {
+      "--scrim": "rgb(0 0 0 / 32%)"
+} as Partial<Record<BaseTokenName, string>>,
+    },
   },
 } as const;
 

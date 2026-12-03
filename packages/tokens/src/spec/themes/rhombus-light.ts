@@ -1,4 +1,4 @@
-import type { SemanticTokenName } from '../../types';
+import type { BaseTokenName, SemanticTokenName } from '../../types';
 import { slate, violet, green, amber, red } from '../primitives';
 
 export const rhombusLight: Record<SemanticTokenName, string> = {
@@ -95,4 +95,11 @@ export const rhombusLight: Record<SemanticTokenName, string> = {
   '--code-number':      red[700],
   '--code-comment':     slate[500],
   '--code-punctuation': slate[600],
+};
+
+// Base-tier overrides for the light pack: emitted into the SAME
+// [data-theme] block as the CONTRACT values above. Any base name left out takes
+// its default from spec/base.ts.
+export const rhombusLightBase: Partial<Record<BaseTokenName, string>> = {
+  '--scrim': 'rgb(0 0 0 / 32%)',
 };

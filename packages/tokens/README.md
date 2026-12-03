@@ -110,6 +110,11 @@ Token CONTRACT **names** are covered by semver and CI-guarded (a snapshot diff i
 review event); generated **values** are not. The published **primitive** names above are
 frozen append-only on the same terms, guarded by `primitives.snapshot.json`.
 
+**Base-tier** names (`BaseTokenName`) are a second tier of semantic tokens: the package
+supplies a default for every one, so a theme pack *may* override them but never has to.
+Adding a base name is therefore not breaking for third-party packs. Their names are frozen
+append-only too, guarded by `base.snapshot.json`.
+
 > The `--radius-*` **values** were retuned to the Material 3 corner ramp. The names did not
 > change, so this is not a breaking change under the policy above — but if you referenced a
 > rung for its pixel value, see the migration table in the

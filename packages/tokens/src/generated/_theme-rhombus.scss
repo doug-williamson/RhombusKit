@@ -65,6 +65,7 @@
   --code-number: #b91c1c;
   --code-comment: #64748b;
   --code-punctuation: #475569;
+  --scrim: rgb(0 0 0 / 32%);
 }
 
 [data-theme="rhombus-dark"] {
@@ -128,4 +129,5 @@
   --code-number: #ef4444;
   --code-comment: #94a3b8;
   --code-punctuation: #cbd5e1;
+  --scrim: rgb(0 0 0 / 32%);
 }
