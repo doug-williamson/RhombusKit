@@ -13,6 +13,8 @@ module.exports = {
     '!src/lib/**/*.spec.ts',
     '!src/lib/**/*.spec-helpers.ts',
     '!src/lib/**/index.ts',
+    'labs/src/lib/**/*.ts',
+    '!labs/src/lib/**/*.spec.ts',
   ],
   coverageReporters: ['text-summary', 'json-summary', 'html', 'lcov'],
   // Ratchet: floor sits just under the current measured coverage so it blocks
@@ -32,6 +34,8 @@ module.exports = {
   // tsconfig.base.json path mapping) so tests don't need a prebuilt dist.
   moduleNameMapper: {
     '^@rhombuskit/theme-engine$': '<rootDir>/../theme-engine/src/index.ts',
+    // Labs (a secondary entry point) imports the kit through its public barrel.
+    '^@rhombuskit/core$': '<rootDir>/src/index.ts',
   },
   transform: {
     '^.+\\.(ts|mjs|js|html)$': [

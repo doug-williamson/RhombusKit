@@ -18,10 +18,12 @@ import { RhombusIconRegistry } from './rhombus-icon-registry';
  * `nx test core`, not a consumer's browser.
  */
 
-const LIB_ROOT = join(__dirname, '..');
+const PACKAGE_ROOT = join(__dirname, '../../..');
+/** The main entry's components and the labs entry's (`@rhombuskit/core/labs`). */
+const SOURCE_ROOTS = [join(PACKAGE_ROOT, 'src/lib'), join(PACKAGE_ROOT, 'labs/src')];
 
-/** Every non-spec component source under packages/core/src/lib. */
-function componentSources(dir = LIB_ROOT): string[] {
+/** Every non-spec component source under `dir`. */
+function componentSources(dir: string): string[] {
   return readdirSync(dir).flatMap((entry) => {
     const path = join(dir, entry);
     if (statSync(path).isDirectory()) return componentSources(path);
@@ -48,12 +50,12 @@ interface GlyphUse {
 /** Glyph names the kit's own templates and input defaults hand to <rhombus-icon>. */
 export function collectKitGlyphUses(): GlyphUse[] {
   const uses: GlyphUse[] = [];
-  for (const file of componentSources()) {
+  for (const file of SOURCE_ROOTS.flatMap((root) => componentSources(root))) {
     const source = readFileSync(file, 'utf8');
     const template = templateOf(source);
     if (!template) continue;
     const where = (index: number): string =>
-      `${relative(LIB_ROOT, file).replace(/\\/g, '/')}:${lineAt(source, index)}`;
+      `${relative(PACKAGE_ROOT, file).replace(/\\/g, '/')}:${lineAt(source, index)}`;
 
     // (a) static literals: <rhombus-icon … name="chevron_right" />
     for (const m of template.text.matchAll(/<rhombus-icon\b[^>]*?\sname="([^"]+)"/g)) {

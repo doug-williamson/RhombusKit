@@ -33,7 +33,7 @@
     "lint": {
       "executor": "@nx/eslint:lint",
       "options": {
-        "lintFilePatterns": ["packages/core/src/**/*.ts"]
+        "lintFilePatterns": ["packages/core/src/**/*.ts", "packages/core/labs/**/*.ts"]
       }
     },
     "test": {

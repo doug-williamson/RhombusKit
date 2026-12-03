@@ -114,6 +114,22 @@ Named exports, public input/output names, component selectors, and SCSS subpath 
 are covered by semver. See the
 [versioning & semver policy](https://github.com/doug-williamson/RhombusKit/blob/main/README.md#versioning--stability).
 
+## Labs
+
+`@rhombuskit/core/labs` is a secondary entry point for primitives that are still
+being proven in a consumer app:
+
+```ts
+import { … } from '@rhombuskit/core/labs';
+```
+
+Labs is **not covered by semver**: anything in it can change or go in any release.
+Nothing in it is re-exported from `@rhombuskit/core`. A labs primitive graduates
+to the main entry, with a `feat:` re-export, once a consumer has adopted it; its
+labs export then goes in a later release. The labs surface is still snapshotted
+in [`etc/core-labs.api.md`](https://github.com/doug-williamson/RhombusKit/blob/main/etc/core-labs.api.md),
+so changes to it are visible in review.
+
 ## License
 
 MIT

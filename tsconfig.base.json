@@ -23,6 +23,7 @@
       "@rhombuskit/theme-engine": ["packages/theme-engine/src/index.ts"],
       "@rhombuskit/material-preset": ["packages/material-preset/src/index.ts"],
       "@rhombuskit/core": ["packages/core/src/index.ts"],
+      "@rhombuskit/core/labs": ["packages/core/labs/src/public-api.ts"],
       "@rhombuskit/theme-builder": ["packages/theme-builder/src/index.ts"]
     }
   }
