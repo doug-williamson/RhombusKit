@@ -3,6 +3,8 @@
 // from the CONTRACT tokens. The native browser spinner is hidden; the tabular
 // figures keep digits from shifting as the value changes.
 
+@use '../../../scss/space';
+
 :host {
   display: block;
 }
@@ -21,31 +23,44 @@
 }
 
 // The ± sit in one joined pill: a single border + radius on the spinner, a
-// hairline divider between the halves (the Segmented idiom). Clipping the halves
-// to the rounded container keeps the outer corners clean.
+// hairline divider between the halves (the Segmented idiom). The halves round
+// their own outer corners instead of being clipped by the container, because a
+// clip would also cut off their taller touch targets.
 .rhombus-number-input__spinner {
   display: inline-flex;
   align-items: center;
-  margin-inline-start: 4px;
-  border: 1px solid var(--border);
+  margin-inline-start: space.space(1);
+  border: var(--border-width) solid var(--border);
   border-radius: var(--radius-sm);
-  overflow: hidden;
 }
 
+// 40px controls (M3's icon-button size, density-driven) with a 48px-tall hit
+// target: Material's touch-target pattern, a centred layer taller than the button.
+// Full width only, so the two halves' targets never overlap.
 .rhombus-number-input__btn {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 1.75rem;
-  height: 1.75rem;
+  width: var(--control-height-md);
+  height: var(--control-height-md);
   padding: 0;
   border: 0;
   background: transparent;
   color: var(--text-secondary);
   cursor: pointer;
   transition:
-    background-color 120ms ease,
-    color 120ms ease;
+    background-color var(--motion-duration-fast) var(--motion-ease-standard),
+    color var(--motion-duration-fast) var(--motion-ease-standard);
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    top: 50%;
+    height: max(100%, #{space.space(12)});
+    transform: translateY(-50%);
+  }
 
   &:hover:not(:disabled) {
     background: var(--surface-2);
@@ -61,7 +76,7 @@
   // that would crop an outline.
   &:focus-visible {
     outline: 0;
-    box-shadow: inset 0 0 0 2px var(--focus-border);
+    box-shadow: inset 0 0 0 var(--border-width-strong) var(--focus-border);
   }
 
   &:disabled {
@@ -71,13 +86,23 @@
   }
 }
 
-// Divider between the two halves.
+// Divider between the two halves; each half rounds its outer corners to sit
+// inside the spinner's border.
 .rhombus-number-input__btn--dec {
-  border-inline-end: 1px solid var(--border);
+  border-inline-end: var(--border-width) solid var(--border);
+  border-start-start-radius: calc(var(--radius-sm) - var(--border-width));
+  border-end-start-radius: calc(var(--radius-sm) - var(--border-width));
+}
+
+.rhombus-number-input__btn--inc {
+  border-start-end-radius: calc(var(--radius-sm) - var(--border-width));
+  border-end-end-radius: calc(var(--radius-sm) - var(--border-width));
 }
 
 .rhombus-number-input__glyph {
+  // verify-styles-disable-next-line 18px stroke glyph (its optical size; no icon-size token)
   width: 18px;
+  // verify-styles-disable-next-line 18px stroke glyph (its optical size; no icon-size token)
   height: 18px;
   fill: none;
   stroke: currentColor;

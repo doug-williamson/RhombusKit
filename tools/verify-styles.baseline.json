@@ -55,10 +55,6 @@
     "length": 5,
     "color": 0
   },
-  "packages/core/src/lib/number-input/rhombus-number-input.component.scss": {
-    "length": 8,
-    "color": 0
-  },
   "packages/core/src/lib/popover/rhombus-popover.component.scss": {
     "length": 3,
     "color": 0
