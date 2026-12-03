@@ -30,8 +30,11 @@ $height: 3.5rem;
   color: var(--text-primary);
 }
 
+// The input fills the pill's height, so a tap anywhere across it lands natively
+// (iOS opens the keyboard from a direct tap); the host forwards the rest.
 .rhombus-search-bar__input {
   flex: 1 1 auto;
+  align-self: stretch;
   min-width: 0;
   padding: 0;
   border: 0;

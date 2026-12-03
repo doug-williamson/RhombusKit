@@ -54,6 +54,21 @@ describe('RhombusSearchBarComponent', () => {
     expect(icon?.textContent?.trim()).toBe('');
   });
 
+  it('focuses the input on a click anywhere on the pill but the trailing slot', () => {
+    (bar.querySelector('.rhombus-search-bar__icon') as HTMLElement).click();
+    expect(document.activeElement).toBe(input());
+
+    input().blur();
+    bar.click();
+    expect(document.activeElement).toBe(input());
+
+    input().blur();
+    const account = bar.querySelector('button[aria-label="Account"]') as HTMLButtonElement;
+    account.focus();
+    account.click();
+    expect(document.activeElement).toBe(account);
+  });
+
   it('binds the input to the FormControl both ways', () => {
     input().value = 'squat';
     input().dispatchEvent(new Event('input'));

@@ -161,6 +161,24 @@ test.describe('search bar', () => {
     await input.press('Enter');
     await expect(page.getByText('Last submitted: goblet squat')).toBeVisible();
   });
+
+  test('a tap anywhere on the pill (edges, leading icon) focuses the input', async ({ page }) => {
+    await page.goto('/labs/search-bar?tab=examples', { waitUntil: 'networkidle' });
+    const bar = page.locator('rhombus-search-bar').first();
+    const input = bar.getByRole('searchbox');
+    const b = await box(bar);
+    const icon = await box(bar.locator('.rhombus-search-bar__icon'));
+    const taps: [string, number, number][] = [
+      ['top edge', b.x + b.width / 2, b.y + 4],
+      ['bottom edge', b.x + b.width / 2, b.y + b.height - 4],
+      ['leading icon', icon.x + icon.width / 2, icon.y + icon.height / 2],
+    ];
+    for (const [where, x, y] of taps) {
+      await input.evaluate((el) => (el as HTMLInputElement).blur());
+      await page.mouse.click(x, y);
+      await expect(input, where).toBeFocused();
+    }
+  });
 });
 
 test.describe('icon toggle', () => {

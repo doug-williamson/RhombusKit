@@ -1,9 +1,11 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  ElementRef,
   ViewEncapsulation,
   input,
   output,
+  viewChild,
 } from '@angular/core';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { RhombusIconComponent } from '@rhombuskit/core';
@@ -18,6 +20,8 @@ import { RhombusIconComponent } from '@rhombuskit/core';
  * Bind a `FormControl<string>` (there is no ControlValueAccessor: the bar is not
  * a form field). Enter emits `submitted` with the value. The host is a
  * `search` landmark; the input is named by `ariaLabel`, else its placeholder.
+ * The whole pill is the input's target: a tap on its edges or the leading icon
+ * focuses the input (the trailing slot keeps its own taps).
  *
  * ```html
  * <rhombus-search-bar [control]="query" placeholder="Search exercises" (submitted)="search($event)">
@@ -35,10 +39,12 @@ import { RhombusIconComponent } from '@rhombuskit/core';
   host: {
     class: 'rhombus-search-bar',
     role: 'search',
+    '(click)': 'focusInput($event)',
   },
   template: `
     <rhombus-icon class="rhombus-search-bar__icon" name="search" />
     <input
+      #field
       class="rhombus-search-bar__input"
       type="search"
       enterkeyhint="search"
@@ -61,4 +67,13 @@ export class RhombusSearchBarComponent {
   readonly ariaLabel = input<string | undefined>(undefined);
   /** Emits the query when the user presses Enter. */
   readonly submitted = output<string>();
+
+  private readonly field = viewChild.required<ElementRef<HTMLInputElement>>('field');
+
+  /** A click on the pill, outside the trailing slot, lands in the input. */
+  protected focusInput(event: MouseEvent): void {
+    const target = event.target as Element | null;
+    if (target?.closest('.rhombus-search-bar__trailing')) return;
+    this.field().nativeElement.focus();
+  }
 }
