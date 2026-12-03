@@ -480,6 +480,11 @@ export const API_METADATA: Record<string, ApiEntry> = {
         "kind": "interface",
         "members": [
           {
+            "name": "activeIcon",
+            "type": "string",
+            "description": "Glyph shown instead of `icon` while the item is active — typically the filled\nvariant of an outlined `icon`, as Material 3 navigation does. Omit to keep `icon`."
+          },
+          {
             "name": "badge",
             "type": "number | \"dot\"",
             "description": "Optional notification badge — a count, or `'dot'` for a marker."

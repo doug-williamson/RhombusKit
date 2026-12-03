@@ -295,6 +295,7 @@ See the **Theming** section at the end for the full provider + SCSS setup.
   readonly items: _angular_core.InputSignal<RhombusBottomNavItem[]>
 
 ### RhombusBottomNavItem (interface)
+  activeIcon?: string
   badge?: number | "dot"
   disabled?: boolean
   icon: string

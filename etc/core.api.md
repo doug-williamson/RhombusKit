@@ -225,6 +225,7 @@
   readonly items: _angular_core.InputSignal<RhombusBottomNavItem[]>
 
 ### RhombusBottomNavItem (interface)
+  activeIcon?: string
   badge?: number | "dot"
   disabled?: boolean
   icon: string

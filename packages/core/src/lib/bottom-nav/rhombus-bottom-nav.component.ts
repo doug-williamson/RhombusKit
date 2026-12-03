@@ -18,6 +18,11 @@ export interface RhombusBottomNavItem {
   label: string;
   /** RhombusIcon glyph name (falls back to a Material icon). */
   icon: string;
+  /**
+   * Glyph shown instead of `icon` while the item is active — typically the filled
+   * variant of an outlined `icon`, as Material 3 navigation does. Omit to keep `icon`.
+   */
+  activeIcon?: string;
   /** `routerLink` target. Omit for controlled (non-router) usage. */
   routerLink?: string | unknown[];
   /** Optional notification badge — a count, or `'dot'` for a marker. */
@@ -64,7 +69,7 @@ export type BottomNavIndicator = 'color' | 'pill';
               >
                 <rhombus-icon
                   class="rhombus-bottom-nav__icon"
-                  [name]="item.icon"
+                  [name]="(rla.isActive && item.activeIcon) || item.icon"
                   [rhombusBadge]="item.badge === 'dot' ? '' : (item.badge ?? null)"
                   [rhombusBadgeHidden]="item.badge == null"
                   rhombusBadgeSize="small"
@@ -82,7 +87,7 @@ export type BottomNavIndicator = 'color' | 'pill';
               >
                 <rhombus-icon
                   class="rhombus-bottom-nav__icon"
-                  [name]="item.icon"
+                  [name]="(activeId() === item.id && item.activeIcon) || item.icon"
                   [rhombusBadge]="item.badge === 'dot' ? '' : (item.badge ?? null)"
                   [rhombusBadgeHidden]="item.badge == null"
                   rhombusBadgeSize="small"

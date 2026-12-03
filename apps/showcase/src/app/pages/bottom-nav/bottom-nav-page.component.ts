@@ -88,7 +88,7 @@ import { ExampleComponent } from '../../shared/example.component';
           <h2>Anatomy &amp; slots</h2>
           <ul>
             <li>There are <strong>no content-projection slots</strong> — the bar renders itself from the <code>[items]</code> array, so each cell's icon, label, and badge come from the item object, not projected markup.</li>
-            <li>Each <code>RhombusBottomNavItem</code> needs an <code>id</code> (the key emitted by <code>activeChange</code> and matched by <code>activeId</code>), a <code>label</code>, and an <code>icon</code> glyph name.</li>
+            <li>Each <code>RhombusBottomNavItem</code> needs an <code>id</code> (the key emitted by <code>activeChange</code> and matched by <code>activeId</code>), a <code>label</code>, and an <code>icon</code> glyph name. An optional <code>activeIcon</code> replaces <code>icon</code> while the item is active (typically its filled variant).</li>
             <li>Add <code>routerLink</code> for router-driven highlighting; omit it for controlled usage driven by <code>[activeId]</code> / <code>(activeChange)</code>.</li>
             <li>Optional per-item <code>badge</code> (a count or <code>'dot'</code>) and <code>disabled</code> render a notification marker or an inert cell.</li>
             <li><code>indicator</code> picks the active treatment: <code>'color'</code> (default) or the Material-3 <code>'pill'</code>; <code>ariaLabel</code> names the nav landmark.</li>
