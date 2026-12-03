@@ -36,7 +36,7 @@
     "color": 0
   },
   "packages/core/src/lib/button/rhombus-button.component.scss": {
-    "length": 15,
+    "length": 33,
     "color": 0
   },
   "packages/core/src/lib/card/rhombus-card.component.scss": {
@@ -108,7 +108,7 @@
     "color": 0
   },
   "packages/core/src/lib/selection-list/rhombus-selection-list.component.scss": {
-    "length": 5,
+    "length": 3,
     "color": 0
   },
   "packages/core/src/lib/sheet/rhombus-sheet.component.scss": {

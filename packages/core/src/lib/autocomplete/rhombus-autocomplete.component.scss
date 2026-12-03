@@ -1,3 +1,5 @@
+@use '@angular/material' as mat;
+
 // Autocomplete — the option panel renders inside the CDK overlay
 // (.cdk-overlay-container, appended to <body>), so the panel scss must be
 // self-sufficient and reach it via the panelClass rhombus-autocomplete sets
@@ -20,28 +22,40 @@
 }
 
 // The panel background token is registered non-inheriting, so it must sit on the
-// panel element itself (reached via the panelClass).
-// verify-styles-disable-next-line TODO(W0-3) migrate to mat.*-overrides
-.rhombus-autocomplete-panel.mat-mdc-autocomplete-panel {
-  --mat-autocomplete-background-color: var(--surface-0);
-  --mat-autocomplete-container-shape: var(--radius-md);
-  background-color: var(--surface-0);
+// panel element itself.
+//
+// KNOWN GAP: <mat-autocomplete> has no panelClass input, so the static
+// panelClass="rhombus-autocomplete-panel" attribute never reaches the panel and
+// this rule does not apply today — the panel renders Material's surface-container
+// and corner-extra-small. Kept in the overrides form so wiring the class (a
+// template change) restores the intent; pinned by overrides-parity.spec.ts.
+.rhombus-autocomplete-panel {
+  @include mat.autocomplete-overrides((
+    background-color: var(--surface-0),
+    container-shape: var(--radius-md),
+  ));
 }
 
 // Loading / no-results are disabled options; keep their text at the AA-safe
 // secondary colour (not muted — the small-text trap) and override the disabled
 // dimming so the message stays readable.
-// verify-styles-disable-next-line TODO(W0-3) migrate to mat.*-overrides
-.rhombus-autocomplete__status.mat-mdc-option {
-  color: var(--text-secondary);
+.rhombus-autocomplete__status {
   font-style: italic;
+  @include mat.option-overrides((
+    label-text-color: var(--text-secondary),
+  ));
+}
 
-  // verify-styles-disable-next-line TODO(W0-3) migrate to mat.*-overrides
+// The disabled dimming has no override token (mat.option-overrides() offers no
+// disabled opacity or disabled label colour), so these keep the original anchor.
+// verify-styles-disable-next-line no option disabled-opacity token in mat.option-overrides()
+.rhombus-autocomplete__status.mat-mdc-option {
+  // verify-styles-disable-next-line no option disabled-opacity token in mat.option-overrides()
   &.mdc-list-item--disabled {
     opacity: 1;
   }
 
-  // verify-styles-disable-next-line TODO(W0-3) migrate to mat.*-overrides
+  // verify-styles-disable-next-line no option disabled-label colour/opacity token in mat.option-overrides()
   .mdc-list-item__primary-text {
     color: var(--text-secondary);
     opacity: 1;

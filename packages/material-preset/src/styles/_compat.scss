@@ -19,7 +19,7 @@
   // halves overlap into a full circle). `max-width: 100%` clamps those SVGs to
   // the clipper width, halving the ring and pushing its centre off the box — the
   // rotation then reads as asymmetric. Restore intrinsic sizing.
-  // verify-styles-disable-next-line TODO(W0-3) migrate to mat.*-overrides
+  // verify-styles-disable-next-line no svg max-width token in mat.progress-spinner-overrides()
   .mat-mdc-progress-spinner svg {
     max-width: none;
   }

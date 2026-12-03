@@ -14,7 +14,7 @@
   // scales with the sm/md/lg variants. Verified by Playwright box measurement
   // (icon centre == button centre, 18px glyph, ~7px gap) — jsdom has no layout
   // engine to catch any of this.
-  // verify-styles-disable-next-line TODO(W0-3) migrate to mat.*-overrides
+  // verify-styles-disable-next-line no label layout/gap token in mat.button-overrides() (icon-spacing only spaces sibling icons)
   .mdc-button__label {
     display: inline-flex;
     align-items: center;
@@ -40,8 +40,10 @@
   // What matters is that ALL of those rules are single-class (0,1,0), so a plain
   // .rhombus-button--<size> rule ties and loses on source order (Material injects
   // its CSS at runtime, after styles.css) and every size renders identically —
-  // which is exactly what shipped in v1.0. Anchoring each size on .mdc-button
-  // gives (0,2,0) and beats all five order-independently; `height: auto` releases
+  // which is exactly what shipped in v1.0. Anchoring each size on the button's own
+  // .rhombus-button class (every class sits on the one matButton element) gives
+  // (0,2,0) and beats all five order-independently, with no Material-internal
+  // selector; `height: auto` releases
   // the five fixed heights so `min-height` can bind.
   //
   // Density never needs to rebind --mat-button-*-container-height: `height: auto`
@@ -60,19 +62,17 @@
   // glyph is 1.25em and the label gap 0.5em OF THIS SIZE (:24, :20), so ramping
   // type would silently rescale every button icon and invalidate the box
   // assertion documented at :10-16. Density owns the box; size owns the type.
-  // verify-styles-disable-next-line TODO(W0-3) migrate to mat.*-overrides
-  &--sm.mdc-button { height: auto; min-height: var(--control-height-sm, 2rem);   font-size: 0.8125rem; padding: 0.25rem  0.75rem; }
-  // verify-styles-disable-next-line TODO(W0-3) migrate to mat.*-overrides
-  &--md.mdc-button { height: auto; min-height: var(--control-height-md, 2.5rem); font-size: 0.875rem;  padding: 0.5rem   1rem;    }
-  // verify-styles-disable-next-line TODO(W0-3) migrate to mat.*-overrides
-  &--lg.mdc-button { height: auto; min-height: var(--control-height-lg, 3rem);   font-size: 1rem;      padding: 0.625rem 1.5rem;  }
+  &--sm.rhombus-button { height: auto; min-height: var(--control-height-sm, 2rem);   font-size: 0.8125rem; padding: 0.25rem  0.75rem; }
+  &--md.rhombus-button { height: auto; min-height: var(--control-height-md, 2.5rem); font-size: 0.875rem;  padding: 0.5rem   1rem;    }
+  &--lg.rhombus-button { height: auto; min-height: var(--control-height-lg, 3rem);   font-size: 1rem;      padding: 0.625rem 1.5rem;  }
 
   // --- Icon-only mode (compact square) ---
   // Material pins .mdc-button to min-width: 64px and horizontal padding at
-  // single-class specificity (0,1,0). Anchor the overrides on .&--icon-button.mdc-button
-  // (0,2,0) — the same specificity trick the size rules use — to release the
-  // min-width and zero the padding, then size a square per the size scale (the
-  // square equals each size's min-height: 32 / 40 / 48px). The corner radius is
+  // single-class specificity (0,1,0). Anchor the overrides on
+  // .rhombus-button--icon-button.rhombus-button (0,2,0) — the same specificity
+  // trick the size rules use — to release the min-width and zero the padding,
+  // then size a square per the size scale (the square equals each size's
+  // min-height: 32 / 40 / 48px). The corner radius is
   // left untouched so the variant fills, hover shadow, focus ring, and disabled
   // treatment all carry over and the shape matches the brand's other buttons.
   // The lone glyph is centred via the label flex.
@@ -80,15 +80,11 @@
   // every density level, and it is why the icon-button preset needs no density
   // rule of its own: the level blocks move its box for free. Defaults are
   // 2 / 2.5 / 3rem, identical to the literals replaced.
-  // verify-styles-disable-next-line TODO(W0-3) migrate to mat.*-overrides
-  &--icon-button.mdc-button { min-width: 0; padding: 0; }
-  // verify-styles-disable-next-line TODO(W0-3) migrate to mat.*-overrides
-  &--icon-button.rhombus-button--sm.mdc-button { width: var(--control-height-sm, 2rem);   height: var(--control-height-sm, 2rem);   }
-  // verify-styles-disable-next-line TODO(W0-3) migrate to mat.*-overrides
-  &--icon-button.rhombus-button--md.mdc-button { width: var(--control-height-md, 2.5rem); height: var(--control-height-md, 2.5rem); }
-  // verify-styles-disable-next-line TODO(W0-3) migrate to mat.*-overrides
-  &--icon-button.rhombus-button--lg.mdc-button { width: var(--control-height-lg, 3rem);   height: var(--control-height-lg, 3rem);   }
-  // verify-styles-disable-next-line TODO(W0-3) migrate to mat.*-overrides
+  &--icon-button.rhombus-button { min-width: 0; padding: 0; }
+  &--icon-button.rhombus-button--sm.rhombus-button { width: var(--control-height-sm, 2rem);   height: var(--control-height-sm, 2rem);   }
+  &--icon-button.rhombus-button--md.rhombus-button { width: var(--control-height-md, 2.5rem); height: var(--control-height-md, 2.5rem); }
+  &--icon-button.rhombus-button--lg.rhombus-button { width: var(--control-height-lg, 3rem);   height: var(--control-height-lg, 3rem);   }
+  // verify-styles-disable-next-line no label layout/gap token in mat.button-overrides() (icon-spacing only spaces sibling icons)
   &--icon-button .mdc-button__label { gap: 0; justify-content: center; }
 
   // --- Colour variants ---
@@ -183,7 +179,7 @@
 // and no --control-pad-* name is frozen. The default rendering above keeps its
 // literals untouched, and each NON-default level is an explicit rule.
 //
-// Selector `[data-density='…'] .rhombus-button--sm.mdc-button:not(…)` is (0,4,0),
+// Selector `[data-density='…'] .rhombus-button--sm.rhombus-button:not(…)` is (0,4,0),
 // clearing the default rule's (0,2,0) and Material's .mdc-button (0,1,0) by
 // specificity, so it is source-order independent (same reasoning as :30-35). It
 // is ANCESTOR-matched, not :root-anchored — the :root form is needed only for the
@@ -216,8 +212,7 @@ $-rhombus-button-density-padding: (
 @each $level, $sizes in $-rhombus-button-density-padding {
   @each $size, $pad in $sizes {
     [data-density='#{$level}']
-      // verify-styles-disable-next-line TODO(W0-3) migrate to mat.*-overrides
-      .rhombus-button--#{$size}.mdc-button:not(.rhombus-button--icon-button) {
+        .rhombus-button--#{$size}.rhombus-button:not(.rhombus-button--icon-button) {
       padding: $pad;
     }
   }
