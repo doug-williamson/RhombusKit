@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.20.2](https://github.com/doug-williamson/RhombusKit/compare/v1.20.1...v1.20.2) (2026-12-04)
+
+
+### Bug Fixes
+
+* **showcase:** fit the header on phones ([#161](https://github.com/doug-williamson/RhombusKit/issues/161)) ([af94cc3](https://github.com/doug-williamson/RhombusKit/commit/af94cc3e7e1067c447586b38f056e6b23eb28447))
+* **tokens:** give m3 nav-list section headings an eyebrow style ([#162](https://github.com/doug-williamson/RhombusKit/issues/162)) ([34125ce](https://github.com/doug-williamson/RhombusKit/commit/34125ce1d4c3e7079cb257d5632679bda747d2b6))
+
 ## [1.20.1](https://github.com/doug-williamson/RhombusKit/compare/v1.20.0...v1.20.1) (2026-12-03)
 
 
