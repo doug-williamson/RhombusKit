@@ -468,13 +468,14 @@ test.describe('nav list', () => {
       expect(await css(active, 'color')).toBe(await resolve(page, 'color', 'var(--on-secondary-container)'));
     });
 
-    test('section headings are sentence-case title-small; count badges label-small', async ({ page }) => {
+    test('section headings are uppercase label-medium eyebrows; count badges label-small', async ({ page }) => {
       for (const heading of [
         page.locator('main p.rhombus-nav-list__heading').first(),
         page.locator('main button.rhombus-nav-list__heading').first(),
       ]) {
-        await expectRole(page, heading, 'title-small');
-        expect(await css(heading, 'text-transform')).toBe('none');
+        // Not M3's title-small: it equals the items' label-large, so headings read as rows.
+        await expectRole(page, heading, 'label-medium');
+        expect(await css(heading, 'text-transform')).toBe('uppercase');
       }
       await expectRole(page, page.locator('main .rhombus-nav-list__badge:not(.rhombus-nav-list__badge--dot)').first(), 'label-small');
     });

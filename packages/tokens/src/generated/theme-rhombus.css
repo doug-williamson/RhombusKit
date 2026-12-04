@@ -526,11 +526,11 @@
   --rhombus-nav-list-item-line-height: var(--type-label-large-line-height);
   --rhombus-nav-list-item-weight: var(--type-label-large-weight);
   --rhombus-nav-list-item-tracking: var(--type-label-large-tracking);
-  --rhombus-nav-list-heading-size: var(--type-title-small-size);
-  --rhombus-nav-list-heading-line-height: var(--type-title-small-line-height);
-  --rhombus-nav-list-heading-weight: var(--type-title-small-weight);
-  --rhombus-nav-list-heading-tracking: var(--type-title-small-tracking);
-  --rhombus-nav-list-heading-transform: none;
+  --rhombus-nav-list-heading-size: var(--type-label-medium-size);
+  --rhombus-nav-list-heading-line-height: var(--type-label-medium-line-height);
+  --rhombus-nav-list-heading-weight: var(--type-label-medium-weight);
+  --rhombus-nav-list-heading-tracking: var(--type-label-medium-tracking);
+  --rhombus-nav-list-heading-transform: uppercase;
   --rhombus-nav-list-badge-size: var(--type-label-small-size);
   --rhombus-nav-list-badge-line-height: var(--type-label-small-line-height);
   --rhombus-nav-list-badge-weight: var(--type-label-small-weight);
