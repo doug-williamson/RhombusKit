@@ -256,6 +256,14 @@ const densityTS = Object.fromEntries(
   Object.entries(densityLevels).map(([level, scale]) => [level, flattenPrimitives(scale)])
 );
 
+// A profile block's type: keyed by exactly the names it sets, so reading a name
+// the profile doesn't set is a compile error. Values stay `string`: tuning one
+// is not an API change, but adding or dropping a name is.
+function profileBlockType(values, indent) {
+  const keys = Object.keys(values).map((k) => `${indent}  | '${k}'`);
+  return `Record<\n${keys.join('\n')},\n${indent}  string\n${indent}>`;
+}
+
 const tokensTS = [
   BANNER,
   "import type { BaseTokenName, SemanticTokenName } from '../types';\n\n",
@@ -280,10 +288,10 @@ const tokensTS = [
   // Profiles: the blocks data-profile switches on (see profileRootBlock above).
   `  profiles: {\n`,
   `    m3: {\n`,
-  `      root: ${JSON.stringify(m3Profile.root, null, 8).replace(/\n}$/, '\n      }')} as Record<string, string>,\n`,
+  `      root: ${JSON.stringify(m3Profile.root, null, 8).replace(/\n}$/, '\n      }')} as ${profileBlockType(m3Profile.root, '      ')},\n`,
   `      themes: {\n`,
   ...Object.entries(m3Profile.themes).map(([packName, values]) =>
-    `        '${packName}': ${JSON.stringify(values, null, 10).replace(/\n}$/, '\n        }')} as Record<string, string>,\n`
+    `        '${packName}': ${JSON.stringify(values, null, 10).replace(/\n}$/, '\n        }')} as ${profileBlockType(values, '        ')},\n`
   ),
   `      },\n`,
   `    },\n`,

@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.20.1](https://github.com/doug-williamson/RhombusKit/compare/v1.20.0...v1.20.1) (2026-12-03)
+
+
+### Bug Fixes
+
+* **tokens:** key tokens.profiles.m3 by the names the profile sets ([#159](https://github.com/doug-williamson/RhombusKit/issues/159)) ([3c6c348](https://github.com/doug-williamson/RhombusKit/commit/3c6c34805e835322b2ae6a747be22ecbd7fa7a28))
+
 ## [1.20.0](https://github.com/doug-williamson/RhombusKit/compare/v1.19.0...v1.20.0) (2026-12-03)
 
 
