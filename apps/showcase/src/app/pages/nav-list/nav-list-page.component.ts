@@ -120,8 +120,8 @@ import { ExampleComponent } from '../../shared/example.component';
           <p>The list is bespoke, light-DOM markup styled entirely from contract tokens and the geometry/motion primitives:</p>
           <ul>
             <li><code>--nav-active-bg</code> / <code>--nav-active-text</code> — the active row's fill and text</li>
-            <li><code>--surface-1</code> — hover background; <code>--text-secondary</code> / <code>--text-primary</code> — idle / hover text</li>
-            <li><code>--text-muted</code> — section heading; <code>--surface-2</code> — badge background</li>
+            <li><code>--surface-2</code> — hover background; <code>--text-secondary</code> / <code>--text-primary</code> — idle / hover text</li>
+            <li><code>--text-secondary</code> — section heading (an uppercase label in both profiles); <code>--surface-2</code> — badge background</li>
             <li><code>--radius-md</code> / <code>--radius-full</code> — row corner / badge pill</li>
             <li><code>--motion-duration-fast</code> — hover transition; <code>--focus-border</code> — keyboard focus ring</li>
           </ul>

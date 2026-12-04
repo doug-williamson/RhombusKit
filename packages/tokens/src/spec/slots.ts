@@ -270,8 +270,11 @@ const componentSlots = {
   ...slot('tag-padding-inline-md', '0.625rem', 'var(--space-3)'),
   ...slot('tag-padding-block-sm', '0.125rem', '0'),
   // Nav list. m3 is M3's navigation drawer: full-pill items on label-large with
-  // the secondary-container active pair (no bold), a 12px icon gap, sentence-case
-  // title-small section headings, label-small count badges. A part the component
+  // the secondary-container active pair (no bold), a 12px icon gap, label-small
+  // count badges. Section headings depart from M3's sentence-case title-small on
+  // purpose: that role equals the items' label-large (14px/20px/500), so headings
+  // read as one more clickable row. m3 makes them label-medium uppercase eyebrows,
+  // the same signal classic gives at 11px. A part the component
   // never set is `initial` in classic: the slot is then invalid, so the property
   // inherits exactly as before. Items and headings can be <button>s, whose UA (or a
   // host reset) gave those parts, so the component declares them under m3 only.
@@ -281,8 +284,8 @@ const componentSlots = {
   ...slot('nav-list-active-label-color', 'var(--nav-active-text)', 'var(--on-secondary-container)'),
   ...slot('nav-list-active-weight', '600', 'var(--type-label-large-weight)'),
   ...textSlot('nav-list-item', { size: '0.875rem', lineHeight: '1.25', weight: 'initial', tracking: 'initial' }, 'label-large'),
-  ...textSlot('nav-list-heading', { size: '0.6875rem', lineHeight: 'initial', weight: '600', tracking: '0.08em' }, 'title-small'),
-  ...slot('nav-list-heading-transform', 'uppercase', 'none'),
+  ...textSlot('nav-list-heading', { size: '0.6875rem', lineHeight: 'initial', weight: '600', tracking: '0.08em' }, 'label-medium'),
+  ...slot('nav-list-heading-transform', 'uppercase', 'uppercase'),
   ...textSlot('nav-list-badge', { size: '0.6875rem', lineHeight: '1', weight: '600', tracking: 'initial' }, 'label-small'),
   // Menu. m3 makes the text trigger an M3 text button: borderless, a full pill,
   // label-large, and block padding that centres the label in a control-height-md
