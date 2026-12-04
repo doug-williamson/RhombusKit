@@ -5,6 +5,11 @@
 // all live inside the shell (sidenav/toolbar colours via the material-preset
 // bridge). The host just gives the shell a full-viewport box to fill.
 
+// Below this width the shell swaps its sidenav for the overlay drawer
+// ([mobileBreakpoint]="959" → `max-width: 959.98px`); the compact header follows it.
+$drawer-max: 959.98px;
+$desktop-min: 960px;
+
 :host {
   display: block;
   height: 100vh;
@@ -12,7 +17,14 @@
 }
 
 .showcase-shell {
+  // The shell's brand wrapper is the one toolbar item allowed to shrink, so if the
+  // row ever overflows, truncate the brand rather than letting it draw under the
+  // actions. (An element's own overflow never clips its focus outline.)
   &__brand {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
     font-family: var(--font-sans);
     font-weight: 700;
     font-size: 1.125rem;
@@ -26,6 +38,35 @@
   &__nav-list {
     display: block;
     padding: 0.75rem;
+  }
+
+  // The guides as a collapsed drawer section, for when the header has no room for
+  // the Guides menu. A hairline separates it from the component reference, the way
+  // nav-list sections separate.
+  &__guides-nav {
+    border-bottom: var(--border-width) solid var(--border);
+
+    @media (min-width: $desktop-min) {
+      display: none;
+    }
+  }
+
+  // Header controls that give way below the drawer breakpoint: the Guides menu (its
+  // links are in the drawer) and the split mode / palette pickers (one combined
+  // theme menu takes their place).
+  &__guides,
+  &__theme-split {
+    @media (max-width: $drawer-max) {
+      display: none;
+    }
+  }
+
+  &__theme-menu {
+    display: none;
+
+    @media (max-width: $drawer-max) {
+      display: inline-flex;
+    }
   }
 
   // Header "Guides" menu — dogfoods <rhombus-menu>'s default trigger. Size the
@@ -65,8 +106,37 @@
       height: 1.125rem;
     }
 
-    &-label {
-      @media (max-width: 599px) {
+    // Below the drawer breakpoint the pill becomes an icon button matching the
+    // theme menu beside it: no label, and no ⌘K hint (phones have no keyboard).
+    @media (max-width: $drawer-max) {
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      padding: 0;
+      border-color: transparent;
+      border-radius: var(--radius-full);
+      background: transparent;
+
+      &:hover {
+        border-color: transparent;
+        background: var(--surface-2);
+      }
+
+      mat-icon {
+        font-size: 1.5rem;
+        width: 1.5rem;
+        height: 1.5rem;
+      }
+    }
+
+    &:focus-visible {
+      outline: var(--border-width-strong) solid var(--focus-border);
+      outline-offset: var(--border-width-strong);
+    }
+
+    &-label,
+    &-kbd {
+      @media (max-width: $drawer-max) {
         display: none;
       }
     }

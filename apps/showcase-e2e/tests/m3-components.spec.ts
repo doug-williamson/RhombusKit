@@ -428,7 +428,7 @@ test.describe('chip shape', () => {
 test.describe('nav list', () => {
   test('classic headings keep the line-height they had: inherited, or normal on a button', async ({ page }) => {
     await page.goto('/components/nav-list?tab=examples', { waitUntil: 'networkidle' });
-    const heading = page.locator('p.rhombus-nav-list__heading').first();
+    const heading = page.locator('main p.rhombus-nav-list__heading').first();
     // What plain inheritance gives at the heading's own font size (the page's
     // line-height may be a unitless factor): a probe beside it.
     const [own, inherited] = await heading.evaluate((el) => {
@@ -441,7 +441,7 @@ test.describe('nav list', () => {
       return out;
     });
     expect(own).toBe(inherited);
-    expect(await css(page.locator('button.rhombus-nav-list__heading').first(), 'line-height')).toBe('normal');
+    expect(await css(page.locator('main button.rhombus-nav-list__heading').first(), 'line-height')).toBe('normal');
     expect(await css(heading, 'text-transform')).toBe('uppercase');
   });
 
@@ -453,12 +453,14 @@ test.describe('nav list', () => {
     });
 
     test('items are label-large full pills; the active one is the secondary-container pair', async ({ page }) => {
-      const item = page.locator('.rhombus-nav-list__item:not(.rhombus-nav-list__item--active)').first();
+      const item = page.locator('main .rhombus-nav-list__item:not(.rhombus-nav-list__item--active)').first();
       expect(await css(item, 'border-top-left-radius')).toBe(
         await resolve(page, 'border-top-left-radius', 'var(--radius-full)'),
       );
       await expectRole(page, item, 'label-large');
-      const active = page.locator('.rhombus-nav-list__item--active').first();
+      // The examples' own links are exact, and ?tab= breaks that match; the
+      // showcase sidenav's current page is the active row on hand.
+      const active = page.locator('.showcase-shell__components-nav .rhombus-nav-list__item--active');
       await expectRole(page, active, 'label-large');
       expect(await css(active, 'background-color')).toBe(
         await resolve(page, 'background-color', 'var(--secondary-container)'),
@@ -468,13 +470,13 @@ test.describe('nav list', () => {
 
     test('section headings are sentence-case title-small; count badges label-small', async ({ page }) => {
       for (const heading of [
-        page.locator('p.rhombus-nav-list__heading').first(),
-        page.locator('button.rhombus-nav-list__heading').first(),
+        page.locator('main p.rhombus-nav-list__heading').first(),
+        page.locator('main button.rhombus-nav-list__heading').first(),
       ]) {
         await expectRole(page, heading, 'title-small');
         expect(await css(heading, 'text-transform')).toBe('none');
       }
-      await expectRole(page, page.locator('.rhombus-nav-list__badge:not(.rhombus-nav-list__badge--dot)').first(), 'label-small');
+      await expectRole(page, page.locator('main .rhombus-nav-list__badge:not(.rhombus-nav-list__badge--dot)').first(), 'label-small');
     });
   });
 });
@@ -662,11 +664,11 @@ test.describe('classic text slots leave what they never set to the host', () => 
     ['alert', '.rhombus-alert__title', ['tracking']],
     ['segmented', '.rhombus-segmented__label', ['tracking']],
     ['tag', '.rhombus-tag', ['tracking']],
-    ['nav-list', 'a.rhombus-nav-list__item:not(.rhombus-nav-list__item--active)', ['weight', 'tracking']],
-    ['nav-list', 'button.rhombus-nav-list__item', ['weight', 'tracking']],
-    ['nav-list', 'p.rhombus-nav-list__heading', ['lineHeight']],
-    ['nav-list', 'button.rhombus-nav-list__heading', ['lineHeight']],
-    ['nav-list', '.rhombus-nav-list__badge:not(.rhombus-nav-list__badge--dot)', ['tracking']],
+    ['nav-list', 'main a.rhombus-nav-list__item:not(.rhombus-nav-list__item--active)', ['weight', 'tracking']],
+    ['nav-list', 'main button.rhombus-nav-list__item', ['weight', 'tracking']],
+    ['nav-list', 'main p.rhombus-nav-list__heading', ['lineHeight']],
+    ['nav-list', 'main button.rhombus-nav-list__heading', ['lineHeight']],
+    ['nav-list', 'main .rhombus-nav-list__badge:not(.rhombus-nav-list__badge--dot)', ['tracking']],
     ['menu', '.rhombus-menu__trigger:not(.rhombus-menu__trigger--icon)', ['weight', 'tracking', 'lineHeight']],
     ['divider', '.rhombus-divider__label', ['tracking']],
     ['empty-state', '.rhombus-empty-state__heading', ['tracking']],

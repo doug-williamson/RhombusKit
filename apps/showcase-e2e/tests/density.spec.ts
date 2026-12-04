@@ -404,7 +404,7 @@ test.describe('compact actually reaches each component — not just clears the f
     },
     {
       route: '/components/nav-list',
-      sel: '.rhombus-nav-list__item',
+      sel: 'main .rhombus-nav-list__item',
       prop: 'padding-left',
       compact: '10px',
       why: 'nav-list per-level rule (default 12px, so a deleted block reads 12)',
@@ -509,7 +509,7 @@ test.describe('SC 2.5.8 — every control this PR shrinks clears 24x24 at compac
     { route: '/components/chip', sel: '.mat-mdc-standard-chip', what: 'chip (28px at compact = Material -1)' },
     { route: '/components/segmented', sel: '.mat-button-toggle-button', what: 'segmented toggle (36px)' },
     { route: '/components/selection-list', sel: '.mat-mdc-list-option', what: 'selection-list option — the row IS the target' },
-    { route: '/components/nav-list', sel: '.rhombus-nav-list__item', what: 'nav-list item (content-derived)' },
+    { route: '/components/nav-list', sel: 'main .rhombus-nav-list__item', what: 'nav-list item (content-derived)' },
     { route: '/components/data-table', sel: '.mat-mdc-row', what: 'data-table row (48px at compact)' },
     { route: '/components/quantity-input?tab=examples', sel: '.rhombus-quantity-input__btn--inc', what: 'quantity-input round ± (36px at compact)' },
   ];
