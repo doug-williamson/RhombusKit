@@ -1,13 +1,14 @@
 import { TestBed } from '@angular/core/testing';
 import { provideNoopAnimations } from '@angular/platform-browser/animations';
-import { provideRouter } from '@angular/router';
+import { provideRouter, Router } from '@angular/router';
 import { AppComponent } from './app.component';
 
 describe('AppComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [AppComponent],
-      providers: [provideNoopAnimations(), provideRouter([])],
+      // A catch-all, componentless route so tests can navigate to any page.
+      providers: [provideNoopAnimations(), provideRouter([{ path: '**', children: [] }])],
     }).compileComponents();
   });
 
@@ -65,6 +66,23 @@ describe('AppComponent', () => {
     expect(links).toContainEqual(['Theming', '/theming']);
     // Home stays out: the brand links to /.
     expect(links.map(([label]) => label)).not.toContain('Home');
+  });
+
+  it('opens the drawer Guides section on a guide page, so the current page shows', async () => {
+    const fixture = TestBed.createComponent(AppComponent);
+    const router = TestBed.inject(Router);
+    const toggle = () =>
+      (fixture.nativeElement as HTMLElement).querySelector(
+        '.showcase-shell__guides-nav button.rhombus-nav-list__heading',
+      );
+
+    await router.navigateByUrl('/theming?tab=usage');
+    fixture.detectChanges();
+    expect(toggle()?.getAttribute('aria-expanded')).toBe('true');
+
+    await router.navigateByUrl('/components/button');
+    fixture.detectChanges();
+    expect(toggle()?.getAttribute('aria-expanded')).toBe('false');
   });
 
   it('projects one combined theme menu beside the split mode and palette pickers', () => {

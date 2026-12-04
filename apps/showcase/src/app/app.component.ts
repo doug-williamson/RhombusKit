@@ -1,6 +1,8 @@
 import { DOCUMENT } from '@angular/common';
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { RouterLink, RouterOutlet } from '@angular/router';
+import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { NavigationEnd, Router, RouterLink, RouterOutlet } from '@angular/router';
+import { filter, map } from 'rxjs';
 import { MatIconModule } from '@angular/material/icon';
 import {
   RhombusAppShellComponent,
@@ -73,7 +75,7 @@ const GUIDES = (NAV_GROUPS.find((g) => g.label === GUIDES_GROUP)?.items ?? []).f
       <rhombus-nav-list
         shellNav
         class="showcase-shell__nav-list showcase-shell__guides-nav"
-        [sections]="guideSections"
+        [sections]="guideSections()"
         ariaLabel="Guides"
       />
 
@@ -132,15 +134,38 @@ export class AppComponent {
     routerLink: item.path,
   }));
 
-  /** The same guides → a collapsed drawer section (below 960px). */
-  protected readonly guideSections: RhombusNavSection[] = [
-    {
-      heading: 'Guides',
-      collapsible: true,
-      expanded: false,
-      items: GUIDES.map((item) => ({ label: item.label, routerLink: item.path })),
-    },
-  ];
+  private readonly router = inject(Router);
+
+  /** The current path, without query or fragment. */
+  private readonly path = toSignal(
+    this.router.events.pipe(
+      filter((e): e is NavigationEnd => e instanceof NavigationEnd),
+      map((e) => e.urlAfterRedirects),
+    ),
+    { initialValue: this.router.url },
+  );
+
+  private readonly guideNavItems = GUIDES.map((item) => ({
+    label: item.label,
+    routerLink: item.path,
+  }));
+
+  /**
+   * The same guides → a drawer section (below 960px). Collapsed like the desktop
+   * menu, except on a guide page, where it opens so the current page shows. The
+   * seed follows navigation; a section the visitor toggled keeps their choice.
+   */
+  protected readonly guideSections = computed<RhombusNavSection[]>(() => {
+    const path = this.path().split(/[?#]/)[0];
+    return [
+      {
+        heading: 'Guides',
+        collapsible: true,
+        expanded: GUIDES.some((g) => path === g.path || path.startsWith(`${g.path}/`)),
+        items: this.guideNavItems,
+      },
+    ];
+  });
 
   /** Every other group → the sidebar component reference. */
   protected readonly navSections: RhombusNavSection[] = NAV_GROUPS.filter(

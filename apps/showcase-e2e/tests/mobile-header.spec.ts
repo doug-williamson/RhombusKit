@@ -81,6 +81,13 @@ test.describe('drawer and theme menu on a phone', () => {
     await expect(guidesNav(page)).toBeHidden();
   });
 
+  test('on a guide page the drawer opens with Guides expanded and the page marked', async ({ page }) => {
+    await page.goto('/theming', { waitUntil: 'networkidle' });
+    await page.getByRole('button', { name: 'Toggle navigation' }).click();
+    await expect(guidesNav(page).getByRole('button', { name: 'Guides' })).toHaveAttribute('aria-expanded', 'true');
+    await expect(guidesNav(page).getByRole('link', { name: 'Theming' })).toHaveAttribute('aria-current', 'page');
+  });
+
   test('one theme menu offers the modes and the palettes', async ({ page }) => {
     await toolbar(page).getByRole('button', { name: /Open theme menu\.$/ }).click();
     for (const mode of ['Light', 'Dark', 'System']) {
