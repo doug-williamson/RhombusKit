@@ -1,0 +1,52 @@
+{
+  "name": "phone",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "application",
+  "prefix": "app",
+  "sourceRoot": "apps/phone/src",
+  "tags": [],
+  "targets": {
+    "build": {
+      "executor": "@angular/build:application",
+      "outputs": ["{options.outputPath}"],
+      "options": {
+        "outputPath": "dist/apps/phone",
+        "index": "apps/phone/src/index.html",
+        "browser": "apps/phone/src/main.ts",
+        "polyfills": ["zone.js"],
+        "tsConfig": "apps/phone/tsconfig.json",
+        "inlineStyleLanguage": "scss",
+        "styles": ["apps/phone/src/styles.scss"]
+      },
+      "configurations": {
+        "production": {
+          "outputHashing": "all"
+        },
+        "development": {
+          "optimization": false,
+          "extractLicenses": false,
+          "sourceMap": true
+        }
+      },
+      "defaultConfiguration": "production"
+    },
+    "serve": {
+      "executor": "@angular/build:dev-server",
+      "options": {
+        "buildTarget": "phone:build:development"
+      },
+      "continuous": true
+    },
+    "lint": {
+      "executor": "@nx/eslint:lint"
+    },
+    "serve-static": {
+      "executor": "@nx/web:file-server",
+      "options": {
+        "buildTarget": "phone:build",
+        "staticFilePath": "dist/apps/phone/browser",
+        "spa": true
+      }
+    }
+  }
+}

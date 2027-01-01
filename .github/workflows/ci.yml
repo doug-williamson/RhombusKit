@@ -186,6 +186,8 @@ jobs:
     # asserting the token pairs clear WCAG 2.1 AA. serve-static builds the
     # production showcase, then Playwright scans it. m3-quality.spec.ts looks for
     # what axe can't judge, under M3: faint outlines, off-centre icons, stray greys.
+    # focus.spec.ts tabs through every page and overlay, checking each focus ring.
+    # The `phone` project tests apps/phone, a small app built from the kit, with touch.
     # Pinned: ubuntu-latest is now 26.04, where Playwright 1.60 can't install
     # Chromium or its system deps. Move back once Playwright supports 26.04.
     runs-on: ubuntu-24.04

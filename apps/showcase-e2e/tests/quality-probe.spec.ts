@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { installPageTools } from '../support/page-tools';
 import { probe } from '../support/quality-probe';
 
 /**
@@ -9,6 +10,7 @@ async function check(page: Page, html: string, root = 'main') {
   await page.setContent(
     `<style>* { margin: 0 } body { background: #fff; color: #1d1b20; font: 16px sans-serif }</style><main>${html}</main>`,
   );
+  await page.evaluate(installPageTools);
   const { seen, findings } = await page.evaluate(probe, root);
   return { seen, found: findings.map((f) => `${f.check}: ${f.part}`) };
 }

@@ -6,7 +6,8 @@ import type {
   TestError,
   TestResult,
 } from '@playwright/test/reporter';
-import { CHANGED, LOOKS, NEW } from './tests/capture';
+import { LOOKS } from '../showcase-e2e/support/looks';
+import { CHANGED, NEW } from './tests/capture';
 
 /**
  * Says what looks different, by component rather than by test, and decides the

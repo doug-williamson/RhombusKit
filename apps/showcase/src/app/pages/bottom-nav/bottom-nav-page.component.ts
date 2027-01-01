@@ -108,7 +108,7 @@ import { ExampleComponent } from '../../shared/example.component';
             <li><code>--text-secondary</code> — inactive item colour</li>
             <li><code>--nav-active-text</code> — active item colour (<code>'color'</code> indicator)</li>
             <li><code>--nav-active-bg</code> — pill fill behind the active icon (<code>'pill'</code> indicator)</li>
-            <li><code>--focus-border</code> / <code>--focus-ring</code> — keyboard focus outline</li>
+            <li><code>--focus-border</code> — keyboard focus ring</li>
           </ul>
         </section>
 

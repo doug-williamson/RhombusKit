@@ -43,9 +43,11 @@
   cursor: pointer;
   font: inherit;
 
+  // Inset: the bar's edges would cut off a ring drawn outside the tab.
   &:focus-visible {
-    outline: var(--focus-border);
-    box-shadow: var(--focus-ring);
+    outline: var(--border-width-strong) solid var(--focus-border);
+    outline-offset: calc(var(--border-width-strong) * -1);
+    box-shadow: none;
   }
 
   &--active {

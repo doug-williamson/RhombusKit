@@ -27,6 +27,20 @@
   // padding would need nine .mdc-evolution-chip selectors for a <=4px gain.
   --mat-chip-container-height: var(--rhombus-chip-height, var(--control-height-sm));
 
+  // Focus. Material draws the ring inside the label, which crops it, so the chip
+  // draws its own. A remove button keeps Material's, made round: it is a second stop.
+  --mat-focus-indicator-display: none;
+
+  [matChipRemove] {
+    --mat-focus-indicator-display: block;
+    --mat-focus-indicator-border-radius: var(--radius-full);
+  }
+
+  &:has(:focus-visible:not([matChipRemove])) {
+    outline: var(--border-width-strong) solid var(--focus-border);
+    outline-offset: var(--border-width-strong);
+  }
+
   // Variant: primary
   // Unselected: subtle tint over the nav-active surface (matches the
   // brand colour at a low intensity).

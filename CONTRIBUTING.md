@@ -105,6 +105,7 @@ corepack pnpm run build     # build all packages (nx run-many --target=build --a
 corepack pnpm run test      # unit tests (jest)
 corepack pnpm run lint      # eslint across the workspace
 corepack pnpm exec nx serve showcase   # run the docs/showcase site locally
+corepack pnpm exec nx serve phone      # run the small phone app the tests use
 ```
 
 Changed how something looks? Compare every component page, and every menu, dialog
@@ -161,6 +162,8 @@ surface.
 | `a11y` | Playwright color-contrast over the showcase, both themes | fix the token pair / contrast |
 | `a11y` → rendered outcomes | Playwright computed-style gates for visual inputs whose effect jsdom cannot cascade — every `ButtonVariant × ButtonAppearance` label ratio (`button-contrast.spec.ts`), box geometry (`geometry.spec.ts`), density (`density.spec.ts`) | a visual input (`variant`, `appearance`, `size`, …) is only "verified" once its showcase page renders every value and a Playwright row measures the outcome; add the row with the fix, RED first |
 | `a11y` → M3 quality | `m3-quality.spec.ts`: faint text, icons and outlines, icons that sit off centre, and Classic greys left under M3, on every component page and open overlay, in all four themes. What is already wrong is listed in `m3-quality.baseline.json`, and that list may only shrink | fix the new problem; if you fixed a listed one, run `corepack pnpm update:m3-quality` and commit the shorter list |
+| `a11y` → keyboard focus | `focus.spec.ts` tabs through every component page and everything that opens over them, in both profiles, light and dark, and names each control whose focus ring is missing, cropped or fainter than 3:1 | give the control a ring. Material draws one that follows each control's shape, and the preset switches it on; a control that draws its own uses 2px of `--focus-border`, as the chip does |
+| `a11y` → phone | `apps/phone`, a small app built only from the kit: bottom tabs, M3, no icon font, 390px wide, touch. It shows what an app gets that the docs site hides. Its tests are in `apps/showcase-e2e/phone` | fix the component, not the app |
 | `visual` | photographs every component page and open overlay from `main` and from your branch, and names the components that look different. The repo stores no images | download `visual-report` from the run to see each one before and after; a maintainer then adds the `visual-change` label |
 
 So if you intentionally change a public export or a token, the fix is to

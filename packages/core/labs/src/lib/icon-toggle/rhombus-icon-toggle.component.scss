@@ -15,6 +15,9 @@ $lg-size: 3.5rem;
   --rhombus-icon-toggle-content: var(--on-secondary-container);
   --rhombus-icon-toggle-shape: var(--radius-md);
   --rhombus-icon-toggle-outline: transparent;
+  // Material draws this ring just inside the edge, where a filled toggle hides it.
+  // The button draws its own, outside.
+  --mat-focus-indicator-display: none;
 
   display: inline-flex;
 
@@ -82,6 +85,11 @@ $lg-size: 3.5rem;
     border-radius var(--motion-duration-base) var(--motion-ease-emphasized),
     background-color var(--motion-duration-base) var(--motion-ease-standard),
     box-shadow var(--motion-duration-base) var(--motion-ease-standard);
+
+  &:focus-visible {
+    outline: var(--border-width-strong) solid var(--focus-border);
+    outline-offset: var(--border-width-strong);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

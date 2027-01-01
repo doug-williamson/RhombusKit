@@ -11,13 +11,30 @@ import { defineConfig, devices } from '@playwright/test';
  * The showcase is served from its PRODUCTION build (`serve-static` runs the
  * build target first) so we measure the optimised, bundled CSS — the same
  * styles a consumer ships, not dev-server output.
+ *
+ * `phone/` runs against apps/phone instead: an app the size of a phone, with touch
+ * and no icon font.
  */
-const PORT = 4300;
-const baseURL = `http://localhost:${PORT}`;
+const DOCS = 4300;
+const PHONE = 4303;
 const isCI = !!process.env['CI'];
 
+/**
+ * serve-static's buildTarget builds the app (and its workspace deps) before serving
+ * it. Run from the workspace root so @nx/web:file-server resolves its relative
+ * staticFilePath (cwd defaults to this config's dir, which would break that).
+ */
+const serve = (app: string, port: number) => ({
+  command: `pnpm exec nx run ${app}:serve-static --port=${port}`,
+  cwd: '../..',
+  url: `http://localhost:${port}`,
+  reuseExistingServer: !isCI,
+  timeout: 300_000,
+  stdout: 'pipe' as const,
+  stderr: 'pipe' as const,
+});
+
 export default defineConfig({
-  testDir: './tests',
   fullyParallel: true,
   forbidOnly: isCI,
   retries: isCI ? 1 : 0,
@@ -27,22 +44,23 @@ export default defineConfig({
     : [['list']],
   timeout: 60_000,
   expect: { timeout: 10_000 },
-  use: {
-    baseURL,
-    trace: 'on-first-retry',
-  },
-  projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
-  webServer: {
-    // serve-static's buildTarget builds the showcase (and its workspace deps)
-    // before serving dist/apps/showcase/browser with SPA fallback. Run from the
-    // workspace root so @nx/web:file-server resolves its relative staticFilePath
-    // (cwd defaults to this config's dir, which would break that resolution).
-    command: `pnpm exec nx run showcase:serve-static --port=${PORT}`,
-    cwd: '../..',
-    url: baseURL,
-    reuseExistingServer: !isCI,
-    timeout: 300_000,
-    stdout: 'pipe',
-    stderr: 'pipe',
-  },
+  use: { trace: 'on-first-retry' },
+  projects: [
+    {
+      name: 'chromium',
+      testDir: './tests',
+      use: { ...devices['Desktop Chrome'], baseURL: `http://localhost:${DOCS}` },
+    },
+    {
+      name: 'phone',
+      testDir: './phone',
+      use: {
+        ...devices['Pixel 7'],
+        viewport: { width: 390, height: 844 },
+        baseURL: `http://localhost:${PHONE}`,
+      },
+    },
+  ],
+  // Playwright starts the second once the first is up, so their builds never collide.
+  webServer: [serve('showcase', DOCS), serve('phone', PHONE)],
 });
