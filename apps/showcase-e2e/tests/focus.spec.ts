@@ -34,6 +34,25 @@ for (const { name, path, open } of OVERLAYS.filter((o) => !NO_STOPS.includes(o.n
   });
 }
 
+/** Pressed here, a list opens with focus moved by script, which a browser can take for the keyboard. */
+const LISTS = {
+  'a page-size list': ['pagination', '.mat-mdc-paginator-touch-target'],
+  'the page-size list of a table': ['data-table', '.mat-mdc-paginator-touch-target'],
+  'a select, near its edge': ['select', 'mat-form-field'],
+};
+
+for (const [name, [component, trigger]] of Object.entries(LISTS)) {
+  test(`${name}: a click leaves no ring, an arrow key brings it`, async ({ page }) => {
+    await page.goto(`/components/${component}?tab=examples`, { waitUntil: 'networkidle' });
+    await page.locator(EXAMPLES).locator(trigger).first().click({ position: { x: 24, y: 4 } });
+    await expect(page.locator(PANE).locator('.mat-mdc-option-active')).toBeVisible();
+    const problem = async () => (await page.evaluate(focusRing, PANE)).problem;
+    expect(await problem()).toBe('it has no ring');
+    await page.keyboard.press('ArrowDown');
+    await expect.poll(problem).toBeNull();
+  });
+}
+
 test('a tag and its remove button each have their own ring', async ({ page }) => {
   await page.goto('/components/tag-input?tab=examples', { waitUntil: 'networkidle' });
   const tag = page.locator(EXAMPLES).locator('.rhombus-chip').first();

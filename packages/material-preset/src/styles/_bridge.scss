@@ -495,8 +495,10 @@
   }
 
   // Material shows these four rings after a click, a tap or a script's focus() too.
-  // Only keyboard focus should.
-  &:not(:has(:focus-visible)) :is(mat-option, mat-radio-button, mat-slide-toggle, mat-slider) {
+  // Only keyboard focus should. Press a select, and a browser can take it for the
+  // keyboard, so the kit's own selects mark a press with .rhombus-tapped.
+  &:not(:has(:focus-visible)) :is(mat-option, mat-radio-button, mat-slide-toggle, mat-slider),
+  &:has(.rhombus-tapped :focus-visible) mat-option {
     --mat-focus-indicator-display: none;
   }
 

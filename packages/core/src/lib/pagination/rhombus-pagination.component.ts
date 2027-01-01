@@ -10,6 +10,7 @@ import {
   PageEvent,
 } from '@angular/material/paginator';
 import type { PageState } from '../data-table/data-table.types';
+import { RhombusTappedDirective } from '../forms/tapped.directive';
 
 /**
  * `<rhombus-pagination>` — a standalone MatPaginator wrapper for paginating any
@@ -30,12 +31,13 @@ import type { PageState } from '../data-table/data-table.types';
 @Component({
   selector: 'rhombus-pagination',
   standalone: true,
-  imports: [MatPaginatorModule],
+  imports: [MatPaginatorModule, RhombusTappedDirective],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   styleUrl: './rhombus-pagination.component.scss',
   template: `
     <mat-paginator
+      rhombusTapped
       class="rhombus-pagination"
       [length]="length()"
       [pageIndex]="pageIndex()"
