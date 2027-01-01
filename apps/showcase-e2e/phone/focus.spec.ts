@@ -1,6 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { tabThrough } from '../support/focus-ring';
 import { installPageTools } from '../support/page-tools';
+import { openTab } from '../support/phone-app';
 
 /** Keyboard focus in an app built from the kit, and what a finger leaves behind. */
 test.use({ contextOptions: { reducedMotion: 'reduce' } });
@@ -10,10 +11,7 @@ test.beforeEach(async ({ page }) => {
   await page.goto('/');
 });
 
-const openTab = (page: Page, name: string) =>
-  page.getByRole('navigation').getByRole('button', { name }).tap();
-
-for (const tab of ['Buttons', 'Fields', 'Lists', 'Overlays']) {
+for (const tab of ['Buttons', 'Fields', 'Lists', 'Overlays'] as const) {
   test(`${tab}: every stop has a ring`, async ({ page }) => {
     await openTab(page, tab);
     expect(await tabThrough(page, 'app-root')).toEqual([]);

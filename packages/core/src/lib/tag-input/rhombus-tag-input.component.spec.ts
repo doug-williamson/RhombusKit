@@ -78,7 +78,7 @@ function chips(el: HTMLElement): HTMLElement[] {
   return Array.from(el.querySelectorAll<HTMLElement>('mat-chip-row'));
 }
 
-/** The visible tag labels (excludes the remove control's icon text). */
+/** The visible tag labels. */
 function chipLabels(el: HTMLElement): string[] {
   return chips(el).map((c) =>
     c.querySelector('.rhombus-tag-input__label')?.textContent?.trim() ?? ''
@@ -142,9 +142,9 @@ describe('rhombus-tag-input', () => {
 
   it('binds each chip its clean tag value (so a chip-grid blur write-back cannot corrupt the model)', () => {
     // MatChipGrid._propagateChanges maps chip.value back through the bound
-    // control on blur; without [value], chip.value falls back to textContent
-    // (which includes the remove icon's "cancel" ligature). Assert the value is
-    // the clean tag so that round-trip is loss-free.
+    // control on blur; without [value], chip.value falls back to textContent,
+    // which is everything the chip shows. Assert the value is the clean tag so
+    // that round-trip is loss-free.
     const { fixture, host } = setup();
     host.tags = ['angular', 'signals'];
     fixture.detectChanges();

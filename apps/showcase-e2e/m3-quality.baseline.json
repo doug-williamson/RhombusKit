@@ -48,11 +48,6 @@
       "rhombus-chip .mat-mdc-chip-avatar text": { "rhombus-light": 600, "rhombus-dark": 400 }
     }
   },
-  "/components/code-block": {
-    "off-centre": {
-      "rhombus-code-block .mdc-icon-button": { "rhombus-light": 3, "rhombus-dark": 3, "community-teal-light": 3, "community-teal-dark": 3 }
-    }
-  },
   "/components/data-table": {
     "outline": {
       "rhombus-data-table .mat-mdc-notch-piece": { "community-teal-light": 2.56 }
@@ -70,12 +65,13 @@
   },
   "/components/empty-state": {
     "slate": {
-      "rhombus-empty-state .rhombus-empty-state__icon text": { "rhombus-light": 300, "rhombus-dark": 600 },
-      "rhombus-empty-state .rhombus-empty-state__body text": { "rhombus-light": 500, "rhombus-dark": 400 }
+      "rhombus-icon .rhombus-icon fill": { "rhombus-light": 300, "rhombus-dark": 600 },
+      "rhombus-empty-state .rhombus-empty-state__body text": { "rhombus-light": 500, "rhombus-dark": 400 },
+      "rhombus-icon .rhombus-empty-state__icon text": { "rhombus-light": 300, "rhombus-dark": 600 }
     },
     "contrast": {
-      "rhombus-empty-state .rhombus-empty-state__icon icon": { "rhombus-light": 1.34, "rhombus-dark": 2.25, "community-teal-light": 1.48, "community-teal-dark": 2.36 },
-      "rhombus-empty-state .rhombus-empty-state__body text": { "rhombus-light": 4.3 }
+      "rhombus-empty-state .rhombus-empty-state__body text": { "rhombus-light": 4.3 },
+      "rhombus-icon .rhombus-empty-state__icon icon": { "rhombus-light": 1.34, "rhombus-dark": 2.25, "community-teal-light": 1.48, "community-teal-dark": 2.36 }
     }
   },
   "/components/icon": {
@@ -152,11 +148,6 @@
   "/components/textarea": {
     "outline": {
       "rhombus-form-field .mat-mdc-notch-piece": { "rhombus-light": 1.62, "rhombus-dark": 1.98, "community-teal-light": 1.18, "community-teal-dark": 1.95 }
-    }
-  },
-  "/labs/icon-toggle": {
-    "off-centre": {
-      "rhombus-icon-toggle .mdc-icon-button": { "rhombus-light": 3.78, "rhombus-dark": 3.78, "community-teal-light": 3.78, "community-teal-dark": 3.78 }
     }
   },
   "date-picker, open": {

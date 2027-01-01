@@ -613,12 +613,12 @@ export const API_METADATA: Record<string, ApiEntry> = {
       {
         "name": "leadingIcon",
         "type": "string",
-        "description": "Material icon name rendered before the projected label; `null` (default) hides it."
+        "description": "Name of the icon before the label, as `<rhombus-icon>` takes it; `null` (default) for none."
       },
       {
         "name": "trailingIcon",
         "type": "string",
-        "description": "Material icon name rendered after the projected label; `null` (default) hides it."
+        "description": "Name of the icon after the label, as `<rhombus-icon>` takes it; `null` (default) for none."
       },
       {
         "name": "iconButton",
@@ -1491,12 +1491,12 @@ export const API_METADATA: Record<string, ApiEntry> = {
     "name": "RhombusEmptyStateComponent",
     "kind": "class",
     "selector": "rhombus-empty-state",
-    "description": "`<rhombus-empty-state>` — a centered icon + heading + optional body + optional\nCTA, for \"nothing here yet\" surfaces (empty lists, columns, search results).\n\nLifts FolioKit's dead `EmptyStateComponent` and bakes in its canonical\n`_layout.scss` styling (which the original shipped none of). The icon is a\nMaterial **ligature** name (e.g. `inbox`), not an `[svgIcon]` registry id, and\nthe CTA composes `rhombus-button` rather than a raw Material button.\n\nThis is an element (`rhombus-empty-state`); it does not collide with the\ndata-table's attribute directive `[rhombusEmptyState]` and may nest inside it.",
+    "description": "`<rhombus-empty-state>` — a centered icon + heading + optional body + optional\nCTA, for \"nothing here yet\" surfaces (empty lists, columns, search results).\n\nLifts FolioKit's dead `EmptyStateComponent` and bakes in its canonical\n`_layout.scss` styling (which the original shipped none of). The icon is drawn\nby `<rhombus-icon>`, so it needs no icon font: `inbox` is built in, and\n`provideRhombusIcons` adds your own. The CTA composes `rhombus-button` rather\nthan a raw Material button.\n\nThis is an element (`rhombus-empty-state`); it does not collide with the\ndata-table's attribute directive `[rhombusEmptyState]` and may nest inside it.",
     "inputs": [
       {
         "name": "icon",
         "type": "string",
-        "description": "Material icon ligature name shown above the heading; defaults to `'inbox'`."
+        "description": "Name of the icon above the heading, as `<rhombus-icon>` takes it; defaults to `'inbox'`."
       },
       {
         "name": "heading",
@@ -1743,7 +1743,7 @@ export const API_METADATA: Record<string, ApiEntry> = {
           {
             "name": "icon",
             "type": "string",
-            "description": "Optional leading Material icon name."
+            "description": "Optional leading icon: its name, as `<rhombus-icon>` takes it."
           },
           {
             "name": "label",
@@ -2111,7 +2111,7 @@ export const API_METADATA: Record<string, ApiEntry> = {
           {
             "name": "icon",
             "type": "string",
-            "description": "Optional leading Material icon name."
+            "description": "Optional leading icon: its name, as `<rhombus-icon>` takes it."
           },
           {
             "name": "label",

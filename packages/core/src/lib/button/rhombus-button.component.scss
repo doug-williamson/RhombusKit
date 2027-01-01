@@ -26,13 +26,13 @@
   ));
 
   // Leading/trailing icon treatment. Material wraps the projected content in a
-  // *block* `.mdc-button__label` where a default <mat-icon> is 24px and
-  // vertical-align: baseline — so it renders oversized, gap-less, and ~6.5px above
-  // the text's optical centre. Flex the label (centres the icon + text and supplies
-  // the gap) and size the glyph to the button's font (1.25em ≈ 18px at md), so it
-  // scales with the sm/md/lg variants. Verified by Playwright box measurement
-  // (icon centre == button centre, 18px glyph, ~7px gap) — jsdom has no layout
-  // engine to catch any of this.
+  // *block* `.mdc-button__label`, where an icon is 24px, gap-less and off the text's
+  // optical centre. Flex the label (centres the icon + text and supplies the gap)
+  // and size the button's own glyph to its font (1.25em = 17.5px at md), so it scales
+  // with the sm/md/lg variants. A <mat-icon> an app puts inside gets the same; a
+  // <rhombus-icon> keeps the size the app gave it. Measured in
+  // apps/showcase-e2e/phone/icons.spec.ts — jsdom has no layout engine to catch any
+  // of this.
   // verify-styles-disable-next-line no label layout/gap token in mat.button-overrides() (icon-spacing only spaces sibling icons)
   .mdc-button__label {
     display: inline-flex;
@@ -40,7 +40,8 @@
     gap: 0.5em;
   }
 
-  .mat-icon {
+  .mat-icon,
+  .rhombus-button__icon .rhombus-icon {
     font-size: 1.25em;
     width: 1em;
     height: 1em;

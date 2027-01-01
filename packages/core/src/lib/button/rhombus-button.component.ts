@@ -8,8 +8,8 @@ import {
 } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
 import { MatButtonModule } from '@angular/material/button';
-import { MatIconModule } from '@angular/material/icon';
 import { Params, RouterLink } from '@angular/router';
+import { RhombusIconComponent } from '../icon/rhombus-icon.component';
 
 /**
  * Visual variant — picks the colour role applied to the button. Every variant
@@ -34,7 +34,7 @@ export type ButtonAppearance = 'filled' | 'outlined' | 'text' | 'tonal' | 'eleva
 @Component({
   selector: 'rhombus-button',
   standalone: true,
-  imports: [NgTemplateOutlet, MatButtonModule, MatIconModule, RouterLink],
+  imports: [NgTemplateOutlet, MatButtonModule, RhombusIconComponent, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   styleUrl: './rhombus-button.component.scss',
@@ -86,12 +86,12 @@ export type ButtonAppearance = 'filled' | 'outlined' | 'text' | 'tonal' | 'eleva
          projected label area's gap and the trailingIcon (see SCSS) — pair it
          with ariaLabel for an accessible name. -->
     <ng-template #content>
-      @if (leadingIcon()) {
-        <mat-icon>{{ leadingIcon() }}</mat-icon>
+      @if (leadingIcon(); as name) {
+        <rhombus-icon class="rhombus-button__icon" [name]="name" />
       }
       <ng-content />
-      @if (trailingIcon() && !iconButton()) {
-        <mat-icon iconPositionEnd>{{ trailingIcon() }}</mat-icon>
+      @if (!iconButton() && trailingIcon(); as name) {
+        <rhombus-icon class="rhombus-button__icon" [name]="name" />
       }
     </ng-template>
   `,
@@ -105,9 +105,9 @@ export class RhombusButtonComponent {
   readonly appearance = input<ButtonAppearance>('filled');
   /** Disables the button when `true`. Defaults to `false`. */
   readonly disabled = input<boolean>(false);
-  /** Material icon name rendered before the projected label; `null` (default) hides it. */
+  /** Name of the icon before the label, as `<rhombus-icon>` takes it; `null` (default) for none. */
   readonly leadingIcon = input<string | null>(null);
-  /** Material icon name rendered after the projected label; `null` (default) hides it. */
+  /** Name of the icon after the label, as `<rhombus-icon>` takes it; `null` (default) for none. */
   readonly trailingIcon = input<string | null>(null);
 
   /**

@@ -88,7 +88,7 @@ import { RhombusButtonComponent, RhombusInputComponent } from '@rhombuskit/core'
 ```
 
 ```html
-<rhombus-button variant="primary" leadingIcon="add">New post</rhombus-button>
+<rhombus-button variant="primary" leadingIcon="edit">Edit post</rhombus-button>
 
 <rhombus-input label="Email" type="email" [control]="email">
   <span rhombusError>Enter a valid email.</span>

@@ -12,6 +12,7 @@ import {
   RhombusCheckboxComponent,
   RhombusChipDirective,
   RhombusChipGroupDirective,
+  RhombusCodeBlockComponent,
   RhombusEmptyStateComponent,
   RhombusIconComponent,
   RhombusInputComponent,
@@ -28,6 +29,7 @@ import {
   RhombusShellBottomNavDirective,
   RhombusSliderComponent,
   RhombusSwitchComponent,
+  RhombusTagInputComponent,
   RhombusToastService,
 } from '@rhombuskit/core';
 import { RhombusFabComponent, RhombusIconToggleComponent } from '@rhombuskit/core/labs';
@@ -77,6 +79,7 @@ class EditSheetComponent {
     RhombusCheckboxComponent,
     RhombusChipDirective,
     RhombusChipGroupDirective,
+    RhombusCodeBlockComponent,
     RhombusEmptyStateComponent,
     RhombusFabComponent,
     RhombusIconComponent,
@@ -91,6 +94,7 @@ class EditSheetComponent {
     RhombusShellBottomNavDirective,
     RhombusSliderComponent,
     RhombusSwitchComponent,
+    RhombusTagInputComponent,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
@@ -130,6 +134,7 @@ class EditSheetComponent {
             <rhombus-select label="Size" [options]="sizes" />
             <rhombus-autocomplete label="City" [options]="cities" />
             <rhombus-number-input label="Quantity" [value]="2" />
+            <rhombus-tag-input label="Tags" [tags]="tags" />
             <rhombus-segmented ariaLabel="View" [options]="views" value="day" />
             <rhombus-switch label="Notify me" />
             <rhombus-checkbox label="Gift wrap" />
@@ -157,6 +162,7 @@ class EditSheetComponent {
               body="Add something to see it."
               ctaLabel="Add item"
             />
+            <rhombus-code-block [code]="code" language="json" />
           }
           @case ('overlays') {
             <rhombus-button (click)="sheets.open(sheet, { side: 'bottom' })">Open sheet</rhombus-button>
@@ -183,9 +189,11 @@ class EditSheetComponent {
         rhombus-select,
         rhombus-autocomplete,
         rhombus-number-input,
+        rhombus-tag-input,
         rhombus-card,
         rhombus-selection-list,
-        rhombus-empty-state
+        rhombus-empty-state,
+        rhombus-code-block
       ) {
       flex: 1 1 100%;
     }
@@ -229,8 +237,12 @@ export class AppComponent {
     label,
     value: label,
   }));
+  protected readonly tags = ['Sale', 'Gift'];
+  protected readonly code = '{ "size": 42 }';
   protected readonly actions: MenuItem[] = [
     { label: 'Edit', icon: 'edit' },
+    { label: 'Open', icon: 'chevron_right', routerLink: '/' },
+    { label: 'Help', icon: 'search', href: '#help' },
     { label: 'Delete', icon: 'delete', variant: 'danger', dividerBefore: true },
   ];
 }

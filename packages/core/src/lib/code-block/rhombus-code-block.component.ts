@@ -12,7 +12,7 @@ import {
 } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { MatIconButton } from '@angular/material/button';
-import { MatIconModule } from '@angular/material/icon';
+import { RhombusIconComponent } from '../icon/rhombus-icon.component';
 
 /**
  * `<rhombus-code-block>` — a read-only code viewer with a language label and a
@@ -29,7 +29,7 @@ import { MatIconModule } from '@angular/material/icon';
 @Component({
   selector: 'rhombus-code-block',
   standalone: true,
-  imports: [MatIconButton, MatIconModule],
+  imports: [MatIconButton, RhombusIconComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   styleUrl: './rhombus-code-block.component.scss',
@@ -44,7 +44,7 @@ import { MatIconModule } from '@angular/material/icon';
           [title]="copied() ? 'Copied!' : 'Copy code'"
           (click)="copy()"
         >
-          <mat-icon>{{ copied() ? 'check' : 'content_copy' }}</mat-icon>
+          <rhombus-icon [name]="copied() ? 'done' : 'content_copy'" [size]="18" />
         </button>
       </div>
       <pre class="rhombus-code-block__pre"><code #codeEl class="language-{{ language() }}"></code></pre>

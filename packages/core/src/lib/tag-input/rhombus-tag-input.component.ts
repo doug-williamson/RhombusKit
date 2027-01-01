@@ -12,7 +12,6 @@ import { COMMA, ENTER } from '@angular/cdk/keycodes';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { MatChipInputEvent, MatChipsModule } from '@angular/material/chips';
 import { MatFormFieldModule } from '@angular/material/form-field';
-import { MatIconModule } from '@angular/material/icon';
 import {
   ChipVariant,
   RhombusChipDirective,
@@ -21,6 +20,7 @@ import {
   FormFieldAppearance,
   FormFieldSize,
 } from '../form-field/form-field.types';
+import { RhombusIconComponent } from '../icon/rhombus-icon.component';
 
 /**
  * `<rhombus-tag-input>` — a first-class, editable **tag input** bound to a
@@ -61,8 +61,8 @@ import {
     ReactiveFormsModule,
     MatFormFieldModule,
     MatChipsModule,
-    MatIconModule,
     RhombusChipDirective,
+    RhombusIconComponent,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
@@ -97,7 +97,7 @@ import {
                 class="rhombus-tag-input__remove"
                 [attr.aria-label]="'Remove ' + tag"
               >
-                <mat-icon>cancel</mat-icon>
+                <rhombus-icon name="cancel" [size]="16" />
               </button>
             }
           </mat-chip-row>

@@ -19,12 +19,6 @@
   text-align: center;
 
   &__icon {
-    // verify-styles-disable-next-line 36px glyph (its optical size; no icon-size token)
-    font-size: 36px;
-    // verify-styles-disable-next-line 36px glyph (its optical size; no icon-size token)
-    width: 36px;
-    // verify-styles-disable-next-line 36px glyph (its optical size; no icon-size token)
-    height: 36px;
     color: var(--text-disabled);
     margin-bottom: space.space(1);
   }

@@ -2,7 +2,7 @@
 export interface MenuItem {
   /** Display text. */
   label: string;
-  /** Optional leading Material icon name. */
+  /** Optional leading icon: its name, as `<rhombus-icon>` takes it. */
   icon?: string;
   /**
    * Invoked when the item is activated. Optional when the item is a navigation

@@ -5,9 +5,9 @@ import {
   input,
 } from '@angular/core';
 import { MatMenuModule } from '@angular/material/menu';
-import { MatIconModule } from '@angular/material/icon';
 import { MatDividerModule } from '@angular/material/divider';
 import { RouterLink } from '@angular/router';
+import { RhombusIconComponent } from '../icon/rhombus-icon.component';
 import type { MenuItem } from './menu.types';
 
 /**
@@ -30,7 +30,7 @@ import type { MenuItem } from './menu.types';
 @Component({
   selector: 'rhombus-menu',
   standalone: true,
-  imports: [MatMenuModule, MatIconModule, MatDividerModule, RouterLink],
+  imports: [MatMenuModule, MatDividerModule, RhombusIconComponent, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   styleUrl: './rhombus-menu.component.scss',
@@ -64,7 +64,7 @@ import type { MenuItem } from './menu.types';
             (click)="item.action?.()"
           >
             @if (item.icon) {
-              <mat-icon>{{ item.icon }}</mat-icon>
+              <rhombus-icon matMenuItemIcon [name]="item.icon" />
             }
             <span>{{ item.label }}</span>
           </a>
@@ -81,7 +81,7 @@ import type { MenuItem } from './menu.types';
             (click)="item.action?.()"
           >
             @if (item.icon) {
-              <mat-icon>{{ item.icon }}</mat-icon>
+              <rhombus-icon matMenuItemIcon [name]="item.icon" />
             }
             <span>{{ item.label }}</span>
           </a>
@@ -95,7 +95,7 @@ import type { MenuItem } from './menu.types';
             (click)="item.action?.()"
           >
             @if (item.icon) {
-              <mat-icon>{{ item.icon }}</mat-icon>
+              <rhombus-icon matMenuItemIcon [name]="item.icon" />
             }
             <span>{{ item.label }}</span>
           </button>
