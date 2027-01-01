@@ -22,7 +22,8 @@
     "test:verify-styles": "node --test tools/verify-styles.test.mjs",
     "test:slot-refs": "node --test tools/slot-refs.test.mjs",
     "test:scss-helpers": "node --test tools/scss-helpers.test.mjs",
-    "vr": "nx run showcase-vr:vr",
+    "vr": "node apps/showcase-vr/compare.mjs",
+    "update:m3-quality": "playwright test --config=apps/showcase-e2e/playwright.config.ts m3-quality --reporter=apps/showcase-e2e/support/update-baseline.ts",
     "prepare": "husky"
   },
   "devDependencies": {

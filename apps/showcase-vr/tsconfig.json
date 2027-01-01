@@ -8,5 +8,5 @@
     "noEmit": true,
     "outDir": "../../dist/out-tsc/showcase-vr"
   },
-  "include": ["tests/**/*.ts", "playwright.config.ts"]
+  "include": ["tests/**/*.ts", "playwright.config.ts", "summary-reporter.ts"]
 }

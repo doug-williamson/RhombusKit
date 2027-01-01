@@ -1,94 +1,65 @@
 import { join } from 'node:path';
-import { defineConfig, devices, type Project } from '@playwright/test';
+import { defineConfig, devices } from '@playwright/test';
+import { MAIN, YOURS } from './tests/capture';
 
 /**
- * Visual-regression suite for the showcase (local-only; never run in CI —
- * baselines are platform-specific). Serves the PRODUCTION build like
- * showcase-e2e, on its own port so both suites can run side by side.
+ * Visual comparison of the showcase: `main` against your working tree. Started
+ * by compare.mjs, which builds both and passes their folders in. Every test
+ * photographs the same page from both builds, so there are no saved images to
+ * keep up to date and the result does not depend on the machine.
  *
- * Projects: `<profile>-<theme>-<viewport>`. The `vr` target runs the
- * `classic-*` projects (the gating set: classic must stay pixel-identical);
- * `vr-update` re-baselines them. `vr-m3` runs the `m3-*` projects (the M3
- * profile, seeded through the showcase's stored profile preference, which the
- * pre-paint script in index.html restores). It is not a gate: its baselines are
- * refreshed once per wave, not per commit.
+ * Projects are screen sizes. Each test photographs four looks: M3 and Classic, in
+ * light and dark (see LOOKS). Classic is frozen until it is removed in 2.0, so it
+ * should never come up as different.
  */
-const PORT = 4301;
-const baseURL = `http://localhost:${PORT}`;
-const THEME_KEY = 'rhombuskit:theme-preference';
-/** Mirrors PROFILE_STORAGE_KEY in apps/showcase/src/app/shared/profile-preference.ts. */
-const PROFILE_KEY = 'rhombuskit:profile';
+const OUT = join(__dirname, '..', '..', 'tmp', 'vr');
 
-const VIEWPORTS = {
-  mobile: { width: 412, height: 915 },
+const SIZES = {
   desktop: { width: 1280, height: 800 },
+  mobile: { width: 412, height: 915 },
 } as const;
-const THEMES = { light: 'rhombus-light', dark: 'rhombus-dark' } as const;
 
-function projects(profile: 'classic' | 'm3'): Project[] {
-  const out: Project[] = [];
-  for (const [theme, preference] of Object.entries(THEMES)) {
-    for (const [vp, viewport] of Object.entries(VIEWPORTS)) {
-      out.push({
-        name: `${profile}-${theme}-${vp}`,
-        use: {
-          ...devices['Desktop Chrome'],
-          viewport,
-          storageState: {
-            cookies: [],
-            origins: [
-              {
-                origin: baseURL,
-                localStorage: [
-                  { name: THEME_KEY, value: preference },
-                  ...(profile === 'm3' ? [{ name: PROFILE_KEY, value: 'm3' }] : []),
-                ],
-              },
-            ],
-          },
-        },
-      });
-    }
-  }
-  return out;
-}
+/** What the showcase restores before first paint: the first look in LOOKS. */
+const STORED = [
+  { name: 'rhombuskit:theme-preference', value: 'rhombus-light' },
+  // Mirrors PROFILE_STORAGE_KEY in apps/showcase/src/app/shared/profile-preference.ts.
+  { name: 'rhombuskit:profile', value: 'm3' },
+];
+
+const serve = (dir: string | undefined, url: string) => ({
+  command: `node serve.mjs "${dir}" ${new URL(url).port}`,
+  url,
+  reuseExistingServer: false,
+});
 
 export default defineConfig({
   testDir: './tests',
-  snapshotPathTemplate:
-    '{testDir}/../__screenshots__/{platform}/{projectName}/{arg}{ext}',
+  outputDir: join(OUT, 'results'),
+  // Written during the run from the `main` build; tmp/ is git-ignored.
+  snapshotPathTemplate: join(OUT, 'main-images', '{projectName}', '{arg}{ext}'),
   fullyParallel: true,
-  workers: 2,
-  reporter: [['list']],
+  workers: process.env['CI'] ? 4 : '75%',
+  reporter: [
+    ['./summary-reporter.ts'],
+    ['html', { open: 'never', outputFolder: join(OUT, 'report') }],
+  ],
   timeout: 90_000,
   expect: {
     timeout: 15_000,
-    toHaveScreenshot: {
-      maxDiffPixels: 0,
-      animations: 'disabled',
-      caret: 'hide',
-      // Hides showcase chrome that is not under test (the header's Classic / M3
-      // switch), so docs-only header controls never shift a baseline.
-      stylePath: join(__dirname, 'vr-hide.css'),
-    },
+    // Both photos come from the same browser on the same machine, so allow only
+    // the rounding in how it smooths curves: 1/255 per channel. The default of
+    // 0.2 is far too loose, and lets a slate grey pass for an M3 grey.
+    toMatchSnapshot: { maxDiffPixels: 0, threshold: 0.005 },
   },
   use: {
-    baseURL,
-    reducedMotion: 'reduce',
+    ...devices['Desktop Chrome'],
+    contextOptions: { reducedMotion: 'reduce' },
+    storageState: {
+      cookies: [],
+      origins: [MAIN, YOURS].map((origin) => ({ origin, localStorage: STORED })),
+    },
     trace: 'off',
   },
-  projects: [...projects('classic'), ...projects('m3')],
-  webServer: {
-    // --watch=false: the file-server rebuilds on every source change by default,
-    // and the token generator rewrites its outputs on each build, so watch mode
-    // loops. VR needs one fixed build per run anyway.
-    command: `pnpm exec nx run showcase:serve-static --port=${PORT} --watch=false`,
-    cwd: '../..',
-    url: baseURL,
-    // Never reuse: a server left over from before an edit would serve a stale build.
-    reuseExistingServer: false,
-    timeout: 300_000,
-    stdout: 'pipe',
-    stderr: 'pipe',
-  },
+  projects: Object.entries(SIZES).map(([name, viewport]) => ({ name, use: { viewport } })),
+  webServer: [serve(process.env['VR_MAIN_DIR'], MAIN), serve(process.env['VR_YOURS_DIR'], YOURS)],
 });

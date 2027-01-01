@@ -3,10 +3,11 @@
   "compilerOptions": {
     "module": "esnext",
     "moduleResolution": "bundler",
+    "lib": ["es2022", "dom", "dom.iterable"],
     "types": ["node"],
     "skipLibCheck": true,
     "noEmit": true,
     "outDir": "../../dist/out-tsc/showcase-e2e"
   },
-  "include": ["tests/**/*.ts", "playwright.config.ts"]
+  "include": ["tests/**/*.ts", "support/**/*.ts", "playwright.config.ts"]
 }

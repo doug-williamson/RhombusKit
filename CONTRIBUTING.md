@@ -107,9 +107,18 @@ corepack pnpm run lint      # eslint across the workspace
 corepack pnpm exec nx serve showcase   # run the docs/showcase site locally
 ```
 
-> Don't run `nx build core` while `nx serve showcase` is running — ng-packagr
-> cleans `dist`, which wedges the showcase's global SCSS import. Stop the serve
-> first.
+Changed how something looks? Compare every component page, and every menu, dialog
+and picker while open, with `main`:
+
+```sh
+corepack pnpm exec playwright install chromium   # once
+corepack pnpm vr                                 # everything, in light and dark, desktop and phone
+corepack pnpm vr nav-list                        # only what has this in its name
+```
+
+> Don't run `nx build core` (or `pnpm vr`, which builds it) while `nx serve
+> showcase` is running — ng-packagr cleans `dist`, which wedges the showcase's
+> global SCSS import. Stop the serve first.
 
 ## Scaffolding a new component
 
@@ -137,7 +146,8 @@ gate**. After filling in the real API, run the follow-ups it prints (build +
 ## The CI gates (and how to satisfy them)
 
 Every PR must be green on these before merge. Most contributors never touch the
-last three — they only fire when you change the public surface.
+token CONTRACT and public API rows — they only fire when you change the public
+surface.
 
 | Check | What it guards | If it fails because the change is intentional |
 |---|---|---|
@@ -150,6 +160,8 @@ last three — they only fire when you change the public surface.
 | `build` → setup docs | `tools/verify-setup-docs.mjs`: no source or setup surface prescribes `@angular/animations` (the kit needs no animations provider), and the README's "Providers" snippet names exactly what `ng add` wires | change the schematic and the README together |
 | `a11y` | Playwright color-contrast over the showcase, both themes | fix the token pair / contrast |
 | `a11y` → rendered outcomes | Playwright computed-style gates for visual inputs whose effect jsdom cannot cascade — every `ButtonVariant × ButtonAppearance` label ratio (`button-contrast.spec.ts`), box geometry (`geometry.spec.ts`), density (`density.spec.ts`) | a visual input (`variant`, `appearance`, `size`, …) is only "verified" once its showcase page renders every value and a Playwright row measures the outcome; add the row with the fix, RED first |
+| `a11y` → M3 quality | `m3-quality.spec.ts`: faint text, icons and outlines, icons that sit off centre, and Classic greys left under M3, on every component page and open overlay, in all four themes. What is already wrong is listed in `m3-quality.baseline.json`, and that list may only shrink | fix the new problem; if you fixed a listed one, run `corepack pnpm update:m3-quality` and commit the shorter list |
+| `visual` | photographs every component page and open overlay from `main` and from your branch, and names the components that look different. The repo stores no images | download `visual-report` from the run to see each one before and after; a maintainer then adds the `visual-change` label |
 
 So if you intentionally change a public export or a token, the fix is to
 **regenerate and commit the snapshot** — that diff is the signal reviewers
