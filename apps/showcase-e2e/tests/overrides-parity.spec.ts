@@ -1,12 +1,12 @@
 import { test, expect, type Page, type Locator } from '@playwright/test';
 
 /**
- * Overrides parity — the styles the visual-regression suite cannot see.
+ * Overrides parity — styles the visual-regression suite could not see at the time.
  *
  * W0 of the M3 work replaces direct `.mdc-*` / `.mat-mdc-*` selectors with
- * `mat.*-overrides()` mixins, with zero rendered change. VR screenshots the
+ * `mat.*-overrides()` mixins, with zero rendered change. VR then only saw the
  * Examples tab at rest, so overlay panels and disabled status options never
- * appear in a baseline. This spec pins each of those outcomes as a computed
+ * appeared in it. This spec pins each of those outcomes as a computed
  * style, compared against the token that produces it
  * (resolved in the page, so it holds in both themes).
  *

@@ -281,7 +281,7 @@ export const appRoutes: Route[] = [
   },
   {
     // @rhombuskit/core/labs: unstable primitives, outside /components (and so
-    // outside CONTRAST_VERIFIED and the VR route set); contrast.spec scans them.
+    // outside CONTRAST_VERIFIED); contrast.spec and m3-quality.spec add them.
     path: 'labs',
     children: [
       {

@@ -184,7 +184,8 @@ jobs:
     # measure contrast, so the jest-axe pass skips it; this renders the showcase
     # for real and runs axe's color-contrast rule over every page in BOTH themes,
     # asserting the token pairs clear WCAG 2.1 AA. serve-static builds the
-    # production showcase, then Playwright scans it.
+    # production showcase, then Playwright scans it. m3-quality.spec.ts looks for
+    # what axe can't judge, under M3: faint outlines, off-centre icons, stray greys.
     # Pinned: ubuntu-latest is now 26.04, where Playwright 1.60 can't install
     # Chromium or its system deps. Move back once Playwright supports 26.04.
     runs-on: ubuntu-24.04

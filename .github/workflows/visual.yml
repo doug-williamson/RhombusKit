@@ -1,0 +1,66 @@
+name: visual
+
+# Photographs every component page, and every menu, dialog and picker while open,
+# from main and from the pull request. Both are built here and shot in the same
+# browser, then compared pixel for pixel, so the repo stores no images. See
+# apps/showcase-vr/compare.mjs; `corepack pnpm vr` runs the same thing locally.
+#
+# A difference fails this check, and the summary of the run names the components.
+# If it is intended, a maintainer adds the `visual-change` label, which runs the
+# check again and lets it pass. A new push takes the label off, because it was
+# given to the earlier photos.
+
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, labeled, unlabeled]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: visual-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  visual:
+    # Runs for every label, not just `visual-change`: a skipped job counts as a
+    # pass, and would hide a failure. Closed ones are skipped because
+    # release-please labels its pull request after merging it.
+    if: github.event.pull_request.state == 'open'
+    # Pinned for the same reason as the a11y job in ci.yml.
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # The pull request merged into main, and its parents. HEAD^1 is main.
+          fetch-depth: 2
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'pnpm'
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: node apps/showcase-vr/compare.mjs --base HEAD^1
+        env:
+          VR_ACCEPT: ${{ github.event.action != 'synchronize' && contains(github.event.pull_request.labels.*.name, 'visual-change') }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: visual-report
+          path: tmp/vr/report/
+          if-no-files-found: ignore
+
+  take-label-off:
+    # Kept apart from the job above so that no pull request code runs with
+    # permission to write. Fails harmlessly on a fork, whose token is read-only.
+    if: github.event.action == 'synchronize' && contains(github.event.pull_request.labels.*.name, 'visual-change')
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    permissions:
+      pull-requests: write
+    steps:
+      - run: gh api -X DELETE "repos/$GITHUB_REPOSITORY/issues/$NUMBER/labels/visual-change"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUMBER: ${{ github.event.pull_request.number }}
