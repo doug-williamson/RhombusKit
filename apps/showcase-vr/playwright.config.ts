@@ -53,6 +53,9 @@ export default defineConfig({
   },
   use: {
     ...devices['Desktop Chrome'],
+    // Chrome repaints only the part of a tile that changed, and can then round a
+    // curve differently from one photo to the next, even on an unchanged page.
+    launchOptions: { args: ['--disable-partial-raster'] },
     contextOptions: { reducedMotion: 'reduce' },
     storageState: {
       cookies: [],
