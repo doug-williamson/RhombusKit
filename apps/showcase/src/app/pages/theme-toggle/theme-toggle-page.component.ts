@@ -124,7 +124,8 @@ import { ExampleComponent } from '../../shared/example.component';
             <li>
               Customise the glyphs on either control with
               <code>lightIcon</code>, <code>darkIcon</code>, and
-              <code>systemIcon</code> (any Material Symbol name). The toggle
+              <code>systemIcon</code> (each the name of an
+              <a routerLink="/components/icon">icon</a>). The toggle
               additionally accepts <code>[showTooltip]="false"</code> to suppress
               its hover tooltip.
             </li>

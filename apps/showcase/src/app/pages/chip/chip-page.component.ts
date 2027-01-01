@@ -1,11 +1,11 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { MatChipsModule } from '@angular/material/chips';
-import { MatIconModule } from '@angular/material/icon';
 import {
   RhombusChipDirective,
   RhombusChipGroupDirective,
   RhombusCodeBlockComponent,
+  RhombusIconComponent,
 } from '@rhombuskit/core';
 import { ComponentPageComponent } from '../../shared/component-page.component';
 import { ExampleComponent } from '../../shared/example.component';
@@ -16,10 +16,10 @@ import { ExampleComponent } from '../../shared/example.component';
   imports: [
     RouterLink,
     MatChipsModule,
-    MatIconModule,
     RhombusChipDirective,
     RhombusChipGroupDirective,
     RhombusCodeBlockComponent,
+    RhombusIconComponent,
     ComponentPageComponent,
     ExampleComponent,
   ],
@@ -233,15 +233,15 @@ import { ExampleComponent } from '../../shared/example.component';
         <h2>With leading icons</h2>
         <mat-chip-listbox rhombusChipGroup selection="none">
           <mat-chip-option rhombusChip variant="success">
-            <mat-icon matChipAvatar aria-hidden="true">check_circle</mat-icon>
+            <rhombus-icon matChipAvatar name="check_circle" />
             Published
           </mat-chip-option>
           <mat-chip-option rhombusChip variant="warning">
-            <mat-icon matChipAvatar aria-hidden="true">schedule</mat-icon>
+            <rhombus-icon matChipAvatar name="schedule" />
             Scheduled
           </mat-chip-option>
           <mat-chip-option rhombusChip variant="danger">
-            <mat-icon matChipAvatar aria-hidden="true">archive</mat-icon>
+            <rhombus-icon matChipAvatar name="archive" />
             Archived
           </mat-chip-option>
         </mat-chip-listbox>
@@ -261,7 +261,7 @@ import { ExampleComponent } from '../../shared/example.component';
             >
               {{ filter }}
               <button matChipRemove [attr.aria-label]="'Remove ' + filter">
-                <mat-icon>cancel</mat-icon>
+                <rhombus-icon name="cancel" [size]="18" />
               </button>
             </mat-chip-option>
           }

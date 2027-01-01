@@ -2,7 +2,7 @@ export type Rgba = [red: number, green: number, blue: number, alpha: number];
 
 /** What the checks that run inside the page share. */
 export interface PageTools {
-  /** Any CSS colour, color-mix() included, as sRGB with alpha from 0 to 1. */
+  /** Any CSS colour, color-mix() included, as sRGB with alpha from 0 to 1. `none` is transparent. */
   rgba(css: string): Rgba;
   /** The colour you see when one lies over another, solid one. */
   over(top: Rgba, under: Rgba): Rgba;
@@ -42,6 +42,8 @@ export function installPageTools(): void {
         willReadFrequently: true,
       })!;
       pen.clearRect(0, 0, 1, 1);
+      // What isn't a colour would leave the last one in place.
+      pen.fillStyle = 'transparent';
       pen.fillStyle = css;
       pen.fillRect(0, 0, 1, 1);
       const [r, g, b, a] = pen.getImageData(0, 0, 1, 1).data;

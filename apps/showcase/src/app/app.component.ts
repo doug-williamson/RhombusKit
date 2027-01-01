@@ -3,7 +3,6 @@ import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/c
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink, RouterOutlet } from '@angular/router';
 import { filter, map } from 'rxjs';
-import { MatIconModule } from '@angular/material/icon';
 import {
   RhombusAppShellComponent,
   RhombusIconComponent,
@@ -55,7 +54,6 @@ const GUIDES = (NAV_GROUPS.find((g) => g.label === GUIDES_GROUP)?.items ?? []).f
   imports: [
     RouterLink,
     RouterOutlet,
-    MatIconModule,
     RhombusAppShellComponent,
     RhombusIconComponent,
     RhombusMenuComponent,
@@ -93,7 +91,7 @@ const GUIDES = (NAV_GROUPS.find((g) => g.label === GUIDES_GROUP)?.items ?? []).f
         ariaLabel="Guides menu"
       >
         <span>Guides</span>
-        <mat-icon aria-hidden="true">expand_more</mat-icon>
+        <rhombus-icon name="expand_more" [size]="18" />
       </rhombus-menu>
 
       <button
@@ -103,7 +101,7 @@ const GUIDES = (NAV_GROUPS.find((g) => g.label === GUIDES_GROUP)?.items ?? []).f
         (click)="palette.openPalette()"
         aria-label="Search documentation"
       >
-        <mat-icon aria-hidden="true">search</mat-icon>
+        <rhombus-icon name="search" [size]="18" />
         <span class="showcase-shell__search-label">Search</span>
         <kbd class="showcase-shell__search-kbd">⌘K</kbd>
       </button>

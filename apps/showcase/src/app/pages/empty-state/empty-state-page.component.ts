@@ -28,9 +28,8 @@ import { ExampleComponent } from '../../shared/example.component';
         <p class="overview__lead">
           <code>&lt;rhombus-empty-state&gt;</code> is a centered icon, heading,
           optional body, and optional CTA for &ldquo;nothing here yet&rdquo;
-          states. The icon is a Material <strong>ligature</strong> name and the
-          CTA composes <code>&lt;rhombus-button&gt;</code>, so it inherits the
-          token contract and re-skins with the theme.
+          states. The CTA composes <code>&lt;rhombus-button&gt;</code>, so it
+          inherits the token contract and re-skins with the theme.
         </p>
 
         <section class="showcase-section">
@@ -125,9 +124,8 @@ import { ExampleComponent } from '../../shared/example.component';
               below the icon.
             </li>
             <li>
-              <code>[icon]</code> &mdash; a Material <strong>ligature</strong>
-              name (e.g. <code>inbox</code>, <code>search</code>); defaults to
-              <code>inbox</code>.
+              <code>[icon]</code> &mdash; the name of an
+              <a routerLink="/components/icon">icon</a>; defaults to <code>inbox</code>.
             </li>
             <li>
               <code>[body]</code> &mdash; optional supporting text; the paragraph
@@ -172,8 +170,7 @@ import { ExampleComponent } from '../../shared/example.component';
             The heading and body render as plain <code>&lt;p&gt;</code> text
             &mdash; they are <em>not</em> semantic headings, so place the empty
             state within an appropriately-headed region if a landmark is needed.
-            The icon is a <code>mat-icon</code> ligature, which is marked
-            <code>aria-hidden</code> so screen readers skip it. When you supply a
+            The icon is decorative, so screen readers skip it. When you supply a
             <code>ctaLabel</code>, the CTA is a real
             <code>&lt;rhombus-button&gt;</code> &mdash; focusable and
             keyboard-activatable &mdash; whose visible label names the action, so

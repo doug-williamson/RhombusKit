@@ -5,8 +5,7 @@ import {
   input,
   signal,
 } from '@angular/core';
-import { MatIconModule } from '@angular/material/icon';
-import { RhombusCodeBlockComponent } from '@rhombuskit/core';
+import { RhombusCodeBlockComponent, RhombusIconComponent } from '@rhombuskit/core';
 
 /**
  * `<app-example>` — a live demo paired with its collapsible source, mirroring
@@ -23,7 +22,7 @@ import { RhombusCodeBlockComponent } from '@rhombuskit/core';
 @Component({
   selector: 'app-example',
   standalone: true,
-  imports: [MatIconModule, RhombusCodeBlockComponent],
+  imports: [RhombusCodeBlockComponent, RhombusIconComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   styleUrl: './example.component.scss',
@@ -38,7 +37,7 @@ import { RhombusCodeBlockComponent } from '@rhombuskit/core';
         [attr.aria-expanded]="open()"
         (click)="open.set(!open())"
       >
-        <mat-icon>code</mat-icon>
+        <rhombus-icon name="code" [size]="16.8" />
         <span>{{ open() ? 'Hide source' : 'View source' }}</span>
       </button>
       @if (open()) {

@@ -7,7 +7,8 @@ third-party material, reproduced here with its own licence terms.
 
 The inline SVG path data for the built-in glyphs in
 `packages/core/src/lib/icon/rhombus-icon-registry.ts` (and, once published, the
-`@rhombuskit/core/icons` common set) is taken from Google's
+`@rhombuskit/core/icons` common set), and for the icons the docs site adds in
+`apps/showcase/src/app/shared/icons.ts`, is taken from Google's
 [Material Icons](https://github.com/google/material-design-icons), used under the
 Apache License, Version 2.0:
 

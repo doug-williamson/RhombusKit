@@ -66,6 +66,7 @@ async function inspect(page: Page, root: string): Promise<void> {
   const added: string[] = [];
   await expect(page.locator('html')).toHaveAttribute('data-profile', 'm3');
   await settle(page, root);
+  await expect.soft(page.locator('mat-icon'), 'Icons shown as text, see icons.spec.ts').toHaveText([]);
   for (const theme of THEMES) {
     await page.evaluate((t) => document.documentElement.setAttribute('data-theme', t), theme);
     const { seen, findings } = await page.evaluate(probe, root);

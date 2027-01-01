@@ -115,8 +115,8 @@ import { ExampleComponent } from '../../shared/example.component';
             </li>
             <li>
               <code>[items]</code> — the required <code>MenuItem[]</code>. Each item
-              carries <code>label</code>, an optional <code>icon</code> (Material
-              icon name), and a required <code>action</code> callback.
+              carries <code>label</code>, an optional <code>icon</code> (the name of an
+              <a routerLink="/components/icon">icon</a>), and a required <code>action</code> callback.
             </li>
             <li>
               Per-item options: <code>variant: 'danger'</code> tints a destructive

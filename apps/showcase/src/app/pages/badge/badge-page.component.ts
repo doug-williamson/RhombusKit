@@ -1,10 +1,10 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { MatIconModule } from '@angular/material/icon';
 import {
   RhombusBadgeDirective,
   RhombusButtonComponent,
   RhombusCodeBlockComponent,
+  RhombusIconComponent,
 } from '@rhombuskit/core';
 import { ComponentPageComponent } from '../../shared/component-page.component';
 import { ExampleComponent } from '../../shared/example.component';
@@ -17,7 +17,7 @@ import { ExampleComponent } from '../../shared/example.component';
     RhombusBadgeDirective,
     RhombusButtonComponent,
     RhombusCodeBlockComponent,
-    MatIconModule,
+    RhombusIconComponent,
     ComponentPageComponent,
     ExampleComponent,
   ],
@@ -57,7 +57,7 @@ import { ExampleComponent } from '../../shared/example.component';
             </li>
             <li>
               When the marker belongs to <strong>another element</strong>
-              (button, <code>mat-icon</code>, span) rather than standing on its
+              (a button, an icon, a span) rather than standing on its
               own, so it should be pinned to that host's corner.
             </li>
           </ul>
@@ -110,8 +110,8 @@ import { ExampleComponent } from '../../shared/example.component';
           <ul>
             <li>
               <code>[rhombusBadge]="value"</code> &mdash; apply the attribute
-              directive to <strong>any host element</strong> (button,
-              <code>mat-icon</code>, span). The host element is the only "slot":
+              directive to <strong>any host element</strong> (a button, an
+              icon, a span). The host element is the only "slot":
               the badge is pinned to its corner; the badge has no content
               projection of its own.
             </li>
@@ -163,10 +163,10 @@ import { ExampleComponent } from '../../shared/example.component';
             rather than left as a silent visual marker. The directive does not
             emit an <code>aria-live</code> region, so a dynamically changing
             count is not auto-announced &mdash; if you need live updates spoken,
-            add your own polite live region. When the host is otherwise
-            non-interactive (e.g. a bare <code>mat-icon</code>), ensure it can
-            convey the description to assistive tech (the icon examples set
-            <code>aria-hidden="false"</code>).
+            add your own polite live region. An
+            <a routerLink="/components/icon">icon</a> is read as one picture, so
+            say it all in the icon's own <code>ariaLabel</code> instead (&ldquo;2
+            unread notifications&rdquo;), as the examples do.
           </p>
         </section>
       </div>
@@ -183,45 +183,49 @@ import { ExampleComponent } from '../../shared/example.component';
       </section>
 
       <section class="showcase-section">
-        <h2>On a mat-icon</h2>
+        <h2>On an icon</h2>
         <p class="showcase-section__note">
           Icons sized up to 36px and badges set
           <code>[rhombusBadgeOverlap]="false"</code> so the badge sits
           beside the glyph rather than over it.
         </p>
         <div class="showcase-row" style="gap: 2rem">
-          <mat-icon
+          <rhombus-icon
             class="icon-host"
+            name="notifications"
+            [size]="36"
+            ariaLabel="2 unread notifications"
             [rhombusBadge]="2"
             [rhombusBadgeOverlap]="false"
             rhombusBadgeVariant="primary"
-            rhombusBadgeDescription="2 unread notifications"
-            aria-hidden="false"
-          >notifications</mat-icon>
-          <mat-icon
+          />
+          <rhombus-icon
             class="icon-host"
+            name="inbox"
+            [size]="36"
+            ariaLabel="New inbox items"
             [rhombusBadge]="'NEW'"
             [rhombusBadgeOverlap]="false"
             rhombusBadgeVariant="success"
-            rhombusBadgeDescription="New inbox items"
-            aria-hidden="false"
-          >inbox</mat-icon>
-          <mat-icon
+          />
+          <rhombus-icon
             class="icon-host"
+            name="warning"
+            [size]="36"
+            ariaLabel="Warning"
             [rhombusBadge]="'!'"
             [rhombusBadgeOverlap]="false"
             rhombusBadgeVariant="warning"
-            rhombusBadgeDescription="Warning"
-            aria-hidden="false"
-          >warning</mat-icon>
-          <mat-icon
+          />
+          <rhombus-icon
             class="icon-host"
+            name="bug_report"
+            [size]="36"
+            ariaLabel="4 reported bugs"
             [rhombusBadge]="4"
             [rhombusBadgeOverlap]="false"
             rhombusBadgeVariant="danger"
-            rhombusBadgeDescription="4 reported bugs"
-            aria-hidden="false"
-          >bug_report</mat-icon>
+          />
         </div>
       </section>
 
@@ -283,9 +287,6 @@ import { ExampleComponent } from '../../shared/example.component';
       font-size: 0.875rem;
     }
     .icon-host {
-      font-size: 36px;
-      width: 36px;
-      height: 36px;
       color: var(--text-secondary);
     }
     .showcase-section__note {

@@ -73,7 +73,7 @@ import { LABS_DEMO_STYLES } from '../labs-demo';
           <h2>Anatomy &amp; inputs</h2>
           <ul>
             <li><code>[(pressed)]</code>: the state (a model, default <code>false</code>).</li>
-            <li><code>[icon]</code> (required) and <code>[pressedIcon]</code>: the glyphs off and on.</li>
+            <li><code>[icon]</code> (required) and <code>[pressedIcon]</code>: the names of the <a routerLink="/components/icon">icons</a> off and on.</li>
             <li><code>[ariaLabel]</code> (required): names the action ("Favourite"), never the state.</li>
             <li><code>[variant]</code>: <code>standard</code> (no container), <code>filled</code>, <code>tonal</code> (default) or <code>outlined</code>.</li>
             <li><code>[size]</code>: <code>md</code> (40px, default) or <code>lg</code> (56px); both keep a 48px touch target.</li>
