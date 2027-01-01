@@ -1,3 +1,5 @@
+import type { Rgba } from './page-tools';
+
 /** One thing that looks wrong, at its worst, in one part of one component. */
 export interface Finding {
   check: 'contrast' | 'outline' | 'slate' | 'off-centre';
@@ -10,8 +12,8 @@ export interface Finding {
 }
 
 /**
- * Looks for what axe can't judge. Runs inside the page, so it must stay
- * self-contained: Playwright sends its source across.
+ * Looks for what axe can't judge. Runs inside the page, where page-tools.ts must be
+ * installed, and can use nothing else from outside itself.
  *
  *   contrast    text and icon glyphs below WCAG AA
  *   outline     a field, checkbox or radio border below 3:1 (WCAG 1.4.11)
@@ -24,74 +26,10 @@ export interface Finding {
  * of nothing can't pass.
  */
 export function probe(rootSelector: string): { seen: number; findings: Finding[] } {
-  type Rgba = [number, number, number, number];
+  const { rgba, over, ratio, hex, backdrop, opacity, component } = window.pageTools;
   const roots = [...document.querySelectorAll(rootSelector)];
   const isCode = roots.some((root) => root.matches('rhombus-code-block'));
 
-  const canvas = document.createElement('canvas');
-  canvas.width = canvas.height = 1;
-  const pen = canvas.getContext('2d', { willReadFrequently: true })!;
-  const colours = new Map<string, Rgba>();
-  /** Any CSS colour, color-mix() included, as sRGB with alpha from 0 to 1. */
-  const rgba = (css: string): Rgba => {
-    let c = colours.get(css);
-    if (!c) {
-      pen.clearRect(0, 0, 1, 1);
-      pen.fillStyle = css;
-      pen.fillRect(0, 0, 1, 1);
-      const [r, g, b, a] = pen.getImageData(0, 0, 1, 1).data;
-      colours.set(css, (c = [r, g, b, a / 255]));
-    }
-    return c;
-  };
-  const over = ([r, g, b, a]: Rgba, [x, y, z]: Rgba): Rgba => [
-    r * a + x * (1 - a),
-    g * a + y * (1 - a),
-    b * a + z * (1 - a),
-    1,
-  ];
-  const luminance = (c: Rgba): number => {
-    const [r, g, b] = c.slice(0, 3).map((v) => {
-      const s = v / 255;
-      return s <= 0.04045 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
-    });
-    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
-  };
-  const ratio = (a: Rgba, b: Rgba): number => {
-    const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x);
-    return (hi + 0.05) / (lo + 0.05);
-  };
-  const hex = (c: Rgba): string =>
-    `#${c.slice(0, 3).map((v) => Math.round(v).toString(16).padStart(2, '0')).join('')}`;
-
-  /** What an element sits on, down to the first solid layer. Null over an image or gradient. */
-  const backdrop = (el: Element | null): Rgba | null => {
-    const layers: Rgba[] = [];
-    for (let e = el; e; e = e.parentElement) {
-      const style = getComputedStyle(e);
-      if (style.backgroundImage !== 'none') return null;
-      const c = rgba(style.backgroundColor);
-      if (c[3] > 0) layers.push(c);
-      if (c[3] === 1) break;
-    }
-    return layers.reduceRight<Rgba>((under, c) => over(c, under), [255, 255, 255, 1]);
-  };
-  const opacity = (el: Element): number => {
-    let o = 1;
-    for (let e: Element | null = el; e; e = e.parentElement) o *= +getComputedStyle(e).opacity;
-    return o;
-  };
-  /** The nearest kit element, or the kit class on a Material one. */
-  const component = (el: Element): string | null => {
-    for (let e: Element | null = el; e; e = e.parentElement) {
-      if (e.matches('.cdk-overlay-pane')) return 'overlay';
-      if (e.tagName.startsWith('RHOMBUS-')) return e.tagName.toLowerCase();
-      const block = [...e.classList].find((c) => /^rhombus-[a-z-]+$/.test(c) && !c.includes('__'));
-      if (block) return block;
-      if (roots.includes(e)) return null;
-    }
-    return null;
-  };
   const named = (el: Element): string => {
     for (let e: Element | null = el, i = 0; e && i < 4; e = e.parentElement, i++) {
       const c = [...e.classList].find((x) => /^(rhombus-|mat-mdc|mdc-)/.test(x));
@@ -141,7 +79,7 @@ export function probe(rootSelector: string): { seen: number; findings: Finding[]
 
   let seen = 0;
   for (const el of roots.flatMap((root) => [...root.querySelectorAll('*')])) {
-    const owner = component(el);
+    const owner = component(el, roots);
     if (!owner || (el.closest('code, pre, rhombus-code-block') && !isCode) || !visible(el)) continue;
     // Faded out entirely: an inactive slide, a title waiting to collapse.
     if (opacity(el) < 0.05) continue;

@@ -158,6 +158,7 @@ import { ExampleComponent } from '../../shared/example.component';
             <li><code>--status-published-bg</code> / <code>--status-published-text</code> &mdash; success variant.</li>
             <li><code>--status-draft-bg</code> / <code>--status-draft-text</code> &mdash; warning variant.</li>
             <li><code>--status-archived-bg</code> / <code>--status-archived-text</code> &mdash; danger variant.</li>
+            <li><code>--focus-border</code> &mdash; keyboard focus ring, around the whole chip.</li>
             <li><code>--font-sans</code> &mdash; chip-group font family.</li>
           </ul>
         </section>

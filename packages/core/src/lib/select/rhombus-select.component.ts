@@ -13,6 +13,7 @@ import {
   FormFieldAppearance,
   FormFieldSize,
 } from '../form-field/form-field.types';
+import { RhombusTappedDirective } from '../forms/tapped.directive';
 
 export interface SelectOption<T = string> {
   value: T;
@@ -37,12 +38,13 @@ export interface SelectOptionGroup<T = string> {
 @Component({
   selector: 'rhombus-select',
   standalone: true,
-  imports: [ReactiveFormsModule, MatFormFieldModule, MatSelectModule],
+  imports: [ReactiveFormsModule, MatFormFieldModule, MatSelectModule, RhombusTappedDirective],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   styleUrl: './rhombus-select.component.scss',
   template: `
     <mat-form-field
+      rhombusTapped
       [appearance]="appearance() === 'outline' ? 'outline' : 'fill'"
       [class]="hostClasses()"
       [subscriptSizing]="subscriptSizing()"

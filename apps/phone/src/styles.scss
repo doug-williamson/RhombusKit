@@ -1,0 +1,16 @@
+@use '@rhombuskit/tokens/scss' as tokens;
+@use '@rhombuskit/material-preset/scss' as material-preset;
+@use '@rhombuskit/core/scss' as core;
+
+:root {
+  @include material-preset.material-bridge();
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  background-color: var(--bg);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+}

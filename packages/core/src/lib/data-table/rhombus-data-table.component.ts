@@ -21,6 +21,7 @@ import {
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { DataSource } from '@angular/cdk/collections';
 import type { RhombusTableDensity } from '../density/density.types';
+import { RhombusTappedDirective } from '../forms/tapped.directive';
 import type { ColumnDef, SortState, PageState } from './data-table.types';
 import { RhombusEmptyStateDirective } from './rhombus-empty-state.directive';
 
@@ -52,6 +53,7 @@ const INTERACTIVE_ELEMENT_SELECTOR =
     MatSortModule,
     MatPaginatorModule,
     MatProgressSpinnerModule,
+    RhombusTappedDirective,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
@@ -143,6 +145,7 @@ const INTERACTIVE_ELEMENT_SELECTOR =
 
       @if (showPaginator()) {
         <mat-paginator
+          rhombusTapped
           [length]="paginatorLength()"
           [pageSize]="pageSize()"
           [pageSizeOptions]="pageSizeOptions()"

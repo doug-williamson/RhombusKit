@@ -100,6 +100,10 @@ const defaultLabelFilter: AutocompleteFilterFn<unknown> = (option, query) =>
         [placeholder]="placeholder()"
         [required]="required()"
         (input)="onInput($event)"
+        (pointerdown)="tapped.set(true)"
+        (keydown.arrowdown)="tapped.set(false)"
+        (keydown.arrowup)="tapped.set(false)"
+        (blur)="tapped.set(false)"
       />
 
       <ng-content select="[matSuffix]" />
@@ -117,6 +121,7 @@ const defaultLabelFilter: AutocompleteFilterFn<unknown> = (option, query) =>
 
     <mat-autocomplete
       #auto
+      [class]="tapped() ? 'rhombus-autocomplete-panel--tapped' : ''"
       [displayWith]="displayWith()"
       [autoActiveFirstOption]="autoActiveFirstOption()"
       [requireSelection]="requireSelection()"
@@ -197,6 +202,9 @@ export class RhombusAutocompleteComponent<T = string> {
 
   /** The control bound to the inner input; the public `control` mirrors onto it. */
   protected readonly internal = new FormControl<T | string | null>(null);
+
+  /** Tapped or clicked, with no arrow key since. The active option then shows no focus ring. */
+  protected readonly tapped = signal(false);
 
   /** Current query text, updated on every keystroke; drives local filtering. */
   private readonly query = signal('');

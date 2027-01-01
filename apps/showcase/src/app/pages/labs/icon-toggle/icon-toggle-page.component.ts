@@ -88,6 +88,7 @@ import { LABS_DEMO_STYLES } from '../labs-demo';
             <li>Tonal, off: <code>--secondary-container</code> / <code>--on-secondary-container</code>.</li>
             <li>Outlined, off: an <code>--outline-variant</code> ring; on: <code>--inverse-surface</code> / <code>--inverse-on-surface</code>.</li>
             <li>Filled and tonal, on: primary / on-primary.</li>
+            <li>Focus: a <code>--focus-border</code> ring outside the button, for keyboard users.</li>
             <li>Shape: <code>--radius-md</code> → <code>--radius-full</code> on <code>--motion-ease-emphasized</code> (none under reduced motion).</li>
           </ul>
         </section>

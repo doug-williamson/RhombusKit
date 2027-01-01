@@ -15,6 +15,12 @@ $large-size: 6rem;
 .rhombus-fab {
   --rhombus-fab-container: var(--primary-container);
   --rhombus-fab-content: var(--on-primary-container);
+  // Material's focus ring sits one ring's width off the FAB, so its corner is the
+  // FAB's own plus the gap and the ring.
+  --rhombus-fab-shape: var(--radius-lg);
+  --mat-focus-indicator-border-radius: calc(
+    var(--rhombus-fab-shape) + 2 * var(--border-width-strong)
+  );
 
   position: fixed;
   z-index: 2;
@@ -49,20 +55,24 @@ $large-size: 6rem;
       container-color: var(--rhombus-fab-container),
       foreground-color: var(--rhombus-fab-content),
       state-layer-color: var(--rhombus-fab-content),
-      container-shape: var(--radius-lg),
-      extended-container-shape: var(--radius-lg),
+      container-shape: var(--rhombus-fab-shape),
+      extended-container-shape: var(--rhombus-fab-shape),
       small-container-color: var(--rhombus-fab-container),
       small-foreground-color: var(--rhombus-fab-content),
       small-state-layer-color: var(--rhombus-fab-content),
-      small-container-shape: var(--radius-md),
+      small-container-shape: var(--rhombus-fab-shape),
     )
   );
 
+  &[data-size='small'] {
+    --rhombus-fab-shape: var(--radius-md);
+  }
+
   &[data-size='large'] {
+    --rhombus-fab-shape: var(--radius-xl);
+
     @include mat.fab-overrides(
       (
-        container-shape: var(--radius-xl),
-        extended-container-shape: var(--radius-xl),
         extended-container-height: $large-size,
       )
     );

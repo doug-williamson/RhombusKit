@@ -9,5 +9,5 @@
     "noEmit": true,
     "outDir": "../../dist/out-tsc/showcase-e2e"
   },
-  "include": ["tests/**/*.ts", "support/**/*.ts", "playwright.config.ts"]
+  "include": ["tests/**/*.ts", "phone/**/*.ts", "support/**/*.ts", "playwright.config.ts"]
 }

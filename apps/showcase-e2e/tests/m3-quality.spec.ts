@@ -1,9 +1,9 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { expect, test, type Page } from '@playwright/test';
-import { CONTRAST_VERIFIED } from '../../showcase/src/app/pages/accessibility/a11y-coverage';
-import { NAV_COMMANDS } from '../../showcase/src/app/shared/navigation';
 import { OVERLAYS } from '../support/overlays';
+import { installPageTools } from '../support/page-tools';
+import { EXAMPLES, PAGES } from '../support/pages';
 import { probe, type Finding } from '../support/quality-probe';
 
 /**
@@ -29,6 +29,7 @@ const baseline: Record<string, Problems> = JSON.parse(
 test.use({ contextOptions: { reducedMotion: 'reduce' } });
 
 test.beforeEach(async ({ page }) => {
+  await page.addInitScript(installPageTools);
   await page.addInitScript(() => {
     localStorage.setItem('rhombuskit:theme-preference', 'rhombus-light');
     localStorage.setItem('rhombuskit:profile', 'm3');
@@ -92,16 +93,10 @@ async function inspect(page: Page, root: string): Promise<void> {
   expect.soft(gone, 'Fixed, so take it off the list: corepack pnpm update:m3-quality').toEqual([]);
 }
 
-const PAGES = [
-  ...CONTRAST_VERIFIED.map((c) => `/components/${c.slug}`),
-  ...NAV_COMMANDS.filter((c) => c.path.startsWith('/labs/')).map((c) => c.path),
-];
-
 for (const path of PAGES) {
   test(path, async ({ page }) => {
     await page.goto(`${path}?tab=examples`, { waitUntil: 'networkidle' });
-    const examples = '.mat-mdc-tab-body-active .component-page__tab';
-    await inspect(page, path.endsWith('/code-block') ? `${examples} rhombus-code-block` : examples);
+    await inspect(page, path.endsWith('/code-block') ? `${EXAMPLES} rhombus-code-block` : EXAMPLES);
   });
 }
 

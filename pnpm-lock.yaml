@@ -189,6 +189,18 @@ importers:
         specifier: 0.16.2
         version: 0.16.2
 
+  apps/phone:
+    dependencies:
+      '@rhombuskit/core':
+        specifier: workspace:*
+        version: link:../../dist/packages/core
+      '@rhombuskit/material-preset':
+        specifier: workspace:*
+        version: link:../../packages/material-preset
+      '@rhombuskit/tokens':
+        specifier: workspace:*
+        version: link:../../packages/tokens
+
   apps/showcase:
     dependencies:
       '@rhombuskit/core':

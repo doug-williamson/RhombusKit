@@ -1,9 +1,11 @@
 import type { Locator, Page } from '@playwright/test';
+import { EXAMPLES } from './pages';
 
 /**
  * Every kind of overlay the kit opens, with the docs example that opens it.
  * Overlays render outside the page, so a scan of the page never sees them.
- * Shared by the visual comparison (showcase-vr) and the M3 quality check.
+ * Shared by the visual comparison (showcase-vr), the M3 quality check and the
+ * keyboard focus test.
  */
 export interface Overlay {
   name: string;
@@ -12,8 +14,7 @@ export interface Overlay {
   open(page: Page): Promise<void>;
 }
 
-const examples = (page: Page): Locator =>
-  page.locator('.mat-mdc-tab-body-active .component-page__tab');
+const examples = (page: Page): Locator => page.locator(EXAMPLES);
 
 /** Centre the trigger first, so the overlay lands in the same place however long the page is. */
 async function centred(trigger: Locator): Promise<Locator> {

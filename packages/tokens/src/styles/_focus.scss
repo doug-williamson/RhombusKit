@@ -10,6 +10,8 @@
 :focus-visible {
   outline: 1px solid var(--focus-border);
   box-shadow: 0 0 0 4px var(--focus-ring);
+  // When Tab scrolls something into view, leave room for its ring.
+  scroll-margin: 8px;
 }
 
 .rhombus-focus-ring {

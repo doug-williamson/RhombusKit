@@ -163,6 +163,24 @@ describe('rhombus-autocomplete', () => {
     expect(texts).toEqual(['Apple', 'Apricot', 'Banana', 'Cherry']);
   });
 
+  it('holds back the focus ring after a tap, until an arrow key or a blur', async () => {
+    const { fixture, el, loader } = setup();
+    const input = el.querySelector('input') as HTMLInputElement;
+    const heldBack = (event: Event): boolean => {
+      input.dispatchEvent(event);
+      fixture.detectChanges();
+      return (
+        el.ownerDocument.querySelector('.rhombus-autocomplete-panel--tapped') !== null
+      );
+    };
+    await (await loader.getHarness(MatAutocompleteHarness)).focus();
+    expect(heldBack(new Event('pointerdown'))).toBe(true);
+    expect(heldBack(new KeyboardEvent('keydown', { key: 'a' }))).toBe(true);
+    expect(heldBack(new KeyboardEvent('keydown', { key: 'ArrowDown' }))).toBe(false);
+    expect(heldBack(new Event('pointerdown'))).toBe(true);
+    expect(heldBack(new Event('blur'))).toBe(false);
+  });
+
   it('filters options by the typed query', async () => {
     const { loader } = setup();
     const auto = await loader.getHarness(MatAutocompleteHarness);

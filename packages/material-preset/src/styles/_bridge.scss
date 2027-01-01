@@ -78,6 +78,13 @@
   // Focus halo (Material reads this for its focus state layer)
   --mat-sys-secondary-fixed-dim:    var(--rhombus-sys-secondary-fixed-dim, var(--focus-ring));
 
+  // Focus ring. Material sets `outline: none` on its own controls, which beats the
+  // kit's :focus-visible outline and leaves only the faint halo. It also draws a ring
+  // that follows each control's shape, but keeps it hidden. These show it.
+  --mat-focus-indicator-display:      block;
+  --mat-focus-indicator-border-width: var(--border-width-strong);
+  --mat-focus-indicator-border-color: var(--focus-border);
+
   // State-layer opacities. Sourced from the --state-* primitives; without them,
   // Material's per-component state layers default to opacity 1 and paint an opaque
   // overlay on hover / focus / press, making button labels unreadable. The values
@@ -305,7 +312,7 @@
   // packages/core's rhombus-select.component.scss because the panel
   // renders outside the host (CDK overlay).
   @include mat.select-overrides((
-    focused-arrow-color: var(--focus-ring),
+    focused-arrow-color: var(--focus-border),
     enabled-arrow-color: var(--text-secondary),
   ));
 
@@ -485,6 +492,19 @@
     --mat-sys-inverse-on-surface:        var(--rhombus-sys-inverse-on-surface, var(--inverse-on-surface));
     --mat-sys-inverse-primary:           var(--rhombus-sys-inverse-primary, var(--inverse-primary));
     --mat-sys-scrim:                     var(--rhombus-sys-scrim, var(--scrim));
+  }
+
+  // Material shows these four rings after a click, a tap or a script's focus() too.
+  // Only keyboard focus should. Press a select, and a browser can take it for the
+  // keyboard, so the kit's own selects mark a press with .rhombus-tapped.
+  &:not(:has(:focus-visible)) :is(mat-option, mat-radio-button, mat-slide-toggle, mat-slider),
+  &:has(.rhombus-tapped :focus-visible) mat-option {
+    --mat-focus-indicator-display: none;
+  }
+
+  // The ring has small corners unless told otherwise, and a calendar's days are round.
+  mat-calendar {
+    --mat-focus-indicator-border-radius: var(--radius-full);
   }
 
   @include compat.material-compat();

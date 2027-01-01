@@ -719,7 +719,8 @@ test.describe('dialog chrome', () => {
   const open = async (page: Page) => {
     await page.goto('/components/dialog?tab=examples', { waitUntil: 'networkidle' });
     await page.getByRole('button', { name: /Move items/ }).click();
-    await expect(host(page)).toBeVisible();
+    // Not the dialog itself: it is on screen a frame before its contents.
+    await expect(host(page).locator('.rhombus-dialog__title')).toBeVisible();
   };
   const metrics = (page: Page) =>
     host(page).evaluate((el) => {

@@ -42,6 +42,13 @@
   ));
 }
 
+// The list opens with its first option active. After a tap, hold that option's focus ring
+// back until an arrow key is pressed. The preset can't do this itself: to a browser, a
+// text field is keyboard-focused however it was reached.
+.rhombus-autocomplete-panel--tapped {
+  --mat-focus-indicator-display: none;
+}
+
 // Loading / no-results are disabled options; keep their text at the AA-safe
 // secondary colour (not muted — the small-text trap) and override the disabled
 // dimming so the message stays readable.

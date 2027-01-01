@@ -1,6 +1,7 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { expect, test, type Page } from '@playwright/test';
+import { LOOKS, setLook } from '../../showcase-e2e/support/looks';
 
 export const MAIN = 'http://127.0.0.1:4302';
 export const YOURS = 'http://127.0.0.1:4301';
@@ -8,18 +9,6 @@ export const YOURS = 'http://127.0.0.1:4301';
 /** Annotations that summary-reporter.ts reads. CHANGED is described by its look. */
 export const CHANGED = 'visual-change';
 export const NEW = 'visual-new';
-
-/**
- * Every page is photographed in each of these. It loads in the first (see the
- * stored preferences in playwright.config.ts) and the rest are switched in place,
- * the way the showcase's own controls do it, which saves three loads in four.
- */
-export const LOOKS = [
-  { name: 'm3-light', theme: 'rhombus-light', profile: 'm3' },
-  { name: 'm3-dark', theme: 'rhombus-dark', profile: 'm3' },
-  { name: 'classic-light', theme: 'rhombus-light', profile: null },
-  { name: 'classic-dark', theme: 'rhombus-dark', profile: null },
-] as const;
 
 /** Takes one photo of whatever is on screen. */
 type Camera = () => Promise<Buffer>;
@@ -73,12 +62,7 @@ export async function compare(
     if (!camera) return null;
     const photos: Photos = new Map();
     for (const look of LOOKS) {
-      await page.evaluate(({ theme, profile }) => {
-        const html = document.documentElement;
-        html.setAttribute('data-theme', theme);
-        if (profile) html.setAttribute('data-profile', profile);
-        else html.removeAttribute('data-profile');
-      }, look);
+      await setLook(page, look);
       photos.set(look.name, await take(camera));
     }
     return photos;

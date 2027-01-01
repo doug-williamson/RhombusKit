@@ -4,7 +4,7 @@
   "projectType": "application",
   "sourceRoot": "apps/showcase-e2e",
   "tags": [],
-  "implicitDependencies": ["showcase"],
+  "implicitDependencies": ["showcase", "phone"],
   "targets": {
     "e2e": {
       "executor": "nx:run-commands",
