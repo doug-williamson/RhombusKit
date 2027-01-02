@@ -1796,7 +1796,7 @@ export const API_METADATA: Record<string, ApiEntry> = {
     "name": "RhombusNavListComponent",
     "kind": "class",
     "selector": "rhombus-nav-list",
-    "description": "`<rhombus-nav-list>` — a persistent, vertical, sectioned navigation list,\ndesigned to fill the app-shell `[shellNav]` slot (or any sidebar / \"link in\nbio\" column). Router items (with `routerLink`) self-highlight via\n`routerLinkActive` and render `aria-current=\"page\"`; `href` items point at an\nexternal destination and accept a manual `active` flag. The whole list is a\n`<nav>` landmark, items are real `<a>` links (native keyboard order + focus\nring), and every colour flows through the",
+    "description": "`<rhombus-nav-list>` — a persistent, vertical, sectioned navigation list,\ndesigned to fill the app-shell `[shellNav]` slot (or any sidebar, or a page of\nits own). Router items (with `routerLink`) self-highlight via\n`routerLinkActive` and render `aria-current=\"page\"`; `href` items point at an\nexternal destination and accept a manual `active` flag. The whole list is a\n`<nav>` landmark, items are real `<a>` links (native keyboard order + focus\nring), and every colour flows through the",
     "inputs": [
       {
         "name": "sections",
@@ -1812,7 +1812,7 @@ export const API_METADATA: Record<string, ApiEntry> = {
       {
         "name": "appearance",
         "type": "NavListAppearance",
-        "description": "List appearance: `'sidebar'` (default, compact rows) or `'list'`\n(full-width \"link-row\" cells for link-in-bio pages)."
+        "description": "List appearance: `'sidebar'` (default, compact rows) or `'list'`\n(full-width rows for a page of its own)."
       }
     ],
     "outputs": [
@@ -1841,7 +1841,7 @@ export const API_METADATA: Record<string, ApiEntry> = {
           {
             "name": "heading",
             "type": "string",
-            "description": "Optional section heading rendered above the group."
+            "description": "Optional heading above the group, in sentence case (classic sets it in capitals)."
           },
           {
             "name": "items",
@@ -1929,7 +1929,7 @@ export const API_METADATA: Record<string, ApiEntry> = {
           {
             "name": "trailingIcon",
             "type": "string",
-            "description": "Trailing icon glyph rendered after the label (and badge), e.g. a\n`'chevron_right'` for link-in-bio rows. Works in both appearances; most at\nhome in the `'list'` appearance."
+            "description": "Trailing icon glyph rendered after the label (and badge), e.g. a\n`'chevron_right'` on a page of links. Works in both appearances; most at\nhome in the `'list'` appearance."
           }
         ]
       }

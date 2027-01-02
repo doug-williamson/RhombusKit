@@ -20,8 +20,8 @@ let nextId = 0;
 
 /**
  * `<rhombus-nav-list>` — a persistent, vertical, sectioned navigation list,
- * designed to fill the app-shell `[shellNav]` slot (or any sidebar / "link in
- * bio" column). Router items (with `routerLink`) self-highlight via
+ * designed to fill the app-shell `[shellNav]` slot (or any sidebar, or a page of
+ * its own). Router items (with `routerLink`) self-highlight via
  * `routerLinkActive` and render `aria-current="page"`; `href` items point at an
  * external destination and accept a manual `active` flag. The whole list is a
  * `<nav>` landmark, items are real `<a>` links (native keyboard order + focus
@@ -34,7 +34,10 @@ let nextId = 0;
  * an item with `children` becomes a navigable parent — a routed row plus an
  * adjacent disclosure that expands one level of indented child rows (e.g. a docs
  * sidebar where a node both routes and expands); and `appearance="list"` renders
- * full-width "link-row" cells.
+ * full-width rows for a page of its own, like a phone's More page.
+ *
+ * Under M3 those rows are inset by `--rhombus-nav-list-inset` (16px). Where the page
+ * has a wider margin, take the list out to its edges and set this to that margin.
  *
  * Drop it into the shell with the slot marker:
  * `<rhombus-nav-list shellNav [sections]="nav" />`.
@@ -53,7 +56,7 @@ let nextId = 0;
       [attr.aria-label]="ariaLabel()"
     >
       @for (section of sections(); track $index; let si = $index) {
-        <div class="rhombus-nav-list__section">
+        <div class="rhombus-nav-list__section" [class.rhombus-nav-list__section--icons]="hasIcons(section)">
           @if (section.heading) {
             @if (section.collapsible) {
               <button
@@ -252,7 +255,7 @@ export class RhombusNavListComponent {
   readonly ariaLabel = input<string>('Primary');
   /**
    * List appearance: `'sidebar'` (default, compact rows) or `'list'`
-   * (full-width "link-row" cells for link-in-bio pages).
+   * (full-width rows for a page of its own).
    */
   readonly appearance = input<NavListAppearance>('sidebar');
 
@@ -277,6 +280,11 @@ export class RhombusNavListComponent {
   /** Stable id for a section's `<ul>`, used as the disclosure `aria-controls`. */
   protected sectionId(index: number): string {
     return `${this.idBase}-section-${index}`;
+  }
+
+  /** Whether every row has an icon, so that its heading can line up with the labels. */
+  protected hasIcons(section: RhombusNavSection): boolean {
+    return section.items.every((item) => !!item.icon);
   }
 
   /** Whether a section is currently expanded (override, else the seed). */

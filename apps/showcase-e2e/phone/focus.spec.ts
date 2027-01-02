@@ -11,7 +11,7 @@ test.beforeEach(async ({ page }) => {
   await page.goto('/');
 });
 
-for (const tab of ['Buttons', 'Fields', 'Lists', 'Overlays'] as const) {
+for (const tab of ['Buttons', 'Fields', 'Lists', 'Overlays', 'More'] as const) {
   test(`${tab}: every stop has a ring`, async ({ page }) => {
     await openTab(page, tab);
     expect(await tabThrough(page, 'app-root')).toEqual([]);

@@ -75,3 +75,12 @@ test('the arrow of a select is as big as Material draws it', async ({ page }) =>
     expect.soft([width, height], slug).toEqual([24, 24]);
   }
 });
+
+test("the docs' own lists and inline code leave those of a component alone", async ({ page }) => {
+  await page.goto('/components/nav-list');
+  const list = page.getByRole('navigation', { name: 'Demo' });
+  await expect(list.locator('.rhombus-nav-list__group').first()).toHaveCSS('padding', '0px');
+  await expect(list.locator('.rhombus-nav-list__cell').first()).toHaveCSS('margin', '0px');
+  await page.goto('/components/nav-list?tab=usage');
+  await expect(page.locator('rhombus-code-block code').first()).toHaveCSS('border-width', '0px');
+});

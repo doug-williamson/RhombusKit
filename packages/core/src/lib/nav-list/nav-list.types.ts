@@ -18,7 +18,7 @@ export interface RhombusNavItem {
   badge?: number | string | 'dot';
   /**
    * Trailing icon glyph rendered after the label (and badge), e.g. a
-   * `'chevron_right'` for link-in-bio rows. Works in both appearances; most at
+   * `'chevron_right'` on a page of links. Works in both appearances; most at
    * home in the `'list'` appearance.
    */
   trailingIcon?: string;
@@ -76,7 +76,7 @@ export interface RhombusNavItem {
 
 /** A titled (or untitled) group of nav items. */
 export interface RhombusNavSection {
-  /** Optional section heading rendered above the group. */
+  /** Optional heading above the group, in sentence case (classic sets it in capitals). */
   heading?: string;
   /**
    * The items in this section, top to bottom. */
@@ -99,6 +99,6 @@ export interface RhombusNavSection {
  * Visual appearance of the whole list.
  * - `'sidebar'` (default) — compact rows for an app-shell sidenav / sidebar.
  * - `'list'` — full-width, prominent rows (leading icon · label · trailing
- *   icon) for "link in bio" / link-row pages.
+ *   icon) for a page of its own: a phone's More page, settings, "link in bio".
  */
 export type NavListAppearance = 'sidebar' | 'list';

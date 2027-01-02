@@ -122,7 +122,9 @@ html, body {
     max-width: 70ch;
   }
 
-  ul {
+  // The page's own lists and words, not those of a component on it: an example's list
+  // has a class, and a code block's <code> is in a <pre>.
+  ul:where(:not([class])) {
     margin: 0;
     padding-left: 1.25rem;
     color: var(--text-secondary);
@@ -135,7 +137,7 @@ html, body {
   }
 
   // Inline code in prose (the header-scoped `code` rule doesn't apply here).
-  code {
+  code:where(:not(pre *)) {
     font-family: var(--font-mono);
     font-size: 0.85em;
     background-color: var(--surface-1);

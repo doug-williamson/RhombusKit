@@ -16,6 +16,8 @@ import {
   RhombusEmptyStateComponent,
   RhombusIconComponent,
   RhombusInputComponent,
+  RhombusNavListComponent,
+  RhombusNavSection,
   RhombusNumberInputComponent,
   RhombusOverflowMenuComponent,
   RhombusRadioGroupComponent,
@@ -87,6 +89,7 @@ class EditSheetComponent {}
     RhombusIconComponent,
     RhombusIconToggleComponent,
     RhombusInputComponent,
+    RhombusNavListComponent,
     RhombusNumberInputComponent,
     RhombusOverflowMenuComponent,
     RhombusRadioGroupComponent,
@@ -180,6 +183,9 @@ class EditSheetComponent {}
               Show toast
             </rhombus-button>
           }
+          @case ('more') {
+            <rhombus-nav-list class="edge" appearance="list" ariaLabel="More" [sections]="more" />
+          }
         }
       </div>
     </rhombus-app-shell>
@@ -208,6 +214,12 @@ class EditSheetComponent {}
       flex: 1 1 100%;
     }
 
+    /* Out to the edges, past the screen's own margin. */
+    .screen > .edge {
+      flex: 1 1 100%;
+      margin-inline: -1rem;
+    }
+
     .row {
       display: flex;
       align-items: center;
@@ -230,6 +242,7 @@ export class AppComponent {
     { id: 'fields', label: 'Fields', icon: 'fields' },
     { id: 'lists', label: 'Lists', icon: 'list' },
     { id: 'overlays', label: 'Overlays', icon: 'layers' },
+    { id: 'more', label: 'More', icon: 'dots' },
   ];
 
   protected readonly email = new FormControl('', [Validators.required, Validators.email]);
@@ -249,6 +262,33 @@ export class AppComponent {
   }));
   protected readonly tags = ['Sale', 'Gift'];
   protected readonly code = '{ "size": 42 }';
+  protected readonly more: RhombusNavSection[] = [
+    {
+      heading: 'Account',
+      items: [
+        { label: 'Profile', icon: 'person', href: '#profile', trailingIcon: 'chevron_right' },
+        { label: 'Settings', icon: 'fields', href: '#settings', trailingIcon: 'chevron_right' },
+      ],
+    },
+    {
+      heading: 'Support',
+      items: [
+        { label: "What's new", icon: 'star', href: '#new', badge: 'dot', trailingIcon: 'chevron_right' },
+        { label: 'Help', icon: 'search', href: '#help', trailingIcon: 'chevron_right' },
+      ],
+    },
+    {
+      heading: 'Legal',
+      items: [
+        {
+          label: 'Terms of use, privacy and how we use your health data',
+          icon: 'list',
+          href: '#terms',
+          trailingIcon: 'chevron_right',
+        },
+      ],
+    },
+  ];
   protected readonly actions: MenuItem[] = [
     { label: 'Edit', icon: 'edit' },
     { label: 'Open', icon: 'chevron_right', routerLink: '/' },

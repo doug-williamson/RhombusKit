@@ -30,8 +30,8 @@ import { ExampleComponent } from '../../shared/example.component';
         <p class="overview__lead">
           <code>&lt;rhombus-nav-list&gt;</code> is a persistent, vertical,
           sectioned navigation list — the component that fills the app-shell's
-          <code>shellNav</code> slot (and works as a docs sidebar or "link in
-          bio" column). Router items self-highlight via
+          <code>shellNav</code> slot (and works as a docs sidebar, a phone's More
+          page, or a page of links). Router items self-highlight via
           <code>routerLinkActive</code> and render <code>aria-current="page"</code>;
           it's the first real consumer of the <code>--nav-active-bg</code> /
           <code>--nav-active-text</code> tokens.
@@ -55,7 +55,7 @@ import { ExampleComponent } from '../../shared/example.component';
           <h2>When to use</h2>
           <ul>
             <li>As the <strong>persistent sidebar navigation</strong> inside the <a routerLink="/components/app-shell">App shell</a>'s <code>shellNav</code> slot, for a desktop-first app with several destinations.</li>
-            <li>For any vertical list of links that needs section headings, icons, active state, and trailing badges — docs sidebars, settings panes, "link in bio" pages.</li>
+            <li>For any vertical list of links that needs section headings, icons, active state, and trailing badges — docs sidebars, settings, a phone's More page, "link in bio" pages.</li>
           </ul>
         </section>
 
@@ -111,8 +111,24 @@ import { ExampleComponent } from '../../shared/example.component';
             <li><code>trailingIcon</code> adds a glyph after the label (e.g. a <code>chevron_right</code> for link rows).</li>
             <li>On a <code>RhombusNavSection</code>, <code>collapsible</code> makes the heading a disclosure toggle (seed with <code>expanded</code>).</li>
             <li>Give an item <code>children</code> for one level of nesting — a navigable parent (with <code>routerLink</code>) gets a row plus a disclosure toggle for its indented child rows; a parent without a link target toggles from its whole row (seed with <code>expanded</code>).</li>
-            <li>Set <code>appearance="list"</code> on the component for full-width "link-row" cells; the default is <code>"sidebar"</code>.</li>
           </ul>
+        </section>
+
+        <section class="showcase-section">
+          <h2>A page of its own</h2>
+          <p>
+            The default, <code>appearance="sidebar"</code>, is a column beside a
+            page. Set <code>appearance="list"</code> when the list is the page,
+            like a phone's More page: rows 56px tall, headings that line up with
+            the labels, and one line between groups. (Classic draws each row as a
+            bordered card instead.)
+          </p>
+          <p>
+            The rows fill whatever holds the list. If your page has a margin, take
+            the list out to the edges and hand it that margin, and its text lines
+            up with the rest of the page:
+          </p>
+          <rhombus-code-block language="scss" [code]="pageUsage" />
         </section>
 
         <section class="showcase-section">
@@ -120,8 +136,10 @@ import { ExampleComponent } from '../../shared/example.component';
           <p>The list is bespoke, light-DOM markup styled entirely from contract tokens and the geometry/motion primitives:</p>
           <ul>
             <li><code>--nav-active-bg</code> / <code>--nav-active-text</code> — the active row's fill and text</li>
-            <li><code>--surface-2</code> — hover background; <code>--text-secondary</code> / <code>--text-primary</code> — idle / hover text</li>
-            <li><code>--text-secondary</code> — section heading (an uppercase label in both profiles); <code>--surface-2</code> — badge background</li>
+            <li><code>--state-hover-opacity</code> / <code>--state-pressed-opacity</code> — the tint of a hovered / pressed row (<code>--surface-2</code> in classic); <code>--text-secondary</code> / <code>--text-primary</code> — idle / hover text</li>
+            <li><code>--rhombus-nav-list-heading-color</code> — section heading: <code>--text-accent</code>, in the case you write it in (<code>--text-secondary</code> capitals in classic)</li>
+            <li><code>--rhombus-nav-list-inset</code> (16px) — <code>appearance="list"</code>: the space from a row's edge to its icon and its chevron (not in classic)</li>
+            <li><code>--surface-2</code> — badge background</li>
             <li><code>--radius-md</code> / <code>--radius-full</code> — row corner / badge pill</li>
             <li><code>--motion-duration-fast</code> — hover transition; <code>--focus-border</code> — keyboard focus ring</li>
           </ul>
@@ -206,11 +224,25 @@ import { ExampleComponent } from '../../shared/example.component';
         </section>
 
         <section class="showcase-section">
-          <h2>List appearance (link-in-bio)</h2>
+          <h2>A page of its own</h2>
           <p class="showcase-section__lead">
-            <code>appearance="list"</code> renders full-width, prominent rows
-            (leading icon · label · trailing chevron) — for link-in-bio and
-            link-row pages.
+            <code>appearance="list"</code> is for a list that is the whole page,
+            like a phone's More page: full-width rows, with an icon before the
+            label and a chevron after it.
+          </p>
+          <div class="nav-list-frame nav-list-frame--wide">
+            <rhombus-nav-list
+              [sections]="more"
+              appearance="list"
+              ariaLabel="More"
+            />
+          </div>
+        </section>
+
+        <section class="showcase-section">
+          <h2>A page of links</h2>
+          <p class="showcase-section__lead">
+            The same without headings, for a "link in bio" page.
           </p>
           <div class="nav-list-frame nav-list-frame--wide">
             <rhombus-nav-list
@@ -239,6 +271,10 @@ import { ExampleComponent } from '../../shared/example.component';
     }
     .nav-list-frame--wide {
       max-width: 420px;
+    }
+    /* Under M3 the rows of a page list reach its edges. */
+    :host-context([data-profile='m3']) .nav-list-frame--wide {
+      padding-inline: 0;
     }
   `,
 })
@@ -320,6 +356,30 @@ export default class NavListPageComponent {
             { label: 'Migration', routerLink: '/migrate' },
           ],
         },
+      ],
+    },
+  ];
+
+  protected readonly more: RhombusNavSection[] = [
+    {
+      heading: 'Make it yours',
+      items: [
+        { label: 'Themes', icon: 'palette', routerLink: '/themes', trailingIcon: 'chevron_right' },
+        { label: 'Density', icon: 'list', routerLink: '/density', trailingIcon: 'chevron_right' },
+      ],
+    },
+    {
+      heading: 'Help',
+      items: [
+        { label: 'Migrate from Material', icon: 'menu_book', routerLink: '/migrate', trailingIcon: 'chevron_right' },
+        { label: 'Accessibility', icon: 'accessibility_new', routerLink: '/accessibility', trailingIcon: 'chevron_right' },
+      ],
+    },
+    {
+      heading: 'About',
+      items: [
+        { label: 'Roadmap', icon: 'event', routerLink: '/roadmap', badge: 'dot', trailingIcon: 'chevron_right' },
+        { label: 'Support', icon: 'favorite', routerLink: '/support', trailingIcon: 'chevron_right' },
       ],
     },
   ];
@@ -431,6 +491,12 @@ export class AppComponent {
       ],
     },
   ];
+}`;
+
+  protected readonly pageUsage = `// A page with a 24px margin
+rhombus-nav-list {
+  margin-inline: -24px;
+  --rhombus-nav-list-inset: 24px;
 }`;
 
   protected readonly shellUsage = `<rhombus-app-shell>
