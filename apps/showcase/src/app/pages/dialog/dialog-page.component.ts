@@ -190,7 +190,10 @@ export class DemoDialogComponent {
             <li>
               <code>[rhombusDialogActions]</code> &mdash; a semantic slot marker;
               put it on the footer <code>&lt;div&gt;</code> holding your buttons.
-              The footer collapses when empty.
+              The footer spaces them, wraps them when they run out of room, and
+              collapses when empty. To stack them, give that
+              <code>&lt;div&gt;</code>
+              <code>flex-direction: column; align-items: flex-end</code>.
             </li>
             <li>
               The opened component injects <code>MatDialogRef</code> and closes

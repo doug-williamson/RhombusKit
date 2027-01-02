@@ -31,6 +31,7 @@ class HostComponent {
 interface StubRef {
   _setLabelledBy: jest.Mock;
   _activate: jest.Mock;
+  _setBarHeights: jest.Mock;
   close: jest.Mock;
 }
 
@@ -43,6 +44,7 @@ function setup(configure?: (host: HostComponent) => void): {
   const ref: StubRef = {
     _setLabelledBy: jest.fn(),
     _activate: jest.fn(),
+    _setBarHeights: jest.fn(),
     close: jest.fn(),
   };
   TestBed.configureTestingModule({
@@ -133,6 +135,54 @@ describe('rhombus-sheet (chrome)', () => {
   it('has no accessibility violations', async () => {
     const { el } = setup();
     expect(await axe(el)).toHaveNoViolations();
+  });
+
+  describe('the height of its header and footer, which the panel keeps clear of', () => {
+    /** Of the last observer made: there is a new one when the header comes or goes. */
+    let resize: () => void;
+    let observed: Element[];
+    const disconnect = jest.fn();
+    beforeEach(() => {
+      observed = [];
+      disconnect.mockClear();
+      // jsdom has no ResizeObserver, and no layout either.
+      Object.assign(window, {
+        ResizeObserver: class {
+          constructor(callback: () => void) {
+            resize = callback;
+            observed = [];
+          }
+          observe = (el: Element) => observed.push(el);
+          disconnect = disconnect;
+        },
+      });
+      jest.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockImplementation(function (this: HTMLElement) {
+        return this.matches('.rhombus-sheet__header') ? 80 : 73;
+      });
+    });
+    afterEach(() => {
+      jest.restoreAllMocks();
+      delete (window as { ResizeObserver?: unknown }).ResizeObserver;
+    });
+
+    it('follows both, until the sheet is gone', () => {
+      const { el, ref, fixture } = setup();
+      expect(observed).toEqual(['header', 'footer'].map((bar) => el.querySelector(`.rhombus-sheet__${bar}`)));
+      resize();
+      expect(ref._setBarHeights).toHaveBeenLastCalledWith(80, 73);
+      disconnect.mockClear();
+      fixture.destroy();
+      expect(disconnect).toHaveBeenCalledTimes(1);
+    });
+
+    it('is 0 for a header that is not there', () => {
+      const { ref } = setup((host) => {
+        host.title = '';
+        host.dismissible = false;
+      });
+      resize();
+      expect(ref._setBarHeights).toHaveBeenLastCalledWith(0, 73);
+    });
   });
 
   it('renders and no-ops when used outside a sheet (no ref)', () => {

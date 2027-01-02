@@ -1,0 +1,19 @@
+// The buttons in a dialog's or a sheet's footer. An app projects them inside one
+// element of its own, so the footer holds a single child and its gap has nothing to
+// space. That element becomes the row, laid out the way the footer says.
+
+/// Include it in the footer, with the attribute that marks the projected element.
+///
+/// It has no weight, so any rule an app has for that element wins.
+/// Only a <div>: a button projected on its own, with no element around it, keeps its size.
+@mixin actions-row($marker) {
+  flex-wrap: wrap;
+
+  :where(& > div[#{$marker}]) {
+    display: flex;
+    flex: 1 1 auto;
+    flex-wrap: inherit;
+    gap: inherit;
+    justify-content: inherit;
+  }
+}

@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
-import { tabThrough } from '../support/focus-ring';
+import { tabThrough, walk } from '../support/focus-ring';
 import { installPageTools } from '../support/page-tools';
-import { openTab } from '../support/phone-app';
+import { openSheet, openTab } from '../support/phone-app';
 
 /** Keyboard focus in an app built from the kit, and what a finger leaves behind. */
 test.use({ contextOptions: { reducedMotion: 'reduce' } });
@@ -18,10 +18,16 @@ for (const tab of ['Buttons', 'Fields', 'Lists', 'Overlays'] as const) {
   });
 }
 
-test('the sheet: every stop has a ring', async ({ page }) => {
-  await openTab(page, 'Overlays');
-  await page.getByRole('button', { name: 'Open sheet' }).tap();
+test('the sheet: every stop has a ring, clear of the header and the footer', async ({ page }) => {
+  await openSheet(page);
   expect(await tabThrough(page, 'rhombus-sheet')).toEqual([]);
+  expect(await walk(page, 'rhombus-sheet', 'Shift+Tab')).toEqual([]);
+
+  // However tall the two get.
+  await page.getByRole('heading', { name: 'Edit item' }).evaluate((el) => (el.textContent = 'A longer title '.repeat(6)));
+  await page.addStyleTag({ content: '[rhombusSheetActions] { display: grid; gap: 40px; }' });
+  expect(await walk(page, 'rhombus-sheet', 'Tab')).toEqual([]);
+  expect(await walk(page, 'rhombus-sheet', 'Shift+Tab')).toEqual([]);
 });
 
 /** Everything that shows a ring right now. A focused text field keeps its outline, which is fine. */

@@ -47,7 +47,12 @@ import { RhombusFabComponent, RhombusIconToggleComponent } from '@rhombuskit/cor
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <rhombus-sheet title="Edit item">
-      @for (label of labels; track label) {
+      <!-- Long enough for the button to scroll behind the header and the footer. -->
+      @for (label of ['Name', 'Brand', 'Color', 'Size', 'Price', 'Store']; track label) {
+        <rhombus-input [label]="label" />
+      }
+      <rhombus-button appearance="outlined">Add a photo</rhombus-button>
+      @for (label of ['Season', 'Fabric', 'Weight', 'Barcode', 'Notes', 'Link']; track label) {
         <rhombus-input [label]="label" />
       }
       <div rhombusSheetActions>
@@ -57,10 +62,7 @@ import { RhombusFabComponent, RhombusIconToggleComponent } from '@rhombuskit/cor
     </rhombus-sheet>
   `,
 })
-class EditSheetComponent {
-  // Enough to scroll under the header and the footer.
-  protected readonly labels = ['Name', 'Brand', 'Color', 'Size', 'Price', 'Store', 'Notes', 'Link'];
-}
+class EditSheetComponent {}
 
 /**
  * The kit as a phone app sees it: a bottom bar, one of each common control, and

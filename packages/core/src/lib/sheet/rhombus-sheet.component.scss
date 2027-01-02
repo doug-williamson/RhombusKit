@@ -12,6 +12,7 @@
 // 2. The CHROME layout (handle / header / body / footer) for <rhombus-sheet>.
 @use '../../../scss/space';
 @use '../../../scss/type';
+@use '../dialog/actions-row' as *;
 
 // ── 1. Overlay panel ──────────────────────────────────────────────────────
 .rhombus-sheet-panel {
@@ -28,6 +29,18 @@
   outline: 0;
   transition: transform var(--motion-duration-slow) var(--motion-ease-emphasized);
   will-change: transform;
+}
+
+// The body scrolls behind the header and the footer, so what gets focus in it stops short
+// of both. <rhombus-sheet> measures them. 16px more, because a text field is that much
+// taller than its input on each side; @rhombuskit/tokens adds 8px around anything in focus.
+//
+// Only for the body: focus on a button in the footer would make the body jump. And not as a
+// margin on the control, which would also count in a list that scrolls inside the sheet.
+.rhombus-sheet-panel > .cdk-dialog-container:has(.rhombus-sheet__body :focus) {
+  scroll-padding-block:
+    calc(var(--rhombus-sheet-header-height, 0px) + #{space.space(4)})
+    calc(var(--rhombus-sheet-footer-height, 0px) + #{space.space(4)});
 }
 
 // Side sheets fill the viewport height; width comes from the size var.
@@ -77,7 +90,7 @@
   transform: none;
 }
 
-// Reduced motion: no slide (the ref's fallback timeout still drives the close).
+// Reduced motion: no slide, and the ref closes without waiting for one.
 @media (prefers-reduced-motion: reduce) {
   .rhombus-sheet-panel > .cdk-dialog-container {
     transition: none;
@@ -120,6 +133,8 @@ rhombus-sheet {
 
 .rhombus-sheet__title {
   margin: 0;
+  // Unlike the reset's break-word, this lets the title get narrower than its longest word.
+  overflow-wrap: anywhere;
   @include type.type-slot(sheet-title);
 }
 
@@ -130,7 +145,10 @@ rhombus-sheet {
   margin-left: auto;
 }
 
+// Its own layer, so nothing in it shows through the header or the footer. Material
+// lifts a button's label to z-index 1, and a table's sticky cells to 10.
 .rhombus-sheet__body {
+  isolation: isolate;
   padding: space.space(6);
   color: var(--text-secondary);
 }
@@ -140,10 +158,12 @@ rhombus-sheet {
   bottom: 0;
   display: flex;
   justify-content: flex-end;
-  gap: space.space(3);
+  gap: var(--rhombus-sheet-actions-gap, var(--space-3));
   padding: space.space(4) space.space(6);
   background-color: var(--rhombus-sheet-container-color, var(--surface-0));
   border-top: var(--border-width) solid var(--border);
+
+  @include actions-row('rhombusSheetActions');
 
   // Collapse when no actions are projected.
   &:empty {

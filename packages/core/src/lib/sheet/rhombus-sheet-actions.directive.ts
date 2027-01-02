@@ -5,6 +5,10 @@ import { Directive } from '@angular/core';
  * `<rhombus-sheet>`. A semantic slot marker (mirrors `[rhombusDialogActions]`);
  * it carries no behaviour of its own.
  *
+ * Put it on a `<div>` around the buttons. The footer spaces them, and wraps them
+ * when they run out of room. To stack them, give the `<div>`
+ * `flex-direction: column; align-items: flex-end`.
+ *
  * ```html
  * <rhombus-sheet title="Filters">
  *   <!-- body -->

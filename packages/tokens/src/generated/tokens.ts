@@ -418,6 +418,7 @@ export const tokens = {
     "--rhombus-sheet-title-line-height": "1.3",
     "--rhombus-sheet-title-weight": "600",
     "--rhombus-sheet-title-tracking": "initial",
+    "--rhombus-sheet-actions-gap": "var(--space-3)",
     "--rhombus-page-header-divider-width": "var(--border-width)",
     "--rhombus-page-header-margin-bottom": "var(--space-10)",
     "--rhombus-page-header-title-size": "1.75rem",
@@ -664,6 +665,7 @@ export const tokens = {
         "--rhombus-sheet-title-line-height": "var(--type-title-large-line-height)",
         "--rhombus-sheet-title-weight": "var(--type-title-large-weight)",
         "--rhombus-sheet-title-tracking": "var(--type-title-large-tracking)",
+        "--rhombus-sheet-actions-gap": "var(--space-2)",
         "--rhombus-page-header-divider-width": "0",
         "--rhombus-page-header-margin-bottom": "var(--space-4)",
         "--rhombus-page-header-title-size": "var(--type-headline-medium-size)",
@@ -861,6 +863,7 @@ export const tokens = {
         | '--rhombus-sheet-title-line-height'
         | '--rhombus-sheet-title-weight'
         | '--rhombus-sheet-title-tracking'
+        | '--rhombus-sheet-actions-gap'
         | '--rhombus-page-header-divider-width'
         | '--rhombus-page-header-margin-bottom'
         | '--rhombus-page-header-title-size'

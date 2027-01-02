@@ -159,6 +159,7 @@
   "--rhombus-selection-list-label-tracking",
   "--rhombus-selection-list-label-transform",
   "--rhombus-selection-list-label-weight",
+  "--rhombus-sheet-actions-gap",
   "--rhombus-sheet-bottom-max-width",
   "--rhombus-sheet-bottom-shape",
   "--rhombus-sheet-container-color",
