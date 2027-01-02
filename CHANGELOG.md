@@ -1,5 +1,21 @@
 # Changelog
 
+## [1.21.0](https://github.com/doug-williamson/RhombusKit/compare/v1.20.2...v1.21.0) (2027-01-02)
+
+
+### Features
+
+* give the M3 profile its own grays and clearer colors ([#168](https://github.com/doug-williamson/RhombusKit/issues/168)) ([bef1f98](https://github.com/doug-williamson/RhombusKit/commit/bef1f98a9fa2d8b9001b9c980b1f5ae405141163))
+* give the nav list colored headings and a full-page layout, and make its groups close ([#171](https://github.com/doug-williamson/RhombusKit/issues/171)) ([50c36c8](https://github.com/doug-williamson/RhombusKit/commit/50c36c82751690c384305f6a90af5d6909d7d802))
+
+
+### Bug Fixes
+
+* draw every icon without an icon font ([#167](https://github.com/doug-williamson/RhombusKit/issues/167)) ([44d5388](https://github.com/doug-williamson/RhombusKit/commit/44d5388638cdd93ad955f7fade1f5ea9b4fb1206))
+* line up icons, units, labels and buttons, and redraw the number input for M3 ([#170](https://github.com/doug-williamson/RhombusKit/issues/170)) ([90c159d](https://github.com/doug-williamson/RhombusKit/commit/90c159d27023e92b82df4442f808acd7a3cd7c0b))
+* show keyboard focus on every control ([#165](https://github.com/doug-williamson/RhombusKit/issues/165)) ([c21121f](https://github.com/doug-williamson/RhombusKit/commit/c21121fcd90332c4597a60ba3985a255fe763a22))
+* space dialog and sheet buttons, and keep content clear of a sheet's header and footer ([#169](https://github.com/doug-williamson/RhombusKit/issues/169)) ([654d047](https://github.com/doug-williamson/RhombusKit/commit/654d0477d04355818a182e3e369f3ad910a824a5))
+
 ## [1.20.2](https://github.com/doug-williamson/RhombusKit/compare/v1.20.1...v1.20.2) (2026-12-04)
 
 
