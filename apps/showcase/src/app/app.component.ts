@@ -17,6 +17,7 @@ import {
 } from '@rhombuskit/core';
 import { AnalyticsService } from './shared/analytics.service';
 import { CommandPaletteComponent } from './shared/command-palette.component';
+import { COMPANY } from './shared/company';
 import { NAV_GROUPS } from './shared/navigation';
 import { ProfileToggleComponent } from './shared/profile-toggle.component';
 import { communityThemeCss } from './pages/themes/community-themes';
@@ -114,18 +115,41 @@ const GUIDES = (NAV_GROUPS.find((g) => g.label === GUIDES_GROUP)?.items ?? []).f
       <router-outlet />
       <app-command-palette #palette />
 
-      <footer shellFooter class="showcase-shell__footer">
-        <span class="showcase-shell__footer-meta">RhombusKit · MIT licensed</span>
-        <a routerLink="/support" class="showcase-shell__sponsor">
-          <rhombus-icon name="heart" size="sm" />
-          Sponsor
-        </a>
-      </footer>
+      <div shellFooter class="showcase-shell__footer">
+        <!-- The company's mark, in its own colours under every theme. -->
+        <svg class="showcase-shell__mark" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="6" fill="#7c3aed" />
+          <path
+            d="M5 9.5 8.25 22.5 11.75 11.5 15.25 22.5 18.5 9.5M22 9.5V22.5H28"
+            fill="none"
+            stroke="#fff"
+            stroke-width="2.75"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+        <div class="showcase-shell__footer-row">
+          <div class="showcase-shell__maker">
+            <p>
+              RhombusKit is a
+              <a [href]="company.url" target="_blank" rel="noopener">{{ company.name }}</a>
+              project
+            </p>
+            <p>MIT licensed</p>
+          </div>
+          <a routerLink="/support" class="showcase-shell__sponsor">
+            <rhombus-icon name="heart" size="sm" />
+            Sponsor
+          </a>
+        </div>
+      </div>
     </rhombus-app-shell>
   `,
   styleUrl: './app.component.scss',
 })
 export class AppComponent {
+  protected readonly company = COMPANY;
+
   /** "Get started" guides → header menu (960px and up). */
   protected readonly guideItems: MenuItem[] = GUIDES.map((item) => ({
     label: item.label,

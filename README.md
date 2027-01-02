@@ -1,6 +1,8 @@
 # RhombusKit
 Nx + pnpm monorepo for RhombusKit — a framework-agnostic design token system and Angular component library. Ships @rhombuskit/tokens, @rhombuskit/theme-engine, @rhombuskit/material-preset, @rhombuskit/core, and the @rhombuskit/mcp docs server for AI assistants.
 
+RhombusKit is a [Williamson Labs](https://www.williamsonlabsllc.com) project.
+
 ## Packages
 
 | Package | What it is |
@@ -40,11 +42,11 @@ security issues, please follow the [Security Policy](./SECURITY.md).
 
 ## Support
 
-RhombusKit is a solo, AI-assisted project, and sponsorship is a longevity
-signal — not a paywall. Every component and fix stays free and MIT-licensed.
-Sponsorship covers the running costs (CI minutes for the WCAG 2.1 AA checks, the
-[rhombuskit.online](https://rhombuskit.online) docs hosting, and the AI tooling
-behind the release cadence).
+RhombusKit is a Williamson Labs project, built by one person with AI tooling.
+Sponsorship is a longevity signal, not a paywall: every component and fix stays
+free and MIT-licensed. It covers the running costs (CI minutes for the WCAG 2.1
+AA checks, the [rhombuskit.online](https://rhombuskit.online) docs hosting, and
+the AI tooling behind the release cadence).
 
 - **Sponsor** — [github.com/sponsors/doug-williamson](https://github.com/sponsors/doug-williamson) (monthly or one-time), or see [Support](https://rhombuskit.online/support).
 - **Free ways to help** — star the repo, [propose or upvote a component](https://rhombuskit.online/roadmap), or report an accessibility gap. All credited.

@@ -1,14 +1,16 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { RhombusAvatarComponent, RhombusIconComponent } from '@rhombuskit/core';
+import { COMPANY } from '../../shared/company';
 import { SPONSORS } from './sponsors-data';
 
 const REPO = 'https://github.com/doug-williamson/RhombusKit';
 
 /**
  * `/support` — a quiet, honest sponsorship page. The framing is deliberately
- * personal: RhombusKit is a solo, AI-assisted project, and sponsorship is a
- * longevity signal, not a paywall (every component and fix stays free + MIT).
+ * personal: RhombusKit is a company's project, but one person builds it with AI
+ * tooling, and sponsorship is a longevity signal, not a paywall (every component
+ * and fix stays free + MIT).
  * The GitHub Sponsors links go live the moment enrollment completes — no code
  * change needed (see .github/FUNDING.yml). It also surfaces the no-cost ways to
  * help, so the page reinforces the contribution flywheel rather than only asking.
@@ -23,9 +25,11 @@ const REPO = 'https://github.com/doug-williamson/RhombusKit';
       <header class="showcase-page__header">
         <h1>Support RhombusKit</h1>
         <p class="support__lead">
-          RhombusKit is built and maintained by one person, with a lot of help
-          from AI tooling. Sponsorship keeps it independent, accessible, and
-          moving — and every component and fix stays free and MIT-licensed.
+          RhombusKit is a
+          <a [href]="company.url" target="_blank" rel="noopener">{{ company.name }}</a>
+          project, built and maintained by one person with a lot of help from AI
+          tooling. Sponsorship keeps it independent, accessible, and moving — and
+          every component and fix stays free and MIT-licensed.
         </p>
         <p class="support__cta">
           <a class="support__sponsor" [href]="sponsorsUrl" target="_blank" rel="noopener">
@@ -167,6 +171,7 @@ const REPO = 'https://github.com/doug-williamson/RhombusKit';
       border-radius: var(--radius-sm);
       padding: 0.05em 0.35em;
     }
+    .support__lead a,
     .support__section a {
       color: var(--text-primary);
       text-decoration: underline;
@@ -219,6 +224,7 @@ const REPO = 'https://github.com/doug-williamson/RhombusKit';
   `,
 })
 export default class SupportPageComponent {
+  protected readonly company = COMPANY;
   protected readonly sponsorsUrl = 'https://github.com/sponsors/doug-williamson';
   protected readonly repoUrl = REPO;
   protected readonly issuesUrl = `${REPO}/issues/new/choose`;

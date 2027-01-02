@@ -60,3 +60,7 @@ await createServer().connect(new StdioServerTransport());
 
 The pure data accessors (`searchComponents`, `getComponentApi`, `listTokens`, `getToken`)
 are exported too, for building your own surface over the same snapshot.
+
+---
+
+RhombusKit is a [Williamson Labs](https://www.williamsonlabsllc.com) project.

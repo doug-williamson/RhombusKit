@@ -133,3 +133,7 @@ so changes to it are visible in review.
 ## License
 
 MIT
+
+---
+
+RhombusKit is a [Williamson Labs](https://www.williamsonlabsllc.com) project.

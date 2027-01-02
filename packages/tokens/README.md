@@ -216,3 +216,7 @@ See the
 ## License
 
 MIT
+
+---
+
+RhombusKit is a [Williamson Labs](https://www.williamsonlabsllc.com) project.

@@ -85,6 +85,24 @@ describe('AppComponent', () => {
     expect(toggle()?.getAttribute('aria-expanded')).toBe('false');
   });
 
+  it('says in the footer who makes the kit, and links to them', () => {
+    const fixture = TestBed.createComponent(AppComponent);
+    fixture.detectChanges();
+    const footer = (fixture.nativeElement as HTMLElement).querySelector('.showcase-shell__footer');
+
+    const lines = Array.from(footer?.querySelectorAll('p') ?? []).map((p) =>
+      p.textContent?.trim().replace(/\s+/g, ' '),
+    );
+    expect(lines).toEqual(['RhombusKit is a Williamson Labs project', 'MIT licensed']);
+
+    const company = footer?.querySelector('p a');
+    expect(company?.textContent).toBe('Williamson Labs');
+    expect(company?.getAttribute('href')).toBe('https://www.williamsonlabsllc.com');
+    // The mark repeats the name beside it, so screen readers skip it.
+    expect(footer?.querySelector('.showcase-shell__mark')?.getAttribute('aria-hidden')).toBe('true');
+    expect(footer?.querySelector('.showcase-shell__sponsor')?.getAttribute('href')).toBe('/support');
+  });
+
   it('projects one combined theme menu beside the split mode and palette pickers', () => {
     const fixture = TestBed.createComponent(AppComponent);
     fixture.detectChanges();

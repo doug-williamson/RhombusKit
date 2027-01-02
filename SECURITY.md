@@ -24,7 +24,7 @@ Use GitHub's private vulnerability reporting:
 
 ➡️ **[Report a vulnerability](https://github.com/doug-williamson/RhombusKit/security/advisories/new)**
 
-…or, if you prefer email: **douglasmwilliamson@gmail.com**.
+…or, if you prefer email: **doug@williamsonlabsllc.com**.
 
 Please include:
 
