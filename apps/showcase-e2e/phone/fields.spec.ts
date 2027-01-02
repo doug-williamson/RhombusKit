@@ -13,6 +13,8 @@ test.beforeEach(async ({ page }) => {
 
 const box = async (at: Locator) => (await at.boundingBox())!;
 const middle = ({ y, height }: { y: number; height: number }) => y + height / 2;
+/** How far apart two parts on one line are. Up to half a pixel is the font's: its letters can be an odd number tall. */
+const apart = (a: { y: number; height: number }, b: { y: number; height: number }) => Math.abs(middle(a) - middle(b));
 
 /** A field, its text, and something the app put in it. */
 async function measure(page: Page, label: string, part: string) {
@@ -54,12 +56,12 @@ test('a unit stands on the same line as the number, before it or after it', asyn
   const price = await measure(page, 'Price', 'text="$"');
   expect(price.field.height).toBe(56);
   expect(price.part.x + price.part.width).toBe(price.text.x);
-  expect(middle(price.part)).toBeCloseTo(middle(price.text), 0);
+  expect(apart(price.part, price.text)).toBeLessThan(1);
 
   const discount = await measure(page, 'Discount', 'text="%"');
   expect(discount.field.height).toBe(56);
   expect(discount.part.x).toBe(discount.text.x + discount.text.width);
-  expect(middle(discount.part)).toBeCloseTo(middle(discount.text), 0);
+  expect(apart(discount.part, discount.text)).toBeLessThan(1);
 
   // An empty field's label would stand in the place of its text, so right beside the unit.
   await typeAndLeave(page, page.getByLabel('Price', { exact: true }), '');
