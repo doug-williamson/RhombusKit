@@ -1,1 +1,37 @@
-{}
+{
+  "packages/core/scss/_form-field.scss": {
+    "length": 0,
+    "color": 0,
+    "type": 3
+  },
+  "packages/core/src/lib/code-block/rhombus-code-block.component.scss": {
+    "length": 0,
+    "color": 0,
+    "type": 1
+  },
+  "packages/core/src/lib/data-table/rhombus-data-table.component.scss": {
+    "length": 0,
+    "color": 0,
+    "type": 3
+  },
+  "packages/core/src/lib/nav-list/rhombus-nav-list.component.scss": {
+    "length": 0,
+    "color": 0,
+    "type": 1
+  },
+  "packages/core/src/lib/quantity-input/rhombus-quantity-input.component.scss": {
+    "length": 0,
+    "color": 0,
+    "type": 1
+  },
+  "packages/core/src/lib/radio/rhombus-radio-group.component.scss": {
+    "length": 0,
+    "color": 0,
+    "type": 1
+  },
+  "packages/core/src/lib/stepper/rhombus-stepper.component.scss": {
+    "length": 0,
+    "color": 0,
+    "type": 2
+  }
+}

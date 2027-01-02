@@ -129,7 +129,7 @@ interface User {
             <li><code>[displayWith]</code> — maps the selected value to display text; <strong>required for object-valued options</strong>.</li>
             <li><code>[requireSelection]</code> (default <code>false</code>), <code>[minChars]</code>, <code>[debounceMs]</code>, <code>[loading]</code>, <code>noResultsText</code>.</li>
             <li><code>[control]</code> drives it from reactive forms (the standalone <code>[disabled]</code> is ignored once a control is bound); <code>[required]</code>, <code>hint</code>, <code>appearance</code>, <code>size</code> for the field shell.</li>
-            <li><strong>Projected slots</strong> — <code>[rhombusError]</code> (error subscript), <code>[matPrefix]/[matIconPrefix]</code>, <code>[matSuffix]/[matIconSuffix]</code>.</li>
+            <li><strong>Projected slots</strong> — <code>[rhombusError]</code> (error subscript), <code>[matIconPrefix]</code> / <code>[matIconSuffix]</code> (an icon or an icon button), <code>[matTextPrefix]</code> / <code>[matTextSuffix]</code> (a unit; one before the text keeps the label above it).</li>
             <li><code>(optionSelected)</code> emits the picked value; <code>(queryChange)</code> emits the debounced query text.</li>
           </ul>
         </section>

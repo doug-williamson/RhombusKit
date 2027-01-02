@@ -25,7 +25,7 @@ import { RhombusIconComponent } from '@rhombuskit/core';
  *
  * ```html
  * <rhombus-search-bar [control]="query" placeholder="Search exercises" (submitted)="search($event)">
- *   <button slot="trailing" rhombus-button iconButton ariaLabel="Voice search">…</button>
+ *   <rhombus-button slot="trailing" iconButton variant="ghost" leadingIcon="mic" ariaLabel="Voice search" />
  * </rhombus-search-bar>
  * ```
  */

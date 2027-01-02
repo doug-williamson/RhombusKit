@@ -61,10 +61,16 @@ test.describe('button under m3', () => {
     expect(height).toBe(56);
   });
 
-  test('the sm label is label-large', async ({ page }) => {
-    const sm = page.getByRole('button', { name: 'Small', exact: true });
-    expect(await css(sm, 'font-size')).toBe(await resolve(page, 'font-size', 'var(--type-label-large-size)'));
-    expect(await css(sm, 'font-size')).toBe('14px');
+  test('sm and md labels are label-large, and a lg one is title-medium', async ({ page }) => {
+    for (const [name, role, height] of [
+      ['Small', 'label-large', 32],
+      ['Medium', 'label-large', 40],
+      ['Large', 'title-medium', 56],
+    ] as const) {
+      const button = page.getByRole('button', { name, exact: true });
+      await expectRole(page, button, role);
+      expect((await button.boundingBox())!.height, name).toBe(height);
+    }
   });
 
   test('hover adds no shadow', async ({ page }) => {
@@ -221,6 +227,28 @@ test.describe('bottom nav under m3', () => {
     const icon = (await item.locator('.rhombus-bottom-nav__icon').boundingBox())!;
     const label = (await item.locator('.rhombus-bottom-nav__label').boundingBox())!;
     expect(label.y - (icon.y + icon.height)).toBe(4);
+  });
+
+  test('picking a tab moves nothing in the bar, and a badge stays on its icon', async ({ page }) => {
+    const items = pillNav(page).locator('.rhombus-bottom-nav__item');
+    const places = () =>
+      items.evaluateAll((all) =>
+        all.map((item) =>
+          [...item.querySelectorAll('svg, .mat-badge-content, .rhombus-bottom-nav__label')].map((part) => {
+            const { left, top, right } = part.getBoundingClientRect();
+            return { left, top, right };
+          }),
+        ),
+      );
+    const before = await places();
+    for (let i = 1; i < before.length; i++) {
+      await items.nth(i).click();
+      await expect(items.nth(i)).toHaveAttribute('aria-current', 'page');
+      expect(await places(), `tab ${i + 1}`).toEqual(before);
+    }
+    // The second tab has one.
+    const [icon, badge] = before[1];
+    expect([badge.right - icon.right, badge.top - icon.top]).toEqual([0, 0]);
   });
 
   // M3's navigation bar has no colour-only state, and secondary vs on-surface-variant
@@ -476,6 +504,14 @@ test.describe('segmented under m3', () => {
     expect(await css(unselected.locator('.mat-button-toggle-label-content'), 'font-size')).toBe(
       await resolve(page, 'font-size', 'var(--type-label-large-size)'),
     );
+  });
+
+  test('a label stands in the middle of its 40px segment', async ({ page }) => {
+    const segment = group(page).locator('mat-button-toggle:not(.mat-button-toggle-checked)').first();
+    const label = segment.locator('.rhombus-segmented__content');
+    await expectRole(page, label, 'label-large');
+    const [outer, inner] = [(await segment.boundingBox())!, (await label.boundingBox())!];
+    expect([outer.height, inner.y - outer.y, inner.height]).toEqual([40, 0, 40]);
   });
 
   test('the group label is label-large', async ({ page }) => {
@@ -914,6 +950,26 @@ test.describe('layout and status under m3', () => {
       await resolve(page, 'border-top-color', 'var(--outline-variant)'),
     );
     await expectRole(page, card('elevated').locator('mat-card-title').first(), 'title-medium');
+    await expectRole(page, card('elevated').locator('mat-card-subtitle').first(), 'title-small');
+  });
+
+  test("a card's buttons stand 8px apart, in an element of their own too", async ({ page }) => {
+    await page.goto('/components/card?tab=examples', { waitUntil: 'networkidle' });
+    const actions = page.locator('.rhombus-card__actions:has(rhombus-button + rhombus-button)');
+    const places = () =>
+      actions.evaluate((row) => {
+        const [first, last] = [...row.querySelectorAll('button')].map((b) => b.getBoundingClientRect());
+        const end = row.getBoundingClientRect().right - parseFloat(getComputedStyle(row).paddingRight);
+        return { between: last.left - first.right, after: end - last.right };
+      });
+    expect(await places()).toEqual({ between: 8, after: 0 });
+    await actions.evaluate((row) => {
+      const own = document.createElement('div');
+      own.setAttribute('slot', 'actions');
+      own.append(...row.children);
+      row.append(own);
+    });
+    expect(await places()).toEqual({ between: 8, after: 0 });
   });
 
   test('divider labels are label-medium', async ({ page }) => {

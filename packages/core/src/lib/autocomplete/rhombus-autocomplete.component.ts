@@ -1,4 +1,6 @@
+import { NgTemplateOutlet } from '@angular/common';
 import {
+  AfterContentChecked,
   ChangeDetectionStrategy,
   Component,
   ViewEncapsulation,
@@ -7,6 +9,7 @@ import {
   input,
   output,
   signal,
+  viewChildren,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
@@ -17,6 +20,7 @@ import {
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { Subject, debounce, timer } from 'rxjs';
+import { RhombusAffixDirective } from '../form-field/affix.directive';
 import {
   FormFieldAppearance,
   FormFieldSize,
@@ -64,34 +68,48 @@ const defaultLabelFilter: AutocompleteFilterFn<unknown> = (option, query) =>
  *
  *   <rhombus-autocomplete label="Fruit" [options]="fruits" [control]="fruitCtrl" />
  *
- * Projected slots (found by Material's descendants:true queries):
- *   <mat-icon matIconPrefix>…</mat-icon>   leading affordance
- *   <button matIconSuffix>…</button>       trailing affordance
- *   <span rhombusError>…</span>            error subscript text
+ * Projected slots:
+ *   <rhombus-icon matIconPrefix name="search" />   an icon or a button before the text
+ *   <rhombus-button matIconSuffix iconButton …>    one after it
+ *   <span matTextPrefix>$</span>                   a unit before it, or matTextSuffix after
+ *   <span rhombusError>…</span>                    error subscript text
  */
 @Component({
   selector: 'rhombus-autocomplete',
   standalone: true,
   imports: [
+    NgTemplateOutlet,
     ReactiveFormsModule,
     MatFormFieldModule,
     MatInputModule,
     MatAutocompleteModule,
+    RhombusAffixDirective,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   styleUrl: './rhombus-autocomplete.component.scss',
   template: `
+    <ng-template rhombusAffix #iconPrefix="rhombusAffix"><ng-content select="[matPrefix], [matIconPrefix]" /></ng-template>
+    <ng-template rhombusAffix #textPrefix="rhombusAffix"><ng-content select="[matTextPrefix]" /></ng-template>
+    <ng-template rhombusAffix #textSuffix="rhombusAffix"><ng-content select="[matTextSuffix]" /></ng-template>
+    <ng-template rhombusAffix #iconSuffix="rhombusAffix"><ng-content select="[matSuffix], [matIconSuffix]" /></ng-template>
+
     <mat-form-field
       [appearance]="appearance() === 'outline' ? 'outline' : 'fill'"
       [class]="hostClasses()"
       [subscriptSizing]="subscriptSizing()"
+      [floatLabel]="textPrefix.floatLabel()"
     >
-      <mat-label>{{ label() }}</mat-label>
+      @if (label()) {
+        <mat-label>{{ label() }}</mat-label>
+      }
 
-      <ng-content select="[matPrefix]" />
-      <ng-content select="[matIconPrefix]" />
-      <ng-content select="[matTextPrefix]" />
+      @if (iconPrefix.filled()) {
+        <span matIconPrefix class="rhombus-form-field__affix"><ng-container [ngTemplateOutlet]="iconPrefix.template" /></span>
+      }
+      @if (textPrefix.filled()) {
+        <span matTextPrefix><ng-container [ngTemplateOutlet]="textPrefix.template" /></span>
+      }
 
       <input
         matInput
@@ -106,9 +124,12 @@ const defaultLabelFilter: AutocompleteFilterFn<unknown> = (option, query) =>
         (blur)="tapped.set(false)"
       />
 
-      <ng-content select="[matSuffix]" />
-      <ng-content select="[matIconSuffix]" />
-      <ng-content select="[matTextSuffix]" />
+      @if (textSuffix.filled()) {
+        <span matTextSuffix><ng-container [ngTemplateOutlet]="textSuffix.template" /></span>
+      }
+      @if (iconSuffix.filled()) {
+        <span matIconSuffix class="rhombus-form-field__affix"><ng-container [ngTemplateOutlet]="iconSuffix.template" /></span>
+      }
 
       @if (hint()) {
         <mat-hint>{{ hint() }}</mat-hint>
@@ -150,7 +171,9 @@ const defaultLabelFilter: AutocompleteFilterFn<unknown> = (option, query) =>
     }}</span>
   `,
 })
-export class RhombusAutocompleteComponent<T = string> {
+export class RhombusAutocompleteComponent<T = string>
+  implements AfterContentChecked
+{
   /** Floating `<mat-label>` text; empty (default) for no label. */
   readonly label = input<string>('');
   /** Placeholder shown when the field is empty. */
@@ -236,6 +259,8 @@ export class RhombusAutocompleteComponent<T = string> {
     ].join(' ')
   );
 
+  private readonly affixes = viewChildren(RhombusAffixDirective);
+
   constructor() {
     mirrorControl<T | string, T | string>({
       external: this.control,
@@ -257,6 +282,10 @@ export class RhombusAutocompleteComponent<T = string> {
           this.queryChange.emit(text);
         }
       });
+  }
+
+  ngAfterContentChecked(): void {
+    for (const affix of this.affixes()) affix.check();
   }
 
   protected onInput(event: Event): void {

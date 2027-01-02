@@ -6,10 +6,6 @@
 // tokens are rebound with mat.list-overrides() under the component's own classes;
 // no --mat-sys-*, no ::ng-deep.
 
-:host {
-  display: block;
-}
-
 .rhombus-selection-list__label {
   color: var(--text-secondary);
   font-family: var(--font-sans);

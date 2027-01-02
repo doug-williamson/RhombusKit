@@ -7,10 +7,6 @@
 // CONTRACT tokens — no --mat-sys-*, no ::ng-deep. Mirrors the rhombus-select
 // panel so a consumer importing only the autocomplete is fully themed.
 
-:host {
-  display: block;
-}
-
 // Options are left to Material's option tokens through the material-preset
 // bridge, as in rhombus-select: label --mat-sys-on-surface, selected pair
 // secondary-container (classic: --surface-1 / --text-primary; m3: the M3 pair),

@@ -100,6 +100,46 @@ test('a count below the baseline passes with a lower-the-baseline notice', () =>
   assert.match(r.out, /lower the baseline/);
 });
 
+// A type role is a size and a line together. Without the line, text stands on the page's.
+const SIZE = 'font-size: var(--type-body-large-size);';
+const LINE = 'line-height: var(--type-body-large-line-height);';
+for (const [name, scss] of [
+  ['on its own', `.a { ${SIZE} }`],
+  ['with a fallback', '.a { font-size: var(--type-body-large-size, 1rem); }'],
+  ['with a line only on the rule around it', `.a { ${LINE} .b { ${SIZE} } }`],
+  ['with a line only on the rule next to it', `.a { .b { ${SIZE} } .c { ${LINE} } }`],
+  ['with a token that only ends in line-height', `.a { ${SIZE} --x-line-height: 1; }`],
+  ['with a mixin that sets no line', `@mixin m { color: red; }\n.a { ${SIZE} @include m; }`],
+]) {
+  test(`a role's font-size ${name} fails the ratchet`, () => {
+    const r = run(fixture({ [SCSS]: `${scss}\n` }));
+    assert.equal(r.code, 1, r.out);
+    assert.match(r.out, /type 1 > baseline 0/);
+    assert.match(r.out, /x\.component\.scss:\d+ .*font-size/);
+  });
+}
+
+for (const [name, scss] of [
+  ['beside it', `.a { ${SIZE} ${LINE} }`],
+  ['under m3 only', `.a { ${SIZE} :where(:root[data-profile='m3']) & { ${LINE} } }`],
+  ['through a mixin of the same file', `@mixin -line($role) { & { ${LINE} } }\n.a { ${SIZE} @include -line(x); }`],
+  ['after an interpolation', `.a:is(#{$b}) { ${SIZE} width: calc(#{$c} * 2); ${LINE} }`],
+]) {
+  test(`a role's font-size with its line ${name} passes`, () => {
+    const r = run(fixture({ [SCSS]: `${scss}\n` }));
+    assert.equal(r.code, 0, r.out);
+  });
+}
+
+test('a size that is not a role, or that only feeds a token, needs no line', () => {
+  const r = run(
+    fixture({
+      [SCSS]: '.a { font-size: 1.25em; }\n.b { --mat-x-size: var(--type-body-large-size); }\n',
+    }),
+  );
+  assert.equal(r.code, 0, r.out);
+});
+
 test('zero values are not counted; negative values are', () => {
   const ok = run(fixture({ [SCSS]: '.a { margin: 0px; padding: 0rem 0.0rem; }\n' }));
   assert.equal(ok.code, 0, ok.out);
@@ -206,7 +246,7 @@ test('--update-baseline records current counts, then the guard passes', () => {
   });
   assert.equal(u.status, 0, u.stdout + u.stderr);
   const baseline = JSON.parse(readFileSync(join(root, 'tools', 'verify-styles.baseline.json'), 'utf8'));
-  assert.deepEqual(baseline, { [SCSS]: { length: 2, color: 1 } });
+  assert.deepEqual(baseline, { [SCSS]: { length: 2, color: 1, type: 0 } });
   const r = run(root);
   assert.equal(r.code, 0, r.out);
 });

@@ -301,6 +301,8 @@ function classifyMember(checker, prop, inputMeta, unions) {
   if (!decl) return null;
   const propName = prop.getName();
   if (propName.startsWith('ɵ') || propName === 'constructor') return null;
+  // Angular's own lifecycle hooks: public because they have to be, and never for an app to call.
+  if (/^ng(?:On|Do|After)[A-Z]/.test(propName)) return null;
   if (isHidden(decl)) return null;
   const type = checker.getTypeOfSymbolAtLocation(prop, decl);
   const typeStr = checker.typeToString(type, decl, TYPE_FLAGS);

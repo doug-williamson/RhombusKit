@@ -57,7 +57,9 @@ export type DateRangeControl = FormGroup<{
       [class]="hostClasses()"
       [subscriptSizing]="subscriptSizing()"
     >
-      <mat-label>{{ label() }}</mat-label>
+      @if (label()) {
+        <mat-label>{{ label() }}</mat-label>
+      }
 
       <mat-date-range-input
         [formGroup]="internal"

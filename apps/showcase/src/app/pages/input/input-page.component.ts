@@ -3,6 +3,7 @@ import { FormControl, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
 import {
+  RhombusButtonComponent,
   RhombusCodeBlockComponent,
   RhombusErrorDirective,
   RhombusIconComponent,
@@ -17,6 +18,7 @@ import { ExampleComponent } from '../../shared/example.component';
   imports: [
     RouterLink,
     MatButtonModule,
+    RhombusButtonComponent,
     RhombusCodeBlockComponent,
     RhombusIconComponent,
     RhombusInputComponent,
@@ -135,15 +137,16 @@ import { ExampleComponent } from '../../shared/example.component';
               data through <code>[control]</code> or read the uncontrolled field.
             </li>
             <li>
-              <code>[matIconPrefix]</code> / <code>[matIconPrefix]</code> and
-              <code>[matIconSuffix]</code> — leading / trailing icon
-              affordances (e.g. a search glyph, or a password show/hide button).
+              <code>[matIconPrefix]</code> / <code>[matIconSuffix]</code> — an
+              icon or an icon button before or after the text (e.g. a search
+              glyph, or a password show/hide button), centred in a 48px square.
+              <code>[matPrefix]</code> / <code>[matSuffix]</code> are the same
+              slots by another name.
             </li>
             <li>
-              <code>[matPrefix]</code> / <code>[matSuffix]</code> and
-              <code>[matTextPrefix]</code> / <code>[matTextSuffix]</code> —
-              generic and text-styled prefix/suffix slots for symbols like a
-              currency sign or unit.
+              <code>[matTextPrefix]</code> / <code>[matTextSuffix]</code> — a
+              currency sign or a unit, on the text's own line. With one before
+              the text, the label stays above it even while the field is empty.
             </li>
             <li>
               <code>[rhombusError]</code> — project error message text here; it
@@ -263,8 +266,7 @@ import { ExampleComponent } from '../../shared/example.component';
       <section class="showcase-section">
         <h2>Password with show/hide</h2>
         <p class="showcase-section__lead">
-          The trailing icon button is projected via Material's
-          <code>matIconSuffix</code> directive.
+          The icon button goes in the <code>matIconSuffix</code> slot.
         </p>
         <div class="input-grid input-grid--narrow">
           <rhombus-input
@@ -273,15 +275,15 @@ import { ExampleComponent } from '../../shared/example.component';
             placeholder="At least 8 characters"
             autocomplete="new-password"
           >
-            <button
-              type="button"
-              mat-icon-button
+            <rhombus-button
               matIconSuffix
-              [attr.aria-label]="passwordVisible() ? 'Hide password' : 'Show password'"
+              iconButton
+              variant="ghost"
+              [ariaLabel]="passwordVisible() ? 'Hide password' : 'Show password'"
               (click)="togglePassword()"
             >
-              <rhombus-icon class="input-icon" [name]="passwordVisible() ? 'visibility_off' : 'visibility'" />
-            </button>
+              <rhombus-icon [name]="passwordVisible() ? 'visibility_off' : 'visibility'" />
+            </rhombus-button>
           </rhombus-input>
         </div>
       </section>
@@ -324,10 +326,6 @@ import { ExampleComponent } from '../../shared/example.component';
       flex-direction: column;
       gap: 1rem;
       max-width: 420px;
-    }
-    /* Material's icon button isn't flex, so an inline icon would sit low in it. */
-    .input-icon {
-      display: flex;
     }
     .input-form__submit {
       align-self: flex-start;

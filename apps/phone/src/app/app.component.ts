@@ -136,6 +136,14 @@ class EditSheetComponent {}
             <rhombus-select label="Size" [options]="sizes" />
             <rhombus-autocomplete label="City" [options]="cities" />
             <rhombus-number-input label="Quantity" [value]="2" />
+            <rhombus-input label="Search"><rhombus-icon matIconPrefix name="search" /></rhombus-input>
+            <rhombus-input label="Code">
+              <rhombus-button matIconSuffix variant="ghost" iconButton ariaLabel="Clear code">
+                <rhombus-icon name="delete" />
+              </rhombus-button>
+            </rhombus-input>
+            <rhombus-number-input label="Price" [value]="9"><span matTextPrefix>$</span></rhombus-number-input>
+            <rhombus-autocomplete label="Discount"><span matTextSuffix>%</span></rhombus-autocomplete>
             <rhombus-tag-input label="Tags" [tags]="tags" />
             <rhombus-segmented ariaLabel="View" [options]="views" value="day" />
             <rhombus-switch label="Notify me" />

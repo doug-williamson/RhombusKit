@@ -376,23 +376,18 @@ describe('rhombus-button', () => {
       expect(await axe(el)).toHaveNoViolations();
     });
   });
-  describe('variant label colour (outlined / text appearances)', () => {
-    // Material paints the outlined/text LABEL from
-    // `--mat-button-outlined-label-text-color` / `--mat-button-text-label-text-color`,
+  describe('variant label colour (outlined / text / elevated appearances)', () => {
+    // Material paints an outlined, text or elevated LABEL from a token of its own,
     // each defaulting to `--mat-sys-primary` at (0,2,0). Rebinding --mat-sys-primary to
     // carry a variant's FILL (surface-2, transparent, --error) therefore paints the
     // label in the fill colour too — 1.23:1 for secondary, 1.00:1 for ghost — unless
-    // the two label tokens are bound per variant. jsdom cannot cascade Material's
-    // runtime-injected CSS, so assert on the authored SCSS; the rendered ratio is
-    // gated by apps/showcase-e2e/tests/button-contrast.spec.ts.
+    // the three read --_label, and every variant names one. jsdom cannot cascade
+    // Material's runtime-injected CSS, so assert on the authored SCSS; the rendered
+    // ratio is gated by apps/showcase-e2e/tests/button-contrast.spec.ts.
     const scss = readFileSync(
       join(__dirname, 'rhombus-button.component.scss'),
       'utf8'
     );
-    const LABEL_TOKENS = [
-      '--mat-button-outlined-label-text-color',
-      '--mat-button-text-label-text-color',
-    ];
 
     function variantBlock(variant: ButtonVariant): string {
       const start = scss.indexOf(`&--${variant} {`);
@@ -405,25 +400,24 @@ describe('rhombus-button', () => {
       return scss.slice(start, end);
     }
 
-    it.each<ButtonVariant>(['primary', 'secondary', 'ghost', 'danger'])(
-      'binds both Material label tokens for the %s variant',
-      (variant) => {
-        const block = variantBlock(variant);
-        const missing = LABEL_TOKENS.filter((t) => !block.includes(`${t}:`));
-        expect(missing).toEqual([]);
+    it.each(['outlined', 'text', 'protected'])(
+      'reads the %s label from --_label',
+      (appearance) => {
+        expect(scss).toMatch(
+          new RegExp(`\\b${appearance}-label-text-color:\\s+var\\(--_label\\)`)
+        );
       }
     );
 
-    // Elevated paints its label from --mat-sys-primary too, and tonal's container
-    // pair would otherwise follow the bridge's classic sys slots (danger's
-    // error / error-bg pair is 4.41:1), so every variant binds both.
     it.each<ButtonVariant>(['primary', 'secondary', 'ghost', 'danger'])(
-      'binds the elevated label token for the %s variant',
+      'names the label colour of the %s variant',
       (variant) => {
-        expect(variantBlock(variant)).toContain('protected-label-text-color:');
+        expect(variantBlock(variant)).toMatch(/\n\s*--_label:\s+var\(--[\w-]+\);/);
       }
     );
 
+    // Tonal's container pair would otherwise follow the bridge's classic sys slots
+    // (danger's error / error-bg pair is 4.41:1), so every variant binds it.
     it.each<ButtonVariant>(['primary', 'secondary', 'ghost', 'danger'])(
       'binds the tonal container and label tokens for the %s variant',
       (variant) => {

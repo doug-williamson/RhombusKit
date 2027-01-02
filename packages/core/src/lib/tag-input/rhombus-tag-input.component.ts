@@ -73,7 +73,9 @@ import { RhombusIconComponent } from '../icon/rhombus-icon.component';
       [class]="hostClasses()"
       [subscriptSizing]="subscriptSizing()"
     >
-      <mat-label>{{ label() }}</mat-label>
+      @if (label()) {
+        <mat-label>{{ label() }}</mat-label>
+      }
 
       <mat-chip-grid
         #grid

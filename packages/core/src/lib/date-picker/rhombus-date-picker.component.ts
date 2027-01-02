@@ -95,7 +95,9 @@ export function dateToIso(date: Date | null | undefined): string | null {
       [class]="hostClasses()"
       [subscriptSizing]="subscriptSizing()"
     >
-      <mat-label>{{ label() }}</mat-label>
+      @if (label()) {
+        <mat-label>{{ label() }}</mat-label>
+      }
 
       <input
         matInput

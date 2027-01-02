@@ -31,3 +31,65 @@ test.describe('number input steppers', () => {
     await expect(input).not.toHaveValue(before);
   });
 });
+
+/** Two round icon buttons inside the field, where classic has one box with a divider. */
+test.describe('number input steppers under m3', () => {
+  test.use({ contextOptions: { reducedMotion: 'reduce' } });
+
+  test.beforeEach(async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem('rhombuskit:profile', 'm3'));
+    await page.goto('/components/number-input?tab=examples', { waitUntil: 'networkidle' });
+    await expect(page.locator('html')).toHaveAttribute('data-profile', 'm3');
+  });
+
+  test('are round, with no box around them and no line between them', async ({ page }) => {
+    const host = page.locator('rhombus-number-input').first();
+    for (const part of ['spinner', 'btn--dec', 'btn--inc']) {
+      await expect(host.locator(`.rhombus-number-input__${part}`), part).toHaveCSS('border-width', '0px');
+    }
+    const box = async (selector: string) => (await host.locator(selector).boundingBox())!;
+    const field = await box('.mat-mdc-text-field-wrapper');
+    const [dec, inc] = [await box('.rhombus-number-input__btn--dec'), await box('.rhombus-number-input__btn--inc')];
+    for (const { width, height } of [dec, inc]) expect([width, height]).toEqual([40, 40]);
+    await expect(host.locator('.rhombus-number-input__btn--inc')).toHaveCSS('border-radius', '9999px');
+    // Each has a 48px target, so those meet between the two and end with the field.
+    expect(inc.x - (dec.x + dec.width)).toBe(8);
+    expect(field.x + field.width - (inc.x + inc.width)).toBe(4);
+    expect(field.height).toBe(56);
+    const sign = await box('.rhombus-number-input__btn--inc svg');
+    expect([sign.width, sign.height]).toEqual([20, 20]);
+  });
+
+  test('one that is off is in the off colour, and not faded on top', async ({ page }) => {
+    const button = page.locator('.rhombus-number-input__btn--inc:disabled').first();
+    await expect(button).toHaveCSS('opacity', '1');
+    const off = await page.evaluate(() => {
+      const probe = document.createElement('i');
+      probe.style.color = 'var(--text-disabled)';
+      document.body.append(probe);
+      const { color } = getComputedStyle(probe);
+      probe.remove();
+      return color;
+    });
+    await expect(button).toHaveCSS('color', off);
+  });
+
+  test('a hovered one is tinted in its own colour, and a pressed one more', async ({ page }) => {
+    const button = page.locator('.rhombus-number-input__btn--inc').first();
+    const tint = (state: string) =>
+      button.evaluate((el, opacity) => {
+        const probe = document.createElement('i');
+        probe.style.color = getComputedStyle(el).color;
+        probe.style.backgroundColor = `color-mix(in srgb, currentColor calc(var(${opacity}) * 100%), transparent)`;
+        el.after(probe);
+        const { backgroundColor } = getComputedStyle(probe);
+        probe.remove();
+        return backgroundColor;
+      }, `--state-${state}-opacity`);
+    await expect(button).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+    await button.hover();
+    await expect(button).toHaveCSS('background-color', await tint('hover'));
+    await page.mouse.down();
+    await expect(button).toHaveCSS('background-color', await tint('pressed'));
+  });
+});

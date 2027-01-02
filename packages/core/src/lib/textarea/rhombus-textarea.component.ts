@@ -37,7 +37,9 @@ import {
       [class]="hostClasses()"
       [subscriptSizing]="subscriptSizing()"
     >
-      <mat-label>{{ label() }}</mat-label>
+      @if (label()) {
+        <mat-label>{{ label() }}</mat-label>
+      }
 
       @if (control(); as ctrl) {
         <textarea

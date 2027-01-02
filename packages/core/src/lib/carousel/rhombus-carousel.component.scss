@@ -6,6 +6,11 @@
 
 .rhombus-carousel {
   display: block;
+  // In a flex row it would shrink to its controls. Not 100%, which adds an app's margins on
+  // top. Firefox and Safari know `stretch` by names of their own.
+  width: -moz-available;
+  width: -webkit-fill-available;
+  width: stretch;
   position: relative;
   font-family: var(--font-sans);
   color: var(--text-primary);

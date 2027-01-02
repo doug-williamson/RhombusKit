@@ -119,6 +119,12 @@ test.describe('fab', () => {
     expect((await box(button)).width).toBeGreaterThan(56);
   });
 
+  test('sets its label as label-large, 14px on a 20px line', async ({ page }) => {
+    const label = frame(page, 'collapse-example').locator('.rhombus-fab__label');
+    await expect(label).toHaveCSS('font-size', '14px');
+    await expect(label).toHaveCSS('line-height', '20px');
+  });
+
   test('pins to the bottom-end corner of its containing block', async ({ page }) => {
     const f = frame(page, 'collapse-example');
     const outer = await box(f);

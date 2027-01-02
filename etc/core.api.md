@@ -182,6 +182,7 @@
   readonly phoneMaxWidth: _angular_core.InputSignal<number>
 
 ### RhombusAutocompleteComponent (class)
+  ngAfterContentChecked: () => void
   readonly appearance: _angular_core.InputSignal<FormFieldAppearance>
   readonly autoActiveFirstOption: _angular_core.InputSignalWithTransform<boolean, unknown>
   readonly control: _angular_core.InputSignal<FormControl<string | T>>
@@ -421,6 +422,7 @@
   type RhombusIconSize = 'sm' | 'md' | 'lg' | number
 
 ### RhombusInputComponent (class)
+  ngAfterContentChecked: () => void
   readonly appearance: _angular_core.InputSignal<FormFieldAppearance>
   readonly autocomplete: _angular_core.InputSignal<string>
   readonly control: _angular_core.InputSignal<FormControl<any>>
@@ -473,6 +475,7 @@
   items: RhombusNavItem[]
 
 ### RhombusNumberInputComponent (class)
+  ngAfterContentChecked: () => void
   readonly appearance: _angular_core.InputSignal<FormFieldAppearance>
   readonly control: _angular_core.InputSignal<FormControl<number>>
   readonly decrementLabel: _angular_core.InputSignal<string>

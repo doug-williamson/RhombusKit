@@ -30,8 +30,9 @@
   // Density (default-equal). Material sizes the segment with
   //   .mat-button-toggle-appearance-standard .mat-button-toggle-label-content
   //     { line-height: var(--mat-button-toggle-height, 40px) }
-  // — a LINE-HEIGHT, not a height, so the box is content-sized (it measures
-  // ~41.5px and is font-metric dependent; assert the line-height, never the box).
+  // — a LINE-HEIGHT, not a height, so in classic the box is content-sized (it
+  // measures ~41.5px and is font-metric dependent; assert the line-height, never
+  // the box). Under m3 the label is as tall as this token says, and so is the box.
   // RhombusKit never declared this token before, so today's rendering is
   // Material's 40px fallback, and --control-height-md defaults to 2.5rem == 40px.
   // Byte-identical at default.
@@ -91,4 +92,18 @@
   display: inline-flex;
   align-items: center;
   gap: var(--rhombus-segmented-icon-gap);
+
+  // Material centres a label by giving it a line as tall as the segment, and an inline box
+  // hangs a little low on that. So here it is a block that tall, and centres its own line.
+  :where(:root[data-profile='m3']) & {
+    display: flex;
+    height: var(--mat-button-toggle-height);
+    line-height: var(--type-label-large-line-height);
+    letter-spacing: var(--type-label-large-tracking);
+  }
+
+  :where(:root[data-profile='m3'] .rhombus-segmented--lg) & {
+    line-height: var(--type-title-medium-line-height);
+    letter-spacing: var(--type-title-medium-tracking);
+  }
 }
