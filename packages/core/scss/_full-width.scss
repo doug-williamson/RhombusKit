@@ -1,0 +1,32 @@
+// Elements that fill the row they are in. A custom element is inline until told otherwise,
+// and an inline element ignores the width and the margins an app gives it.
+//
+// No weight, so any rule of an app's own wins. A hidden one stays hidden.
+
+:where(
+  rhombus-accordion-panel,
+  rhombus-alert,
+  rhombus-autocomplete,
+  rhombus-bottom-nav,
+  rhombus-breadcrumbs,
+  rhombus-card,
+  rhombus-code-block,
+  rhombus-data-table,
+  rhombus-date-picker,
+  rhombus-date-range-picker,
+  rhombus-empty-state,
+  rhombus-input,
+  rhombus-nav-list,
+  rhombus-number-input,
+  rhombus-page-header,
+  rhombus-pagination,
+  rhombus-progress-bar,
+  rhombus-radio-group,
+  rhombus-reorder-list,
+  rhombus-select,
+  rhombus-selection-list,
+  rhombus-tag-input,
+  rhombus-textarea
+):where(:not([hidden])) {
+  display: block;
+}

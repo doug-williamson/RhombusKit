@@ -3,6 +3,7 @@
 // grid, and the bar's slot tokens (--rhombus-bottom-nav-*), which the m3 profile
 // remaps to the flexible navigation bar. Safe-area inset keeps the bar clear of
 // the iOS home indicator.
+@use '@angular/material' as mat;
 @use '../../../scss/type';
 
 .rhombus-bottom-nav {
@@ -83,4 +84,18 @@
     padding: var(--rhombus-bottom-nav-indicator-padding-block)
       var(--rhombus-bottom-nav-indicator-padding-inline);
   }
+}
+
+// Under m3 every icon has the pill's room, so picking a tab moves nothing. A badge goes by
+// the corner of that box, so it comes back in by as much, to the corner of the icon.
+:where(:root[data-profile='m3']) .rhombus-bottom-nav__icon {
+  $block: var(--rhombus-bottom-nav-indicator-padding-block);
+  $inline: var(--rhombus-bottom-nav-indicator-padding-inline);
+  // verify-styles-disable-next-line how far Material laps a small badge over its host
+  $lap: 6px;
+
+  padding: $block $inline;
+  @include mat.badge-overrides((
+    small-size-container-overlap-offset: calc(-#{$lap} - #{$block}) calc(-#{$lap} - #{$inline}),
+  ));
 }

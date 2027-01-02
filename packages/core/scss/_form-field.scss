@@ -6,6 +6,8 @@
 // @rhombuskit/tokens CONTRACT — no hard-coded colour literals, no
 // .mat-mdc-* selectors.
 
+@use 'space';
+
 .rhombus-form-field {
   width: 100%;
   font-family: var(--font-sans);
@@ -46,4 +48,13 @@
     --mat-form-field-filled-input-text-color:               var(--text-primary);
     --mat-form-field-filled-input-text-placeholder-color:   var(--text-muted);
   }
+}
+
+// An icon or a button an app puts before or after the text. Material makes room here for its
+// own 48px icon button, so whatever it is stands in the middle of a square that wide.
+.rhombus-form-field__affix {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: space.space(12);
 }

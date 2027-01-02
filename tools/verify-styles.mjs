@@ -6,9 +6,10 @@
 //   strict   zero tolerance: a `.mat-mdc-*` / `.mdc-*` selector, or `::ng-deep`.
 //            Material is customised only through `mat.*-overrides()` mixins
 //            under a `.rhombus-*` selector or `:root`.
-//   ratchet  raw px/rem lengths and hex/rgb/hsl colour literals, counted per
-//            file against tools/verify-styles.baseline.json. A count may only
-//            fall; when it does, the guard asks for the baseline to be lowered.
+//   ratchet  raw px/rem lengths, hex/rgb/hsl colour literals, and a type role's
+//            font-size with no line-height beside it, counted per file against
+//            tools/verify-styles.baseline.json. A count may only fall; when it
+//            does, the guard asks for the baseline to be lowered.
 //
 // The only allowlist is an inline comment naming why the next line is exempt:
 //   // verify-styles-disable-next-line <reason>
@@ -50,6 +51,10 @@ const DISABLE = 'verify-styles-disable-next-line';
 const STRICT = [/\.(?:mat-mdc|mdc)-[\w-]+/g, /::ng-deep/g];
 const LENGTH = /(?<![\w.$#-])-?(?:\d+\.\d+|\.\d+|\d+)(?:px|rem)\b/g;
 const COLOR = [/#[0-9a-fA-F]{3,8}\b/g, /\b(?:rgba?|hsla?)\(/g];
+const ROLE_SIZE = /(?<![\w-])font-size:\s*var\(--type-[\w-]+-size\b/g;
+const LINE_HEIGHT = /(?<![\w-])line-height:/;
+const KINDS = ['length', 'color', 'type'];
+const NONE = { length: 0, color: 0, type: 0 };
 
 function walk(dir, out = []) {
   if (!existsSync(dir)) return out;
@@ -162,6 +167,35 @@ function stripComments(text) {
   return { code: code.join(''), comments };
 }
 
+/**
+ * The lines that take a type role's size in a rule that sets no line-height, so the
+ * text stands on whatever line the page has. The rule may set it further in (under m3
+ * only, say), or through a mixin of the file's own.
+ */
+function sizesWithoutALine(code) {
+  const rules = [];
+  const open = [];
+  for (let i = 0; i < code.length; i++) {
+    if (code[i] === '{') open.push({ start: i, interpolation: code[i - 1] === '#' });
+    else if (code[i] === '}') {
+      const rule = open.pop();
+      if (rule && !rule.interpolation) rules.push({ start: rule.start, body: code.slice(rule.start, i + 1) });
+    }
+  }
+  const mixins = rules.flatMap(({ start, body }) => {
+    const name = code.slice(0, start).match(/@mixin\s+([\w-]+)[^{};]*$/)?.[1];
+    return name && LINE_HEIGHT.test(body) ? [name] : [];
+  });
+  const includes = new RegExp(`@include\\s+(?:${mixins.join('|') || '(?!)'})(?![\\w-])`);
+
+  return [...code.matchAll(ROLE_SIZE)].flatMap(({ index }) => {
+    // Inner rules close first, so the first one around it is its own.
+    const own = rules.find(({ start, body }) => start < index && index < start + body.length);
+    if (own && (LINE_HEIGHT.test(own.body) || includes.test(own.body))) return [];
+    return [code.slice(0, index).split('\n').length];
+  });
+}
+
 function scanFile(abs) {
   const rel = relative(ROOT, abs).split(sep).join('/');
   const raw = readFileSync(abs, 'utf8').replace(/\r\n/g, '\n');
@@ -171,7 +205,7 @@ function scanFile(abs) {
   const srcLines = raw.split('\n');
   const { code, comments } = stripComments(text);
 
-  const result = { rel, strict: [], badDisable: [], disabled: [], length: [], color: [] };
+  const result = { rel, strict: [], badDisable: [], disabled: [], length: [], color: [], type: [] };
   result.unscannable = unscannable.map((line) => ({ line, text: srcLines[line - 1].trim() }));
   const exempt = new Set();
   for (const c of comments) {
@@ -199,6 +233,9 @@ function scanFile(abs) {
       for (const _ of lineText.matchAll(re)) result.color.push({ line, text: shown });
     }
   });
+  for (const line of sizesWithoutALine(code)) {
+    if (!exempt.has(line)) result.type.push({ line, text: srcLines[line - 1].trim() });
+  }
   return result;
 }
 
@@ -224,9 +261,12 @@ for (const r of results) {
 
 const counts = {};
 for (const r of results) {
-  if (r.length.length || r.color.length)
-    counts[r.rel] = { length: r.length.length, color: r.color.length };
+  if (KINDS.some((kind) => r[kind].length))
+    counts[r.rel] = Object.fromEntries(KINDS.map((kind) => [kind, r[kind].length]));
 }
+/** Every file's counts together, as "length 0, color 0, type 0". */
+const totals = () =>
+  KINDS.map((kind) => `${kind} ${Object.values(counts).reduce((sum, c) => sum + c[kind], 0)}`).join(', ');
 
 if (UPDATE) {
   if (errors.length) {
@@ -236,10 +276,7 @@ if (UPDATE) {
   }
   mkdirSync(dirname(BASELINE_PATH), { recursive: true });
   writeFileSync(BASELINE_PATH, JSON.stringify(counts, null, 2) + '\n');
-  const t = Object.values(counts).reduce((a, c) => [a[0] + c.length, a[1] + c.color], [0, 0]);
-  console.log(
-    `✓ Updated verify-styles baseline (${Object.keys(counts).length} files; length ${t[0]}, color ${t[1]}).`,
-  );
+  console.log(`✓ Updated verify-styles baseline (${Object.keys(counts).length} files; ${totals()}).`);
   process.exit(0);
 }
 
@@ -252,8 +289,8 @@ try {
 
 if (baseline) {
   for (const r of results) {
-    const base = baseline[r.rel] ?? { length: 0, color: 0 };
-    for (const kind of ['length', 'color']) {
+    const base = { ...NONE, ...baseline[r.rel] };
+    for (const kind of KINDS) {
       const now = r[kind].length;
       if (now > base[kind]) {
         errors.push(`✗ [ratchet] ${r.rel}: ${kind} ${now} > baseline ${base[kind]}`);
@@ -274,14 +311,10 @@ if (baseline) {
 
 if (REPORT) {
   console.log('verify-styles report — ratchet counts per file:');
-  let tl = 0;
-  let tc = 0;
   for (const [rel, c] of Object.entries(counts)) {
-    console.log(`  ${rel}  length ${c.length}  color ${c.color}`);
-    tl += c.length;
-    tc += c.color;
+    console.log(`  ${rel}  ${KINDS.map((kind) => `${kind} ${c[kind]}`).join('  ')}`);
   }
-  console.log(`  TOTAL  length ${tl}  color ${tc}  (${Object.keys(counts).length} files)`);
+  console.log(`  TOTAL  ${totals()}  (${Object.keys(counts).length} files)`);
   console.log('Disabled lines:');
   for (const r of results) for (const d of r.disabled) console.log(`  ${r.rel}:${d.line}  ${d.reason}`);
 }
@@ -292,14 +325,13 @@ if (errors.length > 0) {
   console.error('\nStyle verification failed:\n');
   errors.forEach((e) => console.error(' ', e));
   console.error(
-    '\nUse mat.*-overrides() instead of internal selectors, tokens instead of literals,\n' +
+    '\nUse mat.*-overrides() instead of internal selectors, tokens instead of literals, and a\n' +
+      "role's line-height with its font-size (the type mixins set both),\n" +
       'or a `// verify-styles-disable-next-line <reason>` comment for a justified exception.\n',
   );
   process.exit(1);
 }
 
-const totals = Object.values(counts).reduce((a, c) => [a[0] + c.length, a[1] + c.color], [0, 0]);
 console.log(
-  `✓ verify-styles: ${results.length} files, 0 strict violations, ratchet within baseline ` +
-    `(length ${totals[0]}, color ${totals[1]}).`,
+  `✓ verify-styles: ${results.length} files, 0 strict violations, ratchet within baseline (${totals()}).`,
 );

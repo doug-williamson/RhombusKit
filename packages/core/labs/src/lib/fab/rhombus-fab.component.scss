@@ -87,6 +87,8 @@ $large-size: 6rem;
 }
 
 .rhombus-fab__label {
+  // Material sets the rest of label-large, and leaves the line to the font.
+  line-height: var(--type-label-large-line-height);
   margin-inline-start: space.space(3);
   white-space: nowrap;
 }

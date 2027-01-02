@@ -216,7 +216,7 @@ export const API_METADATA: Record<string, ApiEntry> = {
     "name": "RhombusAutocompleteComponent",
     "kind": "class",
     "selector": null,
-    "description": "`<rhombus-autocomplete>` — wrapper over `<mat-form-field>` + `<input matInput>`\n+ `<mat-autocomplete>`, consistent with `<rhombus-input>` / `<rhombus-select>`.\n\nGeneric over the option value type `T`. Feed it an `options` array; it filters\nclient-side with the built-in label-substring `filterWith` (override it, or set\n`filterWith` to `null` and drive the panel from `queryChange` for server-side\nsearch). With `requireSelection=false` (the default, **D4**) it is a free-text\ncombobox — the bound control holds either a picked `T` or the typed `string`, so\nits type is `FormControl<T | string | null>`. No ControlValueAccessor: pass a\n`FormControl` via `control`, like the other form primitives.\n\nThe component owns an internal control bound to the input; the public `control`\nis mirrored to it via the shared {@link mirrorControl } helper (identity mapping —\nthe public and Material-bound value types are the same), which supplies the\nsync guard, disabled mirroring, and re-subscribe-on-swap machinery.\n\n  <rhombus-autocomplete label=\"Fruit\" [options]=\"fruits\" [control]=\"fruitCtrl\" />\n\nProjected slots (found by Material's descendants:true queries):\n  <mat-icon matIconPrefix>…</mat-icon>   leading affordance\n  <button matIconSuffix>…</button>       trailing affordance\n  <span rhombusError>…</span>            error subscript text",
+    "description": "`<rhombus-autocomplete>` — wrapper over `<mat-form-field>` + `<input matInput>`\n+ `<mat-autocomplete>`, consistent with `<rhombus-input>` / `<rhombus-select>`.\n\nGeneric over the option value type `T`. Feed it an `options` array; it filters\nclient-side with the built-in label-substring `filterWith` (override it, or set\n`filterWith` to `null` and drive the panel from `queryChange` for server-side\nsearch). With `requireSelection=false` (the default, **D4**) it is a free-text\ncombobox — the bound control holds either a picked `T` or the typed `string`, so\nits type is `FormControl<T | string | null>`. No ControlValueAccessor: pass a\n`FormControl` via `control`, like the other form primitives.\n\nThe component owns an internal control bound to the input; the public `control`\nis mirrored to it via the shared {@link mirrorControl } helper (identity mapping —\nthe public and Material-bound value types are the same), which supplies the\nsync guard, disabled mirroring, and re-subscribe-on-swap machinery.\n\n  <rhombus-autocomplete label=\"Fruit\" [options]=\"fruits\" [control]=\"fruitCtrl\" />\n\nProjected slots:\n  <rhombus-icon matIconPrefix name=\"search\" />   an icon or a button before the text\n  <rhombus-button matIconSuffix iconButton …>    one after it\n  <span matTextPrefix>$</span>                   a unit before it, or matTextSuffix after\n  <span rhombusError>…</span>                    error subscript text",
     "inputs": [
       {
         "name": "label",
@@ -944,13 +944,7 @@ export const API_METADATA: Record<string, ApiEntry> = {
       }
     ],
     "outputs": [],
-    "methods": [
-      {
-        "name": "ngAfterViewInit",
-        "type": "() => void",
-        "description": "A callback method that is invoked immediately after\nAngular has completed initialization of a component's view.\nIt is invoked only once when the view is instantiated."
-      }
-    ]
+    "methods": []
   },
   "RhombusConfirmService": {
     "name": "RhombusConfirmService",
@@ -1597,7 +1591,7 @@ export const API_METADATA: Record<string, ApiEntry> = {
     "name": "RhombusInputComponent",
     "kind": "class",
     "selector": "rhombus-input",
-    "description": "`<rhombus-input>` — wrapper over `<mat-form-field>` + `<input matInput>`.\n\nThe component OWNS the native input (Material's MatFormField finds its\ncontrol via a content query that does not pierce ng-content, so the\ncontrol cannot be projected). For reactive forms, pass a FormControl\nvia the `control` input — no ControlValueAccessor is implemented.\n\n  <rhombus-input label=\"Email\" [control]=\"emailCtrl\" />\n\nProjected slots (found by Material's descendants:true queries):\n  <mat-icon matIconPrefix>…</mat-icon>   leading affordance\n  <button matIconSuffix>…</button>       trailing affordance\n  <span rhombusError>…</span>            error subscript text",
+    "description": "`<rhombus-input>` — wrapper over `<mat-form-field>` + `<input matInput>`.\n\nThe component OWNS the native input (Material's MatFormField finds its\ncontrol via a content query that does not pierce ng-content, so the\ncontrol cannot be projected). For reactive forms, pass a FormControl\nvia the `control` input — no ControlValueAccessor is implemented.\n\n  <rhombus-input label=\"Email\" [control]=\"emailCtrl\" />\n\nProjected slots:\n  <rhombus-icon matIconPrefix name=\"search\" />   an icon or a button before the text\n  <rhombus-button matIconSuffix iconButton …>    one after it\n  <span matTextPrefix>$</span>                   a unit before it, or matTextSuffix after\n  <span rhombusError>…</span>                    error subscript text",
     "inputs": [
       {
         "name": "label",
@@ -1678,12 +1672,10 @@ export const API_METADATA: Record<string, ApiEntry> = {
     "outputs": [],
     "methods": [],
     "slots": [
-      "[matPrefix]",
-      "[matIconPrefix]",
+      "[matPrefix], [matIconPrefix]",
       "[matTextPrefix]",
-      "[matSuffix]",
-      "[matIconSuffix]",
       "[matTextSuffix]",
+      "[matSuffix], [matIconSuffix]",
       "[rhombusError]"
     ]
   },
@@ -2053,8 +2045,8 @@ export const API_METADATA: Record<string, ApiEntry> = {
     ],
     "methods": [],
     "slots": [
-      "[matTextPrefix]",
       "[matIconPrefix]",
+      "[matTextPrefix]",
       "[rhombusError]"
     ]
   },
@@ -3473,11 +3465,6 @@ export const API_METADATA: Record<string, ApiEntry> = {
         "description": "Resets the step to its initial state. Note that this includes resetting form data."
       },
       {
-        "name": "ngOnChanges",
-        "type": "() => void",
-        "description": "A callback method that is invoked immediately after the\ndefault change detector has checked data-bound properties\nif at least one has changed, and before the view and content\nchildren are checked."
-      },
-      {
         "name": "_markAsInteracted",
         "type": "() => void",
         "description": ""
@@ -3535,21 +3522,6 @@ export const API_METADATA: Record<string, ApiEntry> = {
       }
     ],
     "methods": [
-      {
-        "name": "ngAfterContentInit",
-        "type": "() => void",
-        "description": "A callback method that is invoked immediately after\nAngular has completed initialization of all of the directive's\ncontent.\nIt is invoked only once when the directive is instantiated."
-      },
-      {
-        "name": "ngAfterViewInit",
-        "type": "() => void",
-        "description": "A callback method that is invoked immediately after\nAngular has completed initialization of a component's view.\nIt is invoked only once when the view is instantiated."
-      },
-      {
-        "name": "ngOnDestroy",
-        "type": "() => void",
-        "description": "A callback method that performs custom clean-up, invoked immediately\nbefore a directive, pipe, or service instance is destroyed."
-      },
       {
         "name": "next",
         "type": "() => void",

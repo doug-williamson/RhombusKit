@@ -4,6 +4,7 @@
 // (the bridge sets the title's size, line-height and tracking).
 
 @use '../../../scss/space';
+@use '../dialog/actions-row' as *;
 
 .rhombus-card {
   display: block;
@@ -46,6 +47,12 @@
       color: var(--text-secondary);
       font-size: var(--type-title-small-size);
       margin-top: space.space(1);
+
+      // Material's own tokens first, so an app can still set them.
+      :where(:root[data-profile='m3']) & {
+        line-height: var(--mat-card-subtitle-text-line-height, var(--type-title-small-line-height));
+        letter-spacing: var(--mat-card-subtitle-text-tracking, var(--type-title-small-tracking));
+      }
     }
   }
 
@@ -63,6 +70,11 @@
     // doesn't reserve empty space at the bottom.
     &:empty {
       display: none;
+    }
+
+    :where(:root[data-profile='m3']) & {
+      gap: space.space(2);
+      @include actions-row('slot=\'actions\'');
     }
   }
 }

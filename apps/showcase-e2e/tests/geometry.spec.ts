@@ -218,8 +218,8 @@ const CASES: ReadonlyArray<{ route: string; rows: readonly Row[] }> = [
       // The token is unset today, so the 40px fallback applies — and §7.6's
       // substitute-var is default-equal because var(--control-height-md, 2.5rem)
       // resolves to the same 40px. Assert the LINE-HEIGHT, not the rendered box:
-      // the box measures 41.5px (inline-block descender overflow) and is
-      // font-metric dependent, so it would flake across machines. Assert the
+      // in classic the box measures 41.5px (inline-block descender overflow) and
+      // is font-metric dependent, so it would flake across machines. Assert the
       // property density drives, never the box that merely depends on it.
       {
         sel: '.mat-button-toggle-appearance-standard .mat-button-toggle-label-content',

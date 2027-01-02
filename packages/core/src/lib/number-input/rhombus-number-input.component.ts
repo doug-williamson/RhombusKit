@@ -1,4 +1,6 @@
+import { NgTemplateOutlet } from '@angular/common';
 import {
+  AfterContentChecked,
   ChangeDetectionStrategy,
   Component,
   ViewEncapsulation,
@@ -7,10 +9,12 @@ import {
   input,
   model,
   output,
+  viewChildren,
 } from '@angular/core';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
+import { RhombusAffixDirective } from '../form-field/affix.directive';
 import {
   FormFieldAppearance,
   FormFieldSize,
@@ -38,20 +42,36 @@ import { createSpinbox } from '../forms/spinbox';
 @Component({
   selector: 'rhombus-number-input',
   standalone: true,
-  imports: [ReactiveFormsModule, MatFormFieldModule, MatInputModule],
+  imports: [
+    NgTemplateOutlet,
+    ReactiveFormsModule,
+    MatFormFieldModule,
+    MatInputModule,
+    RhombusAffixDirective,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   styleUrl: './rhombus-number-input.component.scss',
   template: `
+    <ng-template rhombusAffix #iconPrefix="rhombusAffix"><ng-content select="[matIconPrefix]" /></ng-template>
+    <ng-template rhombusAffix #textPrefix="rhombusAffix"><ng-content select="[matTextPrefix]" /></ng-template>
+
     <mat-form-field
       [appearance]="appearance() === 'outline' ? 'outline' : 'fill'"
       [class]="hostClasses()"
       [subscriptSizing]="subscriptSizing()"
+      [floatLabel]="textPrefix.floatLabel()"
     >
-      <mat-label>{{ label() }}</mat-label>
+      @if (label()) {
+        <mat-label>{{ label() }}</mat-label>
+      }
 
-      <ng-content select="[matTextPrefix]" />
-      <ng-content select="[matIconPrefix]" />
+      @if (iconPrefix.filled()) {
+        <span matIconPrefix class="rhombus-form-field__affix"><ng-container [ngTemplateOutlet]="iconPrefix.template" /></span>
+      }
+      @if (textPrefix.filled()) {
+        <span matTextPrefix><ng-container [ngTemplateOutlet]="textPrefix.template" /></span>
+      }
 
       <input
         matInput
@@ -115,7 +135,7 @@ import { createSpinbox } from '../forms/spinbox';
     </mat-form-field>
   `,
 })
-export class RhombusNumberInputComponent {
+export class RhombusNumberInputComponent implements AfterContentChecked {
   /** Floating `<mat-label>` text; empty (default) for no label. */
   readonly label = input<string>('');
   /** Placeholder shown when the field is empty. */
@@ -179,6 +199,12 @@ export class RhombusNumberInputComponent {
       `rhombus-form-field--${this.size()}`,
     ].join(' ')
   );
+
+  private readonly affixes = viewChildren(RhombusAffixDirective);
+
+  ngAfterContentChecked(): void {
+    for (const affix of this.affixes()) affix.check();
+  }
 
   protected increment(): void {
     this.spin.increment();

@@ -117,7 +117,7 @@ import { ExampleComponent } from '../../shared/example.component';
             <li><code>label</code> / <code>placeholder</code> — the floating label and empty-state text.</li>
             <li><code>min</code> / <code>max</code> — the clamp range (reflected as the native <code>min</code>/<code>max</code>, so the spinbutton announces them); <code>step</code> for the ± buttons and arrow keys; <code>largeStep</code> for <kbd>PageUp</kbd>/<kbd>PageDown</kbd> (defaults to <code>step × 10</code>).</li>
             <li><code>[(value)]</code> / <code>[control]</code> — the numeric value (<code>number | null</code>); <code>[showButtons]="false"</code> hides the spinner.</li>
-            <li><strong>Projected slots</strong> — <code>[rhombusError]</code>, and <code>[matTextPrefix]</code> / <code>[matIconPrefix]</code> for a unit or currency mark (the ± live in the trailing region).</li>
+            <li><strong>Projected slots</strong> — <code>[rhombusError]</code>, and <code>[matTextPrefix]</code> / <code>[matIconPrefix]</code> for a unit or currency mark (the ± live in the trailing region). With a text prefix, the label stays above it even while the field is empty.</li>
             <li><code>(valueChange)</code> emits the value on every change (lightweight mode).</li>
           </ul>
         </section>
@@ -126,8 +126,9 @@ import { ExampleComponent } from '../../shared/example.component';
           <h2>Theming</h2>
           <ul>
             <li><code>--text-primary</code> / <code>--text-secondary</code> — value and button glyphs.</li>
-            <li><code>--surface-1</code> / <code>--surface-2</code> / <code>--surface-3</code> — button rest / hover / active.</li>
-            <li><code>--border</code> / <code>--border-strong</code> — button borders.</li>
+            <li><code>--state-hover-opacity</code> / <code>--state-pressed-opacity</code> — under M3, how strongly a button is tinted in its own colour.</li>
+            <li><code>--surface-1</code> / <code>--surface-2</code> / <code>--surface-3</code> — in Classic, button rest / hover / active.</li>
+            <li><code>--border</code> / <code>--border-strong</code> — in Classic, button borders.</li>
             <li><code>--focus-border</code> — keyboard focus ring.</li>
           </ul>
         </section>

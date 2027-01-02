@@ -46,8 +46,8 @@ export type TopAppBarScrollTarget = HTMLElement | 'window' | undefined;
  *
  * ```html
  * <rhombus-top-app-bar variant="medium" title="Workouts">
- *   <button slot="leading" rhombus-button iconButton ariaLabel="Back">…</button>
- *   <button slot="actions" rhombus-button iconButton ariaLabel="Search">…</button>
+ *   <rhombus-button slot="leading" iconButton variant="ghost" leadingIcon="arrow_back" ariaLabel="Back" />
+ *   <rhombus-button slot="actions" iconButton variant="ghost" leadingIcon="search" ariaLabel="Search" />
  *   <span slot="supporting">Week 3 · Day 2</span>
  * </rhombus-top-app-bar>
  * ```

@@ -5,10 +5,6 @@
 
 @use '../../../scss/space';
 
-:host {
-  display: block;
-}
-
 .rhombus-number-input__field {
   font-variant-numeric: tabular-nums;
   // Hide the native spinner — the ± buttons replace it.
@@ -49,6 +45,8 @@
   background: transparent;
   color: var(--text-secondary);
   cursor: pointer;
+  // Quick taps step again, instead of zooming the page.
+  touch-action: manipulation;
   transition:
     background-color var(--motion-duration-fast) var(--motion-ease-standard),
     color var(--motion-duration-fast) var(--motion-ease-standard);
@@ -109,4 +107,44 @@
   stroke-width: 2;
   stroke-linecap: round;
   stroke-linejoin: round;
+}
+
+// M3 has no number field of its own, so under m3 the ± are two of its icon buttons: round,
+// with no box, tinted in their own colour. Each has a 48px square to itself, and --_spare is
+// what its circle leaves of that.
+:where(:root[data-profile='m3']) {
+  .rhombus-number-input__spinner {
+    --_spare: calc(#{space.space(12)} - var(--control-height-md));
+    gap: var(--_spare);
+    margin-inline: calc(var(--_spare) / 2);
+    border: 0;
+  }
+
+  .rhombus-number-input__btn {
+    border: 0;
+    border-radius: var(--radius-full);
+
+    &::before {
+      inset-inline: calc(var(--_spare) / -2);
+    }
+
+    &:hover:not(:disabled) {
+      background: color-mix(in srgb, currentColor calc(var(--state-hover-opacity) * 100%), transparent);
+      color: var(--text-secondary);
+    }
+
+    &:active:not(:disabled) {
+      background: color-mix(in srgb, currentColor calc(var(--state-pressed-opacity) * 100%), transparent);
+    }
+
+    // The colour says it already.
+    &:disabled {
+      opacity: 1;
+    }
+  }
+
+  .rhombus-number-input__glyph {
+    width: space.space(5);
+    height: space.space(5);
+  }
 }

@@ -23,4 +23,11 @@
   .mat-mdc-progress-spinner svg {
     max-width: none;
   }
+
+  // Select arrow: a 24px SVG centred over a 10px box, so the clamp draws the arrow 4px
+  // wide instead of 10. A paginator's page size is a select too.
+  // verify-styles-disable-next-line no svg max-width token in mat.select-overrides()
+  .mat-mdc-select-arrow svg {
+    max-width: none;
+  }
 }

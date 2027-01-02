@@ -1,4 +1,6 @@
 import { test, expect, type Locator, type Page } from '@playwright/test';
+import { LOOKS, setLook } from '../support/looks';
+import { installPageTools } from '../support/page-tools';
 
 /**
  * Hover state layers: the content colour at the state-layer opacity.
@@ -105,4 +107,70 @@ test.describe('hover state layers', () => {
       await resolve(page, 'background-color', 'var(--error)'),
     );
   });
+});
+
+test.describe('buttons', () => {
+  test.use({ contextOptions: { reducedMotion: 'reduce' } });
+
+  /** The colour behind a button's label, with the layers Material draws over it. */
+  const ground = (button: Locator) =>
+    button.evaluate((el) => {
+      const { rgba, over, backdrop } = window.pageTools;
+      const hover = getComputedStyle(el.querySelector('.mat-mdc-button-persistent-ripple')!, '::before');
+      const layers = [hover, ...[...el.querySelectorAll('.mat-ripple-element')].map((wave) => getComputedStyle(wave))];
+      return layers.reduce((under, layer) => {
+        const [r, g, b, a] = rgba(layer.backgroundColor);
+        return over([r, g, b, a * +layer.opacity], under);
+      }, backdrop(el)!);
+    });
+
+  // Classic is frozen until it goes: a danger button turns pale, and a ghost one gets a fill.
+  test('in classic a danger or ghost one still swaps its fill', async ({ page }) => {
+    await page.goto('/components/button?tab=examples', { waitUntil: 'networkidle' });
+    await page.addStyleTag({ content: '*, ::before, ::after { transition: none !important; }' });
+    await setLook(page, LOOKS[2]);
+    for (const [variant, fill] of [['danger', '--error-bg'], ['ghost', '--surface-1']]) {
+      const button = page.locator(`[data-cell="${variant}/filled"]`).getByRole('button');
+      await button.hover();
+      const expected = await button.evaluate((el, name) => {
+        const probe = document.createElement('i');
+        probe.style.backgroundColor = `var(${name})`;
+        el.after(probe);
+        const { backgroundColor } = getComputedStyle(probe);
+        probe.remove();
+        return backgroundColor;
+      }, fill);
+      await expect(button, variant).toHaveCSS('background-color', expected);
+    }
+  });
+
+  for (const look of LOOKS.filter(({ profile }) => profile === 'm3')) {
+    test(`under ${look.name} each one shows a hover, then a press, and keeps its colour`, async ({ page }) => {
+      await page.addInitScript(installPageTools);
+      await page.goto('/components/button?tab=examples', { waitUntil: 'networkidle' });
+      await page.addStyleTag({ content: '*, ::before, ::after { transition: none !important; }' });
+      await setLook(page, look);
+
+      const cells = page.locator('[data-cell]:has(button:enabled)');
+      await expect(cells).toHaveCount(20);
+      const change = (a: Awaited<ReturnType<typeof ground>>, b: typeof a) =>
+        page.evaluate(([x, y]) => window.pageTools.ratio(x, y), [a, b] as const);
+      for (const cell of await cells.all()) {
+        const name = await cell.getAttribute('data-cell');
+        const button = cell.getByRole('button');
+        await page.mouse.move(0, 0);
+        const rest = await ground(button);
+        await button.hover();
+        const hover = await change(rest, await ground(button));
+        await page.mouse.down();
+        const press = await change(rest, await ground(button));
+        await page.mouse.move(0, 0);
+        await page.mouse.up();
+        // A tint you can see, and no more than a tint: M3 never swaps the fill.
+        expect.soft(hover, `${name}: hover`).toBeGreaterThan(1.1);
+        expect.soft(press, `${name}: press`).toBeGreaterThan(hover + 0.03);
+        expect.soft(press, `${name}: press`).toBeLessThan(1.5);
+      }
+    });
+  }
 });
