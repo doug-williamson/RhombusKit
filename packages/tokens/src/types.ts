@@ -258,7 +258,7 @@ export const BASE = [
   '--rhombus-bottom-nav-label-weight',
   '--rhombus-bottom-nav-label-tracking',
   // W2A sheet: container colour, header divider, the bottom sheet's top corners,
-  // max width and drag handle, and the title text style.
+  // max width and drag handle, the title text style, and the gap between buttons.
   '--rhombus-sheet-container-color',
   '--rhombus-sheet-divider-width',
   '--rhombus-sheet-bottom-shape',
@@ -269,6 +269,7 @@ export const BASE = [
   '--rhombus-sheet-title-line-height',
   '--rhombus-sheet-title-weight',
   '--rhombus-sheet-title-tracking',
+  '--rhombus-sheet-actions-gap',
   // W2A page header: divider, bottom margin, title and description text styles.
   '--rhombus-page-header-divider-width',
   '--rhombus-page-header-margin-bottom',

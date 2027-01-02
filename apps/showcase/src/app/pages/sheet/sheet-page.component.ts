@@ -198,6 +198,7 @@ class RenameSheetComponent {
             <li><code>data</code> — injected into the opened component via <code>RHOMBUS_SHEET_DATA</code>; <code>afterClosed()</code> emits the <code>ref.close(result)</code> value.</li>
             <li><code>disableClose</code> — block Escape / backdrop dismissal; <code>hasBackdrop</code>, <code>ariaLabel</code>, <code>autoFocus</code>, <code>restoreFocus</code>, <code>panelClass</code>.</li>
             <li><strong>Chrome</strong> — <code>&lt;rhombus-sheet [title]&gt;</code> (drives the accessible name), <code>[dismissible]</code> header ×; project actions via <code>[rhombusSheetActions]</code>; close any control with <code>[rhombusSheetClose]</code>.</li>
+            <li><strong>Actions</strong> — the footer spaces the buttons in <code>&lt;div rhombusSheetActions&gt;</code> and wraps them when they run out of room. To stack them, give that <code>&lt;div&gt;</code> <code>flex-direction: column; align-items: flex-end</code>.</li>
           </ul>
         </section>
 
@@ -212,7 +213,8 @@ class RenameSheetComponent {
             <code>aria-labelledby</code>) or a <code>config.ariaLabel</code>. Opening
             one with neither fails loud in development. The slide is a
             compositor-only <code>transform</code> and is dropped under
-            <code>prefers-reduced-motion</code>.
+            <code>prefers-reduced-motion</code>, so the sheet closes at once. A
+            control that gets focus always stops clear of the header and the footer.
           </p>
         </section>
       </div>

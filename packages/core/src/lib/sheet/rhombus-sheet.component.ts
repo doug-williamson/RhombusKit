@@ -1,12 +1,14 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  ElementRef,
   ViewEncapsulation,
   afterNextRender,
   booleanAttribute,
   effect,
   inject,
   input,
+  viewChild,
 } from '@angular/core';
 import { RhombusButtonComponent } from '../button/rhombus-button.component';
 import { RhombusIconComponent } from '../icon/rhombus-icon.component';
@@ -49,7 +51,7 @@ let nextId = 0;
          --rhombus-sheet-handle-display says so (m3). -->
     <div class="rhombus-sheet__handle" aria-hidden="true"></div>
     @if (title() || dismissible()) {
-      <header class="rhombus-sheet__header">
+      <header #header class="rhombus-sheet__header">
         @if (title()) {
           <h2 class="rhombus-sheet__title" [id]="titleId">{{ title() }}</h2>
         }
@@ -70,7 +72,7 @@ let nextId = 0;
       </header>
     }
     <div class="rhombus-sheet__body"><ng-content /></div>
-    <div class="rhombus-sheet__footer">
+    <div #footer class="rhombus-sheet__footer">
       <ng-content select="[rhombusSheetActions]" />
     </div>
   `,
@@ -83,6 +85,8 @@ export class RhombusSheetComponent {
 
   protected readonly titleId = `rhombus-sheet-title-${nextId++}`;
   private readonly sheetRef = inject(RhombusSheetRef, { optional: true });
+  private readonly header = viewChild<ElementRef<HTMLElement>>('header');
+  private readonly footer = viewChild<ElementRef<HTMLElement>>('footer');
 
   constructor() {
     // Wire the title as the accessible name as soon as it is known (during CD,
@@ -91,6 +95,18 @@ export class RhombusSheetComponent {
       if (this.title()) {
         this.sheetRef?._setLabelledBy(this.titleId);
       }
+    });
+    // The body scrolls behind the header and the footer, so the panel needs to know their
+    // heights. Measured, because titles and buttons wrap.
+    effect((onCleanup) => {
+      const [header, footer] = [this.header(), this.footer()].map((bar) => bar?.nativeElement);
+      const sheet = this.sheetRef;
+      if (!sheet || typeof ResizeObserver === 'undefined') return;
+      const observer = new ResizeObserver(() =>
+        sheet._setBarHeights(header?.offsetHeight ?? 0, footer?.offsetHeight ?? 0),
+      );
+      for (const bar of [header, footer]) if (bar) observer.observe(bar);
+      onCleanup(() => observer.disconnect());
     });
     // Run the slide-in once the chrome (and its styles) have rendered. Idempotent
     // with the ref's own fallback activation.

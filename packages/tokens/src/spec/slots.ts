@@ -202,8 +202,9 @@ const componentSlots = {
   ),
   // Sheet. m3 makes the bottom sheet M3's modal bottom sheet: 28px top corners,
   // at most 40rem wide (centred), a drag handle, surface-container-low, no
-  // header divider, a title-large heading. The handle is rendered in both
-  // profiles and hidden in classic; its classic colour is the classic analogue.
+  // header divider, a title-large heading, 8px between action buttons. The handle is
+  // rendered in both profiles and hidden in classic; its classic colour is the
+  // classic analogue.
   ...slot('sheet-container-color', 'var(--surface-0)', 'var(--surface-container-low)'),
   ...slot('sheet-divider-width', 'var(--border-width)', '0'),
   ...slot('sheet-bottom-shape', '0', 'var(--radius-xl)'),
@@ -219,6 +220,7 @@ const componentSlots = {
     { size: '1.125rem', lineHeight: '1.3', weight: '600', tracking: 'initial' },
     'title-large',
   ),
+  ...slot('sheet-actions-gap', 'var(--space-3)', 'var(--space-2)'),
   // Page header. m3 drops the divider, tightens the bottom margin to space-4
   // and sets the title / description on headline-medium / body-large.
   // The description's classic weight and tracking are inherited today.

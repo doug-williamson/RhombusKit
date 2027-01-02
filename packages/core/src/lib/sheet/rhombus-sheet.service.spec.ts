@@ -183,6 +183,46 @@ describe('RhombusSheetService', () => {
     expect(dialog()).toBeNull();
   }));
 
+  it('hands the panel the heights of its header and footer', fakeAsync(() => {
+    const { service, pane } = setup();
+    service.open(BareComponent, { ariaLabel: 'X' })._setBarHeights(80, 73);
+    const heights = ['header', 'footer'].map((bar) =>
+      pane()?.style.getPropertyValue(`--rhombus-sheet-${bar}-height`)
+    );
+    expect(heights).toEqual(['80px', '73px']);
+    flush();
+  }));
+
+  it('closes right after the call when nothing slides, still with the result', fakeAsync(() => {
+    const { service, dialog } = setup();
+    const ref = service.open<string>(BareComponent, { ariaLabel: 'X' });
+    flush();
+    // jsdom has no getAnimations. Empty is what a browser says under reduced motion.
+    Object.assign(dialog() as HTMLElement, { getAnimations: () => [] });
+    const results: (string | undefined)[] = [];
+    ref.close('done');
+    // Not within the call: the click behind it may still have handlers to run.
+    expect(dialog()).not.toBeNull();
+    ref.afterClosed().subscribe((r) => results.push(r));
+    tick(0);
+    expect(dialog()).toBeNull();
+    flush();
+    expect(results).toEqual(['done']);
+  }));
+
+  it('waits for a slide that is running', fakeAsync(() => {
+    const { service, dialog } = setup();
+    const ref = service.open(BareComponent, { ariaLabel: 'X' });
+    flush();
+    Object.assign(dialog() as HTMLElement, { getAnimations: () => [{}] });
+    ref.close();
+    tick(399);
+    expect(dialog()).not.toBeNull();
+    tick(1);
+    expect(dialog()).toBeNull();
+    flush();
+  }));
+
   it('closes cleanly when close() races before activation (no slide-open)', fakeAsync(() => {
     const { service, dialog } = setup();
     const ref = service.open(BareComponent, { ariaLabel: 'X' });

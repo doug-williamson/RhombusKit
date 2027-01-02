@@ -1414,7 +1414,7 @@ export const API_METADATA: Record<string, ApiEntry> = {
     "name": "RhombusDialogActionsDirective",
     "kind": "class",
     "selector": "[rhombusDialogActions]",
-    "description": "`[rhombusDialogActions]` — marks the footer action row projected into\n`<rhombus-dialog>`. A semantic slot marker (mirrors the app-shell slot\ndirectives); it carries no behaviour of its own.\n\n```html\n<rhombus-dialog [title]=\"'Delete item?'\">\n  <p>This cannot be undone.</p>\n  <div rhombusDialogActions>\n    <rhombus-button appearance=\"text\" (click)=\"ref.close(false)\">Cancel</rhombus-button>\n    <rhombus-button variant=\"danger\" (click)=\"ref.close(true)\">Delete</rhombus-button>\n  </div>\n</rhombus-dialog>\n```",
+    "description": "`[rhombusDialogActions]` — marks the footer action row projected into\n`<rhombus-dialog>`. A semantic slot marker (mirrors the app-shell slot\ndirectives); it carries no behaviour of its own.\n\nPut it on a `<div>` around the buttons. The footer spaces them, and wraps them\nwhen they run out of room. To stack them, give the `<div>`\n`flex-direction: column; align-items: flex-end`.\n\n```html\n<rhombus-dialog [title]=\"'Delete item?'\">\n  <p>This cannot be undone.</p>\n  <div rhombusDialogActions>\n    <rhombus-button appearance=\"text\" (click)=\"ref.close(false)\">Cancel</rhombus-button>\n    <rhombus-button variant=\"danger\" (click)=\"ref.close(true)\">Delete</rhombus-button>\n  </div>\n</rhombus-dialog>\n```",
     "inputs": [],
     "outputs": [],
     "methods": []
@@ -3037,7 +3037,7 @@ export const API_METADATA: Record<string, ApiEntry> = {
     "name": "RhombusSheetActionsDirective",
     "kind": "class",
     "selector": "[rhombusSheetActions]",
-    "description": "`[rhombusSheetActions]` — marks the footer action row projected into\n`<rhombus-sheet>`. A semantic slot marker (mirrors `[rhombusDialogActions]`);\nit carries no behaviour of its own.\n\n```html\n<rhombus-sheet title=\"Filters\">\n  <!-- body -->\n  <div rhombusSheetActions>\n    <rhombus-button appearance=\"text\" rhombusSheetClose>Cancel</rhombus-button>\n    <rhombus-button (click)=\"apply()\">Apply</rhombus-button>\n  </div>\n</rhombus-sheet>\n```",
+    "description": "`[rhombusSheetActions]` — marks the footer action row projected into\n`<rhombus-sheet>`. A semantic slot marker (mirrors `[rhombusDialogActions]`);\nit carries no behaviour of its own.\n\nPut it on a `<div>` around the buttons. The footer spaces them, and wraps them\nwhen they run out of room. To stack them, give the `<div>`\n`flex-direction: column; align-items: flex-end`.\n\n```html\n<rhombus-sheet title=\"Filters\">\n  <!-- body -->\n  <div rhombusSheetActions>\n    <rhombus-button appearance=\"text\" rhombusSheetClose>Cancel</rhombus-button>\n    <rhombus-button (click)=\"apply()\">Apply</rhombus-button>\n  </div>\n</rhombus-sheet>\n```",
     "inputs": [],
     "outputs": [],
     "methods": []

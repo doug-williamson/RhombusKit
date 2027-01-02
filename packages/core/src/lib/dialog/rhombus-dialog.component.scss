@@ -5,6 +5,7 @@
 
 @use '../../../scss/type';
 @use '../../../scss/space';
+@use './actions-row' as *;
 
 rhombus-dialog {
   display: block;
@@ -34,6 +35,8 @@ h2.rhombus-dialog__title {
   justify-content: flex-end;
   gap: var(--rhombus-dialog-actions-gap, var(--space-3));
   margin-top: space.space(6);
+
+  @include actions-row('rhombusDialogActions');
 
   // Collapse the footer when no actions are projected.
   &:empty {

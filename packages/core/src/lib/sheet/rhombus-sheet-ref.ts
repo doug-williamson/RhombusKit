@@ -14,9 +14,8 @@ const SIZE_MAP: Record<SheetSize, string> = {
   lg: '40rem',
 };
 /**
- * Fallback close delay (ms) when `transitionend` never fires — reduced-motion,
- * a display:none race, or a host that strips the transition. Comfortably above
- * `--motion-duration-slow` (240ms).
+ * Fallback close delay (ms) when `transitionend` never fires, as when the slide is
+ * cancelled halfway. Comfortably above `--motion-duration-slow` (240ms).
  */
 const EXIT_FALLBACK_MS = 400;
 
@@ -120,6 +119,15 @@ export class RhombusSheetRef<R = unknown> {
   }
 
   /**
+   * @internal The height of the chrome's header and footer, in px. The panel keeps
+   * what gets focus clear of both.
+   */
+  _setBarHeights(header: number, footer: number): void {
+    this.paneEl?.style.setProperty('--rhombus-sheet-header-height', `${header}px`);
+    this.paneEl?.style.setProperty('--rhombus-sheet-footer-height', `${footer}px`);
+  }
+
+  /**
    * Close the sheet, optionally returning a result. Runs the slide-out
    * animation first, then closes the CDK dialog. Safe to call more than once.
    */
@@ -149,7 +157,10 @@ export class RhombusSheetRef<R = unknown> {
       if (e.propertyName === 'transform') finish();
     };
     target.addEventListener('transitionend', onEnd);
-    const timer = setTimeout(finish, EXIT_FALLBACK_MS);
+    // Under reduced motion nothing slides, so close as soon as the click that asked for
+    // it has been handled. (jsdom has no getAnimations, and waits.)
+    const still = target.getAnimations?.().length === 0;
+    const timer = setTimeout(finish, still ? 0 : EXIT_FALLBACK_MS);
   }
 
   /** Emits the close result (or `undefined` on Escape/backdrop) then completes. */

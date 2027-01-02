@@ -14,7 +14,8 @@ export interface Focus {
  *
  * A ring is an outline, Material's own indicator (a ::before with a border), or a
  * text field's outline or underline. It counts when it is on something visible, no
- * parent crops it, and it is 3:1 against what it sits on (WCAG 1.4.11).
+ * parent crops it, no sticky bar covers it (WCAG 2.4.11), and it is 3:1 against what
+ * it sits on (WCAG 1.4.11).
  */
 export function focusRing(rootSelector: string): Focus {
   const { rgba, over, ratio, backdrop, opacity, focused, component } = window.pageTools;
@@ -94,13 +95,26 @@ export function focusRing(rootSelector: string): Focus {
     }
     return false;
   };
+  /** By a bar that stays put while the control scrolls behind it, such as a sheet's footer. */
+  const covered = ([x, y]: Point, { on }: Ring): boolean => {
+    // Just inside the control: what is hit outside it may as well lie behind the ring.
+    const r = on.getBoundingClientRect();
+    const within = (at: number, start: number, end: number) => Math.min(Math.max(at, start + 1), end - 1);
+    let e = document.elementFromPoint(within(x, r.left, r.right), within(y, r.top, r.bottom));
+    for (; e && !e.contains(el); e = e.parentElement) {
+      if (/sticky|fixed/.test(getComputedStyle(e).position)) return true;
+    }
+    return false;
+  };
   const judge = (ring: Ring): string | null => {
     const { on, colour, sides } = ring;
     const r = on.getBoundingClientRect();
     if (opacity(on) < 0.05 || r.width < 2 || r.height < 2) return 'its ring is on something invisible';
     const shown = sides.filter((side) => !cropped(side, ring));
     // One side may meet the edge of a scrolling area.
-    if (shown.length < Math.max(1, sides.length - 1)) return 'its ring is cropped';
+    const enough = Math.max(1, sides.length - 1);
+    if (shown.length < enough) return 'its ring is cropped';
+    if (shown.filter((side) => !covered(side, ring)).length < enough) return 'its ring is behind a bar';
     const contrast = Math.min(
       ...shown.map((side) => {
         const under = backdrop(on, side);
@@ -134,9 +148,10 @@ export async function tabThrough(page: Page, root: string): Promise<string[]> {
  * Presses `key` until focus leaves `root`, comes back around or stays put, and checks
  * each stop in every look. Returns what is wrong, by control.
  */
-export async function walk(page: Page, root: string, key: 'Tab' | 'ArrowDown'): Promise<string[]> {
+export async function walk(page: Page, root: string, key: 'Tab' | 'Shift+Tab' | 'ArrowDown'): Promise<string[]> {
   // Nothing may be read halfway through a colour change.
   await page.addStyleTag({ content: '*, ::before, ::after { transition: none !important; }' });
+  await page.evaluate(() => document.querySelectorAll('[data-seen]').forEach((el) => el.removeAttribute('data-seen')));
   await setLook(page, LOOKS[0]);
 
   const problems = new Map<string, Set<string>>();
