@@ -144,6 +144,10 @@ export async function tabThrough(page: Page, root: string): Promise<string[]> {
   return walk(page, root, 'Tab');
 }
 
+/** A sheet learns how tall its header is once a frame, and a new look can change that. */
+const nextFrame = (page: Page): Promise<void> =>
+  page.evaluate(() => new Promise((done) => requestAnimationFrame(() => setTimeout(done))));
+
 /**
  * Presses `key` until focus leaves `root`, comes back around or stays put, and checks
  * each stop in every look. Returns what is wrong, by control.
@@ -157,6 +161,7 @@ export async function walk(page: Page, root: string, key: 'Tab' | 'Shift+Tab' | 
   const problems = new Map<string, Set<string>>();
   let stops = 0;
   for (; stops < 200; stops++) {
+    await nextFrame(page);
     await page.keyboard.press(key);
     const done = await page.evaluate((selector) => {
       const el = window.pageTools.focused();
