@@ -5,40 +5,67 @@
 //
 // Profile-dependent values read @rhombuskit/tokens slots (--rhombus-nav-list-*):
 // under m3 the list is M3's navigation drawer (full-pill items, label-large,
-// secondary-container active pair), with label-medium uppercase section headings.
+// secondary-container active pair) with title-small section headings in the accent
+// colour, and appearance="list" makes it a page of full-width rows.
 
 @use '../../../scss/type';
 @use '../../../scss/space';
 
+/// M3's state layer: a tint in the element's own colour.
+@mixin tint($state) {
+  --_tint: color-mix(in srgb, currentColor calc(var(--state-#{$state}-opacity) * 100%), transparent);
+}
+
 .rhombus-nav-list {
+  // What density, the profile and the list appearance change. All of it is set here,
+  // so that an app's variable of the same name can't get in.
+  --_gap: #{space.space(1)};
+  --_above: #{space.space(3)};
+  --_below: 0px;
+  // verify-styles-disable-next-line off-grid 6px: the heading hugs the group below
+  --_heading: #{space.space(2)} #{space.space(3)} 0.375rem;
+  // verify-styles-disable-next-line off-grid 2px hairline between rows
+  --_between: 2px;
+  // verify-styles-disable-next-line off-grid 2px, matching the row hairline
+  --_split: 2px;
+  --_row: #{space.space(2)} #{space.space(3)};
+  --_icon-gap: var(--rhombus-nav-list-item-gap);
+  --_shape: var(--rhombus-nav-list-item-shape, var(--radius-md));
+  --_wrap: nowrap;
+  --_ink: initial;
+  // Hover uses --surface-2, not --surface-1: the nav-list's home is the
+  // app-shell sidenav, which is itself --surface-1, so a surface-1 hover would be
+  // invisible (same-on-same). surface-2 reads on both surface-0 and surface-1 bases.
+  --_tint: var(--surface-2);
+
   display: flex;
   flex-direction: column;
-  gap: space.space(1);
+  gap: var(--_gap);
   font-family: var(--font-sans);
 }
 
 // A hairline rule caps each group after the first, so a section header reads as
-// the start of a new block rather than blurring into the item above it. The
-// header can't be lightened to a quieter grey (muted fails AA at 11px on the
+// the start of a new block rather than blurring into the item above it. In classic
+// the header can't be lightened to a quieter grey (muted fails AA at 11px on the
 // sidenav surface — see below), so the distinction is carried structurally by
 // this rule + the extra breathing room, and typographically by the wider
 // tracking on the label.
 .rhombus-nav-list__section + .rhombus-nav-list__section {
-  margin-top: space.space(3);
-  padding-top: space.space(3);
+  --_below: #{space.space(3)};
+  margin-top: var(--_above);
+  padding-top: var(--_below);
   border-top: var(--border-width) solid var(--border);
 }
 
 .rhombus-nav-list__heading {
   margin: 0;
-  // verify-styles-disable-next-line off-grid 6px: the heading hugs the group below
-  padding: space.space(2) space.space(3) 0.375rem;
+  padding: var(--_heading);
   text-transform: var(--rhombus-nav-list-heading-transform, uppercase);
-  // --text-secondary (not the lighter --text-muted): the nav-list's home is the
-  // app-shell sidenav (surface-1), where muted slate-500 on slate-100 lands at
-  // 4.34:1 and fails WCAG AA for this 11px label. Secondary clears it (6.92:1);
+  // Classic's --text-secondary (not the lighter --text-muted): the nav-list's home
+  // is the app-shell sidenav (surface-1), where muted slate-500 on slate-100 lands
+  // at 4.34:1 and fails WCAG AA for this 11px label. Secondary clears it (6.92:1);
   // the uppercase / size / weight still read it as a heading.
-  color: var(--text-secondary);
+  color: var(--rhombus-nav-list-heading-color, var(--text-secondary));
   // The heading is a <p> or a <button>: classic never set its line-height (the <p>
   // inherits it, the <button> takes the UA's or a host reset's), so only m3 does.
   @include type.type-slot(nav-list-heading, $m3-only: (line-height));
@@ -58,16 +85,7 @@ button.rhombus-nav-list__heading {
   // set by the .rhombus-nav-list__heading rule above.
   font-family: inherit;
   cursor: pointer;
-  border-radius: var(--radius-md);
-
-  &:hover {
-    color: var(--text-primary);
-  }
-
-  &:focus-visible {
-    outline: var(--border-width-strong) solid var(--focus-border);
-    outline-offset: calc(var(--border-width-strong) * -1);
-  }
+  border-radius: var(--_shape);
 }
 
 .rhombus-nav-list__chevron {
@@ -87,16 +105,20 @@ button.rhombus-nav-list__heading {
   padding: 0;
   display: flex;
   flex-direction: column;
-  // verify-styles-disable-next-line off-grid 2px hairline between rows
-  gap: 2px;
+  gap: var(--_between);
+
+  // What the browser does with a closed group loses to the display above.
+  &[hidden] {
+    display: none;
+  }
 }
 
 .rhombus-nav-list__item {
   display: flex;
   align-items: center;
-  gap: var(--rhombus-nav-list-item-gap);
-  padding: space.space(2) space.space(3);
-  border-radius: var(--rhombus-nav-list-item-shape, var(--radius-md));
+  gap: var(--_icon-gap);
+  padding: var(--_row);
+  border-radius: var(--_shape);
   color: var(--text-secondary);
   text-decoration: none;
   cursor: pointer;
@@ -107,23 +129,16 @@ button.rhombus-nav-list__heading {
   // <a> inherits, the <button> takes the UA's or a host reset's), so only m3 does.
   @include type.type-slot(nav-list-item, $m3-only: (weight, tracking));
 
-  // Hover uses --surface-2, not --surface-1: the nav-list's home is the
-  // app-shell sidenav, which is itself --surface-1, so a surface-1 hover would be
-  // invisible (same-on-same). surface-2 reads on both surface-0 and surface-1 bases.
   &:hover:not(.rhombus-nav-list__item--active):not(.rhombus-nav-list__item--disabled) {
-    background-color: var(--surface-2);
+    background-color: var(--_tint);
     color: var(--text-primary);
-  }
-
-  &:focus-visible {
-    outline: var(--border-width-strong) solid var(--focus-border);
-    outline-offset: calc(var(--border-width-strong) * -1);
   }
 
   // First real consumer of --nav-active-bg / --nav-active-text.
   &--active {
+    --_ink: var(--rhombus-nav-list-active-label-color, var(--nav-active-text));
     background-color: var(--rhombus-nav-list-active-container-color, var(--nav-active-bg));
-    color: var(--rhombus-nav-list-active-label-color, var(--nav-active-text));
+    color: var(--_ink);
     font-weight: var(--rhombus-nav-list-active-weight, 600);
   }
 
@@ -141,7 +156,7 @@ button.rhombus-nav-list__item {
   background: none;
   border: 0;
   font-family: inherit;
-  text-align: left;
+  text-align: start;
 }
 
 // --- Nested children (one-level navigable tree) ---
@@ -150,8 +165,7 @@ button.rhombus-nav-list__item {
 .rhombus-nav-list__parent {
   display: flex;
   align-items: stretch;
-  // verify-styles-disable-next-line off-grid 2px, matching the row hairline
-  gap: 2px;
+  gap: var(--_split);
 
   // The leaf link/button grows; the disclosure keeps its square footprint.
   > .rhombus-nav-list__item {
@@ -172,7 +186,7 @@ button.rhombus-nav-list__item {
   //
   // Deliberately a WIDTH driven by a height primitive: the disclosure declares no
   // height and stretches to the row from .rhombus-nav-list__parent
-  // { align-items: stretch } (:134), so its height already tracks density through
+  // { align-items: stretch }, so its height already tracks density through
   // the row's padding ramp. Driving the width from the same control scale keeps
   // the two axes moving together instead of leaving a fixed-width control beside
   // a shrinking row.
@@ -188,19 +202,20 @@ button.rhombus-nav-list__item {
   border: 0;
   color: var(--text-secondary);
   cursor: pointer;
-  border-radius: var(--rhombus-nav-list-item-shape, var(--radius-md));
+  border-radius: var(--_shape);
   transition: background-color var(--motion-duration-fast)
     var(--motion-ease-standard);
 
   &:hover {
-    background-color: var(--surface-2);
+    background-color: var(--_tint);
     color: var(--text-primary);
   }
+}
 
-  &:focus-visible {
-    outline: var(--border-width-strong) solid var(--focus-border);
-    outline-offset: calc(var(--border-width-strong) * -1);
-  }
+// Headings, rows and arrows. Inside its own edge, since a row reaches the sidebar's.
+.rhombus-nav-list :focus-visible {
+  outline: var(--border-width-strong) solid var(--focus-border);
+  outline-offset: calc(var(--border-width-strong) * -1);
 }
 
 // Indented child group under a parent item. The inset + guide rail read the
@@ -233,7 +248,7 @@ button.rhombus-nav-list__item {
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
-  white-space: nowrap;
+  white-space: var(--_wrap);
 }
 
 .rhombus-nav-list__badge {
@@ -260,16 +275,88 @@ button.rhombus-nav-list__item {
   }
 }
 
-// --- List ("link-row") appearance ---
-// Full-width, prominent rows for link-in-bio / link-row pages. Every override is
-// scoped under the modifier so the default sidebar rendering (and its
-// --nav-active-* theming) is untouched.
-.rhombus-nav-list--list {
-  gap: space.space(2);
+// --- Density (INTERNAL) ------------------------------------------------------
+// The default level emits NOTHING: what it looks like is the list of variables at the
+// top, and a level below only sets some of them again. They are private to this file on
+// purpose — an earlier draft substituted shared padding/gap tokens here and produced the
+// largest cluster of silent default-density regressions in the epic (gap 10px ->
+// 12px, root gap 4px -> 12px, --list padding 14/16 -> 8/16, and a min-height
+// that grew an icon row 8px and an icon-less row 14.5px).
+//
+// NO HEIGHT IS ADDED AT ANY LEVEL, on purpose. The nav item is content-derived
+// (8 + max(icon, label) + 8) and is the ONLY component in scope that is
+// structurally safe under WCAG SC 1.4.12 — a user stylesheet forcing line-height
+// 1.5 GROWS the row instead of clipping it. Adding a height at compact or
+// comfortable would trade that property away for nothing the padding ramp does
+// not already deliver. (M3's page list has a min-height, which grows too.)
+//
+// Focus rings here are INSET, so these gaps carry no ring-clearance floor and
+// compact may safely reach 2px. The outward-ring components elsewhere in the library
+// have an 8px sibling-gap floor; nav-list is exempt.
 
-  .rhombus-nav-list__item {
-    // verify-styles-disable-next-line off-grid 14px link-row block padding
-    padding: 14px space.space(4);
+[data-density='compact'] .rhombus-nav-list {
+  // verify-styles-disable-next-line density plumbing (unfrozen by design)
+  --_gap: 2px;
+  --_above: #{space.space(2)};
+  // The 3-value asymmetry is intentional (the heading hugs the group below)
+  // and no scalar can express it — a second proof that a padding token was the
+  // wrong abstraction.
+  // verify-styles-disable-next-line density plumbing (unfrozen by design)
+  --_heading: 6px 10px 2px;
+  // verify-styles-disable-next-line density plumbing (unfrozen by design)
+  --_row: 6px 10px;
+  --_icon-gap: #{space.space(2)};
+  // The space between rows ships at 2px and has NO compact step available — 0px
+  // would merge the rows. Deliberately absent rather than restated; only comfortable
+  // can move it.
+}
+
+[data-density='comfortable'] .rhombus-nav-list {
+  // verify-styles-disable-next-line density plumbing (unfrozen by design)
+  --_gap: 6px;
+  --_above: #{space.space(4)};
+  // verify-styles-disable-next-line density plumbing (unfrozen by design)
+  --_heading: 10px 14px 6px;
+  --_between: #{space.space(1)};
+  // verify-styles-disable-next-line density plumbing (unfrozen by design)
+  --_row: 10px 14px;
+  --_icon-gap: #{space.space(3)};
+}
+
+// --- List appearance ---------------------------------------------------------
+// Full-width, prominent rows for a page of their own.
+.rhombus-nav-list--list {
+  --_gap: #{space.space(2)};
+  // verify-styles-disable-next-line off-grid 14px link-row block padding
+  --_row: 14px #{space.space(4)};
+  // verify-styles-disable-next-line M3's 56px row
+  --_height: 3.5rem;
+
+  [data-density='compact'] & {
+    // Floor: classic's rows carry a visible 1px border, so the gap must stay wide
+    // enough that two adjacent borders do not read as a single divider.
+    // verify-styles-disable-next-line density plumbing (unfrozen by design)
+    --_gap: 6px;
+    // verify-styles-disable-next-line density plumbing (unfrozen by design)
+    --_row: 10px 12px;
+    --_height: #{space.space(12)};
+  }
+
+  [data-density='comfortable'] & {
+    --_gap: #{space.space(3)};
+    // verify-styles-disable-next-line density plumbing (unfrozen by design)
+    --_row: 18px 20px;
+    --_height: #{space.space(16)};
+  }
+}
+
+// Classic's rows are separate cards.
+:where(:root:not([data-profile='m3'])) {
+  button.rhombus-nav-list__heading:hover {
+    color: var(--text-primary);
+  }
+
+  .rhombus-nav-list--list .rhombus-nav-list__item {
     font-size: var(--type-body-large-size);
     border: var(--border-width) solid var(--border);
     border-radius: var(--radius-lg);
@@ -282,111 +369,77 @@ button.rhombus-nav-list__item {
   }
 
   // Slightly larger trailing chevron so the row reads as tappable.
-  .rhombus-nav-list__trailing-icon {
+  .rhombus-nav-list--list .rhombus-nav-list__trailing-icon {
     color: var(--text-muted);
   }
 }
 
-// --- Density (INTERNAL) ------------------------------------------------------
-// Every value in this file is per-level-override-only: the literals above are
-// KEPT and the default level emits NOTHING. That is not a stylistic choice — an
-// earlier draft substituted shared padding/gap tokens here and produced the
-// largest cluster of silent default-density regressions in the epic (gap 10px ->
-// 12px, root gap 4px -> 12px, --list padding 14/16 -> 8/16, and a min-height
-// that grew an icon row 8px and an icon-less row 14.5px).
-//
-// NO HEIGHT IS ADDED AT ANY LEVEL, on purpose. The nav item is content-derived
-// (8 + max(icon, label) + 8) and is the ONLY component in scope that is
-// structurally safe under WCAG SC 1.4.12 — a user stylesheet forcing line-height
-// 1.5 GROWS the row instead of clipping it. Adding a min-height at compact or
-// comfortable would trade that property away for nothing the padding ramp does
-// not already deliver.
-//
-// Focus rings here are INSET (outline-offset: -2px at :53, :102, :168), so these
-// gaps carry no ring-clearance floor and compact may safely reach 2px. The
-// outward-ring components elsewhere in the library have an 8px sibling-gap floor;
-// nav-list is exempt.
-//
-// SPECIFICITY. Plain item/root rules are (0,1,0), so an ancestor attribute gives
-// (0,2,0) and wins outright. Two rules need more: the section separator is
-// `.rhombus-nav-list__section + .rhombus-nav-list__section` (0,2,0), and every
-// `--list` override is (0,2,0) or nests one deeper. Those are written to (0,3,0)
-// — and the `--list` root gap is written as a compound `.rhombus-nav-list.rhombus-nav-list--list`
-// rather than relying on source order, so the two root-gap ramps can never invert.
-
-[data-density='compact'] {
+// M3's are one list: nothing around a row, and a line between two groups.
+:where(:root[data-profile='m3']) {
   .rhombus-nav-list {
-    // verify-styles-disable-next-line density plumbing (unfrozen by design)
-    gap: 2px;
+    @include tint(hover);
+
+    :active {
+      @include tint(pressed);
+    }
   }
 
-  .rhombus-nav-list__section + .rhombus-nav-list__section {
-    margin-top: space.space(2);
+  button.rhombus-nav-list__heading:hover {
+    background-color: var(--_tint);
   }
 
-  .rhombus-nav-list__heading {
-    // The 3-value asymmetry is intentional (the heading hugs the group below)
-    // and no scalar can express it — a second proof that a padding token was the
-    // wrong abstraction.
-    // verify-styles-disable-next-line density plumbing (unfrozen by design)
-    padding: 6px 10px 2px;
-  }
-
-  .rhombus-nav-list__item {
-    gap: space.space(2);
-    // verify-styles-disable-next-line density plumbing (unfrozen by design)
-    padding: 6px 10px;
-  }
-
-  // The group gap ships at 2px and has NO compact step available — 0px would
-  // merge the rows. Deliberately absent rather than restated; only comfortable
-  // can move it.
-
+  // Twice the class, to win over density.
   .rhombus-nav-list.rhombus-nav-list--list {
-    // Floor: --list rows carry a visible 1px border (:238), so the gap must stay
-    // wide enough that two adjacent borders do not read as a single divider.
-    // 6px is the practical floor.
-    // verify-styles-disable-next-line density plumbing (unfrozen by design)
-    gap: 6px;
+    // An app whose page has a wider margin sets this to it, for its text to line up.
+    --_inset: var(--rhombus-nav-list-inset, #{space.space(4)});
+    // Where a label starts, past an icon and the gap after it.
+    // verify-styles-disable-next-line an icon is 24px (there is no icon-size token)
+    --_lead: calc(var(--_inset) + 24px + #{space.space(4)});
+    --_gap: 0;
+    --_heading: 0 var(--_inset) #{space.space(2)};
+    --_between: 0;
+    --_split: 0;
+    --_row: #{space.space(2)} var(--_inset);
+    --_icon-gap: #{space.space(4)};
+    --_shape: 0;
+    --_wrap: normal;
+    overflow-wrap: anywhere;
   }
 
-  .rhombus-nav-list--list .rhombus-nav-list__item {
-    // verify-styles-disable-next-line density plumbing (unfrozen by design)
-    padding: 10px 12px;
-  }
-}
+  .rhombus-nav-list--list {
+    // 48px to touch, in place of the padding above and below the words.
+    button.rhombus-nav-list__heading {
+      min-height: space.space(12);
+      margin-top: calc(-1 * var(--_below));
+      padding-block: 0;
+    }
 
-[data-density='comfortable'] {
-  .rhombus-nav-list {
-    // verify-styles-disable-next-line density plumbing (unfrozen by design)
-    gap: 6px;
-  }
+    .rhombus-nav-list__item {
+      box-sizing: border-box;
+      min-height: var(--_height);
+      color: var(--_ink, var(--text-primary));
+      @include type.type(body-large);
+    }
 
-  .rhombus-nav-list__section + .rhombus-nav-list__section {
-    margin-top: space.space(4);
-  }
+    rhombus-icon {
+      color: var(--_ink, var(--text-secondary));
+    }
 
-  .rhombus-nav-list__heading {
-    // verify-styles-disable-next-line density plumbing (unfrozen by design)
-    padding: 10px 14px 6px;
-  }
+    .rhombus-nav-list__group--nested {
+      margin: 0;
+      padding: 0;
+      border: 0;
+    }
 
-  .rhombus-nav-list__item {
-    gap: space.space(3);
-    // verify-styles-disable-next-line density plumbing (unfrozen by design)
-    padding: 10px 14px;
-  }
+    // What stands over or under a label starts where it does.
+    :is(.rhombus-nav-list__section--icons > .rhombus-nav-list__heading, .rhombus-nav-list__cell--child > *) {
+      padding-inline-start: var(--_lead);
+    }
 
-  .rhombus-nav-list__group {
-    gap: space.space(1);
-  }
-
-  .rhombus-nav-list.rhombus-nav-list--list {
-    gap: space.space(3);
-  }
-
-  .rhombus-nav-list--list .rhombus-nav-list__item {
-    // verify-styles-disable-next-line density plumbing (unfrozen by design)
-    padding: 18px 20px;
+    // Its arrow on the same line as the rows' own.
+    .rhombus-nav-list__disclosure {
+      // verify-styles-disable-next-line an icon is 24px (there is no icon-size token)
+      width: calc(24px + 2 * var(--_inset));
+    }
   }
 }

@@ -300,11 +300,12 @@ describe('slot tokens (base tier)', () => {
     '--rhombus-nav-list-item-line-height': ['1.25', 'var(--type-label-large-line-height)'],
     '--rhombus-nav-list-item-weight': ['initial', 'var(--type-label-large-weight)'],
     '--rhombus-nav-list-item-tracking': ['initial', 'var(--type-label-large-tracking)'],
-    '--rhombus-nav-list-heading-size': ['0.6875rem', 'var(--type-label-medium-size)'],
-    '--rhombus-nav-list-heading-line-height': ['initial', 'var(--type-label-medium-line-height)'],
-    '--rhombus-nav-list-heading-weight': ['600', 'var(--type-label-medium-weight)'],
-    '--rhombus-nav-list-heading-tracking': ['0.08em', 'var(--type-label-medium-tracking)'],
-    '--rhombus-nav-list-heading-transform': ['uppercase', 'uppercase'],
+    '--rhombus-nav-list-heading-size': ['0.6875rem', 'var(--type-title-small-size)'],
+    '--rhombus-nav-list-heading-line-height': ['initial', 'var(--type-title-small-line-height)'],
+    '--rhombus-nav-list-heading-weight': ['600', 'var(--type-title-small-weight)'],
+    '--rhombus-nav-list-heading-tracking': ['0.08em', 'var(--type-title-small-tracking)'],
+    '--rhombus-nav-list-heading-transform': ['uppercase', 'none'],
+    '--rhombus-nav-list-heading-color': ['var(--text-secondary)', 'var(--text-accent)'],
     '--rhombus-nav-list-badge-size': ['0.6875rem', 'var(--type-label-small-size)'],
     '--rhombus-nav-list-badge-line-height': ['1', 'var(--type-label-small-line-height)'],
     '--rhombus-nav-list-badge-weight': ['600', 'var(--type-label-small-weight)'],
@@ -365,9 +366,9 @@ describe('slot tokens (base tier)', () => {
 
   const SLOTS = BASE.filter((n) => n.startsWith('--rhombus-'));
 
-  it('BASE carries exactly the 38 system and 171 component slots', () => {
+  it('BASE carries exactly the 38 system and 172 component slots', () => {
     expect(Object.keys(SYS_CLASSIC)).toHaveLength(38);
-    expect(Object.keys(COMPONENT)).toHaveLength(171);
+    expect(Object.keys(COMPONENT)).toHaveLength(172);
     expect([...SLOTS].sort()).toEqual([...Object.keys(SYS_CLASSIC), ...Object.keys(COMPONENT)].sort());
   });
 

@@ -316,7 +316,7 @@ export const BASE = [
   '--rhombus-tag-padding-inline-md',
   '--rhombus-tag-padding-block-sm',
   // W2A nav list: item shape, icon gap and active state, the item / heading /
-  // badge text styles, and the heading's case.
+  // badge text styles, and the heading's case and colour.
   '--rhombus-nav-list-item-shape',
   '--rhombus-nav-list-item-gap',
   '--rhombus-nav-list-active-container-color',
@@ -331,6 +331,7 @@ export const BASE = [
   '--rhombus-nav-list-heading-weight',
   '--rhombus-nav-list-heading-tracking',
   '--rhombus-nav-list-heading-transform',
+  '--rhombus-nav-list-heading-color',
   '--rhombus-nav-list-badge-size',
   '--rhombus-nav-list-badge-line-height',
   '--rhombus-nav-list-badge-weight',

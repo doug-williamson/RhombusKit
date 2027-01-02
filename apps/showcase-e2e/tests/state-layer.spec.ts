@@ -1,6 +1,6 @@
 import { test, expect, type Locator, type Page } from '@playwright/test';
 import { LOOKS, setLook } from '../support/looks';
-import { installPageTools } from '../support/page-tools';
+import { installPageTools, type Rgba } from '../support/page-tools';
 
 /**
  * Hover state layers: the content colour at the state-layer opacity.
@@ -109,6 +109,26 @@ test.describe('hover state layers', () => {
   });
 });
 
+const M3_LOOKS = LOOKS.filter(({ profile }) => profile === 'm3');
+
+/** How far the colour behind something is from its own at rest, as contrast, while it is hovered and then pressed. */
+async function tints(page: Page, target: Locator, ground: (at: Locator) => Promise<Rgba>) {
+  await page.mouse.move(0, 0);
+  const rest = await ground(target);
+  const change = async () => {
+    const now = await ground(target);
+    return page.evaluate(([a, b]) => window.pageTools.ratio(a, b), [rest, now] as const);
+  };
+  await target.hover();
+  const hover = await change();
+  await page.mouse.down();
+  const press = await change();
+  // Let go somewhere else, or it would be a click.
+  await page.mouse.move(0, 0);
+  await page.mouse.up();
+  return { hover, press };
+}
+
 test.describe('buttons', () => {
   test.use({ contextOptions: { reducedMotion: 'reduce' } });
 
@@ -144,7 +164,7 @@ test.describe('buttons', () => {
     }
   });
 
-  for (const look of LOOKS.filter(({ profile }) => profile === 'm3')) {
+  for (const look of M3_LOOKS) {
     test(`under ${look.name} each one shows a hover, then a press, and keeps its colour`, async ({ page }) => {
       await page.addInitScript(installPageTools);
       await page.goto('/components/button?tab=examples', { waitUntil: 'networkidle' });
@@ -153,24 +173,75 @@ test.describe('buttons', () => {
 
       const cells = page.locator('[data-cell]:has(button:enabled)');
       await expect(cells).toHaveCount(20);
-      const change = (a: Awaited<ReturnType<typeof ground>>, b: typeof a) =>
-        page.evaluate(([x, y]) => window.pageTools.ratio(x, y), [a, b] as const);
       for (const cell of await cells.all()) {
         const name = await cell.getAttribute('data-cell');
-        const button = cell.getByRole('button');
-        await page.mouse.move(0, 0);
-        const rest = await ground(button);
-        await button.hover();
-        const hover = await change(rest, await ground(button));
-        await page.mouse.down();
-        const press = await change(rest, await ground(button));
-        await page.mouse.move(0, 0);
-        await page.mouse.up();
+        const { hover, press } = await tints(page, cell.getByRole('button'), ground);
         // A tint you can see, and no more than a tint: M3 never swaps the fill.
         expect.soft(hover, `${name}: hover`).toBeGreaterThan(1.1);
         expect.soft(press, `${name}: press`).toBeGreaterThan(hover + 0.03);
         expect.soft(press, `${name}: press`).toBeLessThan(1.5);
       }
+    });
+  }
+});
+
+test.describe('a nav list', () => {
+  test.use({ contextOptions: { reducedMotion: 'reduce' } });
+
+  const open = async (page: Page, look: (typeof LOOKS)[number]) => {
+    await page.addInitScript(installPageTools);
+    await page.goto('/components/nav-list?tab=examples', { waitUntil: 'networkidle' });
+    await page.addStyleTag({ content: '*, ::before, ::after { transition: none !important; }' });
+    await setLook(page, look);
+  };
+
+  for (const look of M3_LOOKS) {
+    test(`under ${look.name} what you point at takes a tint of its own colour, and a stronger one as you press`, async ({
+      page,
+    }) => {
+      await open(page, look);
+      const list = (name: string) => page.getByRole('navigation', { name, exact: true });
+      const parts = {
+        row: list('Docs').getByRole('link').first(),
+        arrow: list('Docs').getByRole('button').first(),
+        heading: list('Collapsible').getByRole('button').first(),
+        'row of a page list': list('Links').getByRole('link').first(),
+      };
+      for (const [name, part] of Object.entries(parts)) {
+        const expectTint = async (state: 'hover' | 'pressed') => {
+          const own = await css(part, 'color');
+          const tint = `color-mix(in srgb, ${own} calc(var(--state-${state}-opacity) * 100%), transparent)`;
+          expect.soft(await css(part, 'background-color'), `${name}, ${state}`).toBe(
+            await resolve(page, 'background-color', tint),
+          );
+        };
+        await part.hover();
+        await expectTint('hover');
+        await page.mouse.down();
+        await expectTint('pressed');
+        // Let go somewhere else, or it would be a click.
+        await page.mouse.move(0, 0);
+        await page.mouse.up();
+      }
+    });
+
+    test(`under ${look.name} a page list's row shows a hover, then a press, and its icon stays quieter than its label`, async ({
+      page,
+    }) => {
+      await open(page, look);
+      const row = page.getByRole('navigation', { name: 'Links' }).getByRole('link').first();
+      const colours = () =>
+        row.evaluate((el) =>
+          ['.rhombus-nav-list__icon', '.rhombus-nav-list__label'].map((s) => getComputedStyle(el.querySelector(s)!).color),
+        );
+      const rest = await colours();
+      expect(rest[0]).not.toBe(rest[1]);
+      const { hover, press } = await tints(page, row, (at) => at.evaluate((el) => window.pageTools.backdrop(el)!));
+      expect(hover).toBeGreaterThan(1.1);
+      expect(press).toBeGreaterThan(hover + 0.03);
+      expect(press).toBeLessThan(1.5);
+      await row.hover();
+      expect(await colours()).toEqual(rest);
     });
   }
 });

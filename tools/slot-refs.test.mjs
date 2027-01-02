@@ -154,7 +154,7 @@ function coreLocalHooks() {
  * Listed by name, so a misspelt slot cannot pass as one: adding a hook here is a
  * deliberate, reviewed act.
  */
-const CONSUMER_HOOKS = new Set(['--rhombus-app-shell-toolbar-height']);
+const CONSUMER_HOOKS = new Set(['--rhombus-app-shell-toolbar-height', '--rhombus-nav-list-inset']);
 
 test('every slot read names a base-tier token (or a hook its component declares)', () => {
   const local = new Set([...coreLocalHooks(), ...CONSUMER_HOOKS]);

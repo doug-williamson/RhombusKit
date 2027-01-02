@@ -613,14 +613,19 @@ test.describe('nav list', () => {
       expect(await css(active, 'color')).toBe(await resolve(page, 'color', 'var(--on-secondary-container)'));
     });
 
-    test('section headings are uppercase label-medium eyebrows; count badges label-small', async ({ page }) => {
+    test('section headings are title-small in the accent colour; count badges label-small', async ({ page }) => {
+      const accent = await resolve(page, 'color', 'var(--text-accent)');
       for (const heading of [
         page.locator('main p.rhombus-nav-list__heading').first(),
         page.locator('main button.rhombus-nav-list__heading').first(),
       ]) {
-        // Not M3's title-small: it equals the items' label-large, so headings read as rows.
-        await expectRole(page, heading, 'label-medium');
-        expect(await css(heading, 'text-transform')).toBe('uppercase');
+        await expectRole(page, heading, 'title-small');
+        // The items' own type, near enough, so it takes the colour to tell them apart.
+        await expect(heading).toHaveCSS('color', accent);
+        await expect(heading).toHaveCSS('text-transform', 'none');
+        // Kept under the pointer, where classic darkens it.
+        await heading.hover();
+        await expect(heading).toHaveCSS('color', accent);
       }
       await expectRole(page, page.locator('main .rhombus-nav-list__badge:not(.rhombus-nav-list__badge--dot)').first(), 'label-small');
     });

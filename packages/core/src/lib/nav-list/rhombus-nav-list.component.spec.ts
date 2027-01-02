@@ -84,6 +84,18 @@ describe('rhombus-nav-list', () => {
     expect(el.querySelectorAll('.rhombus-nav-list__group').length).toBe(2);
   });
 
+  it('marks the sections whose rows all have an icon, for their headings to line up with the labels', () => {
+    const { el } = setup([
+      { heading: 'All', items: [{ label: 'A', icon: 'star' }, { label: 'B', icon: 'star' }] },
+      { heading: 'Some', items: [{ label: 'C', icon: 'star' }, { label: 'D' }] },
+      { heading: 'None', items: [{ label: 'E' }] },
+    ]);
+    const marked = Array.from(el.querySelectorAll('.rhombus-nav-list__section'), (section) =>
+      section.classList.contains('rhombus-nav-list__section--icons'),
+    );
+    expect(marked).toEqual([true, false, false]);
+  });
+
   it('renders router items as anchors with an href', () => {
     const { el } = setup([
       { items: [{ label: 'Dashboard', routerLink: '/dashboard' }] },
