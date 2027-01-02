@@ -31,6 +31,10 @@ const themes = {
   'rhombus-dark': rhombusDark,
 };
 
+// What `color-scheme` each pack sets. Scrollbars, date pickers and other native
+// controls go by it, as does light-dark().
+const themeMode = { 'rhombus-light': 'light', 'rhombus-dark': 'dark' };
+
 // Base-tier overrides per pack. Merged into the pack's own [data-theme] block
 // (one block per pack: a second block with the same selector is legal CSS, but
 // every block-keyed parser downstream would see only one of them).
@@ -154,12 +158,13 @@ writeFileSync(resolve(generatedDir, 'contract.css'), contractCSS);
 
 // --- Generate theme-rhombus.css (batteries-included: primitives + both theme blocks) ---
 
-/** One pack block: CONTRACT values, then the pack's base-tier overrides. */
+/** One pack block: its color-scheme, CONTRACT values, then the pack's base-tier overrides. */
 function packBlock(packName, values) {
-  const lines = Object.entries({ ...values, ...themeBase[packName] })
-    .map(([k, v]) => `  ${k}: ${v};`)
-    .join('\n');
-  return `[data-theme="${packName}"] {\n${lines}\n}`;
+  return declBlock(`[data-theme="${packName}"]`, {
+    'color-scheme': themeMode[packName],
+    ...values,
+    ...themeBase[packName],
+  });
 }
 
 const themeBlocks = Object.entries(themes)

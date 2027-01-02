@@ -10,6 +10,15 @@ describe('serializeThemeCss', () => {
     expect(css).toContain('[data-theme="rhombus-dark"] {');
   });
 
+  it('sets color-scheme per block, so native controls follow the theme', () => {
+    expect(css.match(/^(\[data-theme| {2}color-scheme).*/gm)).toEqual([
+      '[data-theme="rhombus"] {',
+      '  color-scheme: light;',
+      '[data-theme="rhombus-dark"] {',
+      '  color-scheme: dark;',
+    ]);
+  });
+
   it('emits all 60 CONTRACT tokens per block with the generated values', () => {
     for (const key of CONTRACT_KEYS) {
       expect(css).toContain(`  ${key}: ${BASE.light[key]};`);

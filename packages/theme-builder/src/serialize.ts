@@ -5,14 +5,17 @@ import type { SemanticTokenName } from '@rhombuskit/tokens';
 import { CONTRACT_KEYS } from './constants';
 import type { GeneratedTheme, RegisteredThemeMeta } from './types';
 
-function block(name: string, values: Record<SemanticTokenName, string>): string {
+function block(name: string, mode: 'light' | 'dark', values: Record<SemanticTokenName, string>): string {
   const lines = CONTRACT_KEYS.map((key) => `  ${key}: ${values[key]};`).join('\n');
-  return `[data-theme="${name}"] {\n${lines}\n}`;
+  return `[data-theme="${name}"] {\n  color-scheme: ${mode};\n${lines}\n}`;
 }
 
-/** Two `[data-theme="<name>"]{…}` blocks (light + `-dark`) over every CONTRACT token. */
+/**
+ * Two `[data-theme="<name>"]{…}` blocks (light + `-dark`) over every CONTRACT token, each
+ * with the `color-scheme` that native controls and scrollbars follow.
+ */
 export function serializeThemeCss(theme: GeneratedTheme): string {
-  return `${block(theme.name, theme.light)}\n\n${block(`${theme.name}-dark`, theme.dark)}\n`;
+  return `${block(theme.name, 'light', theme.light)}\n\n${block(`${theme.name}-dark`, 'dark', theme.dark)}\n`;
 }
 
 /** Light + dark `RegisteredTheme` metadata sharing one palette (pair with the CSS above). */

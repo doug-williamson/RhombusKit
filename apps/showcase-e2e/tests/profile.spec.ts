@@ -123,9 +123,9 @@ test.describe('m3 profile rendering', () => {
 
     const surface = page.locator('.mat-mdc-tooltip-surface').first();
     await surface.waitFor({ state: 'visible' });
-    const bg = await css(surface, 'background-color');
-    expect(bg).toBe(await resolve(page, 'background-color', 'var(--inverse-surface)'));
-    expect(bg).not.toBe(await resolve(page, 'background-color', 'var(--tooltip-bg)'));
+    expect(await css(surface, 'background-color')).toBe(
+      await resolve(page, 'background-color', 'var(--inverse-surface)'),
+    );
   });
 
   test('a hovered menu item shows a visible state layer', async ({ page }) => {

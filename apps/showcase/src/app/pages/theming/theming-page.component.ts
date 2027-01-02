@@ -281,6 +281,7 @@ provideRhombusTheme({ light: 'midnight-light', dark: 'midnight-dark' });`;
 
   protected readonly customCss = `// 3. Ship the CONTRACT values for the theme.
 [data-theme='midnight-dark'] {
+  color-scheme: dark; // native controls and scrollbars follow this
   --bg: #0b1020;
   --surface-0: #131a2e;
   --text-primary: #e6e9f2;

@@ -532,6 +532,13 @@ for (const [label, source] of [
       1,
       `${label}: exactly one ${sel} block`
     );
+    // Native controls and scrollbars go by color-scheme, so each pack names its own.
+    const body = source.slice(source.indexOf(`${sel} {`), source.indexOf('}', source.indexOf(`${sel} {`)));
+    assert.match(
+      body,
+      pack.endsWith('-dark') ? /^ {2}color-scheme: dark;$/m : /^ {2}color-scheme: light;$/m,
+      `${label} ${sel} must set color-scheme`
+    );
   }
 }
 
@@ -579,6 +586,7 @@ const M3_MOTION_VALUES = {
 };
 const RETINT = {
   '--bg': 'surface',
+  '--bg-subtle': 'surfaceContainerLow',
   '--surface-0': 'surfaceContainerLow',
   '--surface-1': 'surfaceContainer',
   '--surface-2': 'surfaceContainerHigh',
@@ -587,13 +595,37 @@ const RETINT = {
   '--border-strong': 'outline',
   '--text-primary': 'onSurface',
   '--text-secondary': 'onSurfaceVariant',
+  '--text-muted': 'onSurfaceVariant',
+  '--code-comment': 'onSurfaceVariant',
+  '--code-punctuation': 'onSurfaceVariant',
+  '--error': 'error',
+  '--rhombus-sys-on-error': 'onError',
+  '--switch-track-off': 'surfaceContainerHighest',
+  '--tooltip-bg': 'inverseSurface',
+  '--tooltip-text': 'inverseOnSurface',
+  '--toast-info-bg': 'surfaceContainerHigh',
+  '--toast-info-text': 'onSurface',
+  '--status-archived-bg': 'surfaceContainerHigh',
+  '--status-archived-text': 'onSurfaceVariant',
 };
-const SYS_PRIMARY = {
+// Values that aren't simply one of the scheme's roles.
+const PER_PACK = {
   // on-primary follows the pack's own label token, so a consumer who retints
   // --btn-primary-bg and its --btn-primary-text keeps a legible filled button.
-  'rhombus-light': { '--rhombus-sys-primary': 'var(--btn-primary-bg)', '--rhombus-sys-on-primary': 'var(--btn-primary-text)' },
-  'rhombus-dark': { '--rhombus-sys-primary': 'var(--text-accent)', '--rhombus-sys-on-primary': '#2e1065' },
+  'rhombus-light': {
+    '--rhombus-sys-primary': 'var(--btn-primary-bg)',
+    '--rhombus-sys-on-primary': 'var(--btn-primary-text)',
+    '--text-disabled': 'color-mix(in srgb, #1d1b20 38%, transparent)',
+  },
+  'rhombus-dark': {
+    '--rhombus-sys-primary': 'var(--text-accent)',
+    '--rhombus-sys-on-primary': '#2e1065',
+    '--text-disabled': 'color-mix(in srgb, #e7e0e8 38%, transparent)',
+    '--nav-active-text': '#e7e0e8',
+  },
 };
+// Ink doesn't follow the theme, so it's the same in both.
+const INK = { '--ink-surface': '#1d1b20', '--ink-on-surface': '#f5eff7' };
 
 // The root block names no pack, so it rides with the base tier in the
 // primitives artefacts: a bring-your-own-pack consumer (primitives + own pack)
@@ -640,9 +672,10 @@ for (const [label, source] of [
     assert.ok(b[sel], `${label} is missing ${sel}`);
     const expectedTheme = {
       ...Object.fromEntries(Object.entries(RETINT).map(([name, role]) => [name, scheme[role]])),
-      ...SYS_PRIMARY[pack],
+      ...PER_PACK[pack],
+      ...INK,
     };
-    assert.deepEqual(b[sel], expectedTheme, `${label} ${sel}: the neutral retint + sys primary`);
+    assert.deepEqual(b[sel], expectedTheme, `${label} ${sel}: the retint, the primary pair and ink`);
   }
   // Every profile name is a known token: a misspelt slot would otherwise ship
   // as an inert custom property.

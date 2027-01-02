@@ -171,6 +171,16 @@
     ));
   }
 
+  // An outlined or text icon button has no fill for its glyph to match, so it reads the
+  // icon-button slot, as ghost does below: the same accent in classic, M3's neutral
+  // on-surface-variant under m3. Material takes the hover and press layers from
+  // --mat-sys-primary, so they follow.
+  &--primary.rhombus-button--icon-button:is(.rhombus-button--text, .rhombus-button--outlined) {
+    --mat-sys-primary: var(--rhombus-icon-button-color, var(--text-accent));
+    --mat-button-outlined-label-text-color: var(--mat-sys-primary);
+    --mat-button-text-label-text-color:     var(--mat-sys-primary);
+  }
+
   &--secondary {
     --mat-sys-primary:    var(--surface-2);
     --mat-sys-on-primary: var(--text-primary);
@@ -217,7 +227,7 @@
 
   &--danger {
     --mat-sys-primary:    var(--error);
-    --mat-sys-on-primary: var(--bg);
+    --mat-sys-on-primary: var(--rhombus-sys-on-error, var(--bg));
     --mat-button-outlined-label-text-color: var(--error);
     --mat-button-text-label-text-color:     var(--error);
     @include mat.button-overrides((

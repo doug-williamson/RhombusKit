@@ -92,14 +92,15 @@ const SYS_SLOT_ROWS = slotRows('--rhombus-sys-');
 const MOTION_PROFILE_ROWS: ProfileRow[] = Object.keys(M3_ROOT)
   .filter((n) => n.startsWith('--motion-'))
   .map((name) => ({ name, classic: val(name.slice(2)), m3: M3_ROOT[name] }));
-const RETINT_ROWS: ProfileRow[] = Object.keys(M3_LIGHT)
+const LIGHT: Record<string, string> = tokens.themes['rhombus-light'];
+const DARK: Record<string, string> = tokens.themes['rhombus-dark'];
+// A name that only one theme retints keeps the pack's own value in the other.
+const RETINT_ROWS: ProfileRow[] = Object.keys({ ...M3_LIGHT, ...M3_DARK })
   .filter((n) => !n.startsWith('--rhombus-'))
   .map((name) => ({
     name,
-    classic: `light ${tokens.themes['rhombus-light'][name as keyof (typeof tokens.themes)['rhombus-light']]} · dark ${
-      tokens.themes['rhombus-dark'][name as keyof (typeof tokens.themes)['rhombus-dark']]
-    }`,
-    m3: `light ${M3_LIGHT[name]} · dark ${M3_DARK[name]}`,
+    classic: `light ${LIGHT[name]} · dark ${DARK[name]}`,
+    m3: `light ${M3_LIGHT[name] ?? LIGHT[name]} · dark ${M3_DARK[name] ?? DARK[name]}`,
   }));
 
 const STATE_ROWS = Object.keys(PRIM)
@@ -272,10 +273,10 @@ const STATE_ROWS = Object.keys(PRIM)
         <h3>Component slots</h3>
         <ng-container *ngTemplateOutlet="profileTable; context: { $implicit: componentSlotRows }" />
 
-        <h3>Neutral retint (RhombusKit packs)</h3>
+        <h3>Retinted colours (RhombusKit packs)</h3>
         <p>
-          Under M3 the neutral CONTRACT colours take tonal surfaces generated from
-          the brand violet. Custom packs keep their own neutrals.
+          Under M3 the neutral CONTRACT colours and the error red take tones
+          generated from the brand violet. Custom packs keep their own.
         </p>
         <ng-container *ngTemplateOutlet="profileTable; context: { $implicit: retintRows }" />
 

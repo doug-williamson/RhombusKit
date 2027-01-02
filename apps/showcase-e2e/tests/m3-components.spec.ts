@@ -96,6 +96,18 @@ test.describe('button under m3', () => {
     expect(await css(elevated, 'box-shadow')).not.toBe('none');
   });
 
+  test("a danger button is M3's error pair, and so is a danger badge", async ({ page }) => {
+    const pair = [
+      await resolve(page, 'background-color', 'var(--error)'),
+      await resolve(page, 'color', 'var(--rhombus-sys-on-error)'),
+    ];
+    const painted = async (loc: Locator) => [await css(loc, 'background-color'), await css(loc, 'color')];
+    expect(await painted(page.locator('[data-cell="danger/filled"] button'))).toEqual(pair);
+
+    await page.goto('/components/badge?tab=examples', { waitUntil: 'networkidle' });
+    expect(await painted(page.locator('[data-variant="danger"] .mat-badge-content').first())).toEqual(pair);
+  });
+
   test('a ghost icon button is fully rounded with an on-surface-variant glyph', async ({ page }) => {
     const edit = page.getByRole('button', { name: 'Edit', exact: true });
     expect(await css(edit, 'border-top-left-radius')).toBe(
@@ -105,6 +117,56 @@ test.describe('button under m3', () => {
       await resolve(page, 'color', 'var(--on-surface-variant)'),
     );
   });
+
+  test('an outlined or text icon button is on-surface-variant, hover and press included', async ({ page }) => {
+    const neutral = await resolve(page, 'color', 'var(--on-surface-variant)');
+    const pressed = await resolve(
+      page,
+      'background-color',
+      'color-mix(in srgb, var(--on-surface-variant) calc(var(--state-pressed-opacity) * 100%), transparent)',
+    );
+    for (const name of ['Settings', 'Back to Card']) {
+      const button = page.locator(`rhombus-button [aria-label="${name}"]`);
+      await button.hover();
+      await page.mouse.down();
+      const hover = button.locator('.mat-mdc-button-persistent-ripple');
+      expect([
+        name,
+        await css(button, 'color'),
+        await hover.evaluate((el) => getComputedStyle(el, '::before').backgroundColor),
+        await css(button.locator('.mat-ripple-element').first(), 'background-color'),
+      ]).toEqual([name, neutral, neutral, pressed]);
+      // Let go somewhere else, because one of the two is a link.
+      await page.mouse.move(0, 0);
+      await page.mouse.up();
+    }
+  });
+
+  test('only an icon button with no fill, in no colour of its own, turns neutral', async ({ page }) => {
+    const colours = () =>
+      page
+        .locator('[data-cell]:not([data-cell^="ghost/"]) button')
+        .evaluateAll((buttons) =>
+          buttons.map((b) => [b.parentElement!.dataset['cell'], getComputedStyle(b).color] as const),
+        );
+    const labels = new Map(await colours());
+    // What [iconButton] adds.
+    await page
+      .locator('[data-cell] button')
+      .evaluateAll((buttons) => buttons.forEach((b) => b.classList.add('rhombus-button--icon-button')));
+    const changed = (await colours()).filter(([cell, colour]) => labels.get(cell) !== colour).map(([cell]) => cell);
+    expect(changed).toEqual(['primary/outlined', 'primary/text']);
+  });
+});
+
+test('an m3 field is outlined in the outline role, and in on-surface on hover', async ({ page }) => {
+  await seedM3(page);
+  await page.goto('/components/input?tab=examples', { waitUntil: 'networkidle' });
+  const field = page.locator('mat-form-field').first();
+  const line = field.locator('.mdc-notched-outline__leading');
+  await expect(line).toHaveCSS('border-top-color', await resolve(page, 'color', 'var(--border-strong)'));
+  await field.hover();
+  await expect(line).toHaveCSS('border-top-color', await resolve(page, 'color', 'var(--text-primary)'));
 });
 
 test.describe('bottom nav under m3', () => {
@@ -313,6 +375,14 @@ test.describe('alert under m3', () => {
     );
     await expectRole(page, alert.locator('.rhombus-alert__title'), 'title-small');
     await expectRole(page, alert.locator('.rhombus-alert__message'), 'body-medium');
+  });
+
+  test('the dismiss cross is at full strength, with a state layer on hover', async ({ page }) => {
+    const cross = page.locator('.rhombus-alert__dismiss').first();
+    expect(await css(cross, 'opacity')).toBe('1');
+    await cross.hover();
+    const layer = 'color-mix(in srgb, var(--toast-info-text) calc(var(--state-hover-opacity) * 100%), transparent)';
+    await expect(cross).toHaveCSS('background-color', await resolve(page, 'background-color', layer));
   });
 
   test('an error alert is the error-container pair', async ({ page }) => {

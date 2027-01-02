@@ -19,7 +19,7 @@
   text-align: center;
 
   &__icon {
-    color: var(--text-disabled);
+    color: var(--rhombus-empty-state-icon-color, var(--text-disabled));
     margin-bottom: space.space(1);
   }
 
