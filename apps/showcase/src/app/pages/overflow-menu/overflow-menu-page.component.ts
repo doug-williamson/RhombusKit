@@ -124,7 +124,8 @@ import { ExampleComponent } from '../../shared/example.component';
             <li>
               <code>[items]</code> &mdash; the required array of
               <code>OverflowMenuItem</code>. Per item:
-              <code>label</code>, optional <code>icon</code> (Material icon name),
+              <code>label</code>, optional <code>icon</code> (the name of an
+              <a routerLink="/components/icon">icon</a>),
               <code>action</code>, <code>variant: 'danger'</code> to mark a
               destructive entry, <code>disabled</code> to render it inert, and
               <code>dividerBefore</code> to group items (ignored on the first).
@@ -134,8 +135,8 @@ import { ExampleComponent } from '../../shared/example.component';
               trigger (default &ldquo;More actions&rdquo;).
             </li>
             <li>
-              <code>triggerIcon</code> &mdash; the trigger&rsquo;s Material icon
-              name (default <code>more_vert</code>).
+              <code>triggerIcon</code> &mdash; the name of the trigger&rsquo;s icon
+              (default <code>more_vert</code>).
             </li>
             <li>
               <strong>Content projection:</strong> the underlying

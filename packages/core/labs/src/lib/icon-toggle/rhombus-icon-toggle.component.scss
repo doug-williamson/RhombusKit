@@ -90,6 +90,11 @@ $lg-size: 3.5rem;
     outline: var(--border-width-strong) solid var(--focus-border);
     outline-offset: var(--border-width-strong);
   }
+
+  // Material's icon button isn't flex, so an inline icon would sit low in it.
+  rhombus-icon {
+    display: flex;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

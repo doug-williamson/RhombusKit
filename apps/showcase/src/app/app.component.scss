@@ -69,16 +69,6 @@ $desktop-min: 960px;
     }
   }
 
-  // Header "Guides" menu — dogfoods <rhombus-menu>'s default trigger. Size the
-  // projected chevron to the trigger's 0.875rem text (mat-icon defaults to 24px).
-  &__guides {
-    mat-icon {
-      font-size: 1.125rem;
-      width: 1.125rem;
-      height: 1.125rem;
-    }
-  }
-
   // Cmd-K search affordance in the header. A quiet, input-like pill that opens
   // the command palette; the kbd hint advertises the shortcut.
   &__search {
@@ -100,12 +90,6 @@ $desktop-min: 960px;
       border-color: var(--border-strong);
     }
 
-    mat-icon {
-      font-size: 1.125rem;
-      width: 1.125rem;
-      height: 1.125rem;
-    }
-
     // Below the drawer breakpoint the pill becomes an icon button matching the
     // theme menu beside it: no label, and no ⌘K hint (phones have no keyboard).
     @media (max-width: $drawer-max) {
@@ -122,10 +106,9 @@ $desktop-min: 960px;
         background: var(--surface-2);
       }
 
-      mat-icon {
-        font-size: 1.5rem;
-        width: 1.5rem;
-        height: 1.5rem;
+      // The icon sets its size inline, which only !important can override.
+      rhombus-icon {
+        --rhombus-icon-size: 24px !important;
       }
     }
 

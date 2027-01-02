@@ -1,11 +1,11 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { FormControl, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
-import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import {
   RhombusCodeBlockComponent,
   RhombusErrorDirective,
+  RhombusIconComponent,
   RhombusInputComponent,
 } from '@rhombuskit/core';
 import { ComponentPageComponent } from '../../shared/component-page.component';
@@ -16,9 +16,9 @@ import { ExampleComponent } from '../../shared/example.component';
   standalone: true,
   imports: [
     RouterLink,
-    MatIconModule,
     MatButtonModule,
     RhombusCodeBlockComponent,
+    RhombusIconComponent,
     RhombusInputComponent,
     RhombusErrorDirective,
     ComponentPageComponent,
@@ -280,7 +280,7 @@ import { ExampleComponent } from '../../shared/example.component';
               [attr.aria-label]="passwordVisible() ? 'Hide password' : 'Show password'"
               (click)="togglePassword()"
             >
-              <mat-icon>{{ passwordVisible() ? 'visibility_off' : 'visibility' }}</mat-icon>
+              <rhombus-icon class="input-icon" [name]="passwordVisible() ? 'visibility_off' : 'visibility'" />
             </button>
           </rhombus-input>
         </div>
@@ -324,6 +324,10 @@ import { ExampleComponent } from '../../shared/example.component';
       flex-direction: column;
       gap: 1rem;
       max-width: 420px;
+    }
+    /* Material's icon button isn't flex, so an inline icon would sit low in it. */
+    .input-icon {
+      display: flex;
     }
     .input-form__submit {
       align-self: flex-start;

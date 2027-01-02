@@ -1,0 +1,21 @@
+// The icon in a Material menu item. Material gives the gap and the colour to
+// .mat-icon, and <rhombus-icon> draws an SVG instead, so it needs both again.
+// Checked against Material 21.2.12.
+
+@use '../../../scss/space';
+
+@mixin item-icon {
+  rhombus-icon {
+    flex-shrink: 0;
+    margin-inline-end: var(--mat-menu-item-spacing, #{space.space(3)});
+  }
+
+  .rhombus-icon {
+    color: var(--mat-menu-item-icon-color);
+  }
+
+  // A name that isn't registered is still a <mat-icon>. Its gap is the one above.
+  rhombus-icon .mat-icon {
+    margin: 0;
+  }
+}

@@ -28,10 +28,9 @@ how we decide what to build next, so it beats a duplicate.
 
 The showcase is a documentation site. It cannot reproduce how the kit behaves as
 a real app's own chrome — a phone-first shell with the toolbar off, a sheet
-opened inside a capped column, a validated form in a flow, an icon on a host
-that loads no icon font. Those gaps surface in *your* app, usually as an
-override in your global stylesheet or a rule in your project notes, and they
-only reach the kit if you file them.
+opened inside a capped column, a validated form in a flow. Those gaps surface in
+*your* app, usually as an override in your global stylesheet or a rule in your
+project notes, and they only reach the kit if you file them.
 
 The **Downstream gap** issue form asks for the four things a maintainer needs to
 act without re-deriving your work: the exact version pin, the public surface
@@ -163,6 +162,7 @@ surface.
 | `a11y` → rendered outcomes | Playwright computed-style gates for visual inputs whose effect jsdom cannot cascade — every `ButtonVariant × ButtonAppearance` label ratio (`button-contrast.spec.ts`), box geometry (`geometry.spec.ts`), density (`density.spec.ts`) | a visual input (`variant`, `appearance`, `size`, …) is only "verified" once its showcase page renders every value and a Playwright row measures the outcome; add the row with the fix, RED first |
 | `a11y` → M3 quality | `m3-quality.spec.ts`: faint text, icons and outlines, icons that sit off centre, and Classic greys left under M3, on every component page and open overlay, in all four themes. What is already wrong is listed in `m3-quality.baseline.json`, and that list may only shrink | fix the new problem; if you fixed a listed one, run `corepack pnpm update:m3-quality` and commit the shorter list |
 | `a11y` → keyboard focus | `focus.spec.ts` tabs through every component page and everything that opens over them, in both profiles, light and dark, and names each control whose focus ring is missing, cropped or fainter than 3:1 | give the control a ring. Material draws one that follows each control's shape, and the preset switches it on; a control that draws its own uses 2px of `--focus-border`, as the chip does |
+| `a11y` → icons | `icons.spec.ts`, and a line in `m3-quality.spec.ts`: no page of the docs site, example or open overlay needs an icon font | add the drawing to `apps/showcase/src/app/shared/icons.ts`, or to the kit's `rhombus-icon-registry.ts` if a component shows it by itself |
 | `a11y` → phone | `apps/phone`, a small app built only from the kit: bottom tabs, M3, no icon font, 390px wide, touch. It shows what an app gets that the docs site hides. Its tests are in `apps/showcase-e2e/phone` | fix the component, not the app |
 | `visual` | photographs every component page and open overlay from `main` and from your branch, and names the components that look different. The repo stores no images | download `visual-report` from the run to see each one before and after; a maintainer then adds the `visual-change` label |
 

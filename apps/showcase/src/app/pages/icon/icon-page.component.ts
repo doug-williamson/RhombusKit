@@ -7,6 +7,31 @@ import {
 import { ComponentPageComponent } from '../../shared/component-page.component';
 import { ExampleComponent } from '../../shared/example.component';
 
+/** Every name the kit draws by itself. Its spec checks it against the kit. */
+export const BUILT_IN_ICONS = [
+  'arrow_downward',
+  'arrow_upward',
+  'cancel',
+  'chevron_right',
+  'close',
+  'content_copy',
+  'contrast',
+  'dark_mode',
+  'done',
+  'drag_indicator',
+  'edit',
+  'error',
+  'inbox',
+  'light_mode',
+  'lock',
+  'more_vert',
+  'palette',
+  'search',
+  'trending_down',
+  'trending_flat',
+  'trending_up',
+];
+
 @Component({
   selector: 'app-icon-page',
   standalone: true,
@@ -31,8 +56,9 @@ import { ExampleComponent } from '../../shared/example.component';
           needs no icon font. Icons come from a registry you populate once with
           <code>provideRhombusIcons()</code> (a <code>name → SVG</code> map, the
           same shape as a Material <code>addSvgIconLiteral</code> map). The
-          library's built-in glyphs are pre-registered, and any unregistered
-          name falls back to <code>&lt;mat-icon&gt;</code> (Material font).
+          library's built-in glyphs are pre-registered. Register the rest: an
+          unknown name falls back to Material's icon font, and an app without
+          that font shows the name itself.
         </p>
 
         <section class="showcase-section">
@@ -119,9 +145,10 @@ import { ExampleComponent } from '../../shared/example.component';
           <h2>Anatomy &amp; inputs</h2>
           <ul>
             <li>
-              <code>[name]</code> &mdash; <strong>required</strong>. The
-              registered icon name. Unregistered names fall back to a
-              <code>&lt;mat-icon&gt;</code> font glyph of the same name.
+              <code>[name]</code> &mdash; <strong>required</strong>. A built-in
+              name (the Examples tab lists them) or one you registered. Any
+              other falls back to <code>&lt;mat-icon&gt;</code>, which needs
+              Material's icon font.
             </li>
             <li>
               <code>[size]</code> &mdash; <code>'sm'</code> (20px),
@@ -180,12 +207,11 @@ import { ExampleComponent } from '../../shared/example.component';
             Pre-registered, so they render with no <code>provideRhombusIcons()</code>
             call and no icon font.
           </p>
-          <div class="demo-row">
-            <rhombus-icon name="more_vert" ariaLabel="More" />
-            <rhombus-icon name="light_mode" ariaLabel="Light mode" />
-            <rhombus-icon name="dark_mode" ariaLabel="Dark mode" />
-            <rhombus-icon name="contrast" ariaLabel="System theme" />
-          </div>
+          <ul class="demo-glyphs">
+            @for (name of builtIn; track name) {
+              <li><rhombus-icon [name]="name" /> <code>{{ name }}</code></li>
+            }
+          </ul>
         </section>
 
         <section class="showcase-section">
@@ -218,21 +244,9 @@ import { ExampleComponent } from '../../shared/example.component';
             <span style="color: var(--text-secondary)">
               <rhombus-icon name="heart" size="lg" />
             </span>
-            <span style="color: var(--text-disabled)">
+            <span style="color: var(--error)">
               <rhombus-icon name="heart" size="lg" />
             </span>
-          </div>
-        </section>
-
-        <section class="showcase-section">
-          <h2>Font fallback</h2>
-          <p class="demo-note">
-            An unregistered name (<code>settings</code>) falls back to a Material
-            font glyph.
-          </p>
-          <div class="demo-row">
-            <rhombus-icon name="settings" ariaLabel="Settings" />
-            <rhombus-icon name="home" ariaLabel="Home" />
           </div>
         </section>
       </div>
@@ -250,6 +264,22 @@ import { ExampleComponent } from '../../shared/example.component';
       align-items: baseline;
     }
 
+    .demo-glyphs {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+      gap: 0.75rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      color: var(--text-primary);
+    }
+
+    .demo-glyphs li {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
     .demo-note {
       margin: 0 0 0.75rem;
       font-size: 0.875rem;
@@ -258,6 +288,8 @@ import { ExampleComponent } from '../../shared/example.component';
   `,
 })
 export default class IconPageComponent {
+  protected readonly builtIn = BUILT_IN_ICONS;
+
   /** Minimal import + registration snippet shown in the Overview/Usage tabs. */
   protected readonly usage = `import { bootstrapApplication } from '@angular/platform-browser';
 import { provideRhombusIcons, RhombusIconComponent } from '@rhombuskit/core';

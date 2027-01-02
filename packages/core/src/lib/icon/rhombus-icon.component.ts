@@ -56,10 +56,10 @@ const SIZE_PX: Record<'sm' | 'md' | 'lg', number> = { sm: 20, md: 24, lg: 32 };
     rhombus-icon {
       display: inline-flex;
       line-height: 0;
-      /* Centre the icon against adjacent inline text (e.g. a menu-item label).
-         Inert in icon-only flex contexts like matIconButton. Must be a CSS
-         block comment: inline styles are emitted as raw CSS, and a Sass-style
-         line comment here swallows the next declaration. */
+      /* Centres the icon on the text beside it. Alone in a button that isn't
+         flex, like matIconButton, it sits low: make it display: flex there. Must
+         be a CSS block comment: inline styles are emitted as raw CSS, and a
+         Sass-style line comment here swallows the next declaration. */
       vertical-align: middle;
     }
     .rhombus-icon {
@@ -72,7 +72,8 @@ const SIZE_PX: Record<'sm' | 'md' | 'lg', number> = { sm: 20, md: 24, lg: 32 };
       width: 100%;
       height: 100%;
     }
-    rhombus-icon mat-icon {
+    /* The class, not the tag: Material and the font both set 24px on a class. */
+    rhombus-icon .mat-icon {
       font-size: var(--rhombus-icon-size);
       width: var(--rhombus-icon-size);
       height: var(--rhombus-icon-size);

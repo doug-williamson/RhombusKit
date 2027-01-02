@@ -18,15 +18,13 @@ describe('rhombus-empty-state', () => {
     expect(el.querySelector('.rhombus-empty-state__heading')?.textContent?.trim()).toBe('No drafts');
   });
 
-  it('defaults the icon to a ligature "inbox" (no svgIcon)', () => {
+  it('draws an icon by default, with no icon font', () => {
     fixture.detectChanges();
-    const icon = el.querySelector('mat-icon') as HTMLElement;
-    expect(icon.textContent?.trim()).toBe('inbox');
-    // A ligature renders text, not an <svg>; confirm we didn't go down the svgIcon path.
-    expect(icon.querySelector('svg')).toBeNull();
+    expect(el.querySelector('.rhombus-empty-state__icon svg')).toBeTruthy();
+    expect(el.querySelector('mat-icon')).toBeNull();
   });
 
-  it('reflects a custom ligature icon name', () => {
+  it('takes any icon name, and leaves one it cannot draw to the font', () => {
     fixture.componentRef.setInput('icon', 'edit_note');
     fixture.detectChanges();
     expect(el.querySelector('mat-icon')?.textContent?.trim()).toBe('edit_note');

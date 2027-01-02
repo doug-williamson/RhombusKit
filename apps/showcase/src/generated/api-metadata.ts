@@ -391,7 +391,7 @@ export const API_METADATA: Record<string, ApiEntry> = {
     "name": "RhombusBadgeDirective",
     "kind": "class",
     "selector": "[rhombusBadge]",
-    "description": "`[rhombusBadge]` — RhombusKit's wrapper over Angular Material's `[matBadge]`.\n\nComposes `MatBadge` via `hostDirectives` so consumers don't need to\nimport both directives. All inputs are aliased with the `rhombusBadge*`\nprefix (matching Material's own `matBadge*` convention) so they don't\ncollide with inputs of host components like `<rhombus-button>`, which\nhas its own `variant` and `size` inputs.\n\nThe `variant` value is reflected to a `data-variant` host attribute that\n`@rhombuskit/core/scss/badge` targets — variant styling stays out of TS.\n\nUsage:\n  <button [rhombusBadge]=\"3\" [rhombusBadgeVariant]=\"'primary'\">Inbox</button>\n  <mat-icon [rhombusBadge]=\"'!'\" [rhombusBadgeVariant]=\"'danger'\">notifications</mat-icon>\n  <span [rhombusBadge]=\"'NEW'\" [rhombusBadgeVariant]=\"'success'\">Feature</span>",
+    "description": "`[rhombusBadge]` — RhombusKit's wrapper over Angular Material's `[matBadge]`.\n\nComposes `MatBadge` via `hostDirectives` so consumers don't need to\nimport both directives. All inputs are aliased with the `rhombusBadge*`\nprefix (matching Material's own `matBadge*` convention) so they don't\ncollide with inputs of host components like `<rhombus-button>`, which\nhas its own `variant` and `size` inputs.\n\nThe `variant` value is reflected to a `data-variant` host attribute that\n`@rhombuskit/core/scss/badge` targets — variant styling stays out of TS.\n\nUsage:\n  <button [rhombusBadge]=\"3\" [rhombusBadgeVariant]=\"'primary'\">Inbox</button>\n  <rhombus-icon name=\"inbox\" ariaLabel=\"3 new\" [rhombusBadge]=\"3\" [rhombusBadgeVariant]=\"'danger'\" />\n  <span [rhombusBadge]=\"'NEW'\" [rhombusBadgeVariant]=\"'success'\">Feature</span>",
     "inputs": [
       {
         "name": "rhombusBadge",
@@ -613,12 +613,12 @@ export const API_METADATA: Record<string, ApiEntry> = {
       {
         "name": "leadingIcon",
         "type": "string",
-        "description": "Material icon name rendered before the projected label; `null` (default) hides it."
+        "description": "Name of the icon before the label, as `<rhombus-icon>` takes it; `null` (default) for none."
       },
       {
         "name": "trailingIcon",
         "type": "string",
-        "description": "Material icon name rendered after the projected label; `null` (default) hides it."
+        "description": "Name of the icon after the label, as `<rhombus-icon>` takes it; `null` (default) for none."
       },
       {
         "name": "iconButton",
@@ -1491,12 +1491,12 @@ export const API_METADATA: Record<string, ApiEntry> = {
     "name": "RhombusEmptyStateComponent",
     "kind": "class",
     "selector": "rhombus-empty-state",
-    "description": "`<rhombus-empty-state>` — a centered icon + heading + optional body + optional\nCTA, for \"nothing here yet\" surfaces (empty lists, columns, search results).\n\nLifts FolioKit's dead `EmptyStateComponent` and bakes in its canonical\n`_layout.scss` styling (which the original shipped none of). The icon is a\nMaterial **ligature** name (e.g. `inbox`), not an `[svgIcon]` registry id, and\nthe CTA composes `rhombus-button` rather than a raw Material button.\n\nThis is an element (`rhombus-empty-state`); it does not collide with the\ndata-table's attribute directive `[rhombusEmptyState]` and may nest inside it.",
+    "description": "`<rhombus-empty-state>` — a centered icon + heading + optional body + optional\nCTA, for \"nothing here yet\" surfaces (empty lists, columns, search results).\n\nLifts FolioKit's dead `EmptyStateComponent` and bakes in its canonical\n`_layout.scss` styling (which the original shipped none of). The icon is drawn\nby `<rhombus-icon>`, so it needs no icon font: `inbox` is built in, and\n`provideRhombusIcons` adds your own. The CTA composes `rhombus-button` rather\nthan a raw Material button.\n\nThis is an element (`rhombus-empty-state`); it does not collide with the\ndata-table's attribute directive `[rhombusEmptyState]` and may nest inside it.",
     "inputs": [
       {
         "name": "icon",
         "type": "string",
-        "description": "Material icon ligature name shown above the heading; defaults to `'inbox'`."
+        "description": "Name of the icon above the heading, as `<rhombus-icon>` takes it; defaults to `'inbox'`."
       },
       {
         "name": "heading",
@@ -1743,7 +1743,7 @@ export const API_METADATA: Record<string, ApiEntry> = {
           {
             "name": "icon",
             "type": "string",
-            "description": "Optional leading Material icon name."
+            "description": "Optional leading icon: its name, as `<rhombus-icon>` takes it."
           },
           {
             "name": "label",
@@ -2111,7 +2111,7 @@ export const API_METADATA: Record<string, ApiEntry> = {
           {
             "name": "icon",
             "type": "string",
-            "description": "Optional leading Material icon name."
+            "description": "Optional leading icon: its name, as `<rhombus-icon>` takes it."
           },
           {
             "name": "label",

@@ -15,7 +15,7 @@ export interface Finding {
  * Looks for what axe can't judge. Runs inside the page, where page-tools.ts must be
  * installed, and can use nothing else from outside itself.
  *
- *   contrast    text and icon glyphs below WCAG AA
+ *   contrast    text and icons below WCAG AA
  *   outline     a field, checkbox or radio border below 3:1 (WCAG 1.4.11)
  *   slate       a Classic grey that the M3 profile forgot to replace
  *   off-centre  an icon more than 0.75px from the middle of its button
@@ -50,7 +50,6 @@ export function probe(rootSelector: string): { seen: number; findings: Finding[]
     !!el.closest(
       ':disabled, [aria-disabled="true"], [class*="--disabled"], .mat-form-field-disabled, .mat-mdc-radio-disabled, .mat-mdc-checkbox-disabled',
     );
-  const isIcon = (el: Element) => /Material/.test(getComputedStyle(el).fontFamily);
 
   const found = new Map<string, Finding>();
   const report = (f: Finding, worse: (now: number, before: number) => boolean) => {
@@ -85,7 +84,8 @@ export function probe(rootSelector: string): { seen: number; findings: Finding[]
     if (opacity(el) < 0.05) continue;
     seen++;
     const style = getComputedStyle(el);
-    const part = `${owner} ${named(el)}`;
+    // An icon goes by its place, not by the <rhombus-icon> that draws it.
+    const part = `${owner} ${named(el.closest('rhombus-icon') ?? el)}`;
 
     checkSlate(`${part} background`, style.backgroundColor);
     if (style.borderTopWidth !== '0px') checkSlate(`${part} border`, style.borderTopColor);
@@ -106,7 +106,20 @@ export function probe(rootSelector: string): { seen: number; findings: Finding[]
         const size = parseFloat(style.fontSize);
         const large = size >= 24 || (size >= 18.66 && +style.fontWeight >= 700);
         const fg = over([ink[0], ink[1], ink[2], ink[3] * opacity(el)], on);
-        tooFaint('contrast', `${part} ${isIcon(el) ? 'icon' : 'text'}`, fg, on, large || isIcon(el) ? 3 : 4.5, text.slice(0, 30));
+        tooFaint('contrast', `${part} text`, fg, on, large ? 3 : 4.5, text.slice(0, 30));
+      }
+    }
+
+    if (el.matches('rhombus-icon svg') && !disabled(el)) {
+      const on = backdrop(el);
+      const name = el.closest('rhombus-icon')!.getAttribute('name');
+      for (const shape of el.querySelectorAll('*')) {
+        const { fill, stroke } = getComputedStyle(shape);
+        const ink = rgba(fill === 'none' ? stroke : fill);
+        if (on && ink[3] > 0) {
+          const fg = over([ink[0], ink[1], ink[2], ink[3] * opacity(shape)], on);
+          tooFaint('contrast', `${part} icon`, fg, on, 3, name ?? '');
+        }
       }
     }
 

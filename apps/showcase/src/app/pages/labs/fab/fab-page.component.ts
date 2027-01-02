@@ -86,7 +86,7 @@ import { LABS_DEMO_ROWS, LABS_DEMO_STYLES } from '../labs-demo';
         <section class="showcase-section">
           <h2>Anatomy &amp; inputs</h2>
           <ul>
-            <li><code>[icon]</code> (required): the glyph name.</li>
+            <li><code>[icon]</code> (required): the name of an <a routerLink="/components/icon">icon</a>.</li>
             <li><code>[label]</code>: the visible label; makes the FAB extended. A <code>small</code> FAB never shows it and uses it as its name.</li>
             <li><code>[ariaLabel]</code>: the name when there is no label (dev mode logs an error with neither).</li>
             <li><code>[size]</code>: <code>small</code> (40px), <code>default</code> (56px) or <code>large</code> (96px).</li>

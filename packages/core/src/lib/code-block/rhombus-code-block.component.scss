@@ -41,6 +41,11 @@
     &:hover {
       --mat-icon-button-icon-color: var(--text-primary);
     }
+
+    // Material's icon button isn't flex, so an inline icon would sit low in it.
+    rhombus-icon {
+      display: flex;
+    }
   }
 
   &__pre {

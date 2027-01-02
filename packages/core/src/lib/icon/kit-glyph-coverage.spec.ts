@@ -15,7 +15,8 @@ import { RhombusIconRegistry } from './rhombus-icon-registry';
  * sources instead: every literal icon name in a kit template, and every
  * `*Icon` input default that feeds a `[name]` binding, must resolve in a bare
  * registry. A new component that asks for an unregistered glyph then fails
- * `nx test core`, not a consumer's browser.
+ * `nx test core`, not a consumer's browser. So does one that skips
+ * `<rhombus-icon>` and writes a `<mat-icon>` itself.
  */
 
 const PACKAGE_ROOT = join(__dirname, '../../..');
@@ -47,16 +48,21 @@ interface GlyphUse {
   where: string;
 }
 
+/** Every kit component that has an inline template. */
+function kitTemplates() {
+  return SOURCE_ROOTS.flatMap((root) => componentSources(root)).flatMap((file) => {
+    const source = readFileSync(file, 'utf8');
+    const template = templateOf(source);
+    const where = (index: number): string =>
+      `${relative(PACKAGE_ROOT, file).replace(/\\/g, '/')}:${lineAt(source, index)}`;
+    return template ? [{ source, template, where }] : [];
+  });
+}
+
 /** Glyph names the kit's own templates and input defaults hand to <rhombus-icon>. */
 export function collectKitGlyphUses(): GlyphUse[] {
   const uses: GlyphUse[] = [];
-  for (const file of SOURCE_ROOTS.flatMap((root) => componentSources(root))) {
-    const source = readFileSync(file, 'utf8');
-    const template = templateOf(source);
-    if (!template) continue;
-    const where = (index: number): string =>
-      `${relative(PACKAGE_ROOT, file).replace(/\\/g, '/')}:${lineAt(source, index)}`;
-
+  for (const { source, template, where } of kitTemplates()) {
     // (a) static literals: <rhombus-icon … name="chevron_right" />
     for (const m of template.text.matchAll(/<rhombus-icon\b[^>]*?\sname="([^"]+)"/g)) {
       uses.push({ name: m[1], where: where(template.offset + m.index) });
@@ -97,5 +103,15 @@ describe('kit glyph coverage', () => {
       uses.filter((u) => !registry.has(u.name)).map((u) => `${u.name} <- ${u.where}`)
     )].sort();
     expect(missing).toEqual([]);
+  });
+
+  it('leaves <mat-icon> to <rhombus-icon>, which only uses it for names nobody registered', () => {
+    const uses = kitTemplates().flatMap(({ template, where }) =>
+      [...template.text.matchAll(/<mat-icon\b/g)].map((m) => where(template.offset + m.index))
+    );
+    // Seeing the fallback itself also proves the scan works.
+    const fallback = uses.filter((use) => use.includes('/rhombus-icon.component.ts:'));
+    expect(fallback).toHaveLength(1);
+    expect(uses).toEqual(fallback);
   });
 });

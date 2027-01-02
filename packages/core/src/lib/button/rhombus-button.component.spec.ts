@@ -79,7 +79,15 @@ function anchor(el: HTMLElement): HTMLAnchorElement {
 }
 
 function icons(el: HTMLElement): HTMLElement[] {
-  return Array.from(el.querySelectorAll<HTMLElement>('mat-icon'));
+  return Array.from(el.querySelectorAll<HTMLElement>('rhombus-icon'));
+}
+
+/** What the label holds, in order. An icon the kit can't draw shows as its name. */
+function contents(el: HTMLElement): (string | undefined)[] {
+  const label = el.querySelector('.mdc-button__label') as HTMLElement;
+  return Array.from(label.childNodes)
+    .filter((node) => node.nodeType !== Node.COMMENT_NODE)
+    .map((node) => node.textContent?.trim());
 }
 
 describe('rhombus-button', () => {
@@ -145,20 +153,14 @@ describe('rhombus-button', () => {
     const { fixture, host, el } = setup();
     host.leadingIcon = 'add';
     fixture.detectChanges();
-    const rendered = icons(el);
-    expect(rendered.length).toBe(1);
-    expect(rendered[0].textContent?.trim()).toBe('add');
-    expect(rendered[0].hasAttribute('iconpositionend')).toBe(false);
+    expect(contents(el)).toEqual(['add', 'Save']);
   });
 
-  it('renders a trailing icon flagged with iconPositionEnd', () => {
+  it('renders a trailing icon after the label', () => {
     const { fixture, host, el } = setup();
     host.trailingIcon = 'arrow_forward';
     fixture.detectChanges();
-    const rendered = icons(el);
-    expect(rendered.length).toBe(1);
-    expect(rendered[0].textContent?.trim()).toBe('arrow_forward');
-    expect(rendered[0].hasAttribute('iconpositionend')).toBe(true);
+    expect(contents(el)).toEqual(['Save', 'arrow_forward']);
   });
 
   it('renders both icons around the label when both are set', () => {
@@ -166,8 +168,16 @@ describe('rhombus-button', () => {
     host.leadingIcon = 'add';
     host.trailingIcon = 'arrow_forward';
     fixture.detectChanges();
-    const texts = icons(el).map((i) => i.textContent?.trim());
-    expect(texts).toEqual(['add', 'arrow_forward']);
+    expect(contents(el)).toEqual(['add', 'Save', 'arrow_forward']);
+  });
+
+  it('draws the icons the kit knows, with no icon font', () => {
+    const { fixture, host, el } = setup();
+    host.leadingIcon = 'edit';
+    host.trailingIcon = 'chevron_right';
+    fixture.detectChanges();
+    expect(icons(el).map((icon) => icon.querySelectorAll('svg').length)).toEqual([1, 1]);
+    expect(contents(el)).toEqual(['', 'Save', '']);
   });
 
   it('has no accessibility violations', async () => {
@@ -207,7 +217,8 @@ describe('rhombus-button', () => {
       fixture.detectChanges();
       const rendered = icons(el);
       expect(rendered.length).toBe(1);
-      expect(rendered[0].textContent?.trim()).toBe('edit');
+      // `edit` is drawn. `arrow_forward` isn't built in, so it would be text.
+      expect(rendered[0].querySelector('svg')).toBeTruthy();
     });
 
     it('forwards ariaLabel to the button and removes it when null', () => {

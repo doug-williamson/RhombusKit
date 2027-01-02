@@ -54,9 +54,8 @@ let nextId = 0;
           <h2 class="rhombus-sheet__title" [id]="titleId">{{ title() }}</h2>
         }
         @if (dismissible()) {
-          <!-- The glyph is projected as a rhombus-icon (registry SVG), not the
-               button's leadingIcon (a font ligature), so it renders on a host
-               without the Material Icons font. -->
+          <!-- Put inside, not set as leadingIcon: a button sizes its own icon to
+               its label, and this one is a full 24px. -->
           <rhombus-button
             class="rhombus-sheet__dismiss"
             iconButton

@@ -1,10 +1,10 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { MatIconModule } from '@angular/material/icon';
 import {
   RhombusButtonComponent,
   RhombusCardComponent,
   RhombusCodeBlockComponent,
+  RhombusIconComponent,
   RhombusThemeToggleComponent,
 } from '@rhombuskit/core';
 import { OpenInStackblitzComponent } from '../../shared/open-in-stackblitz.component';
@@ -27,10 +27,10 @@ interface Category {
   standalone: true,
   imports: [
     RouterLink,
-    MatIconModule,
     RhombusButtonComponent,
     RhombusCardComponent,
     RhombusCodeBlockComponent,
+    RhombusIconComponent,
     RhombusThemeToggleComponent,
     OpenInStackblitzComponent,
   ],
@@ -94,7 +94,7 @@ interface Category {
           @for (f of features; track f.title) {
             <rhombus-card variant="outlined" padding="lg">
               <div class="home-feature">
-                <mat-icon class="home-feature__icon" aria-hidden="true">{{ f.icon }}</mat-icon>
+                <rhombus-icon class="home-feature__icon" size="sm" [name]="f.icon" />
                 <h3 class="home-feature__title">{{ f.title }}</h3>
                 <p class="home-feature__body">{{ f.body }}</p>
               </div>
@@ -308,7 +308,6 @@ interface Category {
       justify-content: center;
       width: 2.5rem;
       height: 2.5rem;
-      font-size: 1.25rem;
       border-radius: var(--radius-md);
       background: var(--nav-active-bg);
       margin-bottom: 0.85rem;

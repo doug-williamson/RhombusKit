@@ -26,7 +26,7 @@ export type BadgeVariant =
  *
  * Usage:
  *   <button [rhombusBadge]="3" [rhombusBadgeVariant]="'primary'">Inbox</button>
- *   <mat-icon [rhombusBadge]="'!'" [rhombusBadgeVariant]="'danger'">notifications</mat-icon>
+ *   <rhombus-icon name="inbox" ariaLabel="3 new" [rhombusBadge]="3" [rhombusBadgeVariant]="'danger'" />
  *   <span [rhombusBadge]="'NEW'" [rhombusBadgeVariant]="'success'">Feature</span>
  */
 @Directive({

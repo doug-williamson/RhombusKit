@@ -104,7 +104,7 @@ import { ExampleComponent } from '../../shared/example.component';
           <h2>Anatomy &amp; the item model</h2>
           <ul>
             <li>There are <strong>no content slots</strong> — the list renders from <code>[sections]</code>, so each row's icon, label, and badge come from the item object.</li>
-            <li>Each <code>RhombusNavItem</code> needs a <code>label</code>; add an <code>icon</code> (RhombusIcon glyph, Material-icon fallback) and a <code>badge</code> (a count, a string, or <code>'dot'</code>).</li>
+            <li>Each <code>RhombusNavItem</code> needs a <code>label</code>; add an <code>icon</code> (the name of an <a routerLink="/components/icon">icon</a>) and a <code>badge</code> (a count, a string, or <code>'dot'</code>).</li>
             <li>Give it a <code>routerLink</code> for router-driven highlighting (with <code>exact</code> for exact matching), or an <code>href</code> (+ <code>target</code> / <code>rel</code>) for an external link with a manual <code>active</code> flag.</li>
             <li><code>disabled</code> renders the row inert (<code>aria-disabled</code>, removed from the tab order); <code>RhombusNavSection.heading</code> renders an optional group label.</li>
             <li><code>locked</code> keeps the row focusable but non-navigating: it fires the item's <code>action</code> and the list's <code>(itemAction)</code> output (for plan/feature gates) and shows a trailing lock. <code>disabled</code> takes precedence over <code>locked</code>.</li>

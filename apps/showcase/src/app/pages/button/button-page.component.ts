@@ -107,7 +107,7 @@ import { ExampleComponent } from '../../shared/example.component';
           <ul>
             <li><code>&lt;rhombus-button&gt;</code> renders a native <code>&lt;button&gt;</code> wrapping Material's <code>matButton</code>; the <code>appearance</code> input picks <code>filled</code> / <code>outlined</code> / <code>text</code> / <code>tonal</code> / <code>elevated</code>.</li>
             <li><strong>Default content slot</strong> — whatever you project becomes the visible label (the component exposes no named slots).</li>
-            <li><code>leadingIcon</code> renders a Material icon before the label; <code>trailingIcon</code> renders one after it. Pass a Material icon name string; <code>null</code> (default) hides it.</li>
+            <li><code>leadingIcon</code> puts an <a routerLink="/components/icon">icon</a> before the label; <code>trailingIcon</code> puts one after it. Each takes the icon's name; <code>null</code> (default) shows none.</li>
             <li>Set <code>routerLink</code> or <code>href</code> to render the button as a real <code>&lt;a&gt;</code> instead of a <code>&lt;button&gt;</code> (<code>target</code> / <code>rel</code> pass through; <code>routerLink</code> wins if both are set). Omit both for a plain button.</li>
             <li><code>iconButton</code> renders a compact square icon button from a single <code>leadingIcon</code> (the <code>trailingIcon</code> and projected label are suppressed); always pair it with <code>ariaLabel</code> for the accessible name.</li>
             <li><code>ariaLabel</code> is forwarded to the underlying <code>&lt;button&gt;</code> / <code>&lt;a&gt;</code> as <code>aria-label</code> — required for icon-only buttons, harmless on labelled ones.</li>
