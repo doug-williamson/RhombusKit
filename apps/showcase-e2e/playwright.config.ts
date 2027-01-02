@@ -5,8 +5,8 @@ import { defineConfig, devices } from '@playwright/test';
  *
  * jsdom has no layout engine, so the jest-axe pass in `@rhombuskit/core`
  * deliberately skips `color-contrast`. This suite renders the showcase for
- * real in a browser and runs axe's `color-contrast` rule over every page in
- * BOTH themes, verifying the token contrast pairs clear WCAG 2.1 AA (4.5:1).
+ * real in a browser and runs axe's `color-contrast` rule over every page, in both
+ * themes and profiles, verifying the token contrast pairs clear WCAG 2.1 AA (4.5:1).
  *
  * The showcase is served from its PRODUCTION build (`serve-static` runs the
  * build target first) so we measure the optimised, bundled CSS — the same

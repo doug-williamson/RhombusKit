@@ -87,8 +87,12 @@ export function probe(rootSelector: string): { seen: number; findings: Finding[]
     // An icon goes by its place, not by the <rhombus-icon> that draws it.
     const part = `${owner} ${named(el.closest('rhombus-icon') ?? el)}`;
 
-    checkSlate(`${part} background`, style.backgroundColor);
-    if (style.borderTopWidth !== '0px') checkSlate(`${part} border`, style.borderTopColor);
+    // Material paints some parts in a pseudo-element, such as a switch's track.
+    for (const box of [style, getComputedStyle(el, '::before'), getComputedStyle(el, '::after')]) {
+      if (box !== style && /^(none|normal)$/.test(box.content)) continue;
+      checkSlate(`${part} background`, box.backgroundColor);
+      if (box.borderTopWidth !== '0px') checkSlate(`${part} border`, box.borderTopColor);
+    }
     if (el.namespaceURI?.endsWith('svg') && style.fill !== 'none') checkSlate(`${part} fill`, style.fill);
 
     const text = [...el.childNodes]
