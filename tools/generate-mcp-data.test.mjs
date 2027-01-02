@@ -24,7 +24,7 @@ const data = buildMcpData({
 });
 
 // 1. Packages + site metadata.
-assert.equal(data.packages.length, 4, 'four packages');
+assert.equal(data.packages.length, 6, 'six packages');
 assert.ok(data.packages.some((p) => p.name === '@rhombuskit/core'), 'lists core');
 assert.equal(data.site, 'https://rhombuskit.online', 'site url');
 

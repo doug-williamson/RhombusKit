@@ -33,6 +33,8 @@ const PACKAGES = [
   { name: '@rhombuskit/tokens', description: 'framework-agnostic design-token contract (CSS / SCSS / TS)' },
   { name: '@rhombuskit/theme-engine', description: 'light / dark / system theming runtime' },
   { name: '@rhombuskit/material-preset', description: "bridges Angular Material's M3 tokens onto the contract" },
+  { name: '@rhombuskit/theme-builder', description: 'generates AA-validated light and dark themes from a brand colour' },
+  { name: '@rhombuskit/mcp', description: 'this reference as an MCP server for AI assistants' },
 ];
 
 // Normalize CRLF → LF on read so the generated module is byte-identical on Windows

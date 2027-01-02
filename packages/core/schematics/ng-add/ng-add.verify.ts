@@ -33,6 +33,12 @@ async function main(): Promise<void> {
   const config = tree.readContent('/projects/app/src/app/app.config.ts');
   assert.match(config, /provideRhombusTheme/, 'app.config.ts should gain provideRhombusTheme');
   assert.match(config, /provideRhombusIcons/, 'app.config.ts should gain provideRhombusIcons');
+  // Without it a new app would start in Classic, which is deprecated.
+  assert.match(
+    config,
+    /provideRhombusProfile\('m3'\)/,
+    'app.config.ts should gain the Material 3 look',
+  );
 
   const styles = tree.readContent('/projects/app/src/styles.scss');
   assert.ok(

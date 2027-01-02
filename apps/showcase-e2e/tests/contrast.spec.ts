@@ -12,6 +12,9 @@ import { LOOKS, setLook, type Look } from '../support/looks';
  * complements (not duplicates) the structural jest-axe pass in core.
  *
  * A page loads once and switches looks in place. Loading is most of the time.
+ *
+ * WCAG asks nothing of a disabled control. axe knows that of an input, but not of a date
+ * range, whose label names two of them, so a disabled field is left out.
  */
 
 // The scanned component set is DERIVED from the single source of truth — the
@@ -36,13 +39,14 @@ const GUIDES = MENU.filter((path) => !/^\/(components|labs)\//.test(path));
 const tabs = (paths: string[], names: string[]) => paths.flatMap((path) => names.map((name) => `${path}?tab=${name}`));
 const ROUTES = [
   ...GUIDES,
+  '/404.html',
   ...tabs(COMPONENTS, ['overview', 'usage', 'examples', 'api']),
   ...tabs(LABS, ['overview', 'usage', 'examples']),
 ];
 
 // Labs primitives paint with the M3 colour roles, so they also run on a community
 // pack: it has only the 60 contract names, and the roles fall back to those.
-const COMMUNITY: Look = { name: 'classic-community-light', theme: 'community-teal-light', profile: null };
+const COMMUNITY: Look = { name: 'm3-community-light', theme: 'community-teal-light', profile: 'm3' };
 
 /**
  * The one pairing let through: violet text on a filled card, 4.40:1 in M3 light. The
@@ -54,20 +58,56 @@ const isAllowed = (look: Look, text: string, surface: string) =>
 async function tooFaint(page: Page, look: Look): Promise<string[]> {
   // Legacy mode runs inside the page rather than opening a tab for every scan. All it
   // gives up is other sites' frames, and the showcase has none.
-  const { violations } = await new AxeBuilder({ page }).withRules(['color-contrast']).setLegacyMode().analyze();
+  const { violations } = await new AxeBuilder({ page })
+    .withRules(['color-contrast'])
+    .exclude('.mat-form-field-disabled')
+    .setLegacyMode()
+    .analyze();
   return violations
     .flatMap((v) => v.nodes)
     .filter((node) => !isAllowed(look, node.any[0].data.fgColor, node.any[0].data.bgColor))
     .map((node) => `${node.target.join(' ')}: ${node.any[0].message}`);
 }
 
+/**
+ * Makes the window as tall as the page. The docs scroll inside the app shell, and axe
+ * skips what that hides: in a window of the usual height it reads one screen of each page.
+ */
+async function showAll(page: Page): Promise<void> {
+  const hidden = await page.evaluate(() =>
+    Math.max(
+      ...['nav-body', 'content', 'body'].map((part) => {
+        // The first of each is the docs' own shell. A later one is an example.
+        const box = document.querySelector(`.rhombus-app-shell__${part}`)!;
+        return box.scrollHeight - box.clientHeight;
+      }),
+    ),
+  );
+  const { width, height } = page.viewportSize()!;
+  await page.setViewportSize({ width, height: height + hidden });
+}
+
+async function open(page: Page, route: string): Promise<void> {
+  await page.goto(route, { waitUntil: 'networkidle' });
+  // Component and guide pages use .showcase-page; the homepage uses .home.
+  await page.locator('.showcase-page, .home').first().waitFor({ state: 'visible' });
+  // Colours are read straight after each switch, so nothing may fade into place.
+  await page.addStyleTag({ content: '*, ::before, ::after { transition: none !important; }' });
+  await showAll(page);
+}
+
+test('the scan reads a page to its end', async ({ page }) => {
+  await open(page, '/foundations');
+  await page.locator('.showcase-page').evaluate((el) => {
+    el.insertAdjacentHTML('beforeend', '<p id="faint" style="background: #fff; color: #bbb">The last line</p>');
+  });
+  await showAll(page);
+  expect(await tooFaint(page, LOOKS[0])).toEqual([expect.stringContaining('#faint')]);
+});
+
 for (const route of ROUTES) {
   test(route, async ({ page }) => {
-    await page.goto(route, { waitUntil: 'networkidle' });
-    // Component and guide pages use .showcase-page; the homepage uses .home.
-    await page.locator('.showcase-page, .home').first().waitFor({ state: 'visible' });
-    // Colours are read straight after each switch, so nothing may fade into place.
-    await page.addStyleTag({ content: '*, ::before, ::after { transition: none !important; }' });
+    await open(page, route);
     for (const look of route.startsWith('/labs/') ? [...LOOKS, COMMUNITY] : LOOKS) {
       await setLook(page, look);
       expect.soft(await tooFaint(page, look), `Too faint in ${look.name}`).toEqual([]);

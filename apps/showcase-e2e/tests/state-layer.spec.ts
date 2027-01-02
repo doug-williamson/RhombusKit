@@ -1,5 +1,5 @@
 import { test, expect, type Locator, type Page } from '@playwright/test';
-import { LOOKS, setLook } from '../support/looks';
+import { LOOKS, setLook, toClassic } from '../support/looks';
 import { installPageTools, type Rgba } from '../support/page-tools';
 
 /**
@@ -147,8 +147,7 @@ test.describe('buttons', () => {
   // Classic is frozen until it goes: a danger button turns pale, and a ghost one gets a fill.
   test('in classic a danger or ghost one still swaps its fill', async ({ page }) => {
     await page.goto('/components/button?tab=examples', { waitUntil: 'networkidle' });
-    await page.addStyleTag({ content: '*, ::before, ::after { transition: none !important; }' });
-    await setLook(page, LOOKS[2]);
+    await toClassic(page);
     for (const [variant, fill] of [['danger', '--error-bg'], ['ghost', '--surface-1']]) {
       const button = page.locator(`[data-cell="${variant}/filled"]`).getByRole('button');
       await button.hover();

@@ -3,11 +3,12 @@
 // script. Kept out of the jest projects like the schematics verify test.
 //   pnpm exec tsx tools/generate-design-tokens.test.mjs
 import assert from 'node:assert/strict';
-import { buildDesignTokens } from './generate-design-tokens.mjs';
+import { buildDesignTokens, withM3 } from './generate-design-tokens.mjs';
 import { primitives } from '../packages/tokens/src/spec/primitives.ts';
 import { CONTRACT } from '../packages/tokens/src/types.ts';
 import { rhombusLight } from '../packages/tokens/src/spec/themes/rhombus-light.ts';
 import { rhombusDark } from '../packages/tokens/src/spec/themes/rhombus-dark.ts';
+import { m3Profile } from '../packages/tokens/src/spec/profiles/m3.ts';
 
 const doc = buildDesignTokens({
   primitives,
@@ -118,6 +119,26 @@ assert.equal(doc.primitives['radius-sm'].$value, '0.5rem', 'radius-sm retuned to
 assert.equal(doc.primitives['radius-md'].$value, '0.75rem', 'radius-md retuned to M3 corner-medium (12px)');
 assert.equal(doc.primitives['radius-lg'].$value, '1rem', 'radius-lg retuned to M3 corner-large (16px)');
 assert.equal(doc.primitives['radius-xl'].$value, '1.75rem', 'radius-xl retuned to M3 corner-extra-large (28px)');
+
+// 7d. The committed export is the Material 3 look: its greys, error red and motion, with
+//     everything M3 leaves alone still the pack's, and nothing a design tool can't read.
+const m3 = buildDesignTokens(
+  withM3({ primitives, contract: CONTRACT, light: rhombusLight, dark: rhombusDark, m3: m3Profile }),
+);
+assert.equal(m3.light['bg'].$value, m3Profile.themes['rhombus-light']['--bg'], 'light bg is M3');
+assert.equal(m3.dark['bg'].$value, m3Profile.themes['rhombus-dark']['--bg'], 'dark bg is M3');
+assert.notEqual(m3.light['bg'].$value, doc.light['bg'].$value, "M3's bg is not the pack's own");
+assert.equal(m3.light['btn-primary-bg'].$value, doc.light['btn-primary-bg'].$value, 'violet stays');
+assert.equal(m3.light['font-sans'].$value, '{primitives.font-family-sans}', 'fonts still aliased');
+assert.equal(m3.light['text-disabled'].$value, '#1d1b2061', 'a 38% fade becomes a plain colour');
+assert.equal(m3.primitives['motion-duration-fast'].$value, '100ms', 'motion is M3');
+assert.deepEqual(Object.keys(m3.primitives), Object.keys(doc.primitives), 'the same primitives');
+for (const set of ['light', 'dark']) {
+  assert.deepEqual(Object.keys(m3[set]), stripped, `${set} is still the CONTRACT`);
+  for (const [key, tok] of Object.entries(m3[set])) {
+    if (tok.$type === 'color') assert.match(tok.$value, /^#|^rgb/, `${set}.${key} is a literal colour`);
+  }
+}
 
 // 8. Pure / deterministic — same inputs, structurally equal output.
 const again = buildDesignTokens({

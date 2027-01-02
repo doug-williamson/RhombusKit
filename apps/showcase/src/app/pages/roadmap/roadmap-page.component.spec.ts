@@ -37,18 +37,22 @@ describe('RoadmapPageComponent', () => {
     expect(el.querySelectorAll('.card').length).toBeGreaterThan(5);
   });
 
-  it('keeps the Foundations "Up next" column non-empty', () => {
-    // Foundations `now` holds the tagged deliveries (Density v1.14, Theme builder
-    // v1.15), so `next` must stay refilled by promoting items from `considering`.
-    // Without that refill the column renders empty; this is the test that catches it.
+  it('leaves no column empty', () => {
+    // Taking out what has shipped is how a column runs dry.
     const el = render();
-    const foundations = el.querySelector(
-      '.track[data-track="foundations"]',
-    ) as HTMLElement;
-    const next = foundations.querySelector(
-      '.board__col[data-col="next"]',
-    ) as HTMLElement;
-    expect(next.querySelectorAll('.card').length).toBeGreaterThan(0);
+    for (const column of Array.from(el.querySelectorAll('.board__col'))) {
+      expect(column.querySelectorAll('.card').length).toBeGreaterThan(0);
+    }
+  });
+
+  it('ties everything planned to a release, and nothing else', () => {
+    const el = render();
+    const tags = (column: string) =>
+      Array.from(el.querySelectorAll(`.board__col[data-col="${column}"] .card`)).map(
+        (card) => card.querySelector('.card__tag')?.textContent?.trim() ?? '',
+      );
+    for (const tag of [...tags('now'), ...tags('next')]) expect(tag).toMatch(/^v\d+\.\d+$/);
+    for (const tag of tags('considering')) expect(tag).not.toMatch(/^v\d/);
   });
 
   it('gives every column header a unique id (no duplicate ids across tracks)', () => {
@@ -60,12 +64,10 @@ describe('RoadmapPageComponent', () => {
   it('links a community-shaped Composite item to a prefilled component proposal', () => {
     const el = render();
     const components = el.querySelector('.track[data-track="components"]') as HTMLElement;
-    // The Composite tier (Command palette, Tree, …) is promoted to "Up next";
-    // each links to a prefilled proposal.
-    const next = components.querySelector(
-      '.board__col[data-col="next"]',
+    const considering = components.querySelector(
+      '.board__col[data-col="considering"]',
     ) as HTMLElement;
-    const link = next.querySelector('.card__link') as HTMLAnchorElement;
+    const link = considering.querySelector('.card__link') as HTMLAnchorElement;
     expect(link.href).toContain('template=3-new-component-proposal.yml');
   });
 });

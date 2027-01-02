@@ -29,6 +29,8 @@ const PACKAGES = [
   ['@rhombuskit/tokens', 'framework-agnostic design-token contract (CSS / SCSS / TS)'],
   ['@rhombuskit/theme-engine', 'light / dark / system theming runtime'],
   ['@rhombuskit/material-preset', "bridges Angular Material's M3 tokens onto the contract"],
+  ['@rhombuskit/theme-builder', 'generates AA-validated light and dark themes from a brand colour'],
+  ['@rhombuskit/mcp', 'this reference as an MCP server for AI assistants'],
 ];
 
 // Normalize CRLF → LF on read so generated output is identical on Windows and
@@ -74,7 +76,7 @@ function buildLlmsTxt() {
 
 > ${SUMMARY}
 
-RhombusKit ships four npm packages, versioned and released in lockstep:
+RhombusKit ships ${PACKAGES.length} npm packages, versioned and released in lockstep:
 
 ${packagesBlock()}
 

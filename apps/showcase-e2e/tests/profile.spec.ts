@@ -1,7 +1,10 @@
 import { test, expect, type Locator, type Page } from '@playwright/test';
+import { m3Profile } from '../../../packages/tokens/src/spec/profiles/m3';
+import { rhombusLight } from '../../../packages/tokens/src/spec/themes/rhombus-light';
+import { LOOKS, setLook, toClassic } from '../support/looks';
 
 /**
- * The m3 profile (`data-profile="m3"` on <html>).
+ * The m3 profile (`data-profile="m3"` on <html>), the docs site's only look.
  *
  * Third-party packs define CONTRACT names only. Under m3 the slots point at the
  * M3 colour roles, which such a pack gets from the base tier's derived
@@ -60,15 +63,9 @@ function resolve(page: Page, prop: string, value: string): Promise<string> {
 const css = (loc: Locator, prop: string) =>
   loc.evaluate((el, p) => getComputedStyle(el).getPropertyValue(p), prop);
 
-/** Seed the stored theme and (optionally) the showcase's stored m3 profile before any script runs. */
-async function seed(page: Page, theme: 'rhombus-light' | 'rhombus-dark', profile?: 'm3') {
-  await page.addInitScript(
-    ([t, p]) => {
-      localStorage.setItem('rhombuskit:theme-preference', t);
-      if (p) localStorage.setItem('rhombuskit:profile', p);
-    },
-    [theme, profile] as [string, string | undefined],
-  );
+/** Seed the stored theme before any script runs. */
+async function seed(page: Page, theme: string) {
+  await page.addInitScript((t) => localStorage.setItem('rhombuskit:theme-preference', t), theme);
 }
 
 /** The <html> start tag of a page as served (prerendered), before any script runs. */
@@ -82,7 +79,7 @@ async function servedHtmlTag(page: Page, path: string): Promise<string> {
 
 test.describe('m3 profile rendering', () => {
   test('a filled button takes the full corner radius', async ({ page }) => {
-    await seed(page, 'rhombus-light', 'm3');
+    await seed(page, 'rhombus-light');
     await page.goto('/components/dialog', { waitUntil: 'networkidle' });
     await expect(page.locator('html')).toHaveAttribute('data-profile', 'm3');
 
@@ -94,7 +91,7 @@ test.describe('m3 profile rendering', () => {
   });
 
   test('an outlined field has the 4px corner', async ({ page }) => {
-    await seed(page, 'rhombus-light', 'm3');
+    await seed(page, 'rhombus-light');
     await page.goto('/components/input', { waitUntil: 'networkidle' });
 
     const outline = page.locator('rhombus-input .mdc-notched-outline__leading').first();
@@ -104,7 +101,7 @@ test.describe('m3 profile rendering', () => {
   });
 
   test('the dialog title is headline-small (24px / 32px / 400)', async ({ page }) => {
-    await seed(page, 'rhombus-light', 'm3');
+    await seed(page, 'rhombus-light');
     await page.goto('/components/dialog', { waitUntil: 'networkidle' });
     await page.getByRole('button', { name: 'Move items…' }).first().click();
 
@@ -116,7 +113,7 @@ test.describe('m3 profile rendering', () => {
   });
 
   test('a dark-theme tooltip is the inverse surface', async ({ page }) => {
-    await seed(page, 'rhombus-dark', 'm3');
+    await seed(page, 'rhombus-dark');
     await page.goto('/components/tooltip', { waitUntil: 'networkidle' });
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'rhombus-dark');
     await page.getByRole('button', { name: 'Archive' }).first().hover();
@@ -129,7 +126,7 @@ test.describe('m3 profile rendering', () => {
   });
 
   test('a hovered menu item shows a visible state layer', async ({ page }) => {
-    await seed(page, 'rhombus-light', 'm3');
+    await seed(page, 'rhombus-light');
     await page.goto('/components/menu?tab=examples', { waitUntil: 'networkidle' });
     await page.locator('rhombus-menu button').first().click();
     const panel = page.locator('.mat-mdc-menu-panel').first();
@@ -150,77 +147,46 @@ test.describe('m3 profile rendering', () => {
   });
 });
 
-test.describe('runtime profile switch', () => {
-  test('the header control switches the profile without a reload and persists it', async ({ page }) => {
-    await seed(page, 'rhombus-light');
-    await page.goto('/foundations', { waitUntil: 'networkidle' });
-    const html = page.locator('html');
-    await expect(html).not.toHaveAttribute('data-profile', /.*/);
-
-    const classicBg = await rootValue(page, '--bg');
-    const classicShape = await rootValue(page, '--mat-button-filled-container-shape');
-    // A marker that only survives if the page is NOT reloaded.
-    await page.evaluate(() => ((window as unknown as { __noReload: boolean }).__noReload = true));
-
-    const control = page.locator('.showcase-shell__profile');
-    await control.locator('button', { hasText: 'M3' }).click();
-
-    await expect(html).toHaveAttribute('data-profile', 'm3');
-    expect(await page.evaluate(() => (window as unknown as { __noReload?: boolean }).__noReload)).toBe(true);
-    // The bridge follows the slot, and the RhombusKit pack is retinted.
-    expect(await rootValue(page, '--mat-button-filled-container-shape')).not.toBe(classicShape);
-    expect(await rootValue(page, '--mat-button-filled-container-shape')).toBe(
-      await rootValue(page, '--radius-full'),
-    );
-    expect(await rootValue(page, '--bg')).not.toBe(classicBg);
-    expect(await page.evaluate(() => localStorage.getItem('rhombuskit:profile'))).toBe('m3');
-
-    // The pre-paint script restores the stored profile on reload, and the
-    // service (seeded from storage) agrees with it.
-    await page.reload({ waitUntil: 'networkidle' });
-    await expect(html).toHaveAttribute('data-profile', 'm3');
-    await expect(control.locator('.mat-button-toggle-checked')).toHaveText(/M3/);
-
-    // Back to classic: the attribute and the stored preference both go.
-    await control.locator('button', { hasText: 'Classic' }).click();
-    await expect(html).not.toHaveAttribute('data-profile', /.*/);
-    expect(await rootValue(page, '--bg')).toBe(classicBg);
-    expect(await page.evaluate(() => localStorage.getItem('rhombuskit:profile'))).toBeNull();
-  });
-
-  test('the pre-paint script restores a stored m3 before the app boots', async ({ page }) => {
-    await seed(page, 'rhombus-light', 'm3');
-    // Block every script file, so only the inline pre-paint script in the
-    // prerendered HTML can set the attribute (the app would set it too, later).
-    await page.route(/\.m?js(\?|$)/, (route) => route.abort());
-    await page.goto('/foundations', { waitUntil: 'domcontentloaded' });
-    await expect(page.locator('html')).toHaveAttribute('data-profile', 'm3');
-
-    // Control: the same load with that inline script stripped stays classic, so
-    // the assertion above observes the script and nothing else.
-    await page.route('**/foundations', async (route) => {
-      const res = await route.fetch();
-      const body = (await res.text()).replace(/<script>[^<]*rhombuskit:profile[^<]*<\/script>/, '');
-      await route.fulfill({ response: res, body });
-    });
-    await page.goto('/foundations', { waitUntil: 'domcontentloaded' });
-    await expect(page.locator('html')).not.toHaveAttribute('data-profile', /.*/);
-  });
-
-  test('prerendered HTML carries no data-profile', async ({ page }) => {
+test.describe('the docs site', () => {
+  test('is in M3 as served, before any script runs', async ({ page }) => {
     for (const path of ['/', '/foundations', '/components/button']) {
       const tag = await servedHtmlTag(page, path);
       expect(tag, path).toContain('data-theme=');
-      expect(tag, path).not.toContain('data-profile');
+      expect(tag, path).toContain('data-profile="m3"');
     }
   });
+
+  for (const theme of ['rhombus-light', 'rhombus-dark'] as const) {
+    test(`never flashes another look on the way in (${theme})`, async ({ page }) => {
+      await seed(page, theme);
+      // Without its script files, the page is what a visitor sees first.
+      await page.route(/\.m?js(\?|$)/, (route) => route.abort());
+      await page.goto('/foundations', { waitUntil: 'domcontentloaded' });
+      await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
+      expect(await rootValue(page, '--bg')).toBe(m3Profile.themes[theme]['--bg']);
+    });
+  }
+});
+
+// Classic is what an app gets by not asking for M3, until 2.0 removes it.
+test('without data-profile, a page is in Classic', async ({ page }) => {
+  await seed(page, 'rhombus-light');
+  await page.goto('/foundations', { waitUntil: 'networkidle' });
+  const shape = () => rootValue(page, '--mat-button-filled-container-shape');
+  expect(await shape()).toBe(await rootValue(page, '--radius-full'));
+
+  await toClassic(page);
+  // The pack's own colours, and the bridge follows the slot back.
+  expect(await rootValue(page, '--bg')).toBe(rhombusLight['--bg']);
+  expect(await shape()).toBe(await rootValue(page, '--radius-sm'));
 });
 
 test.describe('m3 profile tokens', () => {
   test('a community theme under m3 resolves every base-tier name', async ({ page }) => {
-    await page.addInitScript(() => localStorage.setItem('rhombuskit:theme-preference', 'community-teal-light'));
+    const theme = 'community-teal-light';
+    await seed(page, theme);
     await page.goto('/foundations', { waitUntil: 'networkidle' });
-    await expect(page.locator('html')).toHaveAttribute('data-theme', 'community-teal-light');
+    await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
 
     const names = await baseNames(page);
     // Guard against a vacuous pass: the rule exists and carries the roles and slots.
@@ -228,10 +194,11 @@ test.describe('m3 profile tokens', () => {
     expect(names).toContain('--surface-container-high');
     expect(names).toContain('--rhombus-sys-tertiary');
 
+    await setLook(page, { ...LOOKS[2], theme });
     const bgClassic = await rootValue(page, '--bg');
     const shapeClassic = await rootValue(page, '--rhombus-button-shape');
 
-    await page.evaluate(() => document.documentElement.setAttribute('data-profile', 'm3'));
+    await setLook(page, { ...LOOKS[0], theme });
     expect(await unresolved(page, names)).toEqual([]);
 
     // The profile's slots reach the community theme…

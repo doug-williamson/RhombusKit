@@ -53,8 +53,7 @@ type TabId = 'overview' | 'usage' | 'examples' | 'api';
       @if (labs()) {
         <rhombus-alert class="component-page__labs" variant="warning" title="Labs: unstable">
           Import it from <code>@rhombuskit/core/labs</code>. Labs is not covered by semver:
-          it can change or go in any release. Try the examples under both the Classic
-          and M3 header profiles.
+          it can change or go in any release.
         </rhombus-alert>
       }
 

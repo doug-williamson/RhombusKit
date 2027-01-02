@@ -137,12 +137,12 @@ test.describe('provider wiring — the level is written at prerender and by the 
 test.describe('Rule T — compact button touch targets track their box', () => {
   // Material renders <span class="mat-mdc-button-touch-target"> on every
   // matButton at `height: var(--mat-button-<appearance>-touch-target-size, 48px)`,
-  // absolutely positioned and vertically centred. Unrebound, compact's 28/36/44px
-  // boxes overhang it by 10/6/2px PER SIDE — worse than default at every size.
+  // absolutely positioned and vertically centred. Unrebound, compact's 28/36px
+  // boxes overhang it by 10/6px PER SIDE — worse than default.
   const SIZES: ReadonlyArray<{ cls: string; compactPx: number }> = [
     { cls: 'rhombus-button--sm', compactPx: 28 },
     { cls: 'rhombus-button--md', compactPx: 36 },
-    { cls: 'rhombus-button--lg', compactPx: 44 },
+    { cls: 'rhombus-button--lg', compactPx: 52 },
   ];
 
   for (const { cls, compactPx } of SIZES) {
@@ -223,7 +223,6 @@ test.describe('density × profile — m3 heights stay density-driven', () => {
   for (const { level, px } of LEVELS) {
     test(`m3 lg button = --field-height at ${level ?? 'default'} (${px}px)`, async ({ page }) => {
       await page.goto('/components/button?tab=examples', { waitUntil: 'networkidle' });
-      await page.evaluate(() => document.documentElement.setAttribute('data-profile', 'm3'));
       if (level) await setDensity(page, level);
       else await clearDensity(page);
 

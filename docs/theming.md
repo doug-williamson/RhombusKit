@@ -29,7 +29,7 @@ token system in [`@rhombuskit/tokens`](https://www.npmjs.com/package/@rhombuskit
 4. **Base tier** — names a pack may leave out: the M3 colour roles and the
    `--rhombus-*` slot tokens that components and the Material bridge read. Their defaults
    derive from the CONTRACT and re-resolve on `<html>` and on every `[data-theme]`
-   element; [profiles](#profiles) remap them. See the
+   element; the M3 [profile](#profiles) remaps them. See the
    [tokens README](../packages/tokens/README.md#base-tier-m3-colour-roles).
 
 A theme pack is emitted as a CSS block scoped to a `data-theme` attribute on `<html>`:
@@ -69,10 +69,11 @@ custom properties they declare):
 > auto-applies the bridge at `:root`. Add the `@include preset.material-bridge();`
 > line above. This makes the bridge opt-in and lets you scope it to a Material subtree.
 
-Register the theme runtime in your app providers:
+Register the theme runtime and [Material 3](#profiles) in your app providers:
 
 ```ts
 // app.config.ts
+import { provideRhombusProfile } from '@rhombuskit/core';
 import { provideRhombusTheme } from '@rhombuskit/theme-engine';
 
 export const appConfig: ApplicationConfig = {
@@ -83,6 +84,7 @@ export const appConfig: ApplicationConfig = {
       dark: 'rhombus-dark',    // ThemeName applied for "dark"
       default: 'system',       // 'system' | a ThemeName — used before any choice is stored
     }),
+    provideRhombusProfile('m3'),
   ],
 };
 ```
@@ -247,9 +249,9 @@ WCAG 2.1 AA in both themes.
 Put overrides on a `[data-theme]` element (or `<html>`), as above. The base tier's slot
 tokens take their CONTRACT colours from the nearest such element, so an override on a
 plain element (`.sidebar { --border: … }`) doesn't reach what reads a slot. To retint a
-subtree, give it a `data-theme` and override there. Under the m3 [profile](#profiles),
-the RhombusKit packs' neutrals and error red are retinted; restate your own under the
-profile selector as described there.
+subtree, give it a `data-theme` and override there. Under the M3 [profile](#profiles),
+the RhombusKit packs' neutrals and error red take M3's tones, so restate your own as in
+[Overriding M3's values](#overriding-m3s-values).
 
 ## Density
 
@@ -382,21 +384,31 @@ visible change, not hypothetical.
 
 ## Profiles
 
-A profile restyles the whole kit toward a design language without changing your theme
-pack. Two ship: `classic`, RhombusKit's own look and the default, and `m3`, which moves the
-kit toward Material 3. Set it once at bootstrap:
+A profile is the look of the whole kit, on top of your theme pack. Use **Material 3**
+(`m3`). The other one, **Classic**, is the look RhombusKit started with. It is deprecated
+and goes in 2.0, and until then an app that doesn't ask for M3 still gets it: see
+[Moving from Classic](#moving-from-classic).
+
+`ng add @rhombuskit/core` turns M3 on. By hand, it is one provider at bootstrap:
 
 ```ts
 import { provideRhombusProfile } from '@rhombuskit/core';
 
 bootstrapApplication(App, {
-  providers: [provideRhombusProfile('m3')], // 'classic' | 'm3'
+  providers: [provideRhombusProfile('m3')],
 });
 ```
 
-`'m3'` writes `data-profile="m3"` on `<html>`, and `'classic'` writes nothing. The m3 blocks
-already ship in `@rhombuskit/tokens/css` and `/scss` (the slot and motion block also in the
-primitives entry, for bring-your-own packs), so there is no extra import. Under m3:
+It writes `data-profile="m3"` on `<html>`. If your app isn't prerendered, write that in
+`index.html` too, so that the page has the look before Angular starts:
+
+```html
+<html lang="en" data-theme="rhombus-light" data-profile="m3">
+```
+
+The M3 blocks already ship in `@rhombuskit/tokens/css` and `/scss` (the slot and motion
+block also in the primitives entry, for bring-your-own packs), so there is no extra import.
+Under M3:
 
 - **Slot tokens** take their M3 values. These are the `--rhombus-sys-*` system roles the
   Material bridge reads, and component slots such as `--rhombus-button-shape` (fully
@@ -416,20 +428,12 @@ primitives entry, for bring-your-own packs), so there is no extra import. Under 
 
   A custom pack keeps its own colours, but still gets the slots and motion.
 
-Switch at runtime through `RhombusProfileService`:
+### Overriding M3's values
 
-```ts
-inject(RhombusProfileService).profile.set('m3');
-```
-
-To keep a profile across reloads without a flash, restore the attribute in the same
-pre-paint script as the theme (see [No flash on first paint](#no-flash-on-first-paint)).
-Then pass the stored value to `provideRhombusProfile()`.
-
-The profile's blocks outrank `:root` and the packs, so an override written for classic
-doesn't apply under m3. To restyle a slot under the profile, repeat the profile's selector
-in a stylesheet loaded after the tokens CSS (the selectors tie, so order decides), with the
-nested-scope half if you use scoped themes:
+M3's blocks outrank `:root` and the packs, so an override on either doesn't apply to a
+value that M3 sets. To restyle a slot, repeat M3's selector in a stylesheet loaded after
+the tokens CSS (the selectors tie, so order decides), with the nested-scope half if you use
+scoped themes:
 
 ```css
 :root[data-profile='m3'],
@@ -438,10 +442,29 @@ nested-scope half if you use scoped themes:
 }
 ```
 
-If you customised any of those colours on a RhombusKit pack, m3 replaces yours too. Restate
-them under `:root[data-profile='m3'][data-theme='rhombus-light']` (and
+If you customised any of the colours above on a RhombusKit pack, M3 replaces yours too.
+Restate them under `:root[data-profile='m3'][data-theme='rhombus-light']` (and
 `:root[data-profile='m3'] [data-theme='rhombus-light']` for scoped themes), after the
 tokens CSS.
+
+### Moving from Classic
+
+Classic looks as it always has until 2.0, which removes it. It gets no new looks before
+then, only fixes for accessibility and for things that are broken. To move:
+
+1. Add `provideRhombusProfile('m3')` to your bootstrap providers, and `data-profile="m3"`
+   to `<html>` in `index.html`.
+2. Check your own overrides of `--rhombus-*`, `--motion-*` and the colours listed above.
+   Those written on `:root` or on a pack stop applying, so restate them as in
+   [Overriding M3's values](#overriding-m3s-values).
+3. If your app switches between the two looks, remove the switch. `RhombusProfileService`
+   and the `RhombusProfile` type go in 2.0 as well.
+
+Not ready yet? `provideRhombusProfile('classic')` keeps Classic, and says you know: without
+it, an app with no profile logs a reminder in development.
+
+From 2.0, M3 needs no setting. `ng update` will remove `provideRhombusProfile()` and the
+`data-profile` attribute for you.
 
 ## Foundations: type, spacing, shape, state
 
@@ -546,7 +569,8 @@ system in tokens instead of hard-coded pixels:
 [`@rhombuskit/material-preset`](https://www.npmjs.com/package/@rhombuskit/material-preset)
 maps Angular Material's M3 system tokens (`--mat-sys-*`) onto RhombusKit's system slots,
 which default to the CONTRACT — e.g. `--mat-sys-primary` reads `--rhombus-sys-primary`,
-whose classic value is `var(--btn-primary-bg)` (and the m3 [profile](#profiles) remaps it).
+whose default is `var(--btn-primary-bg)`. The M3 [profile](#profiles) gives some of the
+slots other values.
 With the bridge included, Material components inherit the active theme automatically; no
 `.mat-mdc-*` overrides, no hard-coded colours, and no hand-maintained `mat.theme()` →
 `--mat-sys-*` mapping to keep in sync.
@@ -575,7 +599,7 @@ existing consumers must add the `@include` line above.
 | Material system tokens | sourced from |
 | --- | --- |
 | colour + elevation roles | the `--rhombus-sys-<role>` slots, which default to the semantic CONTRACT (`--surface-0`, `--text-primary`, …) |
-| the M3-only colour roles (tertiary, the extra surface-container steps, inverse, scrim) | their `--rhombus-sys-<role>` slots, under the [m3 profile](#profiles) only |
+| the M3-only colour roles (tertiary, the extra surface-container steps, inverse, scrim) | their `--rhombus-sys-<role>` slots, under the M3 [profile](#profiles) only |
 | `--mat-sys-brand-family` / `-plain-family` and each role's `-font` | `--rhombus-sys-brand-family` / `--rhombus-sys-plain-family` |
 | `--mat-sys-*-state-layer-opacity` (4) | `--state-*-opacity` |
 | `--mat-sys-corner-*` (all 12, including the 5 directional composites) | `--radius-*` |
@@ -589,10 +613,10 @@ Because every value is a `var()` into a token, retuning a token re-themes Rhombu
 components and Material's identically — that is the whole point of the layer, and it is why
 the preset holds no literal values of its own.
 
-Classic leaves the M3-only roles to `mat.theme()`, because declaring them would replace the
-values it supplies to the snack bar, bottom sheet and card. Under the m3 profile the bridge
-declares them, so those components take the generated tonal roles. `mat.theme()` picks light
-or dark by `color-scheme`, which the kit's themes set, so remove the
+Under M3 the bridge declares the M3-only roles, so the snack bar, bottom sheet and card take
+the generated tonal roles. Classic leaves those roles to `mat.theme()`, because declaring
+them would replace the values it supplies to those components. `mat.theme()` picks light or
+dark by `color-scheme`, which the kit's themes set, so remove the
 `body { color-scheme: light }` that Angular Material's starter styles add: it holds both
 those roles and native controls to light.
 

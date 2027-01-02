@@ -11,7 +11,10 @@
       "outputs": ["{options.outputPath}"],
       "options": {
         "outputPath": "dist/apps/showcase",
-        "index": "apps/showcase/src/index.html",
+        "index": {
+          "input": "apps/showcase/src/index.html",
+          "output": "404.html"
+        },
         "browser": "apps/showcase/src/main.ts",
         "server": "apps/showcase/src/main.server.ts",
         "outputMode": "static",
@@ -87,7 +90,7 @@
       "options": {
         "buildTarget": "showcase:build",
         "staticFilePath": "dist/apps/showcase/browser",
-        "spa": true
+        "spa": false
       }
     }
   }

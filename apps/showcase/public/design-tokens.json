@@ -1,5 +1,5 @@
 {
-  "$description": "RhombusKit design tokens — generated from @rhombuskit/tokens; do not edit by hand. Token names map to CSS custom properties by prefixing \"--\" (e.g. text-primary → --text-primary). The \"primitives\" set is the palette / radius / motion / font base; \"light\" and \"dark\" are the semantic theme packs, with the font tokens aliased into primitives. Import into Figma via Tokens Studio.",
+  "$description": "RhombusKit design tokens — generated from @rhombuskit/tokens; do not edit by hand. Token names map to CSS custom properties by prefixing \"--\" (e.g. text-primary → --text-primary). The \"primitives\" set is the palette / radius / motion / font base; \"light\" and \"dark\" are the semantic theme packs as Material 3 renders them, with the font tokens aliased into primitives. Import into Figma via Tokens Studio.",
   "primitives": {
     "slate-50": {
       "$type": "color",
@@ -515,7 +515,7 @@
     },
     "motion-duration-fast": {
       "$type": "duration",
-      "$value": "120ms"
+      "$value": "100ms"
     },
     "motion-duration-base": {
       "$type": "duration",
@@ -523,39 +523,39 @@
     },
     "motion-duration-slow": {
       "$type": "duration",
-      "$value": "240ms"
+      "$value": "250ms"
     },
     "motion-ease-standard": {
       "$type": "cubicBezier",
-      "$value": "cubic-bezier(0.4, 0, 0.2, 1)"
+      "$value": "cubic-bezier(0.2, 0, 0, 1)"
     },
     "motion-ease-emphasized": {
       "$type": "cubicBezier",
-      "$value": "cubic-bezier(0.2, 0, 0, 1)"
+      "$value": "cubic-bezier(0.05, 0.7, 0.1, 1)"
     },
     "motion-ease-decelerate": {
       "$type": "cubicBezier",
-      "$value": "cubic-bezier(0, 0, 0.2, 1)"
+      "$value": "cubic-bezier(0, 0, 0, 1)"
     },
     "motion-ease-accelerate": {
       "$type": "cubicBezier",
-      "$value": "cubic-bezier(0.4, 0, 1, 1)"
+      "$value": "cubic-bezier(0.3, 0, 1, 1)"
     },
     "motion-ease-standard-decelerate": {
       "$type": "cubicBezier",
-      "$value": "cubic-bezier(0, 0, 0.2, 1)"
+      "$value": "cubic-bezier(0, 0, 0, 1)"
     },
     "motion-ease-standard-accelerate": {
       "$type": "cubicBezier",
-      "$value": "cubic-bezier(0.4, 0, 1, 1)"
+      "$value": "cubic-bezier(0.3, 0, 1, 1)"
     },
     "motion-ease-emphasized-decelerate": {
       "$type": "cubicBezier",
-      "$value": "cubic-bezier(0, 0, 0.2, 1)"
+      "$value": "cubic-bezier(0.05, 0.7, 0.1, 1)"
     },
     "motion-ease-emphasized-accelerate": {
       "$type": "cubicBezier",
-      "$value": "cubic-bezier(0.4, 0, 1, 1)"
+      "$value": "cubic-bezier(0.3, 0, 0.8, 0.15)"
     },
     "border-width": {
       "$type": "dimension",
@@ -589,43 +589,43 @@
   "light": {
     "bg": {
       "$type": "color",
-      "$value": "#f8fafc"
+      "$value": "#fef7ff"
     },
     "bg-subtle": {
       "$type": "color",
-      "$value": "#f1f5f9"
+      "$value": "#f8f1fa"
     },
     "surface-0": {
       "$type": "color",
-      "$value": "#ffffff"
+      "$value": "#f8f1fa"
     },
     "surface-1": {
       "$type": "color",
-      "$value": "#f1f5f9"
+      "$value": "#f2ecf4"
     },
     "surface-2": {
       "$type": "color",
-      "$value": "#e2e8f0"
+      "$value": "#ece6ee"
     },
     "surface-3": {
       "$type": "color",
-      "$value": "#cbd5e1"
+      "$value": "#e7e0e8"
     },
     "text-primary": {
       "$type": "color",
-      "$value": "#0f172a"
+      "$value": "#1d1b20"
     },
     "text-secondary": {
       "$type": "color",
-      "$value": "#475569"
+      "$value": "#49454e"
     },
     "text-muted": {
       "$type": "color",
-      "$value": "#64748b"
+      "$value": "#49454e"
     },
     "text-disabled": {
       "$type": "color",
-      "$value": "#cbd5e1"
+      "$value": "#1d1b2061"
     },
     "text-accent": {
       "$type": "color",
@@ -637,11 +637,11 @@
     },
     "border": {
       "$type": "color",
-      "$value": "#e2e8f0"
+      "$value": "#cbc4cf"
     },
     "border-strong": {
       "$type": "color",
-      "$value": "#94a3b8"
+      "$value": "#7a757f"
     },
     "border-accent": {
       "$type": "color",
@@ -657,7 +657,7 @@
     },
     "error": {
       "$type": "color",
-      "$value": "#dc2626"
+      "$value": "#ba1a1a"
     },
     "error-bg": {
       "$type": "color",
@@ -685,7 +685,7 @@
     },
     "switch-track-off": {
       "$type": "color",
-      "$value": "#cbd5e1"
+      "$value": "#e7e0e8"
     },
     "switch-track-on": {
       "$type": "color",
@@ -693,19 +693,19 @@
     },
     "tooltip-bg": {
       "$type": "color",
-      "$value": "#0f172a"
+      "$value": "#322f35"
     },
     "tooltip-text": {
       "$type": "color",
-      "$value": "#ffffff"
+      "$value": "#f5eff7"
     },
     "toast-info-bg": {
       "$type": "color",
-      "$value": "#f1f5f9"
+      "$value": "#ece6ee"
     },
     "toast-info-text": {
       "$type": "color",
-      "$value": "#334155"
+      "$value": "#1d1b20"
     },
     "toast-success-bg": {
       "$type": "color",
@@ -789,19 +789,19 @@
     },
     "status-archived-bg": {
       "$type": "color",
-      "$value": "#f1f5f9"
+      "$value": "#ece6ee"
     },
     "status-archived-text": {
       "$type": "color",
-      "$value": "#475569"
+      "$value": "#49454e"
     },
     "ink-surface": {
       "$type": "color",
-      "$value": "#0f172a"
+      "$value": "#1d1b20"
     },
     "ink-on-surface": {
       "$type": "color",
-      "$value": "#f8fafc"
+      "$value": "#f5eff7"
     },
     "code-keyword": {
       "$type": "color",
@@ -821,53 +821,53 @@
     },
     "code-comment": {
       "$type": "color",
-      "$value": "#64748b"
+      "$value": "#49454e"
     },
     "code-punctuation": {
       "$type": "color",
-      "$value": "#475569"
+      "$value": "#49454e"
     }
   },
   "dark": {
     "bg": {
       "$type": "color",
-      "$value": "#020617"
+      "$value": "#151218"
     },
     "bg-subtle": {
       "$type": "color",
-      "$value": "#0f172a"
+      "$value": "#1d1b20"
     },
     "surface-0": {
       "$type": "color",
-      "$value": "#0f172a"
+      "$value": "#1d1b20"
     },
     "surface-1": {
       "$type": "color",
-      "$value": "#1e293b"
+      "$value": "#211f24"
     },
     "surface-2": {
       "$type": "color",
-      "$value": "#334155"
+      "$value": "#2b292f"
     },
     "surface-3": {
       "$type": "color",
-      "$value": "#475569"
+      "$value": "#36343a"
     },
     "text-primary": {
       "$type": "color",
-      "$value": "#f8fafc"
+      "$value": "#e7e0e8"
     },
     "text-secondary": {
       "$type": "color",
-      "$value": "#cbd5e1"
+      "$value": "#cbc4cf"
     },
     "text-muted": {
       "$type": "color",
-      "$value": "#94a3b8"
+      "$value": "#cbc4cf"
     },
     "text-disabled": {
       "$type": "color",
-      "$value": "#475569"
+      "$value": "#e7e0e861"
     },
     "text-accent": {
       "$type": "color",
@@ -879,11 +879,11 @@
     },
     "border": {
       "$type": "color",
-      "$value": "#334155"
+      "$value": "#49454e"
     },
     "border-strong": {
       "$type": "color",
-      "$value": "#64748b"
+      "$value": "#948f99"
     },
     "border-accent": {
       "$type": "color",
@@ -899,7 +899,7 @@
     },
     "error": {
       "$type": "color",
-      "$value": "#ef4444"
+      "$value": "#ffb4ab"
     },
     "error-bg": {
       "$type": "color",
@@ -923,11 +923,11 @@
     },
     "nav-active-text": {
       "$type": "color",
-      "$value": "#f8fafc"
+      "$value": "#e7e0e8"
     },
     "switch-track-off": {
       "$type": "color",
-      "$value": "#475569"
+      "$value": "#36343a"
     },
     "switch-track-on": {
       "$type": "color",
@@ -935,19 +935,19 @@
     },
     "tooltip-bg": {
       "$type": "color",
-      "$value": "#334155"
+      "$value": "#e7e0e8"
     },
     "tooltip-text": {
       "$type": "color",
-      "$value": "#ffffff"
+      "$value": "#322f35"
     },
     "toast-info-bg": {
       "$type": "color",
-      "$value": "#1e293b"
+      "$value": "#2b292f"
     },
     "toast-info-text": {
       "$type": "color",
-      "$value": "#e2e8f0"
+      "$value": "#e7e0e8"
     },
     "toast-success-bg": {
       "$type": "color",
@@ -1031,19 +1031,19 @@
     },
     "status-archived-bg": {
       "$type": "color",
-      "$value": "#1e293b"
+      "$value": "#2b292f"
     },
     "status-archived-text": {
       "$type": "color",
-      "$value": "#94a3b8"
+      "$value": "#cbc4cf"
     },
     "ink-surface": {
       "$type": "color",
-      "$value": "#0f172a"
+      "$value": "#1d1b20"
     },
     "ink-on-surface": {
       "$type": "color",
-      "$value": "#f8fafc"
+      "$value": "#f5eff7"
     },
     "code-keyword": {
       "$type": "color",
@@ -1063,11 +1063,11 @@
     },
     "code-comment": {
       "$type": "color",
-      "$value": "#94a3b8"
+      "$value": "#cbc4cf"
     },
     "code-punctuation": {
       "$type": "color",
-      "$value": "#cbd5e1"
+      "$value": "#cbc4cf"
     }
   },
   "$themes": [

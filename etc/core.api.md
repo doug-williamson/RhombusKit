@@ -542,9 +542,11 @@
   toggle: () => void
 
 ### RhombusProfile (type)
+  @deprecated 2.0 removes Classic, which leaves one look. Pass `'m3'` to `provideRhombusProfile()` and drop any switch between the two.
   type RhombusProfile = 'classic' | 'm3'
 
 ### RhombusProfileService (class)
+  @deprecated 2.0 removes Classic, so there will be nothing to switch. Use `provideRhombusProfile('m3')`.
   readonly profile: _angular_core.WritableSignal<RhombusProfile>
 
 ### RhombusProgressBarComponent (class)
@@ -971,4 +973,6 @@
   provideRhombusIcons: (icons: RhombusIconSet) => EnvironmentProviders
 
 ### provideRhombusProfile (function)
+  provideRhombusProfile: (profile: "m3") => EnvironmentProviders
   provideRhombusProfile: (profile: RhombusProfile) => EnvironmentProviders
+  @deprecated 2.0 removes Classic. Pass `'m3'`.

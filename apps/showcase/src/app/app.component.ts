@@ -19,7 +19,6 @@ import { AnalyticsService } from './shared/analytics.service';
 import { CommandPaletteComponent } from './shared/command-palette.component';
 import { COMPANY } from './shared/company';
 import { NAV_GROUPS } from './shared/navigation';
-import { ProfileToggleComponent } from './shared/profile-toggle.component';
 import { communityThemeCss } from './pages/themes/community-themes';
 
 /** The "learn" group split out of the sidebar into the header "Guides" menu. */
@@ -64,7 +63,6 @@ const GUIDES = (NAV_GROUPS.find((g) => g.label === GUIDES_GROUP)?.items ?? []).f
     RhombusPalettePickerComponent,
     RhombusThemeMenuComponent,
     CommandPaletteComponent,
-    ProfileToggleComponent,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
@@ -107,7 +105,6 @@ const GUIDES = (NAV_GROUPS.find((g) => g.label === GUIDES_GROUP)?.items ?? []).f
         <kbd class="showcase-shell__search-kbd">⌘K</kbd>
       </button>
 
-      <app-profile-toggle shellHeaderActions class="showcase-shell__profile" />
       <rhombus-mode-menu shellHeaderActions class="showcase-shell__theme-split" />
       <rhombus-palette-picker shellHeaderActions class="showcase-shell__theme-split" />
       <rhombus-theme-menu shellHeaderActions class="showcase-shell__theme-menu" />

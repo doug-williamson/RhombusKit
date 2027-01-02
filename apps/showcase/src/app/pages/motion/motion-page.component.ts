@@ -1,22 +1,20 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { tokens } from '@rhombuskit/tokens';
+import { PRIMITIVES } from '../../shared/m3-tokens';
 
 interface MotionToken {
   name: string; // e.g. "--motion-duration-fast"
-  value: string; // e.g. "120ms"
+  value: string; // e.g. "100ms"
 }
 
-const PRIM = tokens.primitives;
-
 // Derived from the generated primitives so this reference tracks the source.
-const DURATIONS: MotionToken[] = Object.keys(PRIM)
-  .filter((k) => k.startsWith('motion-duration-'))
-  .map((k) => ({ name: `--${k}`, value: PRIM[k as keyof typeof PRIM] }));
+const motionTokens = (prefix: string): MotionToken[] =>
+  Object.entries(PRIMITIVES)
+    .filter(([name]) => name.startsWith(prefix))
+    .map(([name, value]) => ({ name: `--${name}`, value }));
 
-const EASINGS: MotionToken[] = Object.keys(PRIM)
-  .filter((k) => k.startsWith('motion-ease-'))
-  .map((k) => ({ name: `--${k}`, value: PRIM[k as keyof typeof PRIM] }));
+const DURATIONS = motionTokens('motion-duration-');
+const EASINGS = motionTokens('motion-ease-');
 
 @Component({
   selector: 'app-motion-page',

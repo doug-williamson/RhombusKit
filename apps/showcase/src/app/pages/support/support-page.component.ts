@@ -10,10 +10,8 @@ const REPO = 'https://github.com/doug-williamson/RhombusKit';
  * `/support` — a quiet, honest sponsorship page. The framing is deliberately
  * personal: RhombusKit is a company's project, but one person builds it with AI
  * tooling, and sponsorship is a longevity signal, not a paywall (every component
- * and fix stays free + MIT).
- * The GitHub Sponsors links go live the moment enrollment completes — no code
- * change needed (see .github/FUNDING.yml). It also surfaces the no-cost ways to
- * help, so the page reinforces the contribution flywheel rather than only asking.
+ * and fix stays free + MIT). It also surfaces the no-cost ways to help, so the page
+ * reinforces the contribution flywheel rather than only asking.
  */
 @Component({
   selector: 'app-support-page',

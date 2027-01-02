@@ -4,6 +4,7 @@ import {
   makeEnvironmentProviders,
   provideEnvironmentInitializer,
 } from '@angular/core';
+import { CLASSIC_NOTICE } from '../profile/classic-notice';
 import { RhombusIconRegistry } from './rhombus-icon-registry';
 
 /**
@@ -39,5 +40,6 @@ export function provideRhombusIcons(
     provideEnvironmentInitializer(() => {
       inject(RhombusIconRegistry).register(icons);
     }),
+    CLASSIC_NOTICE,
   ]);
 }

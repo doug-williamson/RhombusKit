@@ -20,10 +20,10 @@ const PACKAGE_JSON = JSON.stringify(
       '@angular/material': '^21.0.0',
       '@angular/platform-browser': '^21.0.0',
       '@angular/router': '^21.0.0',
-      '@rhombuskit/core': '^1.8.0',
-      '@rhombuskit/material-preset': '^1.8.0',
-      '@rhombuskit/theme-engine': '^1.8.0',
-      '@rhombuskit/tokens': '^1.8.0',
+      '@rhombuskit/core': '^1.20.0',
+      '@rhombuskit/material-preset': '^1.20.0',
+      '@rhombuskit/theme-engine': '^1.20.0',
+      '@rhombuskit/tokens': '^1.20.0',
       // Optional peer of @rhombuskit/core: the Code Block component lazy-loads
       // highlight.js via dynamic `import('highlight.js/lib/languages/*')`. The app
       // bundler resolves those at build time, so without this dep `ng build`/`ng
@@ -107,7 +107,7 @@ const TSCONFIG_APP_JSON = JSON.stringify(
 );
 
 const INDEX_HTML = `<!doctype html>
-<html lang="en" data-theme="rhombus-light">
+<html lang="en" data-theme="rhombus-light" data-profile="m3">
   <head>
     <meta charset="utf-8" />
     <title>RhombusKit starter</title>
@@ -120,11 +120,12 @@ const INDEX_HTML = `<!doctype html>
 `;
 
 const MAIN_TS = `import { bootstrapApplication } from '@angular/platform-browser';
+import { provideRhombusProfile } from '@rhombuskit/core';
 import { provideRhombusTheme } from '@rhombuskit/theme-engine';
 import { AppComponent } from './app/app.component';
 
 bootstrapApplication(AppComponent, {
-  providers: [provideRhombusTheme()],
+  providers: [provideRhombusTheme(), provideRhombusProfile('m3')],
 }).catch((err) => console.error(err));
 `;
 

@@ -45,7 +45,7 @@ const CASES: ReadonlyArray<{ route: string; rows: readonly Row[] }> = [
       // .mdc-button to out-specify Material's pinned 40px height.
       { sel: '.rhombus-button--sm', prop: 'min-height', expect: '32px', why: 'scss:36' },
       { sel: '.rhombus-button--md', prop: 'min-height', expect: '40px', why: 'scss:37' },
-      { sel: '.rhombus-button--lg', prop: 'min-height', expect: '48px', why: 'scss:38' },
+      { sel: '.rhombus-button--lg', prop: 'min-height', expect: '56px', why: '--rhombus-button-height-lg, as tall as a field' },
       // The per-size padding ramp §7.1 keeps as per-level rules rather than
       // flattening onto one token — v1 flattened it and lost 12/16/24.
       { sel: '.rhombus-button--sm', prop: 'padding-left', expect: '12px', why: 'scss:36' },
@@ -120,7 +120,7 @@ const CASES: ReadonlyArray<{ route: string; rows: readonly Row[] }> = [
       // (16px) here and grew every nav item by 4px per side at default.
       { sel: 'main .rhombus-nav-list__item', prop: 'padding-left', expect: '12px', why: 'scss:81' },
       { sel: 'main .rhombus-nav-list__item', prop: 'padding-top', expect: '8px', why: 'scss:81' },
-      { sel: 'main .rhombus-nav-list__item', prop: 'column-gap', expect: '10px', why: 'scss:80' },
+      { sel: 'main .rhombus-nav-list__item', prop: 'column-gap', expect: '12px', why: '--rhombus-nav-list-item-gap' },
       // The base root gap at default. This pins ONE endpoint of ONE ramp — it is
       // NOT a gate on the base-vs---list inversion the SCSS comment worries
       // about (that needs both gaps compared at compact and comfortable, which

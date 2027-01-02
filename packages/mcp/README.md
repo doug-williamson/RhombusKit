@@ -38,7 +38,7 @@ The server runs over stdio and needs no install — `npx` fetches it on demand.
 | `rhombuskit://api/core`         | `@rhombuskit/core` public API surface           |
 | `rhombuskit://api/theme-engine` | `@rhombuskit/theme-engine` public API surface   |
 | `rhombuskit://api/tokens`       | `@rhombuskit/tokens` public API surface         |
-| `rhombuskit://tokens/contract`  | The design-token CONTRACT with light/dark values |
+| `rhombuskit://tokens/contract`  | The design-token CONTRACT with light/dark values in Material 3 |
 | `rhombuskit://docs/theming`     | The theming guide                               |
 | `rhombuskit://components`       | The component + guide page list                 |
 
@@ -47,7 +47,7 @@ The server runs over stdio and needs no install — `npx` fetches it on demand.
 - `search_components(query?)` — find components by name, slug, or group.
 - `get_component_api(name)` — the public API for a symbol (class, type, interface…).
 - `list_tokens(query?)` — list CONTRACT tokens, optionally filtered by name or type.
-- `get_token(name)` — a token's type and its light/dark values.
+- `get_token(name)` — a token's type and its light/dark values in Material 3.
 
 ## Programmatic use
 

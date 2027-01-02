@@ -22,7 +22,7 @@ const SIZES = {
 /** What the showcase restores before first paint: the first look in LOOKS. */
 const STORED = [
   { name: 'rhombuskit:theme-preference', value: 'rhombus-light' },
-  // Mirrors PROFILE_STORAGE_KEY in apps/showcase/src/app/shared/profile-preference.ts.
+  // Only for a `--base` from before the site was M3 only, when it stored the look too.
   { name: 'rhombuskit:profile', value: 'm3' },
 ];
 

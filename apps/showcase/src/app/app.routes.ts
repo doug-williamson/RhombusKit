@@ -367,4 +367,9 @@ export const appRoutes: Route[] = [
     pathMatch: 'full',
     loadComponent: () => import('./pages/home/home-page.component'),
   },
+  {
+    path: '**',
+    title: 'Page not found',
+    loadComponent: () => import('./pages/not-found/not-found-page.component'),
+  },
 ];

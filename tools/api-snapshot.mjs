@@ -94,6 +94,14 @@ function membersBlock(checker, type) {
   return lines.length ? lines.join('\n') : '  // (no public members)';
 }
 
+/** A declaration's `@deprecated` tag as a line of the report, or '' without one. */
+function deprecation(decl) {
+  const tag = ts.getJSDocDeprecatedTag(decl);
+  if (!tag) return '';
+  const text = (ts.getTextOfJSDocComment(tag.comment) ?? '').replace(/\s+/g, ' ').trim();
+  return `\n  @deprecated ${text}`.trimEnd();
+}
+
 function renderExport(checker, exportSymbol) {
   const name = exportSymbol.getName();
   const sym =
@@ -106,7 +114,7 @@ function renderExport(checker, exportSymbol) {
   if (ts.isClassDeclaration(decl) || ts.isInterfaceDeclaration(decl)) {
     const kind = ts.isClassDeclaration(decl) ? 'class' : 'interface';
     const instanceType = checker.getDeclaredTypeOfSymbol(sym);
-    return `### ${name} (${kind})\n${membersBlock(checker, instanceType)}`;
+    return `### ${name} (${kind})${deprecation(decl)}\n${membersBlock(checker, instanceType)}`;
   }
   if (ts.isTypeAliasDeclaration(decl)) {
     // typeToString renders a named alias as its own name; use the declaration's
@@ -114,15 +122,20 @@ function renderExport(checker, exportSymbol) {
     const params = decl.typeParameters
       ? `<${decl.typeParameters.map((p) => p.getText()).join(', ')}>`
       : '';
-    return `### ${name} (type)\n  type ${name}${params} = ${decl.type.getText()}`;
+    return `### ${name} (type)${deprecation(decl)}\n  type ${name}${params} = ${decl.type.getText()}`;
   }
   if (ts.isEnumDeclaration(decl)) {
     const members = decl.members.map((m) => `  ${m.name.getText()}`).sort();
     return `### ${name} (enum)\n${members.join('\n')}`;
   }
   if (ts.isFunctionDeclaration(decl)) {
-    const t = checker.getTypeOfSymbolAtLocation(sym, decl);
-    return `### ${name} (function)\n  ${name}: ${checker.typeToString(t, decl, TYPE_FLAGS)}`;
+    // One line per overload, because one of them can be deprecated on its own.
+    const overloads = sym.declarations.filter(ts.isFunctionDeclaration).map((d) => {
+      const flags = TYPE_FLAGS | ts.TypeFormatFlags.WriteArrowStyleSignature;
+      const signature = checker.signatureToString(checker.getSignatureFromDeclaration(d), d, flags);
+      return `  ${name}: ${signature}${deprecation(d)}`;
+    });
+    return `### ${name} (function)\n${overloads.join('\n')}`;
   }
   // const / variable / namespace / other value export
   const t = checker.getTypeOfSymbolAtLocation(sym, decl);

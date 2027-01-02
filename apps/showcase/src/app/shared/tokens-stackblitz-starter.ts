@@ -8,7 +8,7 @@ import type { Project } from '@stackblitz/sdk';
 // is the package's own `./css` export (dist/css/theme-rhombus.css).
 
 const INDEX_HTML = `<!doctype html>
-<html lang="en" data-theme="rhombus-light">
+<html lang="en" data-theme="rhombus-light" data-profile="m3">
   <head>
     <meta charset="utf-8" />
     <title>RhombusKit tokens — no framework</title>

@@ -17,12 +17,11 @@ interface Track {
 
 /**
  * `/roadmap` — a public Now / Next / Considering board across two parallel
- * tracks: the component library (shipped in themed release-train "packs") and
- * the non-component Foundations work (system depth, theming, DX). The
- * "Considering" columns are explicitly community-shaped: requests and upvotes
- * move items up, and each component gap links to a prefilled proposal. Tied to
- * release trains, not dates. Data is committed in roadmap-data.ts (a launch-time
- * Action can regenerate it from a Projects board + top-voted Discussions).
+ * tracks: the components, and the Foundations work (looks, themes, Angular
+ * versions, tooling). The "Considering" columns are explicitly community-shaped:
+ * requests and upvotes move items up, and each component gap links to a
+ * prefilled proposal. Tied to releases, not dates. The items are in
+ * roadmap-data.ts.
  */
 @Component({
   selector: 'app-roadmap-page',
@@ -33,17 +32,16 @@ interface Track {
       <header class="showcase-page__header">
         <h1>Roadmap</h1>
         <p class="roadmap__lead">
-          You help build this roadmap. It runs on two tracks —
-          <strong>Components</strong> (shipped in themed release-train packs) and
-          <strong>Foundations</strong> (theming, motion, RTL, and tooling). The
-          <strong>Considering</strong> columns are shaped by what the community
-          requests and upvotes. Items track release trains, not calendar dates.
+          You help build this roadmap. It runs on two tracks:
+          <strong>Components</strong>, and <strong>Foundations</strong> (looks,
+          themes and tooling). The <strong>Considering</strong> columns are shaped
+          by what the community requests and upvotes. Items carry a release, not a
+          date.
         </p>
         <p class="roadmap__shipped">
-          Recently shipped <strong>Rich interaction</strong> — Stepper, Reorder
-          List, and Carousel (v1.14) — completing the component roadmap, alongside
-          <strong>Density modes</strong> (v1.14) on the Foundations track. The
-          AA-validated <strong>Theme builder</strong> (v1.15) is shipping now below.
+          Recently shipped in v1.20: <strong>Material 3</strong> as a look to opt
+          in to, and four phone components in <strong>Labs</strong>: Top App Bar,
+          FAB, Search Bar and Icon Toggle.
         </p>
         <p class="roadmap__cta">
           <a [href]="suggestUrl" target="_blank" rel="noopener">Suggest a feature →</a>
@@ -142,8 +140,8 @@ interface Track {
       border-bottom: 2px solid var(--border);
     }
     .board__col[data-col='now'] .board__title { border-bottom-color: var(--toast-success-text); }
-    .board__col[data-col='next'] .board__title { border-bottom-color: var(--toast-info-text); }
-    .board__col[data-col='considering'] .board__title { border-bottom-color: var(--border-accent); }
+    .board__col[data-col='next'] .board__title { border-bottom-color: var(--text-accent); }
+    .board__col[data-col='considering'] .board__title { border-bottom-color: var(--border-strong); }
     .board__blurb {
       color: var(--text-muted);
       font-size: 0.8125rem;
@@ -197,33 +195,22 @@ export default class RoadmapPageComponent {
     {
       id: 'components',
       label: 'Components',
-      blurb: 'The component library, shipped in themed release-train packs.',
-      columns: this.columnsFor(ROADMAP.components, {
-        now: 'The last of the four planned packs (v1.14) — the component roadmap is complete.',
-        next: 'The app-level Composite tier, on deck — community-shaped.',
-        considering: 'Community-shaped — you decide.',
-      }),
+      blurb: 'What you build a screen from.',
+      columns: this.columnsFor(ROADMAP.components),
     },
     {
       id: 'foundations',
       label: 'Foundations',
-      blurb: 'System depth, theming, and DX that advance in parallel with the components.',
-      columns: this.columnsFor(ROADMAP.foundations, {
-        now: 'The current release train, plus active foundation work.',
-        next: 'Accepted; scheduled next.',
-        considering: 'Under exploration.',
-      }),
+      blurb: 'What every component shares: the look, the themes, and the tools around them.',
+      columns: this.columnsFor(ROADMAP.foundations),
     },
   ];
 
-  private columnsFor(
-    track: RoadmapTrack,
-    blurbs: Record<'now' | 'next' | 'considering', string>,
-  ): Column[] {
+  private columnsFor({ now, next, considering }: RoadmapTrack): Column[] {
     return [
-      { id: 'now', label: 'Shipping now', blurb: blurbs.now, items: track.now },
-      { id: 'next', label: 'Up next', blurb: blurbs.next, items: track.next },
-      { id: 'considering', label: 'Considering', blurb: blurbs.considering, items: track.considering },
+      { id: 'now', label: 'Shipping now', blurb: 'In the current release.', items: now },
+      { id: 'next', label: 'Up next', blurb: 'Planned, in this order.', items: next },
+      { id: 'considering', label: 'Considering', blurb: 'Not scheduled. You decide.', items: considering },
     ];
   }
 }

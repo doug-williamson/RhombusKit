@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // Emits apps/showcase/public/design-tokens.json — the RhombusKit token CONTRACT
-// and light/dark theme packs as W3C / Tokens-Studio design-token JSON, so a Figma
-// kit's variables can be imported (and kept in sync) instead of hand-keyed.
+// and light/dark theme packs, with Material 3's colours and motion, as W3C /
+// Tokens-Studio design-token JSON, so a Figma kit's variables can be imported (and
+// kept in sync) instead of hand-keyed.
 //
 // Generated from the SAME canonical token source @rhombuskit/tokens ships from
 // (packages/tokens/src/spec/* + types.ts), and cross-checked against the committed
@@ -78,6 +79,33 @@ function aliasOrLiteral(value, primitiveKeys) {
   return value;
 }
 
+// M3 fades disabled text with a CSS formula. A design tool reads only the colour it makes.
+function plainColour(value) {
+  const m = /^color-mix\(in srgb, (#[0-9a-f]{6}) (\d+)%, transparent\)$/i.exec(String(value));
+  if (!m) return value;
+  return m[1] + Math.round((Number(m[2]) / 100) * 255).toString(16).padStart(2, '0');
+}
+
+/**
+ * The token data as an app with Material 3 has it: the profile's colours over each pack's,
+ * and its motion over the primitives'. Pure. Spread the result into buildDesignTokens().
+ */
+export function withM3({ primitives, contract, light, dark, m3 }) {
+  const flat = flattenPrimitives(primitives);
+  for (const [name, value] of Object.entries(m3.root)) {
+    const key = name.replace(/^--/, '');
+    if (key in flat) flat[key] = value;
+  }
+  const over = (pack, block) =>
+    Object.fromEntries(contract.map((name) => [name, plainColour(block[name] ?? pack[name])]));
+  return {
+    primitives: flat,
+    contract,
+    light: over(light, m3.themes['rhombus-light']),
+    dark: over(dark, m3.themes['rhombus-dark']),
+  };
+}
+
 const token = ($type, $value) => ({ $type, $value });
 
 /**
@@ -107,8 +135,9 @@ export function buildDesignTokens({ primitives, contract, light, dark }) {
       'RhombusKit design tokens — generated from @rhombuskit/tokens; do not edit by ' +
       'hand. Token names map to CSS custom properties by prefixing "--" (e.g. ' +
       'text-primary → --text-primary). The "primitives" set is the palette / radius / ' +
-      'motion / font base; "light" and "dark" are the semantic theme packs, with the ' +
-      'font tokens aliased into primitives. Import into Figma via Tokens Studio.',
+      'motion / font base; "light" and "dark" are the semantic theme packs as Material 3 ' +
+      'renders them, with the font tokens aliased into primitives. Import into Figma via ' +
+      'Tokens Studio.',
     primitives: primitivesSet,
     light: semanticSet(light),
     dark: semanticSet(dark),
@@ -140,6 +169,7 @@ if (isMain) {
   const { CONTRACT } = await import('../packages/tokens/src/types.ts');
   const { rhombusLight } = await import('../packages/tokens/src/spec/themes/rhombus-light.ts');
   const { rhombusDark } = await import('../packages/tokens/src/spec/themes/rhombus-dark.ts');
+  const { m3Profile } = await import('../packages/tokens/src/spec/profiles/m3.ts');
 
   // Cross-check the live CONTRACT against the committed snapshot (the same source
   // llms.txt reads) so this export stays bound to the frozen token contract.
@@ -157,7 +187,15 @@ if (isMain) {
   }
 
   const content = serialize(
-    buildDesignTokens({ primitives, contract: CONTRACT, light: rhombusLight, dark: rhombusDark }),
+    buildDesignTokens(
+      withM3({
+        primitives,
+        contract: CONTRACT,
+        light: rhombusLight,
+        dark: rhombusDark,
+        m3: m3Profile,
+      }),
+    ),
   );
 
   if (process.argv.includes('--check')) {

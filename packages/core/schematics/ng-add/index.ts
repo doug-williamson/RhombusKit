@@ -58,6 +58,9 @@ export function ngAdd(options: Schema): Rule {
         code`${external('provideRhombusTheme', '@rhombuskit/theme-engine')}()`,
       ),
       addRootProvider(project, ({ code, external }) =>
+        code`${external('provideRhombusProfile', '@rhombuskit/core')}('m3')`,
+      ),
+      addRootProvider(project, ({ code, external }) =>
         code`${external('provideRhombusIcons', '@rhombuskit/core')}({})`,
       ),
       addRhombusStyles(project),

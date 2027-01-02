@@ -118,11 +118,12 @@ const REPO = 'https://github.com/doug-williamson/RhombusKit';
       </section>
 
       <section class="showcase-section compare">
-        <h2>How RhombusKit compares</h2>
+        <h2 id="compare">How RhombusKit compares</h2>
         <p class="showcase-section__lead">
           An honest read of where RhombusKit leads and where it's behind.
         </p>
-        <div class="compare__scroll">
+        <!-- It scrolls sideways on a phone. Without a tab stop, a keyboard can't scroll it. -->
+        <div class="compare__scroll" role="region" aria-labelledby="compare" tabindex="0">
           <table class="compare__table">
             <thead>
               <tr>
@@ -269,6 +270,7 @@ const REPO = 'https://github.com/doug-williamson/RhombusKit';
     .badge--partial { background-color: var(--toast-warning-bg); color: var(--toast-warning-text); }
     .badge--gap { background-color: var(--toast-error-bg); color: var(--toast-error-text); }
     .compare__scroll { overflow-x: auto; }
+    .compare__scroll:focus-visible { outline: 2px solid var(--focus-border); outline-offset: 2px; }
     .compare__table {
       border-collapse: collapse;
       width: 100%;
