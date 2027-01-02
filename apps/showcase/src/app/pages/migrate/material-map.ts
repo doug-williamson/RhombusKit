@@ -141,7 +141,7 @@ export const COMPARISON: CompareRow[] = [
   },
   {
     feature: 'Backing',
-    rhombuskit: 'Independent open source',
+    rhombuskit: 'Williamson Labs (independent)',
     material: 'Google Angular team',
     primeng: 'PrimeTek (commercial)',
     taiga: 'T-Bank-origin team',

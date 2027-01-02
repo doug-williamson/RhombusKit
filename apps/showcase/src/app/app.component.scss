@@ -147,22 +147,45 @@ $desktop-min: 960px;
     }
   }
 
-  // Site-wide footer, projected into the shell's [shellFooter] slot (v1.9). A
-  // quiet line: the licence note plus a single tasteful Sponsor link. Pinned to
-  // the content width by the shell; we only style the row contents here.
+  // Site-wide footer, projected into the shell's [shellFooter] slot (v1.9): who
+  // makes the kit, the licence, and a single tasteful Sponsor link. The shell
+  // draws the line above it; we only style the row's contents here.
   &__footer {
+    display: flex;
+    gap: 0.75rem;
+    font-size: 0.8125rem;
+  }
+
+  &__mark {
+    flex: none;
+    width: 1.75rem;
+    height: 1.75rem;
+    // Centred on the two lines beside it.
+    margin-top: 0.35rem;
+  }
+
+  // Where Sponsor doesn't fit beside the text, it goes under it.
+  &__footer-row {
+    flex: 1;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: 0.5rem 1rem;
-    padding: 1rem 0;
-    border-top: 1px solid var(--border);
-    font-size: 0.8125rem;
   }
 
-  &__footer-meta {
+  &__maker {
     color: var(--text-muted);
+
+    p {
+      margin: 0;
+    }
+
+    a {
+      color: var(--text-primary);
+      font-weight: 600;
+      text-underline-offset: 3px;
+    }
   }
 
   &__sponsor {

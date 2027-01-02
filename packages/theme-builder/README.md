@@ -36,3 +36,7 @@ built-in `rhombus-light`/`rhombus-dark` packs byte-for-byte.
 ## License
 
 MIT
+
+---
+
+RhombusKit is a [Williamson Labs](https://www.williamsonlabsllc.com) project.
