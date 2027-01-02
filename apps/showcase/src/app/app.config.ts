@@ -5,7 +5,6 @@ import { provideRhombusThemes } from '@rhombuskit/theme-engine';
 import { appRoutes } from './app.routes';
 import { COMMUNITY_REGISTERED_THEMES } from './pages/themes/community-themes';
 import { SHOWCASE_ICONS } from './shared/icons';
-import { readStoredProfile } from './shared/profile-preference';
 import { RhombusTitleStrategy } from './shared/rhombus-title.strategy';
 
 export const appConfig: ApplicationConfig = {
@@ -24,9 +23,8 @@ export const appConfig: ApplicationConfig = {
     // now emits data-density="default" on <html> — the /density page reflects it
     // and the geometry baseline observes it.
     provideRhombusDensity('default'),
-    // The header's Classic / M3 switch persists the profile; the pre-paint script
-    // in index.html restores data-profile before first paint, and this seeds the
-    // service with the same value (always 'classic' during prerender).
-    provideRhombusProfile(readStoredProfile()),
+    // Material 3. index.html carries the same data-profile, so a page that isn't
+    // prerendered has it before Angular starts.
+    provideRhombusProfile('m3'),
   ],
 };

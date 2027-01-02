@@ -9,8 +9,8 @@ import { probe, type Finding } from '../support/quality-probe';
 /**
  * Every component under the M3 profile, in all four themes, checked for text,
  * icons and outlines that are too faint, icons that sit off centre, and Classic
- * greys M3 should have replaced. contrast.spec.ts runs axe, but only on Classic
- * for the component pages, and axe judges neither outlines nor centring.
+ * greys M3 should have replaced. contrast.spec.ts runs axe on the same pages, but
+ * not in Teal, and axe judges neither outlines nor centring.
  *
  * Problems that already exist are listed in m3-quality.baseline.json. A new one
  * fails, and so does a listed one that is gone, so the list can only shrink and
@@ -30,10 +30,7 @@ test.use({ contextOptions: { reducedMotion: 'reduce' } });
 
 test.beforeEach(async ({ page }) => {
   await page.addInitScript(installPageTools);
-  await page.addInitScript(() => {
-    localStorage.setItem('rhombuskit:theme-preference', 'rhombus-light');
-    localStorage.setItem('rhombuskit:profile', 'm3');
-  });
+  await page.addInitScript(() => localStorage.setItem('rhombuskit:theme-preference', 'rhombus-light'));
 });
 
 /** Contrast that fell counts as new. Pixels off centre vary with the system font, so they don't. */

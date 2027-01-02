@@ -2,7 +2,7 @@
   "$schema": "../../../node_modules/@angular-devkit/schematics/collection-schema.json",
   "schematics": {
     "ng-add": {
-      "description": "Add RhombusKit: wire provideRhombusTheme + provideRhombusIcons and the token / Material-preset / core SCSS layers.",
+      "description": "Add RhombusKit: wire provideRhombusTheme, provideRhombusProfile('m3') and provideRhombusIcons, and the token / Material-preset / core SCSS layers.",
       "factory": "./ng-add/index#ngAdd",
       "schema": "./ng-add/schema.json"
     }

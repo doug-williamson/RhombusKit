@@ -12,7 +12,8 @@ const root = resolve(__dirname, '..');
 // either. The README, the showcase config and the StackBlitz starter once all
 // told consumers to install and register it anyway — dead weight for every app
 // that followed them, and a contradiction with the `ng add` schematic, which
-// wires only provideRhombusTheme() + provideRhombusIcons({}). Two checks:
+// wires only provideRhombusTheme(), provideRhombusProfile('m3') and
+// provideRhombusIcons({}). Two checks:
 //   1. no setup surface or package source imports/prescribes @angular/animations;
 //   2. the README's "Providers" snippet names exactly the providers `ng add`
 //      adds, so the two cannot drift again.

@@ -6,7 +6,7 @@ const REPO = 'https://github.com/doug-williamson/RhombusKit';
 
 /**
  * `/accessibility` — an honest accessibility report. It surfaces ONLY what is
- * mechanically verified in CI (axe color-contrast in both themes and profiles +
+ * mechanically verified in CI (axe color-contrast in both themes +
  * the structural jest-axe pass) and clearly separates that from manually-verified,
  * documented behavior (keyboard, focus, screen-reader UX). It does NOT claim
  * per-criterion WCAG conformance — automated tooling covers a fraction of WCAG.
@@ -38,9 +38,9 @@ const REPO = 'https://github.com/doug-williamson/RhombusKit';
             <h3>Colour contrast · WCAG 1.4.3</h3>
             <p>
               axe scans every covered component page in <strong>light and
-              dark</strong>, under M3 and Classic, and requires zero contrast
-              violations, against the real rendered output. One pairing is let
-              through: violet text on a filled card in M3 light, at 4.40:1.
+              dark</strong> and requires zero contrast violations, against the
+              real rendered output. One pairing is let through: violet text on a
+              filled card in the light theme, at 4.40:1.
               <a [href]="contrastSpecUrl" target="_blank" rel="noopener">contrast.spec.ts</a>
             </p>
           </div>
@@ -54,7 +54,7 @@ const REPO = 'https://github.com/doug-williamson/RhombusKit';
           </div>
         </div>
 
-        <h3 class="a11y__coverage-title">Colour-contrast coverage ({{ verified.length }} components, both themes and profiles)</h3>
+        <h3 class="a11y__coverage-title">Colour-contrast coverage ({{ verified.length }} components, both themes)</h3>
         <ul class="a11y__grid">
           @for (c of verified; track c.slug) {
             <li><a [routerLink]="['/components', c.slug]">{{ c.label }}</a></li>

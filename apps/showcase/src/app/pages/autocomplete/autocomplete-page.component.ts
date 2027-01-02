@@ -139,13 +139,12 @@ interface User {
           <p>
             The suggestion panel renders outside the component host (a popover
             beside the input). Options take Material's option tokens through the
-            material-preset bridge; in the classic profile they resolve to these
-            contract tokens:
+            material-preset bridge, which resolve to:
           </p>
           <ul>
             <li><code>--text-primary</code> — option label colour.</li>
-            <li><code>--text-primary</code> on <code>--surface-1</code> — selected option (Material's secondary-container pair).</li>
-            <li><code>--surface-0</code> — panel background.</li>
+            <li><code>--on-secondary-container</code> on <code>--secondary-container</code> — selected option.</li>
+            <li><code>--surface-container</code> — panel background.</li>
             <li><code>--text-primary</code> at the state-layer opacity — hover / focus state layers (Material's own).</li>
             <li><code>--text-secondary</code> — loading / no-results message.</li>
           </ul>

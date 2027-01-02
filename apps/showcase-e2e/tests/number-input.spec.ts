@@ -32,12 +32,11 @@ test.describe('number input steppers', () => {
   });
 });
 
-/** Two round icon buttons inside the field, where classic has one box with a divider. */
+/** Two round icon buttons inside the field. */
 test.describe('number input steppers under m3', () => {
   test.use({ contextOptions: { reducedMotion: 'reduce' } });
 
   test.beforeEach(async ({ page }) => {
-    await page.addInitScript(() => localStorage.setItem('rhombuskit:profile', 'm3'));
     await page.goto('/components/number-input?tab=examples', { waitUntil: 'networkidle' });
     await expect(page.locator('html')).toHaveAttribute('data-profile', 'm3');
   });

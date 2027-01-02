@@ -120,8 +120,7 @@ import { ExampleComponent } from '../../shared/example.component';
             The default, <code>appearance="sidebar"</code>, is a column beside a
             page. Set <code>appearance="list"</code> when the list is the page,
             like a phone's More page: rows 56px tall, headings that line up with
-            the labels, and one line between groups. (Classic draws each row as a
-            bordered card instead.)
+            the labels, and one line between groups.
           </p>
           <p>
             The rows fill whatever holds the list. If your page has a margin, take
@@ -136,9 +135,9 @@ import { ExampleComponent } from '../../shared/example.component';
           <p>The list is bespoke, light-DOM markup styled entirely from contract tokens and the geometry/motion primitives:</p>
           <ul>
             <li><code>--nav-active-bg</code> / <code>--nav-active-text</code> — the active row's fill and text</li>
-            <li><code>--state-hover-opacity</code> / <code>--state-pressed-opacity</code> — the tint of a hovered / pressed row (<code>--surface-2</code> in classic); <code>--text-secondary</code> / <code>--text-primary</code> — idle / hover text</li>
-            <li><code>--rhombus-nav-list-heading-color</code> — section heading: <code>--text-accent</code>, in the case you write it in (<code>--text-secondary</code> capitals in classic)</li>
-            <li><code>--rhombus-nav-list-inset</code> (16px) — <code>appearance="list"</code>: the space from a row's edge to its icon and its chevron (not in classic)</li>
+            <li><code>--state-hover-opacity</code> / <code>--state-pressed-opacity</code> — the tint of a hovered / pressed row; <code>--text-secondary</code> / <code>--text-primary</code> — idle / hover text</li>
+            <li><code>--rhombus-nav-list-heading-color</code> — section heading: <code>--text-accent</code>, in the case you write it in</li>
+            <li><code>--rhombus-nav-list-inset</code> (16px) — <code>appearance="list"</code>: the space from a row's edge to its icon and its chevron</li>
             <li><code>--surface-2</code> — badge background</li>
             <li><code>--radius-md</code> / <code>--radius-full</code> — row corner / badge pill</li>
             <li><code>--motion-duration-fast</code> — hover transition; <code>--focus-border</code> — keyboard focus ring</li>
@@ -272,7 +271,8 @@ import { ExampleComponent } from '../../shared/example.component';
     .nav-list-frame--wide {
       max-width: 420px;
     }
-    /* Under M3 the rows of a page list reach its edges. */
+    /* The rows of a page list reach its edges. The visual check still photographs
+       Classic, whose rows are cards and need the padding. */
     :host-context([data-profile='m3']) .nav-list-frame--wide {
       padding-inline: 0;
     }
@@ -430,7 +430,7 @@ export default class NavListPageComponent {
       items: [
         { label: 'Inputs', icon: 'edit', routerLink: '/components/input' },
         { label: 'Alerts', icon: 'notifications', routerLink: '/components/alert', badge: 'dot' },
-        { label: 'Billing', icon: 'credit_card', disabled: true },
+        { label: 'Billing', icon: 'credit_card', routerLink: '/billing', disabled: true },
       ],
     },
     {
@@ -502,7 +502,7 @@ rhombus-nav-list {
   protected readonly shellUsage = `<rhombus-app-shell>
   <span shellBrand>My App</span>
 
-  <!-- The nav list supplies the &lt;nav&gt; landmark the shell slot needs -->
+  <!-- The nav list supplies the <nav> landmark the shell slot needs -->
   <rhombus-nav-list shellNav [sections]="sections" />
 
   <router-outlet />

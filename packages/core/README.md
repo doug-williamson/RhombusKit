@@ -53,25 +53,29 @@ uses. Unknown roles, steps or text slots fail the build:
 **2. Providers** (`app.config.ts`):
 
 ```ts
-import { provideRhombusIcons } from '@rhombuskit/core';
+import { provideRhombusIcons, provideRhombusProfile } from '@rhombuskit/core';
 import { provideRhombusTheme } from '@rhombuskit/theme-engine';
-// import { provideRhombusDensity, provideRhombusProfile } from '@rhombuskit/core';
+// import { provideRhombusDensity } from '@rhombuskit/core';
 
 export const appConfig: ApplicationConfig = {
   providers: [
     provideRhombusTheme(), // defaults to rhombus-light / rhombus-dark / system
+    provideRhombusProfile('m3'), // Material 3 shapes, type, motion and greys
     provideRhombusIcons({}), // your inline-SVG icon set (built-in glyphs are pre-seeded)
     // Optional app-wide density (compact | default | comfortable). Needs the
     // Material bridge above for Material-backed controls; register it here in
     // bootstrapApplication — route-level registration is ignored (warns in dev).
     // provideRhombusDensity('compact'),
-    // Optional Material 3 profile: M3 shapes, type, motion and tonal neutrals.
-    // provideRhombusProfile('m3'),
   ],
 };
 ```
 
-That is exactly what `ng add @rhombuskit/core` wires. RhombusKit needs **no
+That is exactly what `ng add @rhombuskit/core` wires. An app that leaves out
+`provideRhombusProfile('m3')` gets **Classic**, the look RhombusKit started with.
+Classic is deprecated and goes in 2.0: see
+[Moving from Classic](https://github.com/doug-williamson/RhombusKit/blob/main/docs/theming.md#moving-from-classic).
+
+RhombusKit needs **no
 animations provider**: every transition is a CSS transition driven by the
 motion tokens, `@angular/animations` is not a peer dependency, and Angular
 Material 21 does not require it either.

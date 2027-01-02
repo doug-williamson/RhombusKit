@@ -2,7 +2,9 @@ import { NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { tokens } from '@rhombuskit/tokens';
-import { ProfileToggleComponent } from '../../shared/profile-toggle.component';
+import { DARK, LIGHT, PRIMITIVES } from '../../shared/m3-tokens';
+
+const THEMING_GUIDE = 'https://github.com/doug-williamson/RhombusKit/blob/main/docs/theming.md';
 
 const PRIM = tokens.primitives;
 type PrimKey = keyof typeof PRIM;
@@ -59,10 +61,10 @@ const RADIUS_ROWS = Object.keys(PRIM)
     label: val(k).endsWith('rem') ? toPx(val(k)) : val(k),
   }));
 
-interface ProfileRow {
+interface ValueRow {
   name: string;
+  value: string;
   classic: string;
-  m3: string;
 }
 
 const BASE_DEFAULTS: Record<string, string> = tokens.base.defaults;
@@ -72,36 +74,40 @@ const M3 = tokens.profiles.m3;
 const M3_ROOT: Record<string, string> = M3.root;
 const M3_LIGHT: Record<string, string> = M3.themes['rhombus-light'];
 const M3_DARK: Record<string, string> = M3.themes['rhombus-dark'];
+const CLASSIC_LIGHT: Record<string, string> = tokens.themes['rhombus-light'];
+const CLASSIC_DARK: Record<string, string> = tokens.themes['rhombus-dark'];
 
-/** A slot's m3 value: the profile's root value, a per-theme pair, or unchanged. */
-function m3Value(name: string): string {
+const pair = (light: string, dark: string): string => `light ${light} · dark ${dark}`;
+const row = (name: string, value: string, classic: string): ValueRow => ({
+  name,
+  value,
+  classic: classic === value ? 'the same' : classic,
+});
+
+/** What M3 sets a slot to: one value, a pair, or the default it shares with Classic. */
+function slotValue(name: string): string {
   if (name in M3_ROOT) return M3_ROOT[name];
-  if (name in M3_LIGHT) return `light ${M3_LIGHT[name]} · dark ${M3_DARK[name]}`;
-  return 'unchanged';
+  if (name in M3_LIGHT) return pair(M3_LIGHT[name], M3_DARK[name]);
+  return BASE_DEFAULTS[name];
 }
 
 // Derived from the generated token data, like the scales above: a slot added to
 // the spec appears here with no edit to this page.
-const slotRows = (prefix: string, exclude?: string): ProfileRow[] =>
+const slotRows = (prefix: string, exclude?: string): ValueRow[] =>
   Object.keys(BASE_DEFAULTS)
     .filter((n) => n.startsWith(prefix) && !(exclude && n.startsWith(exclude)))
-    .map((name) => ({ name, classic: BASE_DEFAULTS[name], m3: m3Value(name) }));
+    .map((name) => row(name, slotValue(name), BASE_DEFAULTS[name]));
 
 const COMPONENT_SLOT_ROWS = slotRows('--rhombus-', '--rhombus-sys-');
 const SYS_SLOT_ROWS = slotRows('--rhombus-sys-');
-const MOTION_PROFILE_ROWS: ProfileRow[] = Object.keys(M3_ROOT)
+const MOTION_ROWS: ValueRow[] = Object.keys(M3_ROOT)
   .filter((n) => n.startsWith('--motion-'))
-  .map((name) => ({ name, classic: val(name.slice(2)), m3: M3_ROOT[name] }));
-const LIGHT: Record<string, string> = tokens.themes['rhombus-light'];
-const DARK: Record<string, string> = tokens.themes['rhombus-dark'];
-// A name that only one theme retints keeps the pack's own value in the other.
-const RETINT_ROWS: ProfileRow[] = Object.keys({ ...M3_LIGHT, ...M3_DARK })
+  .map((name) => row(name, PRIMITIVES[name.slice(2)], val(name.slice(2))));
+const COLOUR_ROWS: ValueRow[] = Object.keys({ ...M3_LIGHT, ...M3_DARK })
   .filter((n) => !n.startsWith('--rhombus-'))
-  .map((name) => ({
-    name,
-    classic: `light ${LIGHT[name]} · dark ${DARK[name]}`,
-    m3: `light ${M3_LIGHT[name] ?? LIGHT[name]} · dark ${M3_DARK[name] ?? DARK[name]}`,
-  }));
+  .map((name) =>
+    row(name, pair(LIGHT[name], DARK[name]), pair(CLASSIC_LIGHT[name], CLASSIC_DARK[name])),
+  );
 
 const STATE_ROWS = Object.keys(PRIM)
   .filter((k) => k.startsWith('state-'))
@@ -114,7 +120,7 @@ const STATE_ROWS = Object.keys(PRIM)
 @Component({
   selector: 'app-foundations-page',
   standalone: true,
-  imports: [NgTemplateOutlet, RouterLink, ProfileToggleComponent],
+  imports: [NgTemplateOutlet, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './foundations-page.component.scss',
   template: `
@@ -260,46 +266,52 @@ const STATE_ROWS = Object.keys(PRIM)
       </section>
 
       <section class="showcase-section" id="profiles">
-        <h2>Profiles: classic and M3</h2>
+        <h2>Material 3 values</h2>
         <p>
-          A profile restyles the kit without touching your theme pack.
-          <code>provideRhombusProfile('m3')</code> sets
-          <code>data-profile="m3"</code> on <code>&lt;html&gt;</code>, and the M3
-          values below take over. Switch here, or with the control in the header,
-          to compare every page in place.
+          Components read their shape, type and colours from the slots below, and
+          <code>provideRhombusProfile('m3')</code> gives those slots, motion and the
+          greys their Material 3 values. That is the look of this site. Every value
+          is a custom property, so
+          <a [href]="overridesUrl" target="_blank" rel="noopener">set one yourself</a>
+          to change it.
         </p>
-        <app-profile-toggle />
+        <p class="foundations__note">
+          The last column is <strong>Classic</strong>, the look RhombusKit started
+          with. Classic is deprecated and goes in 2.0, when M3 needs no setting. An
+          app that doesn't ask for M3 still gets Classic until then:
+          <a [href]="classicUrl" target="_blank" rel="noopener">how to move</a>.
+        </p>
 
         <h3>Component slots</h3>
-        <ng-container *ngTemplateOutlet="profileTable; context: { $implicit: componentSlotRows }" />
+        <ng-container *ngTemplateOutlet="valueTable; context: { $implicit: componentSlotRows }" />
 
-        <h3>Retinted colours (RhombusKit packs)</h3>
+        <h3>Colours</h3>
         <p>
-          Under M3 the neutral CONTRACT colours and the error red take tones
-          generated from the brand violet. Custom packs keep their own.
+          The RhombusKit packs' greys and error red, in tones generated from the
+          brand violet. Custom packs keep their own.
         </p>
-        <ng-container *ngTemplateOutlet="profileTable; context: { $implicit: retintRows }" />
+        <ng-container *ngTemplateOutlet="valueTable; context: { $implicit: colourRows }" />
 
         <h3>Motion</h3>
-        <ng-container *ngTemplateOutlet="profileTable; context: { $implicit: motionRows }" />
+        <ng-container *ngTemplateOutlet="valueTable; context: { $implicit: motionRows }" />
 
         <details class="foundations__details">
           <summary>System slots ({{ sysSlotRows.length }}), read by the Material bridge</summary>
-          <ng-container *ngTemplateOutlet="profileTable; context: { $implicit: sysSlotRows }" />
+          <ng-container *ngTemplateOutlet="valueTable; context: { $implicit: sysSlotRows }" />
         </details>
 
-        <ng-template #profileTable let-rows>
-          <div class="profile-table" role="table">
-            <div class="profile-table__row profile-table__row--head" role="row">
+        <ng-template #valueTable let-rows>
+          <div class="value-table" role="table">
+            <div class="value-table__row value-table__row--head" role="row">
               <span role="columnheader">Token</span>
-              <span role="columnheader">Classic</span>
               <span role="columnheader">M3</span>
+              <span role="columnheader">Classic (deprecated)</span>
             </div>
             @for (row of rows; track row.name) {
-              <div class="profile-table__row" role="row">
+              <div class="value-table__row" role="row">
                 <code role="cell">{{ row.name }}</code>
-                <code role="cell">{{ row.classic }}</code>
-                <code role="cell">{{ row.m3 }}</code>
+                <code role="cell">{{ row.value }}</code>
+                <code role="cell" class="value-table__classic">{{ row.classic }}</code>
               </div>
             }
           </div>
@@ -315,6 +327,8 @@ export default class FoundationsPageComponent {
   protected readonly stateRows = STATE_ROWS;
   protected readonly componentSlotRows = COMPONENT_SLOT_ROWS;
   protected readonly sysSlotRows = SYS_SLOT_ROWS;
-  protected readonly motionRows = MOTION_PROFILE_ROWS;
-  protected readonly retintRows = RETINT_ROWS;
+  protected readonly motionRows = MOTION_ROWS;
+  protected readonly colourRows = COLOUR_ROWS;
+  protected readonly overridesUrl = `${THEMING_GUIDE}#overriding-m3s-values`;
+  protected readonly classicUrl = `${THEMING_GUIDE}#moving-from-classic`;
 }

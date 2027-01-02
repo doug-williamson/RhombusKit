@@ -10,7 +10,7 @@ import { RhombusProfileService } from './rhombus-profile.service';
 import type { RhombusProfile } from './profile.types';
 
 /**
- * Set the app-wide visual profile once at bootstrap.
+ * Give the app the Material 3 look. Call it once, at bootstrap; `ng add` does it for you.
  *
  * ```ts
  * bootstrapApplication(App, {
@@ -18,10 +18,10 @@ import type { RhombusProfile } from './profile.types';
  * });
  * ```
  *
- * `'m3'` writes `data-profile="m3"` on `<html>`, which switches on the Material 3
- * blocks that ship in the default `@rhombuskit/tokens` CSS: no extra import.
- * `'classic'` (or omitting the provider) writes nothing, so the app renders as
- * before. Switch at runtime through `RhombusProfileService.profile`.
+ * It writes `data-profile="m3"` on `<html>`, which switches on the Material 3 blocks that
+ * ship in the default `@rhombuskit/tokens` CSS: no extra import. Without it, an app has
+ * Classic, the look RhombusKit started with. Classic goes in 2.0: M3 is then the only
+ * look, and `ng update` removes this call.
  *
  * Register it in `bootstrapApplication`'s providers. In a route's providers it
  * is ignored (the profile is one attribute on `<html>`) and a dev-mode warning
@@ -31,6 +31,13 @@ import type { RhombusProfile } from './profile.types';
  * Material-backed components pick up the profile through the opt-in bridge
  * mixin (`@include rhombus.material-bridge()`), like density.
  */
+export function provideRhombusProfile(profile: 'm3'): EnvironmentProviders;
+/**
+ * Keep the Classic look, or start from a choice you stored.
+ *
+ * @deprecated 2.0 removes Classic. Pass `'m3'`.
+ */
+export function provideRhombusProfile(profile: RhombusProfile): EnvironmentProviders;
 export function provideRhombusProfile(profile: RhombusProfile): EnvironmentProviders {
   return makeEnvironmentProviders([
     { provide: RHOMBUS_PROFILE, useValue: profile },

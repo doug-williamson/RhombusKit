@@ -1,9 +1,4 @@
 {
-  "/components/app-shell": {
-    "contrast": {
-      "rhombus-app-shell .rhombus-app-shell__nav-footer text": { "community-teal-light": 4.34 }
-    }
-  },
   "/components/autocomplete": {
     "outline": {
       "rhombus-form-field .mat-mdc-notch-piece": { "community-teal-light": 2.45 }

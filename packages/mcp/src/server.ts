@@ -45,7 +45,7 @@ export function createServer(): McpServer {
     'rhombuskit://tokens/contract',
     {
       title: 'Design-token CONTRACT',
-      description: 'The frozen token names with their light/dark values and types.',
+      description: 'The frozen token names with their types and their light/dark values in Material 3.',
       mimeType: 'application/json',
     },
     async (uri) => ({
@@ -120,7 +120,7 @@ export function createServer(): McpServer {
     {
       title: 'List design tokens',
       description:
-        'List the design-token CONTRACT (name, type, light/dark values), optionally filtered by name or type.',
+        'List the design-token CONTRACT (name, type, light/dark values in Material 3), optionally filtered by name or type.',
       inputSchema: {
         query: z.string().optional().describe('Substring matched against token name or type, e.g. "--toast" or "shadow"'),
       },
@@ -137,7 +137,7 @@ export function createServer(): McpServer {
     {
       title: 'Get token',
       description:
-        'A single design token by CONTRACT name (with or without the leading --), with its light/dark values.',
+        'A single design token by CONTRACT name (with or without the leading --), with its light/dark values in Material 3.',
       inputSchema: { name: z.string().describe('Token name, e.g. "--bg" or "text-primary"') },
     },
     async ({ name }) => {

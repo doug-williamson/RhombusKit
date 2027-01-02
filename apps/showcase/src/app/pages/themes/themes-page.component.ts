@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RhombusButtonComponent } from '@rhombuskit/core';
 import { RhombusThemeService, type ThemePreference } from '@rhombuskit/theme-engine';
-import { tokens } from '@rhombuskit/tokens';
+import { DARK, LIGHT } from '../../shared/m3-tokens';
 import { COMMUNITY_THEMES } from './community-themes';
 
 interface GalleryTheme {
@@ -125,8 +125,8 @@ export default class ThemesPageComponent {
     'https://github.com/doug-williamson/RhombusKit/blob/main/apps/showcase/src/app/pages/themes/community-themes.ts';
 
   protected readonly themes: GalleryTheme[] = [
-    { themeName: 'rhombus-light', label: 'Light', author: 'RhombusKit', mode: 'light', builtin: true, values: tokens.themes['rhombus-light'] as Record<string, string> },
-    { themeName: 'rhombus-dark', label: 'Dark', author: 'RhombusKit', mode: 'dark', builtin: true, values: tokens.themes['rhombus-dark'] as Record<string, string> },
+    { themeName: 'rhombus-light', label: 'Light', author: 'RhombusKit', mode: 'light', builtin: true, values: LIGHT },
+    { themeName: 'rhombus-dark', label: 'Dark', author: 'RhombusKit', mode: 'dark', builtin: true, values: DARK },
     ...COMMUNITY_THEMES.map((t) => ({
       themeName: `community-${t.slug}`,
       label: t.label,

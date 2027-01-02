@@ -14,7 +14,7 @@ export const LOOKS = [
   { name: 'classic-dark', theme: 'rhombus-dark', profile: null },
 ] as const satisfies readonly Look[];
 
-/** Switches in place, as the showcase's own controls do, which saves a page load. */
+/** Switches in place, which saves a page load. */
 export const setLook = (page: Page, look: Look): Promise<void> =>
   page.evaluate(({ theme, profile }) => {
     const html = document.documentElement;
@@ -22,3 +22,12 @@ export const setLook = (page: Page, look: Look): Promise<void> =>
     if (profile) html.setAttribute('data-profile', profile);
     else html.removeAttribute('data-profile');
   }, look);
+
+/**
+ * Switches to Classic, which the docs site never shows, for a test of it. Nothing may fade
+ * into place, since what follows reads styles.
+ */
+export async function toClassic(page: Page): Promise<void> {
+  await page.addStyleTag({ content: '*, ::before, ::after { transition: none !important; }' });
+  await setLook(page, LOOKS[2]);
+}

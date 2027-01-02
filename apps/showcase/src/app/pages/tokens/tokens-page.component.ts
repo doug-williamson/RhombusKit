@@ -1,8 +1,30 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { RhombusCodeBlockComponent } from '@rhombuskit/core';
+import { PRIMITIVES } from '../../shared/m3-tokens';
 import { OpenInStackblitzComponent } from '../../shared/open-in-stackblitz.component';
 import { TOKENS_STACKBLITZ_STARTER } from '../../shared/tokens-stackblitz-starter';
+
+/** What each corner is for, beside its value. */
+const CORNERS: Record<string, string> = {
+  'radius-xs': 'form fields',
+  'radius-sm': 'chips',
+  'radius-md': 'cards, tables, alerts',
+  'radius-lg': 'accordions, popovers',
+  'radius-xl': 'dialogs',
+  'radius-full': 'buttons, tags, nav rows',
+};
+
+/** A `:root` block of every primitive under one of the prefixes, with its value lined up. */
+function listing(prefixes: string[], note: (name: string) => string | undefined = () => undefined): string {
+  const rows = Object.entries(PRIMITIVES).filter(([name]) => prefixes.some((p) => name.startsWith(p)));
+  const width = Math.max(...rows.map(([name]) => name.length));
+  const lines = rows.map(([name, value]) => {
+    const comment = note(name);
+    return `  --${name}:${' '.repeat(width - name.length + 1)}${value};${comment ? ` /* ${comment} */` : ''}`;
+  });
+  return `:root {\n${lines.join('\n')}\n}`;
+}
 
 /**
  * "Design tokens" — the standalone-product story for `@rhombuskit/tokens`.
@@ -53,7 +75,9 @@ import { TOKENS_STACKBLITZ_STARTER } from '../../shared/tokens-stackblitz-starte
           <code>[data-theme]</code> selector, so set
           <code>data-theme="rhombus-light"</code> (or
           <code>"rhombus-dark"</code>) on your <code>&lt;html&gt;</code> element.
-          That attribute is also your dark-mode switch.
+          That attribute is also your dark-mode switch. Add
+          <code>data-profile="m3"</code> beside it for the Material 3 colours and
+          motion this site uses.
         </p>
       </section>
 
@@ -138,7 +162,8 @@ import { TOKENS_STACKBLITZ_STARTER } from '../../shared/tokens-stackblitz-starte
           mockups, inverted callouts, tooltips, or screenshots. The card below
           keeps its colours when you toggle the theme above.
         </p>
-        <div class="ink-demo" aria-hidden="true">
+        <!-- A dark theme inside either page theme, so its green stays readable on ink. -->
+        <div class="ink-demo" data-theme="rhombus-dark" aria-hidden="true">
           <div class="ink-demo__dots">
             <span></span><span></span><span></span>
           </div>
@@ -280,8 +305,8 @@ export default class TokensPageComponent {
   protected readonly install = `npm install @rhombuskit/tokens
 # or: pnpm add @rhombuskit/tokens · yarn add @rhombuskit/tokens`;
 
-  protected readonly plainCssHtml = `<!-- Set the theme pack on <html>. This is also your dark-mode switch. -->
-<html data-theme="rhombus-light">`;
+  protected readonly plainCssHtml = `<!-- data-theme is also your dark-mode switch. data-profile turns on Material 3. -->
+<html data-theme="rhombus-light" data-profile="m3">`;
 
   protected readonly plainCss = `/* From a CDN — no build, no install: */
 @import 'https://cdn.jsdelivr.net/npm/@rhombuskit/tokens/dist/css/theme-rhombus.css';
@@ -327,7 +352,7 @@ export default class TokensPageComponent {
   protected readonly react = `// main.tsx — import once at the entry point.
 import '@rhombuskit/tokens/css';
 
-// Remember to set data-theme on <html> (in index.html or via JS).
+// Remember to set data-theme and data-profile on <html> (in index.html or via JS).
 export function Card() {
   return (
     <div
@@ -345,11 +370,13 @@ export function Card() {
 
   protected readonly ts = `import { tokens } from '@rhombuskit/tokens';
 
-tokens.primitives['violet-600'];               // '#7c3aed'
-tokens.themes['rhombus-dark']['--surface-0'];  // the dark surface value
+tokens.primitives['violet-600']; // '#7c3aed'
 
-// e.g. hand the active palette to a non-CSS consumer:
-const palette = tokens.themes['rhombus-light'];
+// e.g. hand the active palette to a non-CSS consumer, with M3's greys over the pack's:
+const palette = {
+  ...tokens.themes['rhombus-light'],
+  ...tokens.profiles.m3.themes['rhombus-light'],
+};
 chart.setSeriesColor(palette['--text-accent']);`;
 
   protected readonly darkMode = `// Both packs ship in the one stylesheet; flip one attribute.
@@ -357,37 +384,17 @@ const html = document.documentElement;
 html.dataset.theme =
   html.dataset.theme === 'rhombus-dark' ? 'rhombus-light' : 'rhombus-dark';`;
 
-  protected readonly radiusScale = `/* Theme-invariant — listed smallest → largest by value. */
-:root {
-  --radius-none: 0;
-  --radius-sm:   0.125rem; /* 2px */
-  --radius-xs:   0.25rem;  /* 4px — form-control corner */
-  --radius-md:   0.375rem; /* 6px — nav rows, small surfaces */
-  --radius-lg:   0.5rem;   /* 8px — buttons, inputs, popovers */
-  --radius-xl:   0.75rem;  /* 12px — cards, dialogs, tables */
-  --radius-full: 9999px;   /* pills, avatars, badges */
-}`;
+  protected readonly radiusScale = listing(['radius-'], (name) => CORNERS[name]);
 
-  protected readonly borderWidthScale = `:root {
-  --border-width:        1px; /* hairlines, dividers, control outlines */
-  --border-width-strong: 2px; /* focused field outline */
-}`;
+  protected readonly borderWidthScale = listing(['border-width'], (name) =>
+    name === 'border-width' ? 'hairlines, dividers, control outlines' : 'focused field outline',
+  );
 
   protected readonly inkScale = `/* Theme-invariant — identical in light AND dark. */
 .code-mockup {
   background: var(--ink-surface);     /* constant near-black surface */
-  color:      var(--ink-on-surface);  /* constant light text (~17:1, AAA) */
+  color:      var(--ink-on-surface);  /* constant light text (~15:1, AAA) */
 }`;
 
-  protected readonly motionScale = `:root {
-  --motion-duration-instant: 0ms;
-  --motion-duration-fast:    120ms;
-  --motion-duration-base:    150ms;
-  --motion-duration-slow:    240ms;
-
-  --motion-ease-standard:   cubic-bezier(0.4, 0, 0.2, 1);
-  --motion-ease-emphasized: cubic-bezier(0.2, 0, 0, 1);
-  --motion-ease-decelerate: cubic-bezier(0, 0, 0.2, 1);
-  --motion-ease-accelerate: cubic-bezier(0.4, 0, 1, 1);
-}`;
+  protected readonly motionScale = listing(['motion-']);
 }

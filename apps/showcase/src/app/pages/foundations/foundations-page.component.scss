@@ -188,7 +188,7 @@
   }
 }
 
-/* --- Profiles ------------------------------------------------------------ */
+/* --- Material 3 values --------------------------------------------------- */
 
 .foundations__details {
   margin-block: var(--space-4);
@@ -200,7 +200,7 @@
   }
 }
 
-.profile-table {
+.value-table {
   display: flex;
   flex-direction: column;
   margin-block: var(--space-3) var(--space-6);
@@ -231,5 +231,9 @@
       color: var(--text-secondary);
       font-weight: var(--type-title-small-weight);
     }
+  }
+
+  &__row code.value-table__classic {
+    color: var(--text-secondary);
   }
 }

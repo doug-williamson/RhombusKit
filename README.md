@@ -1,5 +1,5 @@
 # RhombusKit
-Nx + pnpm monorepo for RhombusKit — a framework-agnostic design token system and Angular component library. Ships @rhombuskit/tokens, @rhombuskit/theme-engine, @rhombuskit/material-preset, @rhombuskit/core, and the @rhombuskit/mcp docs server for AI assistants.
+Nx + pnpm monorepo for RhombusKit — a framework-agnostic design token system and Angular component library. Ships @rhombuskit/tokens, @rhombuskit/theme-engine, @rhombuskit/material-preset, @rhombuskit/core, the @rhombuskit/theme-builder palette generator, and the @rhombuskit/mcp docs server for AI assistants.
 
 RhombusKit is a [Williamson Labs](https://www.williamsonlabsllc.com) project.
 
@@ -11,6 +11,7 @@ RhombusKit is a [Williamson Labs](https://www.williamsonlabsllc.com) project.
 | [@rhombuskit/tokens](./packages/tokens) | Framework-agnostic design-token contract (CSS / SCSS / TS) |
 | [@rhombuskit/theme-engine](./packages/theme-engine) | Light / dark / system theming runtime for Angular |
 | [@rhombuskit/material-preset](./packages/material-preset) | Bridges Angular Material's M3 tokens onto the contract |
+| [@rhombuskit/theme-builder](./packages/theme-builder) | Generates AA-validated light and dark themes from a brand colour |
 | [@rhombuskit/mcp](./packages/mcp) | MCP server exposing the API surface + token CONTRACT to AI assistants (`npx -y @rhombuskit/mcp`) |
 
 ## Documentation
@@ -95,9 +96,9 @@ and the GitHub release notes before upgrading.
 
 ### Semver contract
 
-The five packages — `@rhombuskit/tokens`, `@rhombuskit/theme-engine`,
-`@rhombuskit/material-preset`, `@rhombuskit/core`, and `@rhombuskit/mcp` — are
-released **in lockstep on one synced version**.
+The six packages — `@rhombuskit/tokens`, `@rhombuskit/theme-engine`,
+`@rhombuskit/material-preset`, `@rhombuskit/core`, `@rhombuskit/mcp`, and
+`@rhombuskit/theme-builder` — are released **in lockstep on one synced version**.
 
 **Covered by semver** (a breaking change requires a major bump):
 
@@ -120,6 +121,10 @@ released **in lockstep on one synced version**.
 
 A symbol marked `@deprecated` keeps working for **at least one minor release**
 before removal, and is only removed at the **next major**.
+
+Deprecated now: **Classic**, the look an app gets without
+`provideRhombusProfile('m3')`. It looks as it always has until 2.0, which removes
+it. See [Moving from Classic](./docs/theming.md#moving-from-classic).
 
 ### Supported Angular
 

@@ -88,8 +88,8 @@ test.describe('scoped [data-theme] subtree', () => {
       await pill.evaluate((el) => getComputedStyle(el).backgroundColor),
     ];
     const expected = async () => [
-      await resolveIn(example, 'background-color', 'var(--surface-1)'),
-      await resolveIn(example, 'background-color', 'var(--nav-active-bg)'),
+      await resolveIn(example, 'background-color', 'var(--surface-container)'),
+      await resolveIn(example, 'background-color', 'var(--secondary)'),
     ];
 
     const pageColours = await expected();
@@ -113,8 +113,8 @@ test.describe('scoped [data-theme] subtree', () => {
       await alert.evaluate((el) => getComputedStyle(el).color),
     ];
     const expected = async () => [
-      await resolveIn(example, 'background-color', 'var(--toast-error-bg)'),
-      await resolveIn(example, 'color', 'var(--toast-error-text)'),
+      await resolveIn(example, 'background-color', 'var(--error-container)'),
+      await resolveIn(example, 'color', 'var(--on-error-container)'),
     ];
 
     const pageColours = await expected();

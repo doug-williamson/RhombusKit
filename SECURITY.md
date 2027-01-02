@@ -2,17 +2,17 @@
 
 ## Supported versions
 
-RhombusKit is released in **lockstep** — all four packages
+RhombusKit is released in **lockstep** — all six packages
 (`@rhombuskit/tokens`, `@rhombuskit/theme-engine`, `@rhombuskit/material-preset`,
-`@rhombuskit/core`) share one synced version. Security fixes land on the latest
-stable line.
+`@rhombuskit/core`, `@rhombuskit/mcp`, `@rhombuskit/theme-builder`) share one
+synced version. Security fixes land on the latest stable line.
 
 | Version | Supported |
 |---|---|
 | `1.x` (latest) | ✅ |
 | `< 1.0` | ❌ |
 
-A security fix ships as a patch across all four packages on one synced version,
+A security fix ships as a patch across all six packages on one synced version,
 the same way every release does.
 
 ## Reporting a vulnerability

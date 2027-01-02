@@ -126,9 +126,7 @@ import { ExampleComponent } from '../../shared/example.component';
           <h2>Theming</h2>
           <ul>
             <li><code>--text-primary</code> / <code>--text-secondary</code> — value and button glyphs.</li>
-            <li><code>--state-hover-opacity</code> / <code>--state-pressed-opacity</code> — under M3, how strongly a button is tinted in its own colour.</li>
-            <li><code>--surface-1</code> / <code>--surface-2</code> / <code>--surface-3</code> — in Classic, button rest / hover / active.</li>
-            <li><code>--border</code> / <code>--border-strong</code> — in Classic, button borders.</li>
+            <li><code>--state-hover-opacity</code> / <code>--state-pressed-opacity</code> — how strongly a hovered / pressed button is tinted in its own colour.</li>
             <li><code>--focus-border</code> — keyboard focus ring.</li>
           </ul>
         </section>

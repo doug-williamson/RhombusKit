@@ -2,8 +2,9 @@
 // Serves one built showcase: node serve.mjs <dir> <port>
 //
 // Every route is prerendered, so an unknown path answers 404 instead of falling
-// back to index.html. That is how the comparison tells a page that is new in
-// your branch from one that changed.
+// back to index.html, with the site's own 404 page if it has one, as its host does.
+// The 404 is how the comparison tells a page that is new in your branch from one
+// that changed.
 import { createServer } from 'node:http';
 import { createReadStream, existsSync, statSync } from 'node:fs';
 import { extname, join, resolve, sep } from 'node:path';
@@ -26,11 +27,13 @@ createServer((req, res) => {
   const path = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
   let file = join(root, path);
   if (existsSync(file) && statSync(file).isDirectory()) file = join(file, 'index.html');
-  if (!file.startsWith(root + sep) || !existsSync(file)) {
+  const known = file.startsWith(root + sep) && existsSync(file);
+  if (!known) file = join(root, '404.html');
+  if (!existsSync(file)) {
     res.writeHead(404).end('Not found');
     return;
   }
-  res.writeHead(200, {
+  res.writeHead(known ? 200 : 404, {
     'content-type': TYPES[extname(file)] ?? 'application/octet-stream',
     'cache-control': 'no-store',
   });

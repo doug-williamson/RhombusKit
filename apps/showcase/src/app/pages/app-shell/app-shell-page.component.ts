@@ -371,7 +371,7 @@ import { ExampleComponent } from '../../shared/example.component';
       padding: 0.5rem 0.75rem;
       font-family: var(--font-mono);
       font-size: 0.75rem;
-      color: var(--text-muted);
+      color: var(--text-secondary);
     }
 
     .app-shell-demo__auth {

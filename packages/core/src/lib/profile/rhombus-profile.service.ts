@@ -13,8 +13,10 @@ import type { RhombusProfile } from './profile.types';
 export const PROFILE_ATTRIBUTE = 'data-profile';
 
 /**
- * Publishes the app-wide profile on `<html>`: `data-profile="m3"` for `'m3'`,
- * no attribute for `'classic'`.
+ * Switches an app between Material 3 and Classic while it runs: set `profile`.
+ *
+ * It publishes the profile on `<html>`: `data-profile="m3"` for `'m3'`, no
+ * attribute for `'classic'`.
  *
  * Constructed **eagerly** by `provideRhombusProfile()`'s environment
  * initializer, for the same reason as `RhombusDensityService`: a root service
@@ -27,6 +29,9 @@ export const PROFILE_ATTRIBUTE = 'data-profile';
  *
  * Writes through the injected document on the server too, so prerendered HTML
  * carries the bootstrap profile and hydration's identical write is a no-op.
+ *
+ * @deprecated 2.0 removes Classic, so there will be nothing to switch. Use
+ * `provideRhombusProfile('m3')`.
  */
 @Injectable({ providedIn: 'root' })
 export class RhombusProfileService {

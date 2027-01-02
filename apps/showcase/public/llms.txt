@@ -2,12 +2,14 @@
 
 > Accessible, signal-based Angular 21 components built over Angular Material and themed by a frozen design-token contract. Light/dark theming with WCAG 2.1 AA verified in CI.
 
-RhombusKit ships four npm packages, versioned and released in lockstep:
+RhombusKit ships 6 npm packages, versioned and released in lockstep:
 
 - `@rhombuskit/core` — standalone, signal-based Angular components
 - `@rhombuskit/tokens` — framework-agnostic design-token contract (CSS / SCSS / TS)
 - `@rhombuskit/theme-engine` — light / dark / system theming runtime
 - `@rhombuskit/material-preset` — bridges Angular Material's M3 tokens onto the contract
+- `@rhombuskit/theme-builder` — generates AA-validated light and dark themes from a brand colour
+- `@rhombuskit/mcp` — this reference as an MCP server for AI assistants
 
 Install: `pnpm add @rhombuskit/core @rhombuskit/tokens @rhombuskit/theme-engine`
 

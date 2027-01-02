@@ -137,16 +137,6 @@ $desktop-min: 960px;
     }
   }
 
-  // Classic / M3 profile switch. Hidden on phones, where the header is already
-  // full; /foundations carries the same control at every width.
-  &__profile {
-    display: inline-flex;
-
-    @media (max-width: 599px) {
-      display: none;
-    }
-  }
-
   // Site-wide footer, projected into the shell's [shellFooter] slot (v1.9): who
   // makes the kit, the licence, and a single tasteful Sponsor link. The shell
   // draws the line above it; we only style the row's contents here.

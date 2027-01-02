@@ -5,7 +5,7 @@ import {
   RhombusThemeToggleComponent,
 } from '@rhombuskit/core';
 import { RhombusThemeService } from '@rhombuskit/theme-engine';
-import { tokens } from '@rhombuskit/tokens';
+import { DARK, LIGHT } from '../../shared/m3-tokens';
 
 interface Swatch {
   name: string;
@@ -13,18 +13,15 @@ interface Swatch {
   dark: string;
 }
 
-const LIGHT = tokens.themes['rhombus-light'];
-const DARK = tokens.themes['rhombus-dark'];
+// M3 fades disabled text with a formula, which says less than its two parts.
+const plain = (value: string): string =>
+  value.replace(/^color-mix\(in srgb, (#\w+) (\d+%), transparent\)$/, '$1 at $2');
 
 // Derive the colour tokens straight from the contract so this reference can't
 // drift: every CONTRACT name except the font / shadow / radius families.
 const COLOR_TOKENS: Swatch[] = Object.keys(LIGHT)
   .filter((k) => !/^--(font|shadow|radius)/.test(k))
-  .map((name) => ({
-    name,
-    light: LIGHT[name as keyof typeof LIGHT],
-    dark: DARK[name as keyof typeof DARK],
-  }));
+  .map((name) => ({ name, light: plain(LIGHT[name]), dark: plain(DARK[name]) }));
 
 @Component({
   selector: 'app-theming-page',
@@ -63,7 +60,8 @@ const COLOR_TOKENS: Swatch[] = Object.keys(LIGHT)
         <p class="theming-lead">
           The token <em>names</em> are the public, semver-covered contract; the
           <em>values</em> are a theme. Each swatch renders <code>var(--name)</code>,
-          so it tracks the active theme in real time.
+          so it tracks the active theme in real time. Under each name is its light
+          value, then its dark one.
         </p>
         <div class="theming-swatches">
           @for (t of colorTokens; track t.name) {
@@ -86,7 +84,8 @@ const COLOR_TOKENS: Swatch[] = Object.keys(LIGHT)
           <a href="https://tokens.studio" target="_blank" rel="noopener"
             >Tokens Studio</a
           >
-          format, so Figma variables map 1:1 to these tokens.
+          format, so Figma variables map 1:1 to these tokens, with the
+          Material 3 values above.
         </p>
       </section>
 
@@ -94,7 +93,9 @@ const COLOR_TOKENS: Swatch[] = Object.keys(LIGHT)
         <h2>Setup</h2>
         <p class="theming-lead">
           Load the tokens first so later layers can reference the custom
-          properties they declare, then register the theme runtime.
+          properties they declare, then register the theme runtime and Material 3,
+          the look on this site. <code>ng add &#64;rhombuskit/core</code> does all of
+          it for you.
         </p>
         <rhombus-code-block language="scss" [code]="setupStyles" />
         <rhombus-code-block language="typescript" [code]="setupProviders" />
@@ -196,18 +197,22 @@ const COLOR_TOKENS: Swatch[] = Object.keys(LIGHT)
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
       gap: 0.5rem;
+      margin-bottom: 1rem;
     }
+    /* The values sit under the name, because some are longer than a hex colour. */
     .theming-swatch {
-      display: flex;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      align-content: center;
       align-items: center;
-      gap: 0.6rem;
+      column-gap: 0.6rem;
       padding: 0.5rem;
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
       background: var(--surface-0);
     }
     .theming-swatch__chip {
-      flex: none;
+      grid-row: span 2;
       width: 2rem;
       height: 2rem;
       border-radius: var(--radius-sm);
@@ -218,18 +223,15 @@ const COLOR_TOKENS: Swatch[] = Object.keys(LIGHT)
       font-family: var(--font-mono);
       font-size: 0.72rem;
       color: var(--text-primary);
-      flex: 1;
-      min-width: 0;
       overflow-wrap: anywhere;
     }
     .theming-swatch__values {
       display: flex;
-      flex-direction: column;
-      gap: 0.1rem;
+      flex-wrap: wrap;
+      column-gap: 0.6rem;
       font-family: var(--font-mono);
       font-size: 0.62rem;
       color: var(--text-muted);
-      text-align: right;
     }
 
     .theming rhombus-code-block { display: block; margin-bottom: 1rem; }
@@ -251,11 +253,13 @@ export default class ThemingPageComponent {
 }`;
 
   protected readonly setupProviders = `// app.config.ts
+import { provideRhombusProfile } from '@rhombuskit/core';
 import { provideRhombusTheme } from '@rhombuskit/theme-engine';
 
 export const appConfig: ApplicationConfig = {
   providers: [
     provideRhombusTheme({ light: 'rhombus-light', dark: 'rhombus-dark' }),
+    provideRhombusProfile('m3'), // Material 3
   ],
 };`;
 

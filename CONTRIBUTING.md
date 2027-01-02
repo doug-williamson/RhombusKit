@@ -143,6 +143,19 @@ gate**. After filling in the real API, run the follow-ups it prints (build +
 `api-snapshot.mjs --update`, `generate-llms.mjs`, add the component to
 `contrast.spec.ts`). Those are the same gates documented next.
 
+## Material 3, and Classic until 2.0
+
+The docs site, and every new app, has the Material 3 look (`data-profile="m3"` on
+`<html>`). **Classic**, the look RhombusKit started with, is deprecated and goes in
+2.0. Until then it is frozen:
+
+- Design in Material 3. A change to how a component looks goes under
+  `:root[data-profile='m3']`, or in an M3 slot value
+  (`packages/tokens/src/spec/profiles/m3.ts`), so Classic stays as it is.
+- An accessibility fix, or a repair of something plainly broken, goes to both.
+
+`corepack pnpm vr` and the tests below cover both looks, so a slip shows up.
+
 ## The CI gates (and how to satisfy them)
 
 Every PR must be green on these before merge. Most contributors never touch the

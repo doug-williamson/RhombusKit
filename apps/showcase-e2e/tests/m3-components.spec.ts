@@ -1,12 +1,12 @@
 import { test, expect, type Locator, type Page } from '@playwright/test';
 import { contrastRatio } from '../../../packages/theme-builder/src/color-math';
-import { LOOKS, setLook } from '../support/looks';
+import { LOOKS, setLook, toClassic } from '../support/looks';
 
 /**
- * Core components under the m3 profile (`data-profile="m3"`), one describe per
- * family as W2A moves it onto slots. Classic rendering is held by the visual
- * regression suite (`nx run showcase-vr:vr`, zero diffs); these assertions pin
- * what the m3 profile must change, computed in a real browser.
+ * Core components under the m3 profile (`data-profile="m3"`), which the docs site
+ * starts in, one describe per family. Classic rendering is held by the visual
+ * comparison (`pnpm vr`); these assertions pin what the m3 profile must change,
+ * computed in a real browser. The few about Classic switch to it.
  */
 
 /** Resolve a CSS value (e.g. `var(--field-height)`) to its computed form for `prop`. */
@@ -27,17 +27,15 @@ function resolve(page: Page, prop: string, value: string): Promise<string> {
 const css = (loc: Locator, prop: string) =>
   loc.evaluate((el, p) => getComputedStyle(el).getPropertyValue(p), prop);
 
-/** Seed the stored theme and the showcase's stored m3 profile before any script runs. */
-async function seedM3(page: Page, theme = 'rhombus-light') {
-  await page.addInitScript((t) => {
-    localStorage.setItem('rhombuskit:theme-preference', t);
-    localStorage.setItem('rhombuskit:profile', 'm3');
-  }, theme);
+/** Seed the stored theme before any script runs. */
+async function seedTheme(page: Page, theme = 'rhombus-light') {
+  await page.addInitScript((t) => localStorage.setItem('rhombuskit:theme-preference', t), theme);
 }
 
 test.describe('button appearances in classic', () => {
   test('tonal and elevated buttons take the classic button corner', async ({ page }) => {
     await page.goto('/components/button?tab=examples', { waitUntil: 'networkidle' });
+    await toClassic(page);
     for (const cell of ['primary/tonal', 'primary/elevated']) {
       const button = page.locator(`[data-cell="${cell}"] button`);
       expect(await css(button, 'border-top-left-radius')).toBe(
@@ -49,7 +47,7 @@ test.describe('button appearances in classic', () => {
 
 test.describe('button under m3', () => {
   test.beforeEach(async ({ page }) => {
-    await seedM3(page);
+    await seedTheme(page);
     await page.goto('/components/button?tab=examples', { waitUntil: 'networkidle' });
     await expect(page.locator('html')).toHaveAttribute('data-profile', 'm3');
   });
@@ -167,7 +165,7 @@ test.describe('button under m3', () => {
 });
 
 test('an m3 field is outlined in the outline role, and in on-surface on hover', async ({ page }) => {
-  await seedM3(page);
+  await seedTheme(page);
   await page.goto('/components/input?tab=examples', { waitUntil: 'networkidle' });
   const field = page.locator('mat-form-field').first();
   const line = field.locator('.mdc-notched-outline__leading');
@@ -178,7 +176,7 @@ test('an m3 field is outlined in the outline role, and in on-surface on hover', 
 
 test.describe('bottom nav under m3', () => {
   test.beforeEach(async ({ page }) => {
-    await seedM3(page);
+    await seedTheme(page);
     await page.goto('/components/bottom-nav?tab=examples', { waitUntil: 'networkidle' });
     await expect(page.locator('html')).toHaveAttribute('data-profile', 'm3');
   });
@@ -299,6 +297,7 @@ test.describe('bottom sheet', () => {
 
   test('classic: full width from the left edge, square corners, no handle', async ({ page }) => {
     await openBottom(page);
+    await toClassic(page);
     const box = (await container(page).boundingBox())!;
     expect(box.x).toBe(0);
     expect(await css(container(page), 'border-top-left-radius')).toBe('0px');
@@ -307,7 +306,7 @@ test.describe('bottom sheet', () => {
 
   test.describe('under m3 at 412px', () => {
     test.use({ viewport: { width: 412, height: 915 } });
-    test.beforeEach(async ({ page }) => seedM3(page));
+    test.beforeEach(async ({ page }) => seedTheme(page));
 
     test('shows the drag handle and 28px top corners', async ({ page }) => {
       await openBottom(page);
@@ -342,7 +341,7 @@ test.describe('bottom sheet', () => {
 
   test.describe('under m3 on a desktop', () => {
     test.use({ viewport: { width: 1280, height: 800 } });
-    test.beforeEach(async ({ page }) => seedM3(page));
+    test.beforeEach(async ({ page }) => seedTheme(page));
 
     test('is 40rem wide, centred, and a click beside it closes it', async ({ page }) => {
       await openBottom(page);
@@ -371,7 +370,7 @@ async function expectRole(page: Page, loc: Locator, role: string) {
 
 test.describe('page header under m3', () => {
   test.beforeEach(async ({ page }) => {
-    await seedM3(page);
+    await seedTheme(page);
     await page.goto('/components/page-header?tab=examples', { waitUntil: 'networkidle' });
     await expect(page.locator('html')).toHaveAttribute('data-profile', 'm3');
   });
@@ -391,7 +390,7 @@ test.describe('page header under m3', () => {
 
 test.describe('alert under m3', () => {
   test.beforeEach(async ({ page }) => {
-    await seedM3(page);
+    await seedTheme(page);
     await page.goto('/components/alert?tab=examples', { waitUntil: 'networkidle' });
     await expect(page.locator('html')).toHaveAttribute('data-profile', 'm3');
   });
@@ -427,7 +426,7 @@ test.describe('alert under m3', () => {
 // containers, which must still be an AA pair: the toast error pair is the one
 // every community pack is gated on.
 test('an m3 error alert clears AA on a community pack with no M3 roles', async ({ page }) => {
-  await seedM3(page, 'community-teal-light');
+  await seedTheme(page, 'community-teal-light');
   await page.goto('/components/alert?tab=examples', { waitUntil: 'networkidle' });
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'community-teal-light');
   const error = page.locator('.rhombus-alert--error').first();
@@ -475,7 +474,7 @@ test.describe('a finished step', () => {
 
 test.describe('segmented under m3', () => {
   test.beforeEach(async ({ page }) => {
-    await seedM3(page);
+    await seedTheme(page);
     await page.goto('/components/segmented?tab=examples', { waitUntil: 'networkidle' });
     await expect(page.locator('html')).toHaveAttribute('data-profile', 'm3');
   });
@@ -530,7 +529,7 @@ test.describe('segmented under m3', () => {
 
 test.describe('tag under m3', () => {
   test('md and sm labels sit on label-medium and label-small', async ({ page }) => {
-    await seedM3(page);
+    await seedTheme(page);
     await page.goto('/components/tag?tab=examples', { waitUntil: 'networkidle' });
     await expect(page.locator('html')).toHaveAttribute('data-profile', 'm3');
     await expectRole(page, page.locator('rhombus-tag[data-size="md"]').first(), 'label-medium');
@@ -550,6 +549,7 @@ test.describe('chip shape', () => {
 
   test('classic keeps one shape for selected and unselected chips', async ({ page }) => {
     await page.goto('/components/chip?tab=examples', { waitUntil: 'networkidle' });
+    await toClassic(page);
     const { selected, unselected } = await pick(page);
     const full = await resolve(page, 'border-top-left-radius', 'var(--radius-full)');
     expect(await css(unselected, 'border-top-left-radius')).toBe(full);
@@ -557,7 +557,7 @@ test.describe('chip shape', () => {
   });
 
   test('under m3 the chip is 8px-cornered and the selected chip a full pill', async ({ page }) => {
-    await seedM3(page);
+    await seedTheme(page);
     await page.goto('/components/chip?tab=examples', { waitUntil: 'networkidle' });
     await expect(page.locator('html')).toHaveAttribute('data-profile', 'm3');
     const { selected, unselected } = await pick(page);
@@ -573,6 +573,7 @@ test.describe('chip shape', () => {
 test.describe('nav list', () => {
   test('classic headings keep the line-height they had: inherited, or normal on a button', async ({ page }) => {
     await page.goto('/components/nav-list?tab=examples', { waitUntil: 'networkidle' });
+    await toClassic(page);
     const heading = page.locator('main p.rhombus-nav-list__heading').first();
     // What plain inheritance gives at the heading's own font size (the page's
     // line-height may be a unitless factor): a probe beside it.
@@ -592,7 +593,7 @@ test.describe('nav list', () => {
 
   test.describe('under m3', () => {
     test.beforeEach(async ({ page }) => {
-      await seedM3(page);
+      await seedTheme(page);
       await page.goto('/components/nav-list?tab=examples', { waitUntil: 'networkidle' });
       await expect(page.locator('html')).toHaveAttribute('data-profile', 'm3');
     });
@@ -643,6 +644,7 @@ test.describe('menu family', () => {
 
   test('classic keeps Material\'s own menu divider colour', async ({ page }) => {
     await page.goto('/components/menu?tab=examples', { waitUntil: 'networkidle' });
+    await toClassic(page);
     const panel = await openDocumentMenu(page);
     expect(await css(panel.locator('mat-divider').first(), 'border-top-color')).toBe(
       await resolve(page, 'color', 'var(--mat-sys-surface-variant)'),
@@ -651,7 +653,7 @@ test.describe('menu family', () => {
 
   test.describe('under m3', () => {
     test.beforeEach(async ({ page }) => {
-      await seedM3(page);
+      await seedTheme(page);
     });
 
     test('the text trigger is a borderless 40px label-large pill', async ({ page }) => {
@@ -731,11 +733,12 @@ test.describe('select options follow the material-preset bridge', () => {
 
   test('classic: the selected label is --text-primary', async ({ page }) => {
     const label = await selectedLabel(page);
+    await toClassic(page);
     expect(await css(label, 'color')).toBe(await resolve(page, 'color', 'var(--text-primary)'));
   });
 
   test('m3: the selected label is on-secondary-container', async ({ page }) => {
-    await seedM3(page);
+    await seedTheme(page);
     const label = await selectedLabel(page);
     await expect(page.locator('html')).toHaveAttribute('data-profile', 'm3');
     expect(await css(label, 'color')).toBe(await resolve(page, 'color', 'var(--on-secondary-container)'));
@@ -745,11 +748,12 @@ test.describe('select options follow the material-preset bridge', () => {
   // dialog or sheet, or an app with usePopover: false) a --text-accent selected label.
   test('classic: inside the overlay container the selected label stays --text-accent', async ({ page }) => {
     const label = await selectedLabel(page, true);
+    await toClassic(page);
     expect(await css(label, 'color')).toBe(await resolve(page, 'color', 'var(--text-accent)'));
   });
 
   test('m3: inside the overlay container the selected label is still on-secondary-container', async ({ page }) => {
-    await seedM3(page);
+    await seedTheme(page);
     const label = await selectedLabel(page, true);
     await expect(page.locator('html')).toHaveAttribute('data-profile', 'm3');
     expect(await css(label, 'color')).toBe(await resolve(page, 'color', 'var(--on-secondary-container)'));
@@ -834,6 +838,7 @@ test.describe('classic text slots leave what they never set to the host', () => 
     test(`${slug}`, async ({ page }) => {
       await page.goto(`/components/${slug}?tab=examples`, { waitUntil: 'networkidle' });
       await page.addStyleTag({ content: HOST_CSS });
+      await toClassic(page);
       if (slug === 'segmented') {
         // No example sets [label]: a probe beside a rendered group takes the same
         // global rule (encapsulation None), as in 'the group label is label-large'.
@@ -855,10 +860,12 @@ test.describe('classic text slots leave what they never set to the host', () => 
   test('dialog and sheet', async ({ page }) => {
     await page.goto('/components/dialog?tab=examples', { waitUntil: 'networkidle' });
     await page.addStyleTag({ content: HOST_CSS });
+    await toClassic(page);
     await page.getByRole('button', { name: /Move items/ }).click();
     expect(await notInherited(page, '.cdk-overlay-container .rhombus-dialog__content', ['weight', 'tracking'])).toEqual([]);
     await page.goto('/components/sheet?tab=examples', { waitUntil: 'networkidle' });
     await page.addStyleTag({ content: HOST_CSS });
+    await toClassic(page);
     await page.getByRole('button', { name: 'From right', exact: true }).click();
     expect(await notInherited(page, '.cdk-overlay-container .rhombus-sheet__title', ['tracking'])).toEqual([]);
   });
@@ -894,6 +901,7 @@ test.describe('dialog chrome', () => {
 
   test('classic keeps its spacing and supporting text', async ({ page }) => {
     await open(page);
+    await toClassic(page);
     expect(await metrics(page)).toEqual({
       padding: '24px',
       titleGap: '12px',
@@ -907,7 +915,7 @@ test.describe('dialog chrome', () => {
   });
 
   test('m3 spaces the title by 16px, sets body-medium text and an 8px action gap', async ({ page }) => {
-    await seedM3(page);
+    await seedTheme(page);
     await open(page);
     expect(await metrics(page)).toEqual({
       padding: '24px',
@@ -924,7 +932,8 @@ test.describe('dialog chrome', () => {
 test.describe('divider colour slot', () => {
   test("a consumer's --rhombus-divider-color reaches the rule; accent still wins", async ({ page }) => {
     await page.goto('/components/divider?tab=examples', { waitUntil: 'networkidle' });
-    await page.addStyleTag({ content: ':root { --rhombus-divider-color: rgb(255, 0, 0); }' });
+    // As docs/theming.md says to: M3's value outranks one on a plain :root.
+    await page.addStyleTag({ content: `:root[data-profile='m3'] { --rhombus-divider-color: rgb(255, 0, 0); }` });
     const plain = page
       .locator('.rhombus-divider[data-orientation="horizontal"]:not([data-labelled]):not([data-accent])')
       .first();
@@ -938,7 +947,7 @@ test.describe('divider colour slot', () => {
 
 test.describe('layout and status under m3', () => {
   test.beforeEach(async ({ page }) => {
-    await seedM3(page);
+    await seedTheme(page);
   });
 
   test('cards take the M3 container roles and a title-medium title', async ({ page }) => {
@@ -996,7 +1005,7 @@ test.describe('layout and status under m3', () => {
 });
 test.describe('accordion under m3', () => {
   test('sets the expansion-panel roles: title-medium, body-medium, body-large', async ({ page }) => {
-    await seedM3(page);
+    await seedTheme(page);
     await page.goto('/components/accordion?tab=examples', { waitUntil: 'networkidle' });
     const panel = page.locator('.rhombus-accordion__panel:has(.rhombus-accordion__description)').first();
     await expectRole(page, panel.locator('.rhombus-accordion__title'), 'title-medium');
@@ -1007,6 +1016,7 @@ test.describe('accordion under m3', () => {
 
   test('classic title and content inherit the trigger and page type', async ({ page }) => {
     await page.goto('/components/accordion?tab=examples', { waitUntil: 'networkidle' });
+    await toClassic(page);
     const trigger = page.locator('.rhombus-accordion__trigger').first();
     const title = trigger.locator('.rhombus-accordion__title');
     for (const prop of ['font-size', 'line-height', 'letter-spacing']) {
@@ -1018,7 +1028,7 @@ test.describe('accordion under m3', () => {
 test.describe('bottom nav indicator contrast under m3', () => {
   for (const theme of ['rhombus-light', 'rhombus-dark'] as const) {
     test(`the active pill is at least 3:1 against the bar (${theme})`, async ({ page }) => {
-      await seedM3(page, theme);
+      await seedTheme(page, theme);
       await page.goto('/components/bottom-nav?tab=examples', { waitUntil: 'networkidle' });
       await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
       const nav = page.locator('.rhombus-bottom-nav[data-indicator="pill"]').first();

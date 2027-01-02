@@ -108,8 +108,8 @@ interface Category {
         <header class="home-section__head">
           <h2 class="home-section__title">Up and running in minutes</h2>
           <p class="home-section__sub">
-            Install the packages, load the tokens + Material bridge, and import
-            the standalone components you need.
+            Install the packages, load the tokens + Material bridge, turn on
+            Material 3, and import the standalone components you need.
           </p>
           <div class="home-section__cta">
             <rhombus-button appearance="text" trailingIcon="arrow_forward" routerLink="/theming">
@@ -125,6 +125,7 @@ interface Category {
         <div class="home-quickstart">
           <rhombus-code-block language="bash" [code]="installSnippet" />
           <rhombus-code-block language="scss" [code]="stylesSnippet" />
+          <rhombus-code-block language="typescript" [code]="providersSnippet" />
         </div>
       </section>
 
@@ -400,5 +401,20 @@ export default class HomePageComponent {
   protected readonly stylesSnippet = `// styles.scss — order matters
 @use '@rhombuskit/tokens/scss' as tokens;
 @use '@rhombuskit/material-preset/scss' as preset;
-@use '@rhombuskit/core/scss' as core;`;
+@use '@rhombuskit/core/scss' as core;
+
+:root {
+  @include preset.material-bridge();
+}`;
+
+  protected readonly providersSnippet = `// app.config.ts
+import { provideRhombusProfile } from '@rhombuskit/core';
+import { provideRhombusTheme } from '@rhombuskit/theme-engine';
+
+export const appConfig: ApplicationConfig = {
+  providers: [
+    provideRhombusTheme(),
+    provideRhombusProfile('m3'), // Material 3
+  ],
+};`;
 }
