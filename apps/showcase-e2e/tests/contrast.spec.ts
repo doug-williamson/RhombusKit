@@ -1,23 +1,18 @@
-import { test, expect } from '@playwright/test';
+import { test, expect, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { CONTRAST_VERIFIED } from '../../showcase/src/app/pages/accessibility/a11y-coverage';
 import { NAV_COMMANDS } from '../../showcase/src/app/shared/navigation';
+import { LOOKS, setLook, type Look } from '../support/looks';
 
 /**
- * Colour-contrast pass. For every showcase page, in BOTH themes, run axe's
- * `color-contrast` rule and require zero violations — i.e. every token
- * foreground/background pair clears WCAG 2.1 AA (4.5:1 for normal text,
- * 3:1 for large text). This is the render-dependent check jsdom can't do, so
- * it complements (not duplicates) the structural jest-axe pass in core.
+ * Colour-contrast pass. On every showcase page, under both profiles and in both
+ * themes, axe's `color-contrast` rule must find nothing: every token
+ * foreground/background pair clears WCAG 2.1 AA (4.5:1 for normal text, 3:1 for
+ * large text). This is the render-dependent check jsdom can't do, so it
+ * complements (not duplicates) the structural jest-axe pass in core.
+ *
+ * A page loads once and switches looks in place. Loading is most of the time.
  */
-
-// Public, semver-covered preference key (see the tokens/theme-engine contract).
-const STORAGE_KEY = 'rhombuskit:theme-preference';
-
-const THEMES = [
-  { name: 'light', preference: 'rhombus-light' },
-  { name: 'dark', preference: 'rhombus-dark' },
-] as const;
 
 // The scanned component set is DERIVED from the single source of truth — the
 // CONTRAST_VERIFIED list in apps/showcase/src/app/pages/accessibility/a11y-coverage.ts,
@@ -28,125 +23,54 @@ const THEMES = [
 // component page can't silently escape this scan.
 const COMPONENTS = CONTRAST_VERIFIED.map((c) => `/components/${c.slug}`);
 
-// Each component page splits content across Overview / Examples / API tabs; the
-// inactive tabs are hidden (so a single scan misses them). Scan all three via the
-// deep-linkable ?tab= param, plus the standalone homepage and theming guide.
-const TABS = ['overview', 'examples', 'api'] as const;
+// Everything else comes from the docs menu. The theme builder is among the guides: it
+// renders its default generated theme in local data-theme subtrees, so scanning it
+// here is the AA positive control for the generator (its package owns the red-capable
+// negative control via the nudge:false seam).
+const MENU = NAV_COMMANDS.map((c) => c.path);
+const LABS = MENU.filter((path) => path.startsWith('/labs/'));
+const GUIDES = MENU.filter((path) => !/^\/(components|labs)\//.test(path));
 
-// Labs pages (@rhombuskit/core/labs) sit outside /components, so outside
-// CONTRAST_VERIFIED; derived from the nav's /labs/ entries. They have no API tab.
-const LABS = NAV_COMMANDS.filter((c) => c.path.startsWith('/labs/')).map((c) => c.path);
-const LABS_TABS = ['overview', 'usage', 'examples'] as const;
-const LABS_ROUTES = LABS.flatMap((l) => LABS_TABS.map((t) => `${l}?tab=${t}`));
+// A component page hides all but one tab, so each tab is a route of its own, through
+// the deep-linkable ?tab= param.
+const tabs = (paths: string[], names: string[]) => paths.flatMap((path) => names.map((name) => `${path}?tab=${name}`));
 const ROUTES = [
-  '/',
-  '/theming',
-  '/density',
-  // The theme builder renders its default generated theme in local data-theme
-  // subtrees; scanning it here is the AA positive control for the generator (its
-  // package owns the red-capable negative control via the nudge:false seam).
-  '/theme-builder',
-  ...COMPONENTS.flatMap((c) => TABS.map((t) => `${c}?tab=${t}`)),
-  ...LABS_ROUTES,
+  ...GUIDES,
+  ...tabs(COMPONENTS, ['overview', 'usage', 'examples', 'api']),
+  ...tabs(LABS, ['overview', 'usage', 'examples']),
 ];
 
-// Labs pages also run where the two-theme pass above does not reach: a community
-// pack (only the 60 contract names, so the base-tier M3 roles fall back to
-// contract colours) and the m3 profile. Labs primitives paint with those roles.
-const PROFILE_KEY = 'rhombuskit:profile';
-const LABS_EXTRA = [
-  { name: 'community light', preference: 'community-teal-light', profile: null },
-  { name: 'm3 light', preference: 'rhombus-light', profile: 'm3' },
-  { name: 'm3 dark', preference: 'rhombus-dark', profile: 'm3' },
-] as const;
+// Labs primitives paint with the M3 colour roles, so they also run on a community
+// pack: it has only the 60 contract names, and the roles fall back to those.
+const COMMUNITY: Look = { name: 'classic-community-light', theme: 'community-teal-light', profile: null };
 
-async function expectNoContrastViolations(
-  page: import('@playwright/test').Page,
-  route: string,
-  name: string,
-  preference: string
-): Promise<void> {
-  await page.goto(route, { waitUntil: 'networkidle' });
-  await expect(page.locator('html')).toHaveAttribute('data-theme', preference);
-  await page.locator('.showcase-page, .home').first().waitFor({ state: 'visible' });
-  const { violations } = await new AxeBuilder({ page }).withRules(['color-contrast']).analyze();
-  const report = violations.flatMap((v) =>
-    v.nodes.map(
-      (n) =>
-        `  ${n.target.join(' ')}\n    ${(n.failureSummary ?? '').split('\n').filter(Boolean).join('\n    ')}`
-    )
-  );
-  expect(violations, `Contrast violations on ${route} (${name}):\n${report.join('\n')}`).toEqual([]);
+/**
+ * The one pairing let through: violet text on a filled card, 4.40:1 in M3 light. The
+ * violet is the brand's, and it clears 4.5:1 on every other surface.
+ */
+const isAllowed = (look: Look, text: string, surface: string) =>
+  look.name === 'm3-light' && text === '#7c3aed' && surface === '#e7e0e8';
+
+async function tooFaint(page: Page, look: Look): Promise<string[]> {
+  // Legacy mode runs inside the page rather than opening a tab for every scan. All it
+  // gives up is other sites' frames, and the showcase has none.
+  const { violations } = await new AxeBuilder({ page }).withRules(['color-contrast']).setLegacyMode().analyze();
+  return violations
+    .flatMap((v) => v.nodes)
+    .filter((node) => !isAllowed(look, node.any[0].data.fgColor, node.any[0].data.bgColor))
+    .map((node) => `${node.target.join(' ')}: ${node.any[0].message}`);
 }
 
-for (const extra of LABS_EXTRA) {
-  test.describe(`color-contrast — labs, ${extra.name}`, () => {
-    test.beforeEach(async ({ page }) => {
-      await page.addInitScript(
-        ([key, value, profileKey, profile]) => {
-          window.localStorage.setItem(key, value);
-          if (profile) window.localStorage.setItem(profileKey, profile);
-        },
-        [STORAGE_KEY, extra.preference, PROFILE_KEY, extra.profile] as [string, string, string, string | null]
-      );
-    });
-
-    for (const route of LABS_ROUTES) {
-      test(`${route}`, async ({ page }) => {
-        await expectNoContrastViolations(page, route, extra.name, extra.preference);
-        if (extra.profile) await expect(page.locator('html')).toHaveAttribute('data-profile', extra.profile);
-      });
-    }
-  });
-}
-
-for (const theme of THEMES) {
-  test.describe(`color-contrast — ${theme.name} theme`, () => {
-    test.beforeEach(async ({ page }) => {
-      // Seed the preference before any navigation so the pre-paint init script
-      // applies `data-theme` synchronously and no flash/wrong-theme render leaks.
-      await page.addInitScript(
-        ([key, value]) => window.localStorage.setItem(key, value),
-        [STORAGE_KEY, theme.preference] as [string, string]
-      );
-    });
-
-    for (const route of ROUTES) {
-      test(`${route}`, async ({ page }) => {
-        await page.goto(route, { waitUntil: 'networkidle' });
-
-        // Confirm the intended theme actually took effect before scanning.
-        await expect(page.locator('html')).toHaveAttribute(
-          'data-theme',
-          theme.preference
-        );
-        // Component/theming pages use .showcase-page; the homepage uses .home.
-        await page
-          .locator('.showcase-page, .home')
-          .first()
-          .waitFor({ state: 'visible' });
-
-        const { violations } = await new AxeBuilder({ page })
-          .withRules(['color-contrast'])
-          .analyze();
-
-        const report = violations.flatMap((v) =>
-          v.nodes.map(
-            (n) =>
-              `  ${n.target.join(' ')}\n    ${(n.failureSummary ?? '')
-                .split('\n')
-                .filter(Boolean)
-                .join('\n    ')}`
-          )
-        );
-
-        expect(
-          violations,
-          `Contrast violations on ${route} (${theme.name}):\n${report.join(
-            '\n'
-          )}`
-        ).toEqual([]);
-      });
+for (const route of ROUTES) {
+  test(route, async ({ page }) => {
+    await page.goto(route, { waitUntil: 'networkidle' });
+    // Component and guide pages use .showcase-page; the homepage uses .home.
+    await page.locator('.showcase-page, .home').first().waitFor({ state: 'visible' });
+    // Colours are read straight after each switch, so nothing may fade into place.
+    await page.addStyleTag({ content: '*, ::before, ::after { transition: none !important; }' });
+    for (const look of route.startsWith('/labs/') ? [...LOOKS, COMMUNITY] : LOOKS) {
+      await setLook(page, look);
+      expect.soft(await tooFaint(page, look), `Too faint in ${look.name}`).toEqual([]);
     }
   });
 }

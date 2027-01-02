@@ -218,6 +218,8 @@
   --rhombus-button-shape: var(--radius-sm);
   --rhombus-icon-button-shape: var(--radius-sm);
   --rhombus-field-shape: var(--radius-sm);
+  --rhombus-field-outline-color: var(--border);
+  --rhombus-field-hover-outline-color: var(--border-strong);
   --rhombus-chip-shape: var(--radius-full);
   --rhombus-chip-selected-shape: var(--rhombus-chip-shape);
   --rhombus-chip-height: var(--control-height-sm);
@@ -358,6 +360,7 @@
   --rhombus-divider-label-line-height: 1;
   --rhombus-divider-label-weight: 500;
   --rhombus-divider-label-tracking: initial;
+  --rhombus-empty-state-icon-color: var(--text-disabled);
   --rhombus-empty-state-heading-size: 0.875rem;
   --rhombus-empty-state-heading-line-height: initial;
   --rhombus-empty-state-heading-weight: 500;
@@ -419,6 +422,8 @@
   --rhombus-button-shape: var(--radius-full);
   --rhombus-icon-button-shape: var(--radius-full);
   --rhombus-field-shape: var(--radius-xs);
+  --rhombus-field-outline-color: var(--border-strong);
+  --rhombus-field-hover-outline-color: var(--text-primary);
   --rhombus-chip-shape: var(--radius-sm);
   --rhombus-chip-selected-shape: var(--radius-full);
   --rhombus-chip-height: var(--control-height-sm);
@@ -559,6 +564,7 @@
   --rhombus-divider-label-line-height: var(--type-label-medium-line-height);
   --rhombus-divider-label-weight: var(--type-label-medium-weight);
   --rhombus-divider-label-tracking: var(--type-label-medium-tracking);
+  --rhombus-empty-state-icon-color: var(--on-surface-variant);
   --rhombus-empty-state-heading-size: var(--type-title-small-size);
   --rhombus-empty-state-heading-line-height: var(--type-title-small-line-height);
   --rhombus-empty-state-heading-weight: var(--type-title-small-weight);

@@ -31,8 +31,8 @@
     --mat-form-field-outlined-label-text-color:             var(--text-secondary);
     --mat-form-field-outlined-focus-label-text-color:       var(--text-accent);
     --mat-form-field-outlined-hover-label-text-color:       var(--text-primary);
-    --mat-form-field-outlined-outline-color:                var(--border);
-    --mat-form-field-outlined-hover-outline-color:          var(--border-strong);
+    --mat-form-field-outlined-outline-color:                var(--rhombus-field-outline-color, var(--border));
+    --mat-form-field-outlined-hover-outline-color:          var(--rhombus-field-hover-outline-color, var(--border-strong));
     --mat-form-field-outlined-focus-outline-color:          var(--focus-border);
     --mat-form-field-outlined-input-text-color:             var(--text-primary);
     --mat-form-field-outlined-input-text-placeholder-color: var(--text-muted);

@@ -108,9 +108,8 @@
   transition: background var(--motion-duration-fast) var(--motion-ease-standard),
     color var(--motion-duration-fast) var(--motion-ease-standard);
 
-  rhombus-icon {
-    // verify-styles-disable-next-line 18px glyph (its optical size; no icon-size token)
-    font-size: 1.125rem;
+  // The drawing's own box: inside a smaller <rhombus-icon> it keeps its 24px height.
+  .rhombus-icon {
     // verify-styles-disable-next-line 18px glyph (its optical size; no icon-size token)
     width: 1.125rem;
     // verify-styles-disable-next-line 18px glyph (its optical size; no icon-size token)
@@ -123,11 +122,12 @@
   color: var(--btn-primary-text);
 }
 
-// Completed / editable steps read as "done" — accent fill.
+// Completed / editable steps read as "done": the primary pair, which every pack is
+// AA-gated on. White on --text-accent isn't, and is 2.72:1 in dark.
 .rhombus-stepper__indicator[data-state='done'],
 .rhombus-stepper__indicator[data-state='edit'] {
-  background: var(--text-accent);
-  color: var(--text-on-accent);
+  background: var(--rhombus-sys-primary, var(--btn-primary-bg));
+  color: var(--rhombus-sys-on-primary, var(--btn-primary-text));
 }
 
 .rhombus-stepper__indicator[data-state='error'] {
@@ -249,18 +249,11 @@
     height: 1.5rem;
   }
   // The state glyph (edit/done/error) must shrink with the bubble or it looks
-  // cramped inside the smaller circle. The base rule sizes the <rhombus-icon> box
-  // in rem, and the icon's inner span flex-shrinks to that box, so a per-level box
-  // moves the glyph. (An `em` conversion does NOT work here: `em` on width is
-  // own-font-size-relative, and the bubble's font-size — the step number — is
-  // level-invariant by design, so an em glyph would not track the box at all. The
-  // design doc's proposed rem->em is corrected to this per-level box.) Default is
-  // left untouched, so default rendering is unchanged.
-  .rhombus-stepper__indicator rhombus-icon {
+  // cramped inside the smaller circle. Its size is a per-level box, not an `em`:
+  // the bubble's font-size, the step number's, is level-invariant by design.
+  .rhombus-stepper__indicator .rhombus-icon {
     // verify-styles-disable-next-line density plumbing (unfrozen by design)
-    font-size: 1rem; // default 1.125rem (18px), tracks the 28 -> 24 bubble
-    // verify-styles-disable-next-line density plumbing (unfrozen by design)
-    width: 1rem;
+    width: 1rem; // default 1.125rem (18px), tracks the 28 -> 24 bubble
     // verify-styles-disable-next-line density plumbing (unfrozen by design)
     height: 1rem;
   }
@@ -285,11 +278,9 @@
     // verify-styles-disable-next-line density plumbing (unfrozen by design)
     height: 2rem;
   }
-  .rhombus-stepper__indicator rhombus-icon {
+  .rhombus-stepper__indicator .rhombus-icon {
     // verify-styles-disable-next-line density plumbing (unfrozen by design)
-    font-size: 1.25rem; // 20px, tracks the 28 -> 32 bubble
-    // verify-styles-disable-next-line density plumbing (unfrozen by design)
-    width: 1.25rem;
+    width: 1.25rem; // 20px, tracks the 28 -> 32 bubble
     // verify-styles-disable-next-line density plumbing (unfrozen by design)
     height: 1.25rem;
   }

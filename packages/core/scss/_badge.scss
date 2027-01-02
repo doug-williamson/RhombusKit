@@ -25,6 +25,6 @@
 
   &[data-variant='danger'] {
     --mat-badge-background-color: var(--error);
-    --mat-badge-text-color:       var(--bg);
+    --mat-badge-text-color:       var(--rhombus-sys-on-error, var(--bg));
   }
 }

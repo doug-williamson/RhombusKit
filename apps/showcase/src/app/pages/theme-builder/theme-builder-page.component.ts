@@ -57,21 +57,13 @@ function safeGenerate(seed: ThemeSeed): GenResult {
   }
 }
 
-/** One `[data-theme]{…}` block over every token in the record. */
-function block(name: string, values: Record<string, string>): string {
-  const body = Object.entries(values)
-    .map(([k, v]) => `${k}: ${v};`)
-    .join(' ');
-  return `[data-theme="${name}"] { ${body} }`;
-}
-
 /**
  * A light + dark `[data-theme]` pair under one base name (`X` / `X-dark`). Used
  * both for the local preview subtrees and for the "Apply to whole app" snapshot.
  * Injected into <head>, it themes by cascade WITHOUT writing `html[data-theme]`.
  */
 function pairCss(baseName: string, theme: GeneratedTheme): string {
-  return `${block(baseName, theme.light)}\n${block(`${baseName}-dark`, theme.dark)}\n`;
+  return serializeThemeCss({ ...theme, name: baseName });
 }
 
 /** `toRegisteredThemes()` rendered as the `provideRhombusThemes(...)` call from docs/theming.md. */

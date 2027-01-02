@@ -127,6 +127,8 @@ const componentSlots = {
   ...slot('button-shape', 'var(--radius-sm)', 'var(--radius-full)'),
   ...slot('icon-button-shape', 'var(--radius-sm)', 'var(--radius-full)'),
   ...slot('field-shape', 'var(--radius-sm)', 'var(--radius-xs)'),
+  ...slot('field-outline-color', 'var(--border)', 'var(--border-strong)'),
+  ...slot('field-hover-outline-color', 'var(--border-strong)', 'var(--text-primary)'),
   ...slot('chip-shape', 'var(--radius-full)', 'var(--radius-sm)'),
   ...slot('chip-selected-shape', 'var(--rhombus-chip-shape)', 'var(--radius-full)'),
   ...slot('chip-height', 'var(--control-height-sm)', 'var(--control-height-sm)'),
@@ -317,6 +319,7 @@ const componentSlots = {
   // as body-medium. A line-height, weight or tracking a component never set is
   // `initial` in classic (inherited, as before).
   ...textSlot('divider-label', { size: '0.8125rem', lineHeight: '1', weight: '500', tracking: 'initial' }, 'label-medium'),
+  ...slot('empty-state-icon-color', 'var(--text-disabled)', 'var(--on-surface-variant)'),
   ...textSlot('empty-state-heading', { size: '0.875rem', lineHeight: 'initial', weight: '500', tracking: 'initial' }, 'title-small'),
   ...textSlot('empty-state-body', { size: '0.8125rem', lineHeight: '1.5', weight: 'initial', tracking: 'initial' }, 'body-medium'),
   ...textSlot('breadcrumbs-text', { size: '0.875rem', lineHeight: 'initial', weight: 'initial', tracking: 'initial' }, 'body-medium'),

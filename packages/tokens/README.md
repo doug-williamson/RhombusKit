@@ -159,15 +159,16 @@ element. Two consequences:
 `data-profile="m3"` on `<html>` switches on the Material 3 profile. In Angular,
 `provideRhombusProfile('m3')` from `@rhombuskit/core` sets it for you. The slot and motion
 block ships with the base tier (also in `./css/primitives` and `./scss/primitives`, so a
-bring-your-own pack gets it); the neutral retint ships with the RhombusKit packs. There is
+bring-your-own pack gets it); the retint ships with the RhombusKit packs. There is
 nothing extra to import:
 
 - **Slots** take their M3 values: fully rounded buttons, a 4px field corner, a
   headline-small dialog title, inverse-surface tooltips, and so on.
 - **Motion** takes M3's easing curves and duration steps.
-- **The RhombusKit packs' neutrals** (`--bg`, `--surface-0`…`--surface-3`, `--border`,
-  `--border-strong`, `--text-primary`, `--text-secondary`) take the tonal surface and
-  outline roles. A third-party pack keeps its own neutrals but still gets the slots and
+- **The RhombusKit packs' neutrals and error red** are retinted to M3's roles: every
+  neutral surface, line, text and container colour, and `--error`. The
+  [Theming guide](https://github.com/doug-williamson/RhombusKit/blob/main/docs/theming.md#profiles)
+  lists the names. A third-party pack keeps its own colours but still gets the slots and
   motion.
 
 #### Overriding under a profile
@@ -186,13 +187,12 @@ does not apply under m3:
   }
   ```
 
-- **A RhombusKit pack's neutrals.** Under m3 the retint replaces `--bg`, `--surface-*`,
-  `--border*` and `--text-primary` / `--text-secondary` on the RhombusKit packs, including
-  any you customised with `[data-theme='rhombus-light'] { … }` or `:root { … }`. Restate
+- **A colour the retint sets.** On the RhombusKit packs it also replaces any you
+  customised with `[data-theme='rhombus-light'] { … }` or `:root { … }`. Restate
   them under the profile × theme selector, after the tokens CSS:
   `:root[data-profile='m3'][data-theme='rhombus-light'] { --bg: …; }` (add
   `:root[data-profile='m3'] [data-theme='rhombus-light']` for scoped themes).
-- **Third-party packs** are not retinted, so their neutrals need nothing.
+- **Third-party packs** are not retinted, so their colours need nothing.
 
 ## Stability
 

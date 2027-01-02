@@ -361,6 +361,8 @@ export const tokens = {
     "--rhombus-button-shape": "var(--radius-sm)",
     "--rhombus-icon-button-shape": "var(--radius-sm)",
     "--rhombus-field-shape": "var(--radius-sm)",
+    "--rhombus-field-outline-color": "var(--border)",
+    "--rhombus-field-hover-outline-color": "var(--border-strong)",
     "--rhombus-chip-shape": "var(--radius-full)",
     "--rhombus-chip-selected-shape": "var(--rhombus-chip-shape)",
     "--rhombus-chip-height": "var(--control-height-sm)",
@@ -501,6 +503,7 @@ export const tokens = {
     "--rhombus-divider-label-line-height": "1",
     "--rhombus-divider-label-weight": "500",
     "--rhombus-divider-label-tracking": "initial",
+    "--rhombus-empty-state-icon-color": "var(--text-disabled)",
     "--rhombus-empty-state-heading-size": "0.875rem",
     "--rhombus-empty-state-heading-line-height": "initial",
     "--rhombus-empty-state-heading-weight": "500",
@@ -604,6 +607,8 @@ export const tokens = {
         "--rhombus-button-shape": "var(--radius-full)",
         "--rhombus-icon-button-shape": "var(--radius-full)",
         "--rhombus-field-shape": "var(--radius-xs)",
+        "--rhombus-field-outline-color": "var(--border-strong)",
+        "--rhombus-field-hover-outline-color": "var(--text-primary)",
         "--rhombus-chip-shape": "var(--radius-sm)",
         "--rhombus-chip-selected-shape": "var(--radius-full)",
         "--rhombus-chip-height": "var(--control-height-sm)",
@@ -744,6 +749,7 @@ export const tokens = {
         "--rhombus-divider-label-line-height": "var(--type-label-medium-line-height)",
         "--rhombus-divider-label-weight": "var(--type-label-medium-weight)",
         "--rhombus-divider-label-tracking": "var(--type-label-medium-tracking)",
+        "--rhombus-empty-state-icon-color": "var(--on-surface-variant)",
         "--rhombus-empty-state-heading-size": "var(--type-title-small-size)",
         "--rhombus-empty-state-heading-line-height": "var(--type-title-small-line-height)",
         "--rhombus-empty-state-heading-weight": "var(--type-title-small-weight)",
@@ -798,6 +804,8 @@ export const tokens = {
         | '--rhombus-button-shape'
         | '--rhombus-icon-button-shape'
         | '--rhombus-field-shape'
+        | '--rhombus-field-outline-color'
+        | '--rhombus-field-hover-outline-color'
         | '--rhombus-chip-shape'
         | '--rhombus-chip-selected-shape'
         | '--rhombus-chip-height'
@@ -938,6 +946,7 @@ export const tokens = {
         | '--rhombus-divider-label-line-height'
         | '--rhombus-divider-label-weight'
         | '--rhombus-divider-label-tracking'
+        | '--rhombus-empty-state-icon-color'
         | '--rhombus-empty-state-heading-size'
         | '--rhombus-empty-state-heading-line-height'
         | '--rhombus-empty-state-heading-weight'
@@ -978,6 +987,7 @@ export const tokens = {
       themes: {
         'rhombus-light': {
           "--bg": "#fef7ff",
+          "--bg-subtle": "#f8f1fa",
           "--surface-0": "#f8f1fa",
           "--surface-1": "#f2ecf4",
           "--surface-2": "#ece6ee",
@@ -986,10 +996,26 @@ export const tokens = {
           "--border-strong": "#7a757f",
           "--text-primary": "#1d1b20",
           "--text-secondary": "#49454e",
+          "--text-muted": "#49454e",
+          "--text-disabled": "color-mix(in srgb, #1d1b20 38%, transparent)",
+          "--code-comment": "#49454e",
+          "--code-punctuation": "#49454e",
+          "--error": "#ba1a1a",
+          "--rhombus-sys-on-error": "#ffffff",
+          "--switch-track-off": "#e7e0e8",
+          "--tooltip-bg": "#322f35",
+          "--tooltip-text": "#f5eff7",
+          "--toast-info-bg": "#ece6ee",
+          "--toast-info-text": "#1d1b20",
+          "--status-archived-bg": "#ece6ee",
+          "--status-archived-text": "#49454e",
+          "--ink-surface": "#1d1b20",
+          "--ink-on-surface": "#f5eff7",
           "--rhombus-sys-primary": "var(--btn-primary-bg)",
           "--rhombus-sys-on-primary": "var(--btn-primary-text)"
         } as Record<
           | '--bg'
+          | '--bg-subtle'
           | '--surface-0'
           | '--surface-1'
           | '--surface-2'
@@ -998,12 +1024,28 @@ export const tokens = {
           | '--border-strong'
           | '--text-primary'
           | '--text-secondary'
+          | '--text-muted'
+          | '--text-disabled'
+          | '--code-comment'
+          | '--code-punctuation'
+          | '--error'
+          | '--rhombus-sys-on-error'
+          | '--switch-track-off'
+          | '--tooltip-bg'
+          | '--tooltip-text'
+          | '--toast-info-bg'
+          | '--toast-info-text'
+          | '--status-archived-bg'
+          | '--status-archived-text'
+          | '--ink-surface'
+          | '--ink-on-surface'
           | '--rhombus-sys-primary'
           | '--rhombus-sys-on-primary',
           string
         >,
         'rhombus-dark': {
           "--bg": "#151218",
+          "--bg-subtle": "#1d1b20",
           "--surface-0": "#1d1b20",
           "--surface-1": "#211f24",
           "--surface-2": "#2b292f",
@@ -1012,10 +1054,27 @@ export const tokens = {
           "--border-strong": "#948f99",
           "--text-primary": "#e7e0e8",
           "--text-secondary": "#cbc4cf",
+          "--text-muted": "#cbc4cf",
+          "--text-disabled": "color-mix(in srgb, #e7e0e8 38%, transparent)",
+          "--code-comment": "#cbc4cf",
+          "--code-punctuation": "#cbc4cf",
+          "--error": "#ffb4ab",
+          "--rhombus-sys-on-error": "#690005",
+          "--switch-track-off": "#36343a",
+          "--tooltip-bg": "#e7e0e8",
+          "--tooltip-text": "#322f35",
+          "--toast-info-bg": "#2b292f",
+          "--toast-info-text": "#e7e0e8",
+          "--status-archived-bg": "#2b292f",
+          "--status-archived-text": "#cbc4cf",
+          "--ink-surface": "#1d1b20",
+          "--ink-on-surface": "#f5eff7",
           "--rhombus-sys-primary": "var(--text-accent)",
-          "--rhombus-sys-on-primary": "#2e1065"
+          "--rhombus-sys-on-primary": "#2e1065",
+          "--nav-active-text": "#e7e0e8"
         } as Record<
           | '--bg'
+          | '--bg-subtle'
           | '--surface-0'
           | '--surface-1'
           | '--surface-2'
@@ -1024,8 +1083,24 @@ export const tokens = {
           | '--border-strong'
           | '--text-primary'
           | '--text-secondary'
+          | '--text-muted'
+          | '--text-disabled'
+          | '--code-comment'
+          | '--code-punctuation'
+          | '--error'
+          | '--rhombus-sys-on-error'
+          | '--switch-track-off'
+          | '--tooltip-bg'
+          | '--tooltip-text'
+          | '--toast-info-bg'
+          | '--toast-info-text'
+          | '--status-archived-bg'
+          | '--status-archived-text'
+          | '--ink-surface'
+          | '--ink-on-surface'
           | '--rhombus-sys-primary'
-          | '--rhombus-sys-on-primary',
+          | '--rhombus-sys-on-primary'
+          | '--nav-active-text',
           string
         >,
       },

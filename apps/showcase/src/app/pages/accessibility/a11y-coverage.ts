@@ -1,5 +1,5 @@
 // Components whose showcase pages are scanned by the axe color-contrast gate in
-// BOTH themes on every PR. This is the SINGLE SOURCE OF TRUTH for that set:
+// both themes and both profiles on every PR. This is the SINGLE SOURCE OF TRUTH for that set:
 // apps/showcase-e2e/tests/contrast.spec.ts derives its scanned COMPONENTS from
 // this list, and the /accessibility page renders its coverage table from it — so
 // the scan and the table can never drift. accessibility-page.component.spec.ts

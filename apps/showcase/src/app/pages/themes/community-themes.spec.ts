@@ -153,7 +153,7 @@ describe('communityThemeCss', () => {
   it('emits one [data-theme] block per preset with contract token values', () => {
     const css = communityThemeCss();
     for (const t of COMMUNITY_THEMES) {
-      expect(css).toContain(`[data-theme="community-${t.slug}"]{`);
+      expect(css).toContain(`[data-theme="community-${t.slug}"]{color-scheme:${t.mode};`);
     }
     expect(css).toContain('--text-accent:');
     expect(css).toContain('--bg:');

@@ -7,7 +7,7 @@ name: ci
 # API-surface enforcement (Phase 5) lives in the `build` job, which already
 # builds every package's dist: token CONTRACT snapshot via verify-tokens, and
 # the public-export snapshot via api-snapshot. The `a11y` job runs the Phase 4
-# Playwright color-contrast pass over the showcase in both themes.
+# Playwright color-contrast pass over the showcase, in both themes and profiles.
 
 on:
   pull_request:
@@ -182,8 +182,8 @@ jobs:
   a11y:
     # Phase 4 (secondary): the only reliable color-contrast check. jsdom can't
     # measure contrast, so the jest-axe pass skips it; this renders the showcase
-    # for real and runs axe's color-contrast rule over every page in BOTH themes,
-    # asserting the token pairs clear WCAG 2.1 AA. serve-static builds the
+    # for real and runs axe's color-contrast rule over every page in both themes and
+    # profiles, asserting the token pairs clear WCAG 2.1 AA. serve-static builds the
     # production showcase, then Playwright scans it. m3-quality.spec.ts looks for
     # what axe can't judge, under M3: faint outlines, off-centre icons, stray greys.
     # focus.spec.ts tabs through every page and overlay, checking each focus ring.

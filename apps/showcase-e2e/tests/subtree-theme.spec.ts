@@ -29,6 +29,25 @@ async function resolveIn(scope: Locator, prop: string, value: string): Promise<s
 test.describe('scoped [data-theme] subtree', () => {
   test.use({ colorScheme: 'light' });
 
+  // Scrollbars, date pickers and other native controls go by color-scheme. Without one
+  // they stay light in a dark app.
+  for (const [name, dark, light] of [
+    ['a RhombusKit pack', 'rhombus-dark', 'rhombus-light'],
+    ['a community pack', 'community-teal-dark', 'community-teal-light'],
+  ]) {
+    test(`native controls follow the nearest theme: ${name}`, async ({ page }) => {
+      await page.addInitScript((t) => localStorage.setItem('rhombuskit:theme-preference', t), dark);
+      await page.goto('/components/divider?tab=examples', { waitUntil: 'networkidle' });
+      await expect(page.locator('html')).toHaveAttribute('data-theme', dark);
+
+      const example = page.locator('section.showcase-section').first();
+      const scheme = () => example.evaluate((el) => getComputedStyle(el).colorScheme);
+      expect(await scheme()).toBe('dark');
+      await example.evaluate((el, t) => el.setAttribute('data-theme', t), light);
+      expect(await scheme()).toBe('light');
+    });
+  }
+
   test('divider takes the subtree theme, not the page theme', async ({ page }) => {
     await page.addInitScript(() => localStorage.setItem('rhombuskit:theme-preference', 'rhombus-light'));
     await page.goto('/components/divider?tab=examples', { waitUntil: 'networkidle' });

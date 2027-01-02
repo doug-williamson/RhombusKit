@@ -111,7 +111,7 @@ const SWATCH_KEYS = ['--bg', '--surface-2', '--text-primary', '--text-accent', '
     .theme-card__sw { flex: 1; }
     .theme-card__meta { flex: 1; }
     .theme-card__name { font-size: 1rem; margin: 0; color: var(--text-primary); }
-    .theme-card__by { font-size: 0.8125rem; color: var(--text-muted); margin: 0.2rem 0 0; text-transform: capitalize; }
+    .theme-card__by { font-size: 0.8125rem; color: var(--text-secondary); margin: 0.2rem 0 0; text-transform: capitalize; }
     .theme-card__active { font-size: 0.75rem; font-weight: 600; color: var(--text-accent); }
     .submit__lead { color: var(--text-secondary); max-width: 70ch; }
     .submit a { color: var(--text-primary); text-decoration: underline; text-underline-offset: 2px; font-weight: 600; }

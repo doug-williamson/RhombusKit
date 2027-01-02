@@ -170,13 +170,17 @@ sets the CONTRACT custom properties works:
 
 ```scss
 [data-theme='midnight-light'] {
+  color-scheme: light; // native controls and scrollbars follow this
   --bg: #f5f6ff;
   --surface-0: #ffffff;
   --text-primary: #161a2b;
   --btn-primary-bg: #4f46e5;
   /* …every CONTRACT name… */
 }
-[data-theme='midnight-dark'] { /* … */ }
+[data-theme='midnight-dark'] {
+  color-scheme: dark;
+  /* … */
+}
 ```
 
 ```ts
@@ -244,8 +248,8 @@ Put overrides on a `[data-theme]` element (or `<html>`), as above. The base tier
 tokens take their CONTRACT colours from the nearest such element, so an override on a
 plain element (`.sidebar { --border: … }`) doesn't reach what reads a slot. To retint a
 subtree, give it a `data-theme` and override there. Under the m3 [profile](#profiles),
-the RhombusKit packs' neutrals are retinted; restate custom neutrals under the profile
-selector as described there.
+the RhombusKit packs' neutrals and error red are retinted; restate your own under the
+profile selector as described there.
 
 ## Density
 
@@ -399,10 +403,18 @@ primitives entry, for bring-your-own packs), so there is no extra import. Under 
   rounded), `--rhombus-field-shape` (4px) and `--rhombus-dialog-headline-*`
   (headline-small).
 - **Motion** takes M3's easing curves, and durations of 100 / 150 / 250ms.
-- **The RhombusKit packs' neutrals** take M3 tonal surfaces generated from the brand violet:
-  `--bg`, `--surface-0`…`--surface-3`, `--border`, `--border-strong`, `--text-primary` and
-  `--text-secondary`. A custom pack keeps its own neutrals, but still gets the slots and
-  motion.
+- **The RhombusKit packs' neutrals and error red** take M3's tones, generated from the
+  brand violet:
+  - Surfaces and lines: `--bg`, `--bg-subtle`, `--surface-0`…`--surface-3`, `--border` and
+    `--border-strong`.
+  - Text: `--text-primary`, `--text-secondary`, `--text-muted`, `--text-disabled`,
+    `--code-comment` and `--code-punctuation`, and in dark `--nav-active-text`. M3 has two
+    text greys, so `--text-muted` matches `--text-secondary`.
+  - Errors: `--error`.
+  - Neutral containers: `--switch-track-off`, and both halves of `--tooltip-*`,
+    `--toast-info-*`, `--status-archived-*` and `--ink-*`.
+
+  A custom pack keeps its own colours, but still gets the slots and motion.
 
 Switch at runtime through `RhombusProfileService`:
 
@@ -426,8 +438,8 @@ nested-scope half if you use scoped themes:
 }
 ```
 
-Customised neutrals on a RhombusKit pack are replaced by the retint under m3. Restate them
-under `:root[data-profile='m3'][data-theme='rhombus-light']` (and
+If you customised any of those colours on a RhombusKit pack, m3 replaces yours too. Restate
+them under `:root[data-profile='m3'][data-theme='rhombus-light']` (and
 `:root[data-profile='m3'] [data-theme='rhombus-light']` for scoped themes), after the
 tokens CSS.
 
@@ -579,7 +591,10 @@ the preset holds no literal values of its own.
 
 Classic leaves the M3-only roles to `mat.theme()`, because declaring them would replace the
 values it supplies to the snack bar, bottom sheet and card. Under the m3 profile the bridge
-declares them, so those components take the generated tonal roles.
+declares them, so those components take the generated tonal roles. `mat.theme()` picks light
+or dark by `color-scheme`, which the kit's themes set, so remove the
+`body { color-scheme: light }` that Angular Material's starter styles add: it holds both
+those roles and native controls to light.
 
 > **`body-large` is deliberately unset — do not "complete" it.** Material resolves the form
 > field's container text, the select trigger, and selection-list rows through the

@@ -5,6 +5,7 @@
 
 
 [data-theme="rhombus-light"] {
+  color-scheme: light;
   --bg: #f8fafc;
   --bg-subtle: #f1f5f9;
   --surface-0: #ffffff;
@@ -93,6 +94,7 @@
 }
 
 [data-theme="rhombus-dark"] {
+  color-scheme: dark;
   --bg: #020617;
   --bg-subtle: #0f172a;
   --surface-0: #0f172a;
@@ -182,6 +184,7 @@
 
 :root[data-profile='m3'][data-theme='rhombus-light'], :root[data-profile='m3'] [data-theme='rhombus-light'] {
   --bg: #fef7ff;
+  --bg-subtle: #f8f1fa;
   --surface-0: #f8f1fa;
   --surface-1: #f2ecf4;
   --surface-2: #ece6ee;
@@ -190,12 +193,28 @@
   --border-strong: #7a757f;
   --text-primary: #1d1b20;
   --text-secondary: #49454e;
+  --text-muted: #49454e;
+  --text-disabled: color-mix(in srgb, #1d1b20 38%, transparent);
+  --code-comment: #49454e;
+  --code-punctuation: #49454e;
+  --error: #ba1a1a;
+  --rhombus-sys-on-error: #ffffff;
+  --switch-track-off: #e7e0e8;
+  --tooltip-bg: #322f35;
+  --tooltip-text: #f5eff7;
+  --toast-info-bg: #ece6ee;
+  --toast-info-text: #1d1b20;
+  --status-archived-bg: #ece6ee;
+  --status-archived-text: #49454e;
+  --ink-surface: #1d1b20;
+  --ink-on-surface: #f5eff7;
   --rhombus-sys-primary: var(--btn-primary-bg);
   --rhombus-sys-on-primary: var(--btn-primary-text);
 }
 
 :root[data-profile='m3'][data-theme='rhombus-dark'], :root[data-profile='m3'] [data-theme='rhombus-dark'] {
   --bg: #151218;
+  --bg-subtle: #1d1b20;
   --surface-0: #1d1b20;
   --surface-1: #211f24;
   --surface-2: #2b292f;
@@ -204,6 +223,22 @@
   --border-strong: #948f99;
   --text-primary: #e7e0e8;
   --text-secondary: #cbc4cf;
+  --text-muted: #cbc4cf;
+  --text-disabled: color-mix(in srgb, #e7e0e8 38%, transparent);
+  --code-comment: #cbc4cf;
+  --code-punctuation: #cbc4cf;
+  --error: #ffb4ab;
+  --rhombus-sys-on-error: #690005;
+  --switch-track-off: #36343a;
+  --tooltip-bg: #e7e0e8;
+  --tooltip-text: #322f35;
+  --toast-info-bg: #2b292f;
+  --toast-info-text: #e7e0e8;
+  --status-archived-bg: #2b292f;
+  --status-archived-text: #cbc4cf;
+  --ink-surface: #1d1b20;
+  --ink-on-surface: #f5eff7;
   --rhombus-sys-primary: var(--text-accent);
   --rhombus-sys-on-primary: #2e1065;
+  --nav-active-text: #e7e0e8;
 }

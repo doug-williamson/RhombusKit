@@ -1,6 +1,7 @@
 import { BASE, CONTRACT } from './types';
 import type { BaseTokenName, SemanticTokenName } from './types';
 import { baseDefaults } from './spec/base';
+import { slate } from './spec/primitives';
 import { slotM3 } from './spec/slots';
 import { m3Profile } from './spec/profiles/m3';
 import { rhombusLight, rhombusLightBase } from './spec/themes/rhombus-light';
@@ -192,6 +193,8 @@ describe('slot tokens (base tier)', () => {
     '--rhombus-button-shape': ['var(--radius-sm)', 'var(--radius-full)'],
     '--rhombus-icon-button-shape': ['var(--radius-sm)', 'var(--radius-full)'],
     '--rhombus-field-shape': ['var(--radius-sm)', 'var(--radius-xs)'],
+    '--rhombus-field-outline-color': ['var(--border)', 'var(--border-strong)'],
+    '--rhombus-field-hover-outline-color': ['var(--border-strong)', 'var(--text-primary)'],
     '--rhombus-chip-shape': ['var(--radius-full)', 'var(--radius-sm)'],
     '--rhombus-chip-selected-shape': ['var(--rhombus-chip-shape)', 'var(--radius-full)'],
     '--rhombus-chip-height': ['var(--control-height-sm)', 'var(--control-height-sm)'],
@@ -332,6 +335,7 @@ describe('slot tokens (base tier)', () => {
     '--rhombus-divider-label-line-height': ['1', 'var(--type-label-medium-line-height)'],
     '--rhombus-divider-label-weight': ['500', 'var(--type-label-medium-weight)'],
     '--rhombus-divider-label-tracking': ['initial', 'var(--type-label-medium-tracking)'],
+    '--rhombus-empty-state-icon-color': ['var(--text-disabled)', 'var(--on-surface-variant)'],
     '--rhombus-empty-state-heading-size': ['0.875rem', 'var(--type-title-small-size)'],
     '--rhombus-empty-state-heading-line-height': ['initial', 'var(--type-title-small-line-height)'],
     '--rhombus-empty-state-heading-weight': ['500', 'var(--type-title-small-weight)'],
@@ -360,9 +364,9 @@ describe('slot tokens (base tier)', () => {
 
   const SLOTS = BASE.filter((n) => n.startsWith('--rhombus-'));
 
-  it('BASE carries exactly the 38 system and 167 component slots', () => {
+  it('BASE carries exactly the 38 system and 170 component slots', () => {
     expect(Object.keys(SYS_CLASSIC)).toHaveLength(38);
-    expect(Object.keys(COMPONENT)).toHaveLength(167);
+    expect(Object.keys(COMPONENT)).toHaveLength(170);
     expect([...SLOTS].sort()).toEqual([...Object.keys(SYS_CLASSIC), ...Object.keys(COMPONENT)].sort());
   });
 
@@ -392,22 +396,57 @@ describe('m3 profile', () => {
     expect(m3Profile.root).not.toHaveProperty('--rhombus-sys-on-primary');
   });
 
+  it('ink stays the same in light and dark', () => {
+    const ink = (['rhombus-light', 'rhombus-dark'] as const).map((packName) => {
+      const values: Record<string, string> = { ...PACKS[packName], ...m3Profile.themes[packName] };
+      return [values['--ink-surface'], values['--ink-on-surface']];
+    });
+    expect(ink[0]).toEqual(ink[1]);
+  });
+
   for (const [packName, pack] of Object.entries(PACKS)) {
     const block = m3Profile.themes[packName as keyof typeof PACKS] as Record<string, string>;
-    // A profile value, or the pack's own value when the profile leaves it alone;
-    // one level of var() resolves against the pack.
+    const values: Record<string, string> = { ...baseDefaults, ...pack, ...m3Profile.root, ...block };
+    // What a name comes to, in the order the blocks win: the profile, then the pack,
+    // then the base default.
     const resolve = (name: string): string => {
-      const value = block[name] ?? (pack as Record<string, string>)[name];
+      const value = values[name];
       const ref = /^var\((--[\w-]+)\)$/.exec(value);
       return ref ? resolve(ref[1]) : value;
     };
 
-    it(`${packName}: retinted text clears 4.5:1 on every retinted surface`, () => {
-      for (const surface of SURFACES) {
-        for (const text of ['--text-primary', '--text-secondary']) {
-          expect([text, surface, contrast(resolve(text), resolve(surface)) >= 4.5]).toEqual([text, surface, true]);
-        }
-      }
+    /** The pairs that fall short, so a failure names them. */
+    const tooFaint = (names: string[], surfaces: readonly string[], needed: number): string[] =>
+      surfaces.flatMap((surface) =>
+        names
+          .map((name) => ({ name, ratio: contrast(resolve(name), resolve(surface)) }))
+          .filter(({ ratio }) => ratio < needed)
+          .map(({ name, ratio }) => `${name} on ${surface} is ${ratio.toFixed(2)}:1`),
+      );
+
+    it(`${packName}: text clears 4.5:1, and lines 3:1, on every surface`, () => {
+      expect(tooFaint(['--text-primary', '--text-secondary', '--text-muted', '--error'], SURFACES, 4.5)).toEqual([]);
+      expect(tooFaint(['--border-strong', '--focus-border'], SURFACES, 3)).toEqual([]);
+    });
+
+    it(`${packName}: text clears 4.5:1 on the container it belongs to`, () => {
+      const pairs = [
+        ['--tooltip-text', '--tooltip-bg'],
+        ['--toast-info-text', '--toast-info-bg'],
+        ['--status-archived-text', '--status-archived-bg'],
+        ['--ink-on-surface', '--ink-surface'],
+        ['--code-comment', '--surface-0'],
+        ['--code-punctuation', '--surface-0'],
+        ['--rhombus-sys-on-error', '--error'],
+      ];
+      expect(pairs.flatMap(([text, container]) => tooFaint([text], [container], 4.5))).toEqual([]);
+    });
+
+    // Slate is classic's neutral. A name the retint misses keeps it, and turns up as
+    // a cold grey next to M3's warm ones.
+    it(`${packName}: leaves none of classic's slate behind`, () => {
+      const greys: string[] = Object.values(slate);
+      expect(Object.keys(pack).filter((name) => greys.includes(resolve(name)))).toEqual([]);
     });
 
     it(`${packName}: on-primary clears 4.5:1 on primary, and primary clears 4.5:1 as text`, () => {

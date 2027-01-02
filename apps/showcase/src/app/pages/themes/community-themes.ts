@@ -99,7 +99,7 @@ export const COMMUNITY_REGISTERED_THEMES: RegisteredTheme[] = COMMUNITY_THEMES.m
 export function communityThemeCss(): string {
   return COMMUNITY_THEMES.map(
     (t) =>
-      `[data-theme="community-${t.slug}"]{` +
+      `[data-theme="community-${t.slug}"]{color-scheme:${t.mode};` +
       Object.entries(t.values)
         .map(([k, v]) => `${k}:${v};`)
         .join('') +

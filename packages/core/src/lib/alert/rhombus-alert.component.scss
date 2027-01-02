@@ -92,3 +92,15 @@
     border-radius: var(--radius-xs);
   }
 }
+
+// Dismiss (m3 only). Classic's fade takes the cross below 4.5:1, so m3 draws it at
+// full strength and marks hover with a round state layer, like its icon buttons.
+:root[data-profile='m3'] .rhombus-alert__dismiss {
+  opacity: 1;
+  border-radius: var(--radius-full);
+  transition-property: background-color;
+
+  &:hover {
+    background-color: color-mix(in srgb, currentColor calc(var(--state-hover-opacity) * 100%), transparent);
+  }
+}
