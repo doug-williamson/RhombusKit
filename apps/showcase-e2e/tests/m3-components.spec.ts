@@ -1,5 +1,6 @@
 import { test, expect, type Locator, type Page } from '@playwright/test';
 import { contrastRatio } from '../../../packages/theme-builder/src/color-math';
+import { LOOKS, setLook } from '../support/looks';
 
 /**
  * Core components under the m3 profile (`data-profile="m3"`), one describe per
@@ -404,6 +405,44 @@ test('an m3 error alert clears AA on a community pack with no M3 roles', async (
   const error = page.locator('.rhombus-alert--error').first();
   const ratio = contrastRatio(await css(error, 'color'), await css(error, 'background-color'));
   expect(ratio).toBeGreaterThanOrEqual(4.5);
+});
+
+test.describe('a finished step', () => {
+  let bubble: Locator;
+
+  test.beforeEach(async ({ page }) => {
+    await page.goto('/components/stepper?tab=examples', { waitUntil: 'networkidle' });
+    await page.addStyleTag({ content: '* { transition: none !important; }' });
+    const stepper = page.locator('rhombus-stepper').first();
+    await stepper.getByRole('button', { name: 'Next' }).click();
+    bubble = stepper.locator('.rhombus-stepper__indicator').first();
+    await expect(bubble).toHaveAttribute('data-state', 'edit');
+  });
+
+  // White on --text-accent, which turns light in dark themes, was 2.72:1 in both profiles.
+  test('its icon clears 3:1 on its bubble in every look', async ({ page }) => {
+    const ratios: Record<string, number> = {};
+    for (const look of LOOKS) {
+      await setLook(page, look);
+      const icon = await css(bubble.locator('svg'), 'color');
+      ratios[look.name] = contrastRatio(icon, await css(bubble, 'background-color')) ?? 0;
+    }
+    expect(Object.entries(ratios).filter(([, ratio]) => ratio < 3)).toEqual([]);
+  });
+
+  // Sizing the <rhombus-icon> host left the drawing 24px tall, and 3px low.
+  test('its icon is square and centred at every density', async ({ page }) => {
+    const centre = async (loc: Locator) => {
+      const { x, y, width, height } = (await loc.boundingBox())!;
+      return [x + width / 2, y + height / 2];
+    };
+    for (const [density, size] of [['', 18], ['compact', 16], ['comfortable', 20]] as const) {
+      await page.evaluate((d) => document.documentElement.setAttribute('data-density', d), density);
+      const icon = bubble.locator('svg');
+      expect(await icon.boundingBox()).toMatchObject({ width: size, height: size });
+      expect(await centre(icon)).toEqual(await centre(bubble));
+    }
+  });
 });
 
 test.describe('segmented under m3', () => {
